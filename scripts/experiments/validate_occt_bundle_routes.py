@@ -21,10 +21,19 @@ for group in selected:
         control,source=_prepare_control(run,None,[suite],group['kind'],group['source_id'],snapshot)
         adapter_path=control/'scripts/run_draw_case.py'
         assert adapter_path.read_bytes()==(RUNTIME/'occt_adapter.py').read_bytes()
-        assert adapter_path.read_bytes()==(control/'private/evaluators/run_eval.py').read_bytes()
-        for name in ('run_draw_case.py','public_build.py','build.sh'):
-            expected={'run_draw_case.py':'public_draw.py','public_build.py':'public_build.py','build.sh':'build.sh'}[name]
-            assert (snapshot/'tools'/name).read_bytes()==(RUNTIME/expected).read_bytes()
+        contract=json.loads((control/'private/evaluator_assets/unified_runtime/contract.json').read_bytes())
+        locked_build='toolchain_build_sha256' in contract
+        builder=control/'private/evaluators/run_eval.py'
+        assert (snapshot/'tools/run_draw_case.py').read_bytes()==(RUNTIME/'public_draw.py').read_bytes()
+        if locked_build:
+            tc=json.loads((snapshot/'toolchain.json').read_bytes())
+            assert hashlib.sha256(builder.read_bytes()).hexdigest()==contract['toolchain_build_sha256']
+            assert (snapshot/'tools/build.sh').read_bytes()==(bundle['root']/'tools'/tc['tools_directory']/'build.sh').read_bytes()
+            assert not (snapshot/'tools/public_build.py').exists()
+        else:
+            assert adapter_path.read_bytes()==builder.read_bytes()
+            for name in ('public_build.py','build.sh'):
+                assert (snapshot/'tools'/name).read_bytes()==(RUNTIME/name).read_bytes()
         assert not (snapshot/'tools/contract.json').exists()
         spec=importlib.util.spec_from_file_location('frozen_common_adapter',adapter_path)
         adapter=importlib.util.module_from_spec(spec);spec.loader.exec_module(adapter)
@@ -44,9 +53,10 @@ for group in selected:
         raw_suite=bundle['suites'][(suite['id'],suite['version'])]
         dc,_=_prepare_control(direct,None,[raw_suite],group['kind'],group['source_id'])
         assert (dc/'scripts/run_draw_case.py').read_bytes()==adapter_path.read_bytes()
+        assert (dc/'private/evaluators/run_eval.py').read_bytes()==builder.read_bytes()
         row={'group_id':group['id'],'suite_id':suite['id'],'checkpoints':len(suite['checkpoints']),
              'snapshot_sha256':manifest['snapshot_sha256'],'adapter_sha256':hashlib.sha256(adapter_path.read_bytes()).hexdigest(),
-             'frozen_and_direct_controls_match':True,'public_tools_unified':True}
+             'frozen_and_direct_controls_match':True,'public_tools_unified':not locked_build}
         results.append(row);print(json.dumps(row),flush=True)
 print(json.dumps({'groups':len(results),'dispatcher_routes_validated':sum(r['checkpoints'] for r in results),
                   'unique_adapter_hashes':len({r['adapter_sha256'] for r in results}),'builds_run':0,'paid_model_calls':0}),flush=True)

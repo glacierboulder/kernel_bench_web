@@ -114,6 +114,24 @@ class UnifiedOcctRuntimeTests(unittest.TestCase):
 
 
 class DataOnlyAuthoringTests(unittest.TestCase):
+    def test_oce_keeps_supervisor_builder_when_installing_named_checks(self):
+        import shutil
+        root = ROOT / "benchmarks/occt"
+        suite = json.loads((root / "evaluation/suites/single/occt-29028/1.json").read_bytes())
+        trusted = root / "evaluation/cases/oce013-gcc-local/run_eval.py"
+        with tempfile.TemporaryDirectory() as directory:
+            supervisor = Path(directory)
+            (supervisor / "legacy/scripts").mkdir(parents=True)
+            target = supervisor / "legacy/run_eval.py"
+            shutil.copy2(trusted, target)
+            contract = install(root, suite, supervisor, case_root=root)
+            self.assertEqual(target.read_bytes(), trusted.read_bytes())
+            self.assertEqual(contract["checkpoints"]["original"]["engine"]["kind"], "assertions")
+            self.assertFalse((supervisor / "evaluator_assets/unified_runtime/public_build.py").exists())
+            target.write_text("# different builder\n")
+            with self.assertRaisesRegex(ValueError, "differs from locked toolchain"):
+                install(root, suite, supervisor, case_root=root)
+
     def test_new_suite_generates_contract_without_runtime_registration(self):
         from backend.occt_runtime import configuration
         from backend.catalog import validate_bundle

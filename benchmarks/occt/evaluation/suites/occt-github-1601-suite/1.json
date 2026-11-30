@@ -9,6 +9,12 @@
   "group_ids": [
     "occt-github-1601-single"
   ],
+  "support_files": [
+    "evaluation/cases/occt-github-1601/original-0.cpp",
+    "evaluation/cases/occt-github-1601/neighborhood-1.cpp",
+    "evaluation/cases/occt-github-1601/neighborhood-2.cpp",
+    "evaluation/cases/occt-github-1601/regression-3.cpp"
+  ],
   "checkpoints": [
     {
       "id": "original-0",
@@ -16,11 +22,12 @@
       "category": "original",
       "visibility": "hidden",
       "runner": "cpp_case_v1",
-      "case": "evaluation/cases/occt-github-1601/original-0.cpp",
+      "case": "evaluation/cases/occt-github-1601/original-0.cxx",
       "oracle": "stdout_contains_v1",
       "timeout_seconds": 90,
       "required": true,
       "runner_options": {
+        "inputs": [],
         "libraries": [
           "TKernel",
           "TKMath",
@@ -43,11 +50,12 @@
       "category": "neighborhood",
       "visibility": "hidden",
       "runner": "cpp_case_v1",
-      "case": "evaluation/cases/occt-github-1601/neighborhood-1.cpp",
+      "case": "evaluation/cases/occt-github-1601/neighborhood-1.cxx",
       "oracle": "stdout_contains_v1",
       "timeout_seconds": 90,
       "required": true,
       "runner_options": {
+        "inputs": [],
         "libraries": [
           "TKernel",
           "TKMath",
@@ -70,11 +78,12 @@
       "category": "neighborhood",
       "visibility": "hidden",
       "runner": "cpp_case_v1",
-      "case": "evaluation/cases/occt-github-1601/neighborhood-2.cpp",
+      "case": "evaluation/cases/occt-github-1601/neighborhood-2.cxx",
       "oracle": "stdout_contains_v1",
       "timeout_seconds": 90,
       "required": true,
       "runner_options": {
+        "inputs": [],
         "libraries": [
           "TKernel",
           "TKMath",
@@ -97,11 +106,12 @@
       "category": "regression",
       "visibility": "hidden",
       "runner": "cpp_case_v1",
-      "case": "evaluation/cases/occt-github-1601/regression-3.cpp",
+      "case": "evaluation/cases/occt-github-1601/regression-3.cxx",
       "oracle": "stdout_contains_v1",
       "timeout_seconds": 90,
       "required": true,
       "runner_options": {
+        "inputs": [],
         "libraries": [
           "TKernel",
           "TKMath",

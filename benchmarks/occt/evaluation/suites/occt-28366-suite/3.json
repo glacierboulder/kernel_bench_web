@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "occt-28366-suite",
+  "version": "3",
+  "title": "Plane and fuselage Boolean common",
+  "source_ids": [
+    "occt801-b8f597c67781"
+  ],
+  "group_ids": [
+    "occt-28366-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "original",
+      "issue_id": "occt-28366",
+      "category": "original",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/occt-28366/original.cxx",
+      "timeout_seconds": 45,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKGeomBase",
+          "TKBRep",
+          "TKTopAlgo",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "TEST_DONE"
+        ],
+        "inputs": []
+      }
+    },
+    {
+      "id": "rotate37",
+      "issue_id": "occt-28366",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/occt-28366/rotate37.cxx",
+      "timeout_seconds": 45,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKGeomBase",
+          "TKBRep",
+          "TKTopAlgo",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "TEST_DONE"
+        ],
+        "inputs": []
+      }
+    },
+    {
+      "id": "rotate90",
+      "issue_id": "occt-28366",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/occt-28366/rotate90.cxx",
+      "timeout_seconds": 45,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKGeomBase",
+          "TKBRep",
+          "TKTopAlgo",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "TEST_DONE"
+        ],
+        "inputs": []
+      }
+    },
+    {
+      "id": "box",
+      "issue_id": "occt-28366",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/occt-28366/box.cxx",
+      "timeout_seconds": 45,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKGeomBase",
+          "TKBRep",
+          "TKTopAlgo",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "TEST_DONE"
+        ],
+        "inputs": []
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/occt-28366/fuselage-derived.brep",
+    "evaluation/cases/occt-28366/original.cpp",
+    "evaluation/cases/occt-28366/rotate37.cpp",
+    "evaluation/cases/occt-28366/rotate90.cpp",
+    "evaluation/cases/occt-28366/box.cpp"
+  ]
+}

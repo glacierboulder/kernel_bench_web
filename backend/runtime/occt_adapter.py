@@ -144,7 +144,7 @@ def main():
             spec=importlib.util.spec_from_file_location('occt_assertion_oracle',path)
             module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             raw=module.validate_base_result(raw,r)
-            raw['status']=module.completed_failure_status(raw)
+            raw['status']=module.completed_failure_status(raw,r.get('expected_failure_lines',[]))
             raw=module.apply_pending_requirements(raw,r)
             raw['return_code']=0 if raw['passed'] else 1
         out=_normalize(raw,proc.returncode,r)
