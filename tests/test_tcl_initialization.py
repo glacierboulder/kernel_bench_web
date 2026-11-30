@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 import unittest
 from backend.runtime.public_draw import tcl_bootstrap, write_wrapper
-from backend.runtime.assertion_oracle import completed_failure_status
+from backend.runtime.assertion_oracle import completed_failure_status, validate_base_result
 
 class TclInitializationTests(unittest.TestCase):
     def test_real_standard_library_restores_missing_math_functions(self):
@@ -40,3 +40,17 @@ puts [catch {expr {max("invalid",2)}}]
         r['base_runner']['tcl_error_detected']=True
         r['observed_assertion_events']=[{'status':'FAIL'}]
         self.assertEqual(completed_failure_status(r),'runtime_error')
+
+    def test_unknown_diagnostics_outrank_completed_assertions(self):
+        known='Error: Incorrect number of solutions.'
+        unknown='Error: cannot read fixture'
+        route={'expected_assertion_ids':['length'], 'expected_failure_lines':[known]}
+        markers=('BENCH_ASSERT_FAIL length missing kind=numeric\n__BENCH_ORACLE_COMPLETE__\n'
+                 'BENCH_ORACLE_OK assertions=1 numeric_assertions=1\nTEST_DONE assertions=1 numeric_assertions=1')
+        for diagnostics, expected in (([], 'geometry_fail'), ([known], 'geometry_fail'),
+                                      ([unknown], 'runtime_error'), ([known,unknown], 'runtime_error')):
+            with self.subTest(diagnostics=diagnostics):
+                base={'return_code':0,'passed':False,'stdout_tail':'\n'.join([*diagnostics,markers]),
+                      'occt_error_detected':bool(diagnostics),'diagnostic_lines':diagnostics}
+                result=validate_base_result(base,route)
+                self.assertEqual(completed_failure_status(result,route['expected_failure_lines']),expected)

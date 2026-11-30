@@ -25,12 +25,16 @@ def configuration(root: Path, suite: dict, *, case_root: Path | None = None) -> 
     source_id=suite['source_ids'][0]
     source=next(s for s in json.loads((root/'sources.lock.json').read_text())['sources'] if s['source_id']==source_id)
     tc=json.loads(resolve_relative(root,f"toolchains/{source['toolchain']}.json").read_text())
-    flags=tc.get('optimization_flags','-O3 -DNDEBUG' if tc['compiler_output_directory']=='clang-o3' else '-O0 -DNDEBUG')
     config={'schema_version':1,'suite':f"{suite['id']}@{suite['version']}",'group_id':suite['group_ids'][0],
-            'source_id':source_id,'standard_build':True,
-            'public_build_profile':{'compiler_output_directory':tc['compiler_output_directory'],'optimization_flags':flags},
-            'build_helper':{'path':'unified_runtime/public_build.py','sha256':hashlib.sha256((RUNTIME/'public_build.py').read_bytes()).hexdigest()},
-            'checkpoints':{}}
+            'source_id':source_id,'checkpoints':{}}
+    if tc.get('preserve_toolchain_build'):
+        builder=resolve_relative(root,f"{tc['evaluator_directory']}/run_eval.py")
+        config['toolchain_build_sha256']=hashlib.sha256(builder.read_bytes()).hexdigest()
+    else:
+        flags=tc.get('optimization_flags','-O3 -DNDEBUG' if tc['compiler_output_directory']=='clang-o3' else '-O0 -DNDEBUG')
+        config.update(standard_build=True,
+            public_build_profile={'compiler_output_directory':tc['compiler_output_directory'],'optimization_flags':flags},
+            build_helper={'path':'unified_runtime/public_build.py','sha256':hashlib.sha256((RUNTIME/'public_build.py').read_bytes()).hexdigest()})
     for cp in cps:
         options=cp['runner_options']
         # During a frozen install paths are already normalized by the framework.
@@ -78,7 +82,13 @@ def install(root: Path, suite: dict, supervisor: Path, *, assets_root: Path | No
     if config.get('suite')!=f"{suite['id']}@{suite['version']}" or config.get('group_id') not in suite.get('group_ids',[]):
         raise ValueError('runtime suite/group identity mismatch')
     assets=assets_root
-    for route in [config['build_helper'], *(cp['engine'] for cp in config['checkpoints'].values())]:
+    routes=[cp['engine'] for cp in config['checkpoints'].values()]
+    if 'toolchain_build_sha256' in config:
+        if build_target.is_symlink() or hashlib.sha256(build_target.read_bytes()).hexdigest()!=config['toolchain_build_sha256']:
+            raise ValueError('installed supervisor builder differs from locked toolchain')
+    else:
+        routes.append(config['build_helper'])
+    for route in routes:
         path=resolve_relative(assets,route['path'])
         if hashlib.sha256(path.read_bytes()).hexdigest()!=route['sha256']:
             raise ValueError('runtime asset hash mismatch before freeze')
@@ -88,6 +98,7 @@ def install(root: Path, suite: dict, supervisor: Path, *, assets_root: Path | No
     dst.mkdir(parents=True,exist_ok=True)
     (dst/'contract.json').write_text(json.dumps(config,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
     shutil.copy2(RUNTIME/'occt_adapter.py',draw_target)
-    shutil.copy2(RUNTIME/'occt_adapter.py',build_target)
+    if 'toolchain_build_sha256' not in config:
+        shutil.copy2(RUNTIME/'occt_adapter.py',build_target)
     shutil.copy2(RUNTIME/'assertion_oracle.py',dst/'assertion_oracle.py')
     return config

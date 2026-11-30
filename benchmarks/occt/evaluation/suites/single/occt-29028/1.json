@@ -21,7 +21,14 @@
       "required": true,
       "timeout_seconds": 70,
       "runner_options": {
-        "case_timeout_seconds": 55
+        "case_timeout_seconds": 55,
+        "expected_assertion_ids": [
+          "edge_count",
+          "result_valid",
+          "section_length",
+          "support_f1",
+          "support_f2"
+        ]
       }
     },
     {
@@ -35,7 +42,11 @@
       "required": true,
       "timeout_seconds": 70,
       "runner_options": {
-        "case_timeout_seconds": 55
+        "case_timeout_seconds": 55,
+        "expected_assertion_ids": [
+          "edge_count",
+          "section_length"
+        ]
       }
     },
     {
@@ -49,7 +60,14 @@
       "required": true,
       "timeout_seconds": 70,
       "runner_options": {
-        "case_timeout_seconds": 55
+        "case_timeout_seconds": 55,
+        "expected_assertion_ids": [
+          "edge_count",
+          "result_valid",
+          "section_length",
+          "support_f1",
+          "support_f2"
+        ]
       }
     },
     {
@@ -63,12 +81,20 @@
       "required": true,
       "timeout_seconds": 70,
       "runner_options": {
-        "case_timeout_seconds": 55
+        "case_timeout_seconds": 55,
+        "expected_assertion_ids": [
+          "edge_count",
+          "result_valid",
+          "section_length",
+          "support_f1",
+          "support_f2"
+        ]
       }
     }
   ],
   "support_files": [
     "evaluation/cases/authoring-20261114/occt-29028/bug27079_s3.draw",
-    "evaluation/cases/authoring-20261114/occt-29028/bug27079_s4.draw"
+    "evaluation/cases/authoring-20261114/occt-29028/bug27079_s4.draw",
+    "evaluation/cases/single20/assertions.tcl"
   ]
 }

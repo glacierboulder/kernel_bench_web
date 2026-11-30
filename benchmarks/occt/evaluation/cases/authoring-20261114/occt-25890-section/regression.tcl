@@ -7,9 +7,15 @@ puts [nbshapes e]
 puts [checkshape e]
 puts [lprops e]
 
-if {![regexp -line {^\s*EDGE\s*:\s*4\s*$} [nbshapes e]]} {error "expected four edges"}
-if {![string match "*This shape seems to be valid*" [checkshape e]]} {error "invalid section"}
-if {![regexp {Mass\s*:\s*([-+0-9.eE]+)} [lprops e] match len] || abs($len-40)>0.001} {error "wrong length"}
-puts TEST_DONE
+source [file join [file dirname [info script]] .. .. single20 assertions.tcl]
+set topology [nbshapes e]
+::single20::assert edge_count [regexp -line {^\s*EDGE\s*:\s*4\s*$} $topology] $topology numeric
+set validity [checkshape e]
+::single20::assert result_valid [string match "*This shape seems to be valid*" $validity] $validity
+set len unavailable
+set length_ok [expr {[regexp {Mass\s*:\s*([-+0-9.eE]+)} [lprops e] match len]
+                     && [string is double -strict $len] && abs($len-40) <= 0.001}]
+::single20::assert section_length $length_ok "length=$len expected=40 tolerance=0.001" numeric
+::single20::finish
 
 
