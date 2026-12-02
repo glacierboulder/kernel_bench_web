@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "occt-31404-contained-sphere-location-version-regression",
+  "version": "1",
+  "title": "M31404 contained sphere Fuse location in both orders",
+  "source_ids": ["occt-v4-bdeea0a89759"],
+  "group_ids": ["occt-boolean-intersection-v4-mantis-31404"],
+  "checkpoints": [
+    {
+      "id": "31404-contained-sphere-location",
+      "issue_id": "mantis-31404",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/version-regressions/13/contained-spheres.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": ["contained_operands", "inner_outer", "outer_inner", "same_radius_shift_rejected"]
+      }
+    }
+  ],
+  "support_files": ["evaluation/cases/single20/assertions.tcl"]
+}

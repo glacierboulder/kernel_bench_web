@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "source_id": "occt71-28492-b-176a7959209e",
+  "baseline_commit": "176a7959209e938a9b57a6eb900f4a5488829e43",
+  "baseline_tree_sha256": "32df374b44fcc8ac207c773605812369623c3228bee4b422d5843bbbec4dc89c",
+  "toolchain": "occt71-28492-gcc13-o0-tcl86",
+  "role": "clean-exact-build",
+  "files_sha256": {
+    "probe.cxx": "fa3955b44300951c35f7b5d9e3dcd2b57f6a07e89f14d7221bba295bac195563",
+    "replay.py": "ebd69c4610a4b75384b83e241ccefacca56d3d4705b2bb9023672e845b3a93ef"
+  },
+  "cases": {
+    "box-common": {
+      "geometry": {
+        "status": "PASS",
+        "values": {
+          "valid": 1.0,
+          "solids": 1.0,
+          "volume": 499.9999999999999,
+          "cx": 7.500000000000001,
+          "swapped_volume": 499.9999999999999,
+          "swapped_cx": 7.5
+        },
+        "failed": []
+      },
+      "wrong_shape": {
+        "status": "FAIL",
+        "values": {
+          "valid": 1.0,
+          "solids": 1.0,
+          "volume": 499.9999999999999,
+          "cx": 2.5,
+          "swapped_volume": 499.9999999999999,
+          "swapped_cx": 2.4999999999999996
+        },
+        "failed": [
+          "cx",
+          "swapped_cx"
+        ]
+      },
+      "expected_fault_rejected": true
+    },
+    "disjoint": {
+      "geometry": {
+        "status": "PASS",
+        "values": {
+          "valid": 1.0,
+          "solids": 0.0,
+          "volume": 0.0
+        },
+        "failed": []
+      },
+      "wrong_shape": {
+        "status": "FAIL",
+        "values": {
+          "valid": 1.0,
+          "solids": 1.0,
+          "volume": 99.99999999999997
+        },
+        "failed": [
+          "solids",
+          "volume"
+        ]
+      },
+      "expected_fault_rejected": true
+    },
+    "cut-fuse": {
+      "geometry": {
+        "status": "PASS",
+        "values": {
+          "valid": 1.0,
+          "solids": 1.0,
+          "volume": 499.9999999999999,
+          "cx": 2.5,
+          "fused_volume": 1499.9999999999993,
+          "fused_valid": 1.0
+        },
+        "failed": []
+      },
+      "wrong_shape": {
+        "status": "FAIL",
+        "values": {
+          "valid": 1.0,
+          "solids": 1.0,
+          "volume": 499.9999999999999,
+          "cx": 2.5,
+          "fused_volume": 999.9999999999998,
+          "fused_valid": 1.0
+        },
+        "failed": [
+          "fused_volume"
+        ]
+      },
+      "expected_fault_rejected": true
+    },
+    "plane-sphere": {
+      "geometry": {
+        "status": "PASS",
+        "values": {
+          "length": 31.41592653589793,
+          "valid": 1.0,
+          "witness_distance": 1.7319121124709867e-15
+        },
+        "failed": []
+      },
+      "wrong_shape": {
+        "status": "FAIL",
+        "values": {
+          "length": 25.132741228718345,
+          "valid": 1.0,
+          "witness_distance": 3.1622776601683795
+        },
+        "failed": [
+          "length",
+          "witness_distance"
+        ]
+      },
+      "expected_fault_rejected": true
+    },
+    "hole-classification": {
+      "geometry": {
+        "status": "PASS",
+        "values": {
+          "valid": 1.0,
+          "solids": 1.0,
+          "volume": 874.336293856408,
+          "cx": 5.0,
+          "hole_out": 1.0,
+          "wall_in": 1.0
+        },
+        "failed": []
+      },
+      "wrong_shape": {
+        "status": "FAIL",
+        "values": {
+          "valid": 1.0,
+          "solids": 1.0,
+          "volume": 874.3362938564082,
+          "cx": 4.999999999999999,
+          "hole_out": 0.0,
+          "wall_in": 0.0
+        },
+        "failed": [
+          "hole_out",
+          "wall_in"
+        ]
+      },
+      "expected_fault_rejected": true
+    },
+    "brep-roundtrip": {
+      "geometry": {
+        "status": "PASS",
+        "values": {
+          "valid": 1.0,
+          "solids": 1.0,
+          "volume": 874.3362938564078,
+          "cx": 5.0,
+          "hole_out": 1.0,
+          "wall_in": 1.0
+        },
+        "failed": []
+      },
+      "wrong_shape": {
+        "status": "FAIL",
+        "values": {
+          "valid": 1.0,
+          "solids": 1.0,
+          "volume": 999.9999999999998,
+          "cx": 5.0,
+          "hole_out": 0.0,
+          "wall_in": 1.0
+        },
+        "failed": [
+          "volume",
+          "hole_out"
+        ]
+      },
+      "expected_fault_rejected": true
+    }
+  },
+  "status": "PASS",
+  "compile_command": [
+    "/usr/bin/g++",
+    "-std=c++17",
+    "-O0",
+    "-I/workspace/build/inc",
+    "/core/probe.cxx",
+    "-L/workspace/build/lin64/gcc/lib",
+    "-o",
+    "/tmp/tmpjai5np89/probe",
+    "-lTKBO",
+    "-lTKPrim",
+    "-lTKTopAlgo",
+    "-lTKBRep",
+    "-lTKGeomAlgo",
+    "-lTKG3d",
+    "-lTKG2d",
+    "-lTKGeomBase",
+    "-lTKMath",
+    "-lTKernel"
+  ],
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "build": {
+    "status": "PASS"
+  },
+  "kernel_libraries_sha256": {
+    "libTKBO.so.7": "aae289965e3f12048942682a8cc5bd69d3b5f608a245aabb9795241aefaa4cda",
+    "libTKPrim.so.7": "cc077cb9f8e6e1d2726b3bc2e4652e1bcba62b7ab09dd09c900938af32394d32",
+    "libTKTopAlgo.so.7": "93fcba699e66b43cbcc81a8b731f7531cf16a0bf706fb8a174e3f4259b4cdbbe",
+    "libTKBRep.so.7": "33c3bbf2016fc42030063e6611b2fecc2f8f74de76746120db770be3176f7d25",
+    "libTKG3d.so.7": "d1a38bef2f8313a21d305c3857e86b8e1d67b1e7752daebcfaeda425cdf663c2",
+    "libTKG2d.so.7": "78bda0a854c88e3ff8ddef8c9efb396cd5f378f86b85c8c3d8b17fa0db6f04a6",
+    "libTKMath.so.7": "c10027575dbac94f3e16892dddf61130a1fd7bb2f2ab5863382f38e7327223ca",
+    "libTKernel.so.7": "6b2f5594fe1707e19cf6ce6c8cf78fcb8b7379e01446f5338390ad1ff414db48",
+    "libTKShHealing.so.7": "63dc6641a6abef1fe04d2a6f421831e84f1045fb4b70d7f146aee7569b9c20d0",
+    "libTKGeomAlgo.so.7": "5cc3f50f4028f476ecfd008aded1f14f30debeb047ffb0d678c5f7d6e5e88a01",
+    "libTKGeomBase.so.7": "15f86349054c1e6d666c38a3af2bc747bf1202027d8351374529e94b7fb28e58"
+  },
+  "elapsed_seconds": 0.634
+}

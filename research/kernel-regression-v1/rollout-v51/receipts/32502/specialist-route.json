@@ -1,0 +1,34 @@
+{
+  "build_helper": {
+    "path": "unified_runtime/public_build.py",
+    "sha256": "a200915acaf228097a82268139c53f7198420f92b8f0c77ae836dad42b580c42"
+  },
+  "checkpoints": {
+    "32502-disjoint-fuse-location": {
+      "case": "evaluation/cases/version-regressions/14/disjoint-fuse-location.tcl",
+      "case_sha256": "a9a9c877dfdb6227cad12b137187265d7bfbe6b8f11ed14c947e40c606f142bc",
+      "category": "regression",
+      "checkpoint_id": "32502-disjoint-fuse-location",
+      "engine": {
+        "kind": "assertions",
+        "path": "unified_runtime/draw_base.py",
+        "sha256": "b49d9c601d5ce7e214d80343c0c05f3fa4d0644ab816447d624e0bfc29a30610"
+      },
+      "expected_assertion_ids": [
+        "native_piece_locations",
+        "shifted_box_rejected"
+      ],
+      "expected_failure_lines": [],
+      "pending_requirements": []
+    }
+  },
+  "group_id": "occt-boolean-intersection-v4-mantis-32502",
+  "public_build_profile": {
+    "compiler_output_directory": "clang-o3",
+    "optimization_flags": "-O3 -DNDEBUG"
+  },
+  "schema_version": 1,
+  "source_id": "occt-v4-b41ccce129d0",
+  "standard_build": true,
+  "suite": "occt-32502-disjoint-fuse-location-version-regression@1"
+}

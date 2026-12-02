@@ -1,0 +1,67 @@
+{
+  "registration": {
+    "source_id": "occt801-b8f597c67781",
+    "suite": "occt-github-1610-suite@1",
+    "checkpoint": "thick_solid"
+  },
+  "status": "BASELINE_GEOMETRY_FAILED",
+  "original_formal_invocations": 1,
+  "completion": {
+    "status": "PASS",
+    "scope": "registered done marker and exit code",
+    "receipt": {
+      "path": "research/kernel-regression-v1/rollout-v89/GH-1610-thick-solid.json",
+      "sha256": "6384e9c58d1c5223848c1f28cfa993ffb89d234954107d06f5085cd35cf7f733"
+    }
+  },
+  "geometry": {
+    "status": "GEOMETRY_FAIL",
+    "measurements": {
+      "INPUT_PROFILES": [
+        {
+          "circle_ok": "1",
+          "octagon_ok": "1",
+          "octagon_vertices": "8",
+          "octagon_edges": "8"
+        }
+      ],
+      "INPUT_SOLID": [
+        {
+          "exact_valid": "1",
+          "count": "1",
+          "outward": "1",
+          "input_caps": "1",
+          "center_material": "1",
+          "volume": "820476.157145"
+        }
+      ],
+      "CAP": [
+        {
+          "stage": "input",
+          "z": "0"
+        },
+        {
+          "stage": "input",
+          "z": "100"
+        }
+      ],
+      "OFFSET_RESULT": [
+        {
+          "done": "1",
+          "no_shape": "1"
+        }
+      ],
+      "OFFSET_GEOMETRY": [],
+      "LATERAL_FACE": [],
+      "LATERAL_SUMMARY": []
+    },
+    "receipt": {
+      "path": "research/kernel-regression-v1/rollout-v89/thick-solid-geometry.json",
+      "sha256": "ce395aab8afd1417330bccb5390df6590d7b3a3bfc255c1642d2e3c03813c57f"
+    },
+    "reference": {
+      "path": "research/kernel-regression-v1/rollout-v88/criteria.json",
+      "sha256": "5b50b48add828da0f51754806ea94c09d45db9ee08e3a63b95bbcd2481f08590"
+    }
+  }
+}

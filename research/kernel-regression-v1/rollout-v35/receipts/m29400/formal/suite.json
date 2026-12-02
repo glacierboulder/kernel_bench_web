@@ -1,0 +1,49 @@
+{
+  "checkpoints": [
+    {
+      "case": "evaluation/cases/version-regressions/2/m29400-edge-graph.cxx",
+      "category": "regression",
+      "id": "29400-edge-graph",
+      "issue_id": "occt-29400",
+      "oracle": "stdout_contains_v1",
+      "required": true,
+      "runner": "cpp_case_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict healthy pass",
+          "verdict unsplit interior_crossing",
+          "verdict duplicate-centre unshared_intersection",
+          "verdict extra-vertex unexpected_vertex",
+          "verdict overlap overlapping_segments",
+          "TEST_DONE"
+        ]
+      },
+      "timeout_seconds": 90,
+      "visibility": "hidden"
+    }
+  ],
+  "group_ids": [
+    "occt-29400-single"
+  ],
+  "id": "occt-29400-edge-graph-version-regression",
+  "schema_version": 1,
+  "source_ids": [
+    "occt72-29400-b-8197951d7e2f"
+  ],
+  "support_files": [
+    "evaluation/cases/version-regressions/2/case-evidence.hxx"
+  ],
+  "title": "M29400 edge-graph geometry regression",
+  "version": "1"
+}

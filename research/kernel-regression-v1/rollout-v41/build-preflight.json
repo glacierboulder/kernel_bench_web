@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "locked_identities": [
+    "occt71-28690-b-f5b7241978a9",
+    "occt73-30092-b-798a95ed9b10"
+  ],
+  "prerequisite": {
+    "platform": "linux-x86_64",
+    "toolchain": "GCC 13, Tcl 8.6, -O0 -DNDEBUG",
+    "required_evidence": "a reusable build with its locked source record, generated headers, required OCCT libraries, and build fingerprints"
+  },
+  "local": {
+    "scope": "workspace build outputs and existing local Linux runner/cache paths",
+    "matching_builds": 0,
+    "result": "No matching build or reusable local Linux runner found in the surveyed paths."
+  },
+  "ws01": {
+    "scope": "read-only audit through the existing SSH multiplexed session of the CAD benchmark and regression directories",
+    "roots": 31,
+    "cmake_caches": 84,
+    "source_cache_receipts": 34,
+    "matching_builds": 0,
+    "matching_source_receipts": 0,
+    "result": "Only benchmark catalog copies named by issue number were found. No build cache or source-cache receipt identified either locked commit."
+  },
+  "formal_gate": {
+    "status": "BLOCKED",
+    "reason": "no_verified_existing_locked_build",
+    "executed_formal_checkpoints": 0,
+    "executed_same_build_common_probes": 0,
+    "formal_receipt": null
+  }
+}

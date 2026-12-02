@@ -1,0 +1,142 @@
+{
+  "id": "7858b167dc5c133f",
+  "created_at": "2026-11-25T07:24:52.870144+00:00",
+  "run_id": null,
+  "experiment_id": null,
+  "kind": "reevaluation",
+  "result": {
+    "protocol": "manifest-suite-v1",
+    "suite": {
+      "id": "occt-29322-bounded-edges-version-regression",
+      "version": "1"
+    },
+    "tests": [],
+    "checkpoints": [
+      {
+        "id": "hidden-summary",
+        "issue_id": null,
+        "name": "隐藏检查（详情不公开）",
+        "visibility": "hidden",
+        "category_summary": {
+          "declared": 1,
+          "passed": 1,
+          "failed": 0,
+          "timeout": 0,
+          "error": 0,
+          "not_run": 0,
+          "skipped": 0,
+          "inconclusive": 0
+        }
+      }
+    ],
+    "limitations": [
+      "Checks are only those declared in this frozen suite; this is not the full upstream test suite."
+    ],
+    "report": {
+      "provided": false
+    },
+    "patch_bytes": 210,
+    "build": {
+      "configure": {
+        "return_code": 0
+      },
+      "build": {
+        "return_code": 0
+      }
+    },
+    "elapsed_seconds": 904.443,
+    "passed": true,
+    "evaluation_suites": [
+      {
+        "id": "occt-29322-bounded-edges-version-regression",
+        "version": "1"
+      }
+    ],
+    "category_summary": {
+      "original": {
+        "declared": 0,
+        "executed": 0,
+        "passed": 0,
+        "failed": 0,
+        "timeout": 0,
+        "error": 0,
+        "not_run": 0,
+        "skipped": 0,
+        "inconclusive": 0,
+        "state": "未配置"
+      },
+      "neighborhood": {
+        "declared": 0,
+        "executed": 0,
+        "passed": 0,
+        "failed": 0,
+        "timeout": 0,
+        "error": 0,
+        "not_run": 0,
+        "skipped": 0,
+        "inconclusive": 0,
+        "state": "未配置"
+      },
+      "regression": {
+        "declared": 1,
+        "executed": 1,
+        "passed": 1,
+        "failed": 0,
+        "timeout": 0,
+        "error": 0,
+        "not_run": 0,
+        "skipped": 0,
+        "inconclusive": 0,
+        "state": "configured"
+      }
+    },
+    "technical_passed": true,
+    "hidden_check_summary": {
+      "declared": 1,
+      "passed": 1,
+      "failed": 0,
+      "timeout": 0,
+      "error": 0,
+      "not_run": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  },
+  "returncode": 0,
+  "stages": [
+    {
+      "name": "submission",
+      "status": "failed"
+    },
+    {
+      "name": "patch_application",
+      "status": "passed"
+    },
+    {
+      "name": "configure",
+      "status": "passed"
+    },
+    {
+      "name": "build",
+      "status": "passed"
+    },
+    {
+      "name": "29322-bounded-edges",
+      "status": "passed"
+    }
+  ],
+  "patch_sha256": "b187fd86178b05251b6ecd379a49785fc58a998899adce24acbc5329ec71dfd7",
+  "evaluator_sha256": "544188404e178f2ebd4e396c217161a05feb46cac0297069048ec5fcad9f58f3",
+  "reevaluation": {
+    "source_id": "occt72-29322-b-c5b89fa358ab",
+    "source_commit": "c5b89fa358ab0932d7edb54af82b86bb4164dd5c",
+    "source_tree_sha256": "0c4a8f3ff92bb8cc86894e6e1390b86b3c78fef0ab2dda74c0046118df011f3e",
+    "suite_id": "occt-29322-bounded-edges-version-regression",
+    "suite_version": "1",
+    "patch_sha256": "b187fd86178b05251b6ecd379a49785fc58a998899adce24acbc5329ec71dfd7",
+    "report_provided": false,
+    "snapshot_sha256": "968b26e0fdac8a61230e151a7303ab2d310aafcf47abd8c660dfa535f12e9a0f",
+    "model_called": false,
+    "baseline_verification": "explicit_source_id_for_patch"
+  }
+}

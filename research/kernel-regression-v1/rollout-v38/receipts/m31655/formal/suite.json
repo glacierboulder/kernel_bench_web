@@ -1,0 +1,50 @@
+{
+  "checkpoints": [
+    {
+      "case": "evaluation/cases/version-regressions/5/m31655-edge-face-roots.cxx",
+      "category": "regression",
+      "id": "31655-edge-face-roots",
+      "issue_id": "occt-31655",
+      "oracle": "stdout_contains_v1",
+      "required": true,
+      "runner": "cpp_case_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict healthy pass",
+          "verdict missing-root missing_root",
+          "verdict duplicate-root duplicate_root",
+          "verdict shifted-roots wrong_point_position",
+          "verdict off-plane wrong_point_position",
+          "TEST_DONE"
+        ]
+      },
+      "timeout_seconds": 90,
+      "visibility": "hidden"
+    }
+  ],
+  "group_ids": [
+    "occt-31655-single"
+  ],
+  "id": "occt-31655-edge-face-roots-version-regression",
+  "schema_version": 1,
+  "source_ids": [
+    "occt74-31655-b-210914d5626d"
+  ],
+  "support_files": [
+    "evaluation/cases/version-regressions/2/case-evidence.hxx"
+  ],
+  "title": "M31655 edge-face-roots geometry regression",
+  "version": "1"
+}

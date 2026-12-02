@@ -1,0 +1,37 @@
+{
+  "build_helper": {
+    "path": "unified_runtime/occt-v4-clang10-o0-tcl86-build.py",
+    "sha256": "ab412a4268c41c6d6ad58d17ac1095cdae10897087f3158d60eff97658cd4e84"
+  },
+  "checkpoints": {
+    "regression-31404-contained-spheres": {
+      "case": "issues/mantis-31404/1/regression_health_contained_spheres.tcl",
+      "case_sha256": "1ac167114e802edb3501d4fea4bc55ea8155eef3c102c3f3d3161c966c1d0f25",
+      "category": "regression",
+      "checkpoint_id": "regression-31404-contained-spheres",
+      "engine": {
+        "kind": "assertions",
+        "path": "unified_runtime/draw_base.py",
+        "sha256": "b49d9c601d5ce7e214d80343c0c05f3fa4d0644ab816447d624e0bfc29a30610"
+      },
+      "expected_assertion_ids": [
+        "checkshape_f1",
+        "bopcheck_f1",
+        "max_tolerance_f1",
+        "checkshape_f2",
+        "bopcheck_f2",
+        "max_tolerance_f2",
+        "both_areas"
+      ],
+      "expected_failure_lines": []
+    }
+  },
+  "group_id": "occt-boolean-intersection-v4-mantis-31404",
+  "public_build_profile": {
+    "compiler_output_directory": "clang-o0",
+    "optimization_flags": "-O0 -DNDEBUG"
+  },
+  "schema_version": 1,
+  "source_id": "occt-v4-bdeea0a89759",
+  "suite": "occt-boolean-intersection-v4-mantis-31404@1"
+}

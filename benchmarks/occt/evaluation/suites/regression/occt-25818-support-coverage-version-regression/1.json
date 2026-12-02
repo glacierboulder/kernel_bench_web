@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "occt-25818-support-coverage-version-regression",
+  "version": "1",
+  "title": "M25818 bounded-plane support curve coverage",
+  "source_ids": ["occt-single20-m25818-32ab8bfc4f09"],
+  "group_ids": ["occt-single20-25818"],
+  "checkpoints": [
+    {
+      "id": "25818-support-coverage",
+      "issue_id": "occt-25818",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/version-regressions/11/bopcurves-coverage.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": [
+          "bounded_faces", "native_one_curve", "native_coverage", "reversed_coverage",
+          "unbounded_coverage", "split_coverage", "short_rejected", "gap_rejected", "offset_rejected"
+        ]
+      }
+    }
+  ],
+  "support_files": ["evaluation/cases/single20/assertions.tcl"]
+}

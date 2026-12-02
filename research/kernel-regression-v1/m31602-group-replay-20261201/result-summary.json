@@ -1,0 +1,138 @@
+{
+  "registration": {
+    "source_id": "occt-ng04t-v1-baseline-ef5af939",
+    "suite": "NG-05T-v1-checks@1",
+    "checkpoint": "mantis-31602-regression"
+  },
+  "state": "BASELINE_GEOMETRY_FAILED",
+  "input_receipt": {
+    "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/input-check/input-result.json",
+    "sha256": "1056922f150e44c28f4e792e75908152e8639f33846414b2bf7a07d76b254e14"
+  },
+  "results": {
+    "baseline": {
+      "reported_formal_status": "error",
+      "assessment": "BASELINE_GEOMETRY_FAILED",
+      "assertions": 5,
+      "failed_assertions": 2,
+      "failed_predicates": [
+        "BENCH_ASSERT_FAIL kind=numeric label={reversed pair tolerance bound} detail={actual=400.30075250765805 lower=0 upper=2.5e-6}",
+        "BENCH_ASSERT_FAIL kind=numeric label={reversed 3D length invariant} detail={actual=1368.9823242007431 expected=1340.6982492258749 tolerance=0.02 absolute_error=28.28407497486819}"
+      ],
+      "formal_receipt": {
+        "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/baseline/formal-result.json",
+        "sha256": "3f5aadb07dafc4adbb53dba4bb9bfd8add8b80de960e7bc78a2c11a97d4aeaa7"
+      },
+      "loaded_libraries": {
+        "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/baseline/formal-libraries.json",
+        "sha256": "20a180479aacd5ae607de0f25b3dc6a77077f9b2ecbc3c845949b4edf7122580"
+      },
+      "uv_receipt": {
+        "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/baseline/uv-result.json",
+        "sha256": "e1b1ab7547e262fb14ed03ca1a5f0140f29584a53502b7e7ecc2c3387e90bb36"
+      },
+      "source_tree_sha256": "ef5af9392e97caa3a790cdea791453b51f88a3ef4305b47205354795363cf395",
+      "uv": {
+        "domain": [
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "sample_points_per_face": 257,
+        "threshold_model_units": 2.5e-06,
+        "sides": {
+          "f_1": {
+            "returned_slot": 2,
+            "max_spatial_error": 5.348842291241073,
+            "peak_parameter": 0.99609375,
+            "endpoint_errors": [
+              2.230784161838533e-06,
+              2.230784161838533e-06
+            ],
+            "samples_within_candidate_limit": 256
+          },
+          "f_2": {
+            "returned_slot": 1,
+            "max_spatial_error": 2.3776707783332547e-06,
+            "peak_parameter": 0.99609375,
+            "endpoint_errors": [
+              2.2307837355128982e-06,
+              2.2307837355128982e-06
+            ],
+            "samples_within_candidate_limit": 257
+          }
+        },
+        "continuous_error_bound": false
+      }
+    },
+    "reference": {
+      "reported_formal_status": "passed",
+      "assessment": "PASS",
+      "assertions": 5,
+      "failed_assertions": 0,
+      "failed_predicates": [],
+      "formal_receipt": {
+        "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/reference/formal-result.json",
+        "sha256": "0165ee4ef7bf5e51cde4d18ad1ee4bae2c4f207d98d9ca5f6e56c6ede69d1c0a"
+      },
+      "loaded_libraries": {
+        "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/reference/formal-libraries.json",
+        "sha256": "2b35dccd57600bf5dba03ef3f07f687889bf068e8c3df4e12b0774d62d0ee773"
+      },
+      "uv_receipt": {
+        "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/reference/uv-result.json",
+        "sha256": "6850ae935644be055de1f4ac5e0f126e19cb90b00722b948321fc5a39a7e66c4"
+      },
+      "source_tree_sha256": "d48e73eb8ad378ef637c25b2b69d7eed6324f4f23f8c02763770d706249ce8bc",
+      "uv": {
+        "domain": [
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "sample_points_per_face": 257,
+        "threshold_model_units": 2.5e-06,
+        "sides": {
+          "f_1": {
+            "returned_slot": 2,
+            "max_spatial_error": 2.4042599173316542e-06,
+            "peak_parameter": 0.72265625,
+            "endpoint_errors": [
+              2.230784161838533e-06,
+              2.2307841618385863e-06
+            ],
+            "samples_within_candidate_limit": 257
+          },
+          "f_2": {
+            "returned_slot": 1,
+            "max_spatial_error": 2.321791108622578e-06,
+            "peak_parameter": 0.71875,
+            "endpoint_errors": [
+              2.2307837355128982e-06,
+              2.2307837355128982e-06
+            ],
+            "samples_within_candidate_limit": 257
+          }
+        },
+        "continuous_error_bound": false
+      }
+    }
+  },
+  "formal_executions": {
+    "baseline": 1,
+    "reference": 1
+  },
+  "diagnostic_only_captures": {
+    "baseline": 1,
+    "reference": 1
+  },
+  "baseline_result_note": "The frozen legacy adapter reports error because bench_finish raises after assertion failures. The raw oracle identifies its own expected failure and reports no infrastructure Tcl, timeout or OCCT error.",
+  "coverage_scope": "One registered reversed-order case. Sampling includes both ends. Continuous coverage has not been established.",
+  "original_oracle_changed": false
+}

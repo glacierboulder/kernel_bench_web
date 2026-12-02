@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "occt-32721-cone-clip-location-version-regression",
+  "version": "1",
+  "title": "M32721 conical Common clipping position",
+  "source_ids": [
+    "occt-v4-b41ccce129d0"
+  ],
+  "group_ids": [
+    "occt-boolean-intersection-v4-mantis-32721"
+  ],
+  "checkpoints": [
+    {
+      "id": "32721-cone-clip-location",
+      "issue_id": "mantis-32721",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/version-regressions/15/cone-clip-location.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": [
+          "native_clip_location",
+          "translated_cut_rejected"
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/single20/assertions.tcl",
+    "evaluation/cases/version-regressions/14/material-checks.tcl"
+  ]
+}

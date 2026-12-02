@@ -1,0 +1,79 @@
+{
+  "registration": {
+    "source_id": "occt801-1702-b-b8f597c67781",
+    "suite": "occt-single-github-1702-checks@1",
+    "checkpoint": "1702-arc"
+  },
+  "state": "HEALTHY_REPLAYED",
+  "formal_executions": 1,
+  "input_and_output": {
+    "brep_valid": true,
+    "brep_exact_valid": true,
+    "input_volume": 4718.219412417403,
+    "output_volume": 4719.366680114036,
+    "added_material_volume": 1.1472676966332074
+  },
+  "arc_identity": {
+    "edge": 21,
+    "endpoint_error": 9.068824412856034e-15,
+    "max_cylinder_residual": 2.220446049250313e-16,
+    "max_drafted_plane_residual": 9.468988093619402e-15
+  },
+  "witness_counts": {
+    "added_material": 12,
+    "exterior": 12,
+    "far_material": 3,
+    "far_exterior": 2
+  },
+  "reported_fault": {
+    "type": "SelfIntersect",
+    "nominal_z_gap": 0.00913816003667043,
+    "computed_edge_distance": 0.009164120851457631,
+    "edges": {
+      "0": {
+        "z_interval": [
+          -0.02792385029965352,
+          -0.01853100516816044
+        ],
+        "edge_tolerance": 2.37333684492875e-06,
+        "maximum_vertex_tolerance": 0.0001
+      },
+      "1": {
+        "z_interval": [
+          -0.00939284513149001,
+          3.0704605524789486e-15
+        ],
+        "edge_tolerance": 0.0197249747761287,
+        "maximum_vertex_tolerance": 0.0197249747761287
+      }
+    },
+    "interpretation": "Positive separation of the reported nominal edges; the larger reported edge tolerance exceeds the measured gap. This is consistent with a tolerance-related diagnosis."
+  },
+  "receipts": {
+    "build": {
+      "path": "research/kernel-regression-v1/gh1702-arc-20261201/receipts/build.json",
+      "sha256": "90cef136f0060711a78ea903fa1041e342f9b496f8291e5db6cf89954d19c017"
+    },
+    "independent": {
+      "path": "research/kernel-regression-v1/gh1702-arc-20261201/receipts/diagnostic.json",
+      "sha256": "33c1980896bbd74aa1be24032125ca9027c1c2dac4a19840e259aa648987b9fe"
+    },
+    "fault_edges": {
+      "path": "research/kernel-regression-v1/gh1702-arc-20261201/receipts/fault-edges.json",
+      "sha256": "873c0da679e7f78d67c446fa0ddca4f19bd655f77437834c316afcd7a8fcac2f"
+    },
+    "formal": {
+      "path": "research/kernel-regression-v1/gh1702-arc-20261201/receipts/formal/receipt.json",
+      "sha256": "9b2ad1262a1941c9bcaeb50850ce8510e974902ee60673c0f2ea79e454b175e3"
+    }
+  },
+  "analytic_reference": {
+    "path": "research/kernel-regression-v1/gh1702-arc-20261201/reference.json",
+    "sha256": "37a047e349b972571364789656420a0948639160de66ac0901af9d8622c71d0b"
+  },
+  "result_brep_sha256": "b4088a959dce7377da0528fe24ab521e1cd8e812e5ae0fd3557c88302599d310",
+  "result_brep_on_ws01": "/home/lzy/cad-bench-experiment/rollout38.lb0mgUeB/gh1702-arc-20261201/run/arc-result.brep",
+  "full_positive_negative_calibration": false,
+  "continuous_end_transition_measured": false,
+  "original_oracle_changed": false
+}

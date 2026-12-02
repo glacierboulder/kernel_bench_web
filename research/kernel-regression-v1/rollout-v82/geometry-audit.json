@@ -1,0 +1,109 @@
+{
+  "classification": "HEALTHY_REPLAYED",
+  "distinct_registrations": 2,
+  "geometry_scenarios": 1,
+  "already_covered_geometry": "rollout-v80 M25890 box section",
+  "shared_input_sha256": "3f4719fdcbf39da1c8ad19d4f0143c13d99dbdab2d00c8a05ace6a20938bbb7b",
+  "independent_geometry_reference": {
+    "box_bounds": [
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "plane": "z=5",
+    "vertices": [
+      [
+        0,
+        0,
+        5
+      ],
+      [
+        10,
+        0,
+        5
+      ],
+      [
+        10,
+        10,
+        5
+      ],
+      [
+        0,
+        10,
+        5
+      ]
+    ],
+    "expected_edges": 4,
+    "expected_perimeter": 40,
+    "total_length_tolerance": 1e-06
+  },
+  "retained_build": {
+    "source_tree_sha256": "f87a2533d98b8816ac2820b9ba0e4a2eb791c1467ef422c41348c1fe3d2ad6ec",
+    "commit": "5434272be3eecaf06f0921f8fa4f1a6df7672033",
+    "toolchain": {
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "cmake": "cmake version 3.28.3",
+      "ninja": "1.11.1",
+      "glibc": "glibc 2.39",
+      "tcl": "8.6.14"
+    },
+    "toolchain_id": "oce013-gcc13-tcl86-v1",
+    "cache_sha256": "fa126dea0f041a9e73054112ca479597bcb45386f81d34fa8589aad74ccc5beb",
+    "draw_sha256": "931891ef6fd8fc535e157052e4ea9169af63ea94d975408f657924a6714a5b1d",
+    "matched_library_aliases": 63,
+    "warm_sha256": "136ee81236c5c9217736dfb523d104297392ca9018f326b04eada46789bd860c"
+  },
+  "matched_loaded_oce_libraries": 20,
+  "results": {
+    "M25385": {
+      "suite": "occt-single-25385-checks@1",
+      "checkpoint": "regression",
+      "receipt": {
+        "path": "research/kernel-regression-v1/rollout-v82/M25385.json",
+        "sha256": "1aba7b85055995b4d0ed42b8bdb1d299e5fea6efa654b127451fff89d12361a0"
+      },
+      "assertions": {
+        "edge_count": "PASS",
+        "total_length": "PASS"
+      },
+      "logged_numeric_measurements": {},
+      "not_measured": [
+        "individual segment lengths",
+        "edge endpoints and location",
+        "closed-loop connectivity",
+        "shape validity"
+      ],
+      "elapsed_seconds": 0.016
+    },
+    "M29028": {
+      "suite": "occt-single-29028-checks@1",
+      "checkpoint": "regression",
+      "receipt": {
+        "path": "research/kernel-regression-v1/rollout-v82/M29028.json",
+        "sha256": "ec34a49caf8dea4c19f155eb049c9b397f1c14ca997f262ff5d52ad2f18b5df2"
+      },
+      "assertions": {
+        "edge_count": "PASS",
+        "total_length": "PASS"
+      },
+      "logged_numeric_measurements": {},
+      "not_measured": [
+        "individual segment lengths",
+        "edge endpoints and location",
+        "closed-loop connectivity",
+        "shape validity"
+      ],
+      "elapsed_seconds": 0.032
+    }
+  }
+}

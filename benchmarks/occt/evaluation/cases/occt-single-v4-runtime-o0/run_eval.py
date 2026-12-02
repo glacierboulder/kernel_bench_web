@@ -146,7 +146,7 @@ def _runtime_layouts(build: Path, toolchain_name: str) -> tuple[tuple[Path, Path
 
 
 def optimization_flags_for_profile(toolchain_name: str) -> str:
-    profiles = {"clang-o3": "-O3 -DNDEBUG", "clang-o0": "-O0 -DNDEBUG"}
+    profiles = {"clang-o3": "-O3 -DNDEBUG", "clang-o0": "-O0 -DNDEBUG", "gcc": "-O0 -DNDEBUG"}
     try:
         return profiles[toolchain_name]
     except KeyError as exc:

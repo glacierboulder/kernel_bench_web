@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "occt-32701-section-loop-version-regression",
+  "version": "1",
+  "title": "M32701 section-loop geometry regression",
+  "source_ids": [
+    "occt77-32701-b-5614b1369a23"
+  ],
+  "group_ids": [
+    "occt-32701-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "32701-section-loop",
+      "issue_id": "occt-32701",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/version-regressions/3/m32701-section-loop.cxx",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict healthy pass",
+          "verdict subdivided pass",
+          "verdict shifted-plane wrong_plane",
+          "verdict gap coverage_gap",
+          "verdict unjoined open_topology",
+          "TEST_DONE"
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/version-regressions/2/case-evidence.hxx"
+  ]
+}

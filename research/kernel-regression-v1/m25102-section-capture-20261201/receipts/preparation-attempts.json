@@ -1,0 +1,24 @@
+[
+  {
+    "stage": "reader link before geometry",
+    "directory": "/home/lzy/cad-bench-experiment/m25102-section-capture-20261201/capture",
+    "compile_log_sha256": "c3859d5249f4dd419ac34f88aa276e8df1cecb220c28becc2593d98eff6cc30c",
+    "link_messages": [
+      "/usr/bin/ld: /tmp/inspect-6478da.o: undefined reference to symbol '_ZTI12Geom2d_Curve'",
+      "/usr/bin/ld: /workspace/build/lin64/clang/lib/libTKG2d.so: error adding symbols: DSO missing from command line"
+    ],
+    "section_calls": 0
+  },
+  {
+    "stage": "reader link before geometry",
+    "directory": "/home/lzy/cad-bench-experiment/m25102-section-capture-20261201-v2/capture",
+    "compile_log_sha256": "2cc00d6a6bc8edc53378a9d971e2609ba8d9b8f9e7fa5d31133b4e84e3044710",
+    "link_messages": [
+      "/usr/bin/ld: /workspace/build/lin64/clang/lib/libTKernel.so: undefined reference to `dlclose'",
+      "/usr/bin/ld: /workspace/build/lin64/clang/lib/libTKernel.so: undefined reference to `dlsym'",
+      "/usr/bin/ld: /workspace/build/lin64/clang/lib/libTKernel.so: undefined reference to `dlopen'",
+      "/usr/bin/ld: /workspace/build/lin64/clang/lib/libTKernel.so: undefined reference to `dlerror'"
+    ],
+    "section_calls": 0
+  }
+]

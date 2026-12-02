@@ -1,0 +1,66 @@
+{
+  "protocol": "manifest-suite-v1",
+  "suite": {
+    "id": "occt-30354-finite-section-version-regression",
+    "version": "1"
+  },
+  "tests": [
+    {
+      "test": "30354-finite-section",
+      "passed": false,
+      "result": {
+        "status": "not_run",
+        "reason": "build failed"
+      }
+    }
+  ],
+  "checkpoints": [],
+  "limitations": [
+    "Checks are only those declared in this frozen suite; this is not the full upstream test suite."
+  ],
+  "report": {
+    "provided": false
+  },
+  "patch_bytes": 210,
+  "build": {
+    "occt_version": "7.3",
+    "toolkit_cache_variable": "BUILD_ADDITIONAL_TOOLKITS",
+    "configure": {
+      "command": [
+        "cmake",
+        "-S",
+        "/tmp/manifest-suite-lvqx7ony/source",
+        "-B",
+        "/tmp/manifest-suite-lvqx7ony/build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_C_FLAGS_RELEASE=-O0 -DNDEBUG",
+        "-DCMAKE_CXX_FLAGS_RELEASE=-O0 -DNDEBUG",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_CXX_COMPILER=g++",
+        "-DCMAKE_CXX_FLAGS=-I/tmp/manifest-suite-lvqx7ony/build/compat-include",
+        "-DBUILD_LIBRARY_TYPE=Shared",
+        "-DBUILD_ADDITIONAL_TOOLKITS=TKTopTest;DRAWEXE",
+        "-DBUILD_MODULE_ApplicationFramework=OFF",
+        "-DBUILD_MODULE_DataExchange=OFF",
+        "-DBUILD_MODULE_Draw=OFF",
+        "-DBUILD_MODULE_FoundationClasses=OFF",
+        "-DBUILD_MODULE_ModelingAlgorithms=OFF",
+        "-DBUILD_MODULE_ModelingData=OFF",
+        "-DBUILD_MODULE_Visualization=OFF",
+        "-DUSE_FREETYPE=OFF",
+        "-DUSE_TK=OFF"
+      ],
+      "return_code": 1,
+      "timed_out": false,
+      "elapsed_seconds": 1.691,
+      "output_tail": "CMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):\n  Compatibility with CMake < 3.5 will be removed from a future version of\n  CMake.\n\n  Update the VERSION argument <min> value or use a ...<max> suffix to tell\n  CMake that the project does not need compatibility with older versions.\n\n\n-- The C compiler identification is GNU 13.3.0\n-- The CXX compiler identification is GNU 13.3.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/gcc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Info. Detecting doxygen\n-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) (Required is at least version \"1.8.4\")\n-- Info: TCL is used by OCCT\n-- Found Tclsh: /bin/tclsh8.6 (found version \"8.6\") \n-- Info: TK is used by OCCT\n-- Info: Freetype is used by OCCT\n-- Could NOT find Freetype (missing: FREETYPE_LIBRARY FREETYPE_INCLUDE_DIRS) \nCMake Error at CMakeLists.txt:689 (message):\n  Could not find headers of used third-party products:\n  3RDPARTY_TK_INCLUDE_DIR 3RDPARTY_FREETYPE_INCLUDE_DIR_ft2build\n  3RDPARTY_FREETYPE_INCLUDE_DIR_freetype2\n\n\n-- Configuring incomplete, errors occurred!\n"
+    },
+    "build": null,
+    "build_compatibility": [
+      "build-only xlocale.h forwarding to locale.h"
+    ]
+  },
+  "failure_stage": "build",
+  "elapsed_seconds": 2.889,
+  "passed": false
+}

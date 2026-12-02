@@ -1,0 +1,132 @@
+{
+  "protocol": "registered-draw-checkpoint-existing-build-v1",
+  "suite": "occt-single20-24097-checks@1",
+  "manifest_sha256": "6a916c7bbe9ec7254d8d4db6e76ac2734839840e9b2f3835bb7a34503b0ff71a",
+  "source_id": "occt-single20-5163f4671951",
+  "build_proof_sha256": "f8e8b87d557e2d089e7c6f81f5e66e4d89474078e4b979e25488999d6ef52f47",
+  "runner_sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5",
+  "route_sha256": "0fcdf80833800b9aacbb194e22cec14fe2f7def29cb4553fbf32289ba603684a",
+  "inputs_sha256": {
+    "evaluation/cases/single20/occt-24097/1/regression_healthy.tcl": "f0c4745553f49b98295caf86c12c62510e1ff567b5cba044ec508aa7e079c39e",
+    "evaluation/cases/single20/assertions.tcl": "f456e1d2e107d2eb3673ff7c5edbf43578516958231578ea53d976a8b6adb2f0",
+    "evaluation/cases/single20/solid_checks.tcl": "16745256c544638967e9478bf60a1bee17ca63b0be28494d103f3f6ef496346a",
+    "evaluation/cases/single20/occt-24097/1/independent_geometry.tcl": "97e6b098af07844be310d5d8b934e3924d60bfcb5364061613ed9bb09f861fd5"
+  },
+  "excluded_unused_brep": [
+    "evaluation/cases/single20/occt-24097/1/bug24097_face1.brep",
+    "evaluation/cases/single20/occt-24097/1/bug24097_face2.brep"
+  ],
+  "checkpoint": {
+    "id": "24097-regression_healthy",
+    "status": "passed",
+    "passed": true,
+    "result": {
+      "protocol": "occt-checkpoint-v1",
+      "checkpoint_id": "24097-regression_healthy",
+      "category": "regression",
+      "passed": true,
+      "status": "geometry_pass",
+      "oracle_ran": true,
+      "return_code": 0,
+      "test_done_marker": true,
+      "timed_out": false,
+      "runner_process_return_code": 0,
+      "pending_requirements": [],
+      "elapsed_seconds": null,
+      "raw_result": {
+        "passed": true,
+        "status": "geometry_pass",
+        "checkpoint_id": "24097-regression_healthy",
+        "category": "regression",
+        "expected_assertion_ids": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "component_count",
+          "measure",
+          "centroid_domain",
+          "endpoints",
+          "independent_curve_coverage"
+        ],
+        "observed_assertion_events": [
+          {
+            "status": "PASS",
+            "id": "input_validity",
+            "kind": "expression"
+          },
+          {
+            "status": "PASS",
+            "id": "operation_completed",
+            "kind": "expression"
+          },
+          {
+            "status": "PASS",
+            "id": "validity",
+            "kind": "expression"
+          },
+          {
+            "status": "PASS",
+            "id": "component_count",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "measure",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "centroid_domain",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "endpoints",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "independent_curve_coverage",
+            "kind": "numeric"
+          }
+        ],
+        "missing_assertions": [],
+        "unexpected_assertions": [],
+        "duplicate_assertions": [],
+        "completion_sentinel_count": 1,
+        "summary_pair_valid": true,
+        "expected_geometry_failure_signature_seen": false,
+        "base_runner": {
+          "protocol": "draw_case_oracle_v1",
+          "oracle_scope": "public_script_only",
+          "passed": true,
+          "test_done_marker": true,
+          "tcl_standard_library": {
+            "init_script": "/home/lzy/cad-bench-experiment/runtime/py311/lib/tcl8.6/init.tcl",
+            "sha256": "1ac9b41bc830a1dea9dcc92db00c29db5aaf3cbb83766d6119be5ad48f8a5e89"
+          },
+          "return_code": 0,
+          "timed_out": false,
+          "assertions": 8,
+          "numeric_assertions": 5,
+          "failed_assertions": 0,
+          "tcl_error_detected": false,
+          "expected_oracle_error": false,
+          "infrastructure_tcl_error": false,
+          "occt_error_detected": false,
+          "oracle_summary_found": true,
+          "stdout_tail": "DRAW is running in batch mode\nINPUT_VALIDITY first This shape seems to be valid\nINPUT_VALIDITY second This shape seems to be valid\nBENCH_ASSERT_PASS input_validity both_inputs_valid=1 kind=expression\nBENCH_ASSERT_PASS operation_completed error=0 report= kind=expression\nBENCH_ASSERT_PASS validity checkshape=This shape seems to be valid kind=expression\nBENCH_ASSERT_PASS component_count observed=1 expected=1 kind=numeric\nBENCH_ASSERT_PASS measure observed=10 expected=10.0 limit=1e-7 kind=numeric\nBENCH_ASSERT_PASS centroid_domain center=0 0 0 input1=-5.0000001000000003 -5.0000001000000003 -9.9999999999999995e-08 5.0000001000000003 5.0000001000000003 9.9999999999999995e-08 input2=-5.0000001000000003 -9.9999999999999995e-08 -5.0000001000000003 5.0000001000000003 9.9999999999999995e-08 5.0000001000000003 kind=numeric\nBENCH_ASSERT_PASS endpoints vertices=2 expected=2 kind=numeric\nBENCH_ASSERT_PASS independent_curve_coverage witnesses=3 maximum=0.0 absolute_limit=1e-6 kind=numeric\n__BENCH_ORACLE_COMPLETE__\nBENCH_ORACLE_OK assertions=8 numeric_assertions=5\nTEST_DONE assertions=8 numeric_assertions=5\n",
+          "stderr_tail": "",
+          "diagnostic_lines": [],
+          "script": "/workspace/cases/evaluation/cases/single20/occt-24097/1/regression_healthy.tcl",
+          "draw_executable": "/locked/build/lin64/clang/bin/DRAWEXE",
+          "elapsed_seconds": 0.065
+        },
+        "return_code": 0
+      },
+      "case_sha256": "f0c4745553f49b98295caf86c12c62510e1ff567b5cba044ec508aa7e079c39e",
+      "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+    }
+  },
+  "model_called": false
+}

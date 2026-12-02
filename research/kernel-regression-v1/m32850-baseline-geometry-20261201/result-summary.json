@@ -1,0 +1,205 @@
+{
+  "suite": "NG-05T-v1-checks@1",
+  "checkpoint": "mantis-32850-regression",
+  "baseline_geometry_status": "BASELINE_GEOMETRY_FAILED",
+  "diagnostic_scope": "one unscored baseline call with two prequalified generated faces",
+  "source_tree_sha256": "ef5af9392e97caa3a790cdea791453b51f88a3ef4305b47205354795363cf395",
+  "position_limit": 2e-07,
+  "reported_tolerance": 1.1368683772161603e-13,
+  "branches": {
+    "opposite_negative_x": {
+      "status": "PASS",
+      "expected_domain_rad": [
+        -1.7302488266404235e-06,
+        0.0
+      ],
+      "expected_endpoints": [
+        [
+          25.80644989013671,
+          1974.1935501098594,
+          34.99999999999983
+        ],
+        [
+          25.8071575178163,
+          1974.19284248218,
+          35.00000000061203
+        ]
+      ],
+      "matches": [
+        {
+          "draw_curve": "c_1",
+          "observed_domain_rad": [
+            -1.7305205597395457e-06,
+            0.0
+          ],
+          "observed_endpoints": [
+            [
+              25.806449779004797,
+              1974.1935502209915,
+              34.99999999999966
+            ],
+            [
+              25.8071575178163,
+              1974.19284248218,
+              35.00000000061203
+            ]
+          ],
+          "endpoint_errors": [
+            1.5716436849127718e-07,
+            0.0
+          ],
+          "support_bound": 1.000803887338846e-09,
+          "continuous_bidirectional_distance_bound": 1.5816506273314103e-07,
+          "geometry_pass": true
+        }
+      ]
+    },
+    "opposite_positive_x": {
+      "status": "PASS",
+      "expected_domain_rad": [
+        0.0,
+        0.02249981495689606
+      ],
+      "expected_endpoints": [
+        [
+          25.8071575178163,
+          1974.19284248218,
+          35.00000000061203
+        ],
+        [
+          35.008232117163715,
+          1964.9917678828324,
+          34.89648439563746
+        ]
+      ],
+      "matches": [
+        {
+          "draw_curve": "c_2",
+          "observed_domain_rad": [
+            0.0,
+            0.02249981495689024
+          ],
+          "observed_endpoints": [
+            [
+              25.8071575178163,
+              1974.19284248218,
+              35.00000000061203
+            ],
+            [
+              35.00823211716133,
+              1964.991767882835,
+              34.896484395637515
+            ]
+          ],
+          "endpoint_errors": [
+            0.0,
+            3.4581174018638034e-12
+          ],
+          "support_bound": 1.000803887338846e-09,
+          "continuous_bidirectional_distance_bound": 1.0041690383733575e-09,
+          "geometry_pass": true
+        }
+      ]
+    },
+    "same_negative_x": {
+      "status": "MISSING",
+      "expected_domain_rad": [
+        -1.7302488266404235e-06,
+        0.0
+      ],
+      "expected_endpoints": [
+        [
+          25.80644989013671,
+          1974.1921348545004,
+          34.99999999999983
+        ],
+        [
+          25.8071575178163,
+          1974.19284248218,
+          35.00000000061203
+        ]
+      ],
+      "matches": []
+    },
+    "same_positive_x": {
+      "status": "PASS",
+      "expected_domain_rad": [
+        0.0,
+        1.7302488266404235e-06
+      ],
+      "expected_endpoints": [
+        [
+          25.8071575178163,
+          1974.19284248218,
+          35.00000000061203
+        ],
+        [
+          25.80786514549589,
+          1974.1935501098594,
+          34.99999999999983
+        ]
+      ],
+      "matches": [
+        {
+          "draw_curve": "c_3",
+          "observed_domain_rad": [
+            -3.552713678800501e-15,
+            1.730197396465627e-06
+          ],
+          "observed_endpoints": [
+            [
+              25.807157517814847,
+              1974.1928424821785,
+              35.00000000061203
+            ],
+            [
+              25.807865124462257,
+              1974.1935500888258,
+              34.999999999999886
+            ]
+          ],
+          "endpoint_errors": [
+            1.9931230357468477e-12,
+            2.9746064836878178e-08
+          ],
+          "support_bound": 1.000803887338846e-09,
+          "continuous_bidirectional_distance_bound": 3.074685002713164e-08,
+          "geometry_pass": true
+        }
+      ]
+    }
+  },
+  "missed_reference_branch": "same_negative_x",
+  "existing_reference_curve": "c_4",
+  "missing_witness_point": [
+    25.806803703976506,
+    1974.19248866834,
+    35.000000000458954
+  ],
+  "minimum_distance_to_baseline_curves_lower_bound": 0.0005002091657296254,
+  "actual_formal_baseline_library_hashes_matched": 42,
+  "formal_baseline": {
+    "path": "research/kernel-regression-v1/m32850-group-replay-20261201/receipts/baseline/formal-result.json",
+    "sha256": "6061f789e68141c4c0fa22e79b20cd172742aaf42686c9a1bae64bb868c989ac"
+  },
+  "formal_reference": {
+    "path": "research/kernel-regression-v1/m32850-group-replay-20261201/receipts/reference/formal-result.json",
+    "sha256": "23bf67fd3bafa7cbd98054346cbfc72a6ae22c726e0e83676590c59556543fa8"
+  },
+  "geometry_receipt": {
+    "path": "research/kernel-regression-v1/m32850-baseline-geometry-20261201/receipts/geometry.txt",
+    "sha256": "a7b1c1d7f56d8ec8d929b88244bd86a15cc0797cd315c0b0e07d30d993b277c2"
+  },
+  "libraries_receipt": {
+    "path": "research/kernel-regression-v1/m32850-baseline-geometry-20261201/receipts/diagnostic-libraries.json",
+    "sha256": "4e093639dde930d4abfd9ce9ea4eed31fffaac59faeaff761638d7b43c9de490"
+  },
+  "receipt_transport": {
+    "path": "research/kernel-regression-v1/m32850-baseline-geometry-20261201/receipt-transport.json",
+    "sha256": "07347d5566e97daabb362df84cd0fd4ffa94ee2cbb651bb4b3491387e20dac1e"
+  },
+  "formal_score_updated": false,
+  "new_formal_scoring_calls": 0,
+  "new_reference_calls": 0,
+  "new_model_calls": 0
+}

@@ -1,0 +1,154 @@
+{
+  "source_id": "occt-single20-5163f4671951",
+  "suite": "occt-single20-25102-checks@1",
+  "checkpoint": "25102-regression_healthy",
+  "formal_replay": {
+    "status": "PASS",
+    "passed": 7,
+    "total": 7,
+    "receipt": {
+      "path": "research/kernel-regression-v1/rollout-v62/receipts/25102-receipt.json",
+      "sha256": "0f44372b7a5e964ff963e41e205e050b13bae72a3a893e60e2dc9e982b924135"
+    },
+    "build_receipt": {
+      "path": "research/kernel-regression-v1/rollout-v62/receipts/build.json",
+      "sha256": "f8e8b87d557e2d089e7c6f81f5e66e4d89474078e4b979e25488999d6ef52f47"
+    },
+    "reported": {
+      "edges": 1,
+      "length": 10,
+      "centroid": [
+        0,
+        0,
+        0
+      ],
+      "degree_one_endpoints": 2
+    }
+  },
+  "offline_geometry_status": "INCONCLUSIVE",
+  "missing_artifact": "Serialized result edge, or complete curve representation with parameter bounds and endpoint coordinates bound to this checkpoint.",
+  "local_archive_scope": [
+    "rollout-v62 exact health replay receipts",
+    "M25102 B/F authoring health evidence",
+    "frozen-replay-07 M25102 B/F evidence"
+  ],
+  "frozen_case_geometry": {
+    "path": "benchmarks/occt/evaluation/cases/single20/occt-25102/1/qualified_geometry.tcl",
+    "sha256": "a76419a719129efea2cf55c7a9275c705ff2a96614235d7de4e57529c8cb75ff"
+  },
+  "independent_expected_intersection": {
+    "support_planes": [
+      "z=0",
+      "y=0"
+    ],
+    "x_interval": [
+      -5,
+      5
+    ],
+    "endpoint_coordinates": [
+      [
+        -5,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0
+      ]
+    ]
+  },
+  "analytic_controls": {
+    "expected": {
+      "endpoints": [
+        [
+          -5,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0
+        ]
+      ],
+      "length": 10.0,
+      "centroid": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "degree_one_endpoints": 2,
+      "endpoint_match_error": 0.0,
+      "distance_to_expected_support_max": 0.0,
+      "projected_x_interval": [
+        -5,
+        5
+      ],
+      "x_overlap_length": 10,
+      "exact_analytic_geometry_pass": true
+    },
+    "reversed_expected": {
+      "endpoints": [
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          -5,
+          0,
+          0
+        ]
+      ],
+      "length": 10.0,
+      "centroid": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "degree_one_endpoints": 2,
+      "endpoint_match_error": 0.0,
+      "distance_to_expected_support_max": 0.0,
+      "projected_x_interval": [
+        -5,
+        5
+      ],
+      "x_overlap_length": 10,
+      "exact_analytic_geometry_pass": true
+    },
+    "equal_length_wrong_direction": {
+      "endpoints": [
+        [
+          0,
+          -5,
+          0
+        ],
+        [
+          0,
+          5,
+          0
+        ]
+      ],
+      "length": 10.0,
+      "centroid": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "degree_one_endpoints": 2,
+      "endpoint_match_error": 7.0710678118654755,
+      "distance_to_expected_support_max": 5.0,
+      "projected_x_interval": [
+        0,
+        0
+      ],
+      "x_overlap_length": 0,
+      "exact_analytic_geometry_pass": false
+    }
+  },
+  "controls_sent_to_kernel": 0,
+  "kernel_runs": 0,
+  "score_or_registry_modified": false,
+  "pr_modified": false
+}

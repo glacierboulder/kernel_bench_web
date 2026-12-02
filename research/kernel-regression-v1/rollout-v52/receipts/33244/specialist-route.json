@@ -1,0 +1,35 @@
+{
+  "build_helper": {
+    "path": "unified_runtime/public_build.py",
+    "sha256": "a200915acaf228097a82268139c53f7198420f92b8f0c77ae836dad42b580c42"
+  },
+  "checkpoints": {
+    "33244-plane-line-support": {
+      "case": "evaluation/cases/version-regressions/15/plane-line-support.tcl",
+      "case_sha256": "f86caa3a2079d932747b8fa46632a5c9eedbe28e53a99f4ff0e45bf2d8dd3060",
+      "category": "regression",
+      "checkpoint_id": "33244-plane-line-support",
+      "engine": {
+        "kind": "assertions",
+        "path": "unified_runtime/draw_base.py",
+        "sha256": "b49d9c601d5ce7e214d80343c0c05f3fa4d0644ab816447d624e0bfc29a30610"
+      },
+      "expected_assertion_ids": [
+        "native_plane_support",
+        "reversed_line_accepted",
+        "off_plane_line_rejected"
+      ],
+      "expected_failure_lines": [],
+      "pending_requirements": []
+    }
+  },
+  "group_id": "occt-boolean-intersection-v4-mantis-33244",
+  "public_build_profile": {
+    "compiler_output_directory": "clang-o3",
+    "optimization_flags": "-O3 -DNDEBUG"
+  },
+  "schema_version": 1,
+  "source_id": "occt-v4-b41ccce129d0",
+  "standard_build": true,
+  "suite": "occt-33244-plane-line-support-version-regression@1"
+}

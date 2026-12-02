@@ -1,0 +1,254 @@
+{
+  "classification": "HEALTHY_REPLAYED",
+  "locked_build": {
+    "source_tree_sha256": "f87a2533d98b8816ac2820b9ba0e4a2eb791c1467ef422c41348c1fe3d2ad6ec",
+    "commit": "5434272be3eecaf06f0921f8fa4f1a6df7672033",
+    "toolchain": {
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "cmake": "cmake version 3.28.3",
+      "ninja": "1.11.1",
+      "glibc": "glibc 2.39",
+      "tcl": "8.6.14"
+    },
+    "toolchain_id": "oce013-gcc13-tcl86-v1",
+    "cache_sha256": "fa126dea0f041a9e73054112ca479597bcb45386f81d34fa8589aad74ccc5beb",
+    "draw_sha256": "931891ef6fd8fc535e157052e4ea9169af63ea94d975408f657924a6714a5b1d",
+    "matched_library_aliases": 63,
+    "warm_sha256": "136ee81236c5c9217736dfb523d104297392ca9018f326b04eada46789bd860c"
+  },
+  "actual_oce_libraries": 20,
+  "face_mapping_probe": {
+    "path": "research/kernel-regression-v1/rollout-v81/face-probe.json",
+    "sha256": "cd0f64d67af2357c7ee53f7d8beb694cb08e7e5264b3d10c4b4f92769fefc562"
+  },
+  "results": {
+    "M25781": {
+      "suite": "occt-single-25781-checks@1",
+      "checkpoint": "regression",
+      "receipt": {
+        "path": "research/kernel-regression-v1/rollout-v81/M25781.json",
+        "sha256": "9254443a5f8327d5f3c39326d817406607683feda8d90aafea4bb5b3e94953e6"
+      },
+      "analytic_reference": {
+        "cylinder_radius": 5,
+        "cylinder_height": 50,
+        "torus_major_radius": 20,
+        "torus_minor_radius": 5,
+        "cylinder_x": [
+          -5,
+          5
+        ],
+        "torus_x_bound": [
+          95,
+          145
+        ],
+        "minimum_x_gap": 90,
+        "expected_solids": 2,
+        "total_volume": 13796.5952180766,
+        "volume_limit": 0.2
+      },
+      "logged_measurements": {
+        "solids": 2,
+        "valid": true,
+        "printed_volume": 13796.6
+      },
+      "original_assertions_passed": true,
+      "elapsed_seconds": 0.016
+    },
+    "M25952": {
+      "suite": "occt-single-25952-bopcurves-checks@1",
+      "checkpoint": "regression",
+      "receipt": {
+        "path": "research/kernel-regression-v1/rollout-v81/M25952.json",
+        "sha256": "63a73cf3325960533246db1182f458db66139ae6561f06d55c3f06001fa75f33"
+      },
+      "analytic_reference": {
+        "a_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            10
+          ]
+        ],
+        "b_bounds": [
+          [
+            5,
+            15
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            3,
+            13
+          ]
+        ],
+        "six_segments": [
+          {
+            "faces": [
+              "a_2",
+              "b_3"
+            ],
+            "start": [
+              10,
+              2,
+              3
+            ],
+            "end": [
+              10,
+              2,
+              10
+            ],
+            "length": 7
+          },
+          {
+            "faces": [
+              "a_2",
+              "b_5"
+            ],
+            "start": [
+              10,
+              2,
+              3
+            ],
+            "end": [
+              10,
+              10,
+              3
+            ],
+            "length": 8
+          },
+          {
+            "faces": [
+              "a_4",
+              "b_1"
+            ],
+            "start": [
+              5,
+              10,
+              3
+            ],
+            "end": [
+              5,
+              10,
+              10
+            ],
+            "length": 7
+          },
+          {
+            "faces": [
+              "a_4",
+              "b_5"
+            ],
+            "start": [
+              5,
+              10,
+              3
+            ],
+            "end": [
+              10,
+              10,
+              3
+            ],
+            "length": 5
+          },
+          {
+            "faces": [
+              "a_6",
+              "b_1"
+            ],
+            "start": [
+              5,
+              2,
+              10
+            ],
+            "end": [
+              5,
+              10,
+              10
+            ],
+            "length": 8
+          },
+          {
+            "faces": [
+              "a_6",
+              "b_3"
+            ],
+            "start": [
+              5,
+              2,
+              10
+            ],
+            "end": [
+              10,
+              2,
+              10
+            ],
+            "length": 5
+          }
+        ],
+        "curve_count_per_pair": 1,
+        "length_limit": 1e-07
+      },
+      "logged_measurements": {},
+      "original_assertions_passed": true,
+      "elapsed_seconds": 0.016
+    },
+    "M24161": {
+      "suite": "occt-single-24161-checks@1",
+      "checkpoint": "regression",
+      "receipt": {
+        "path": "research/kernel-regression-v1/rollout-v81/M24161.json",
+        "sha256": "4fc6afa23ef9768b20ff5af9fb1cdee6085677911e3a1c5cd95592eaa365786c"
+      },
+      "analytic_reference": {
+        "left_x": [
+          0,
+          10
+        ],
+        "right_x": [
+          5,
+          15
+        ],
+        "fuse_bounds": [
+          [
+            0,
+            15
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            10
+          ]
+        ],
+        "expected_solids": 1,
+        "total_volume": 1500,
+        "volume_limit": 0.001
+      },
+      "logged_measurements": {
+        "solids": 1,
+        "valid": true,
+        "printed_volume": 1500.0,
+        "volume_center": [
+          7.5,
+          5.0,
+          5.0
+        ]
+      },
+      "original_assertions_passed": true,
+      "elapsed_seconds": 0.032
+    }
+  }
+}

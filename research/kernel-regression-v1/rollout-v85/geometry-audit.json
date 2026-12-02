@@ -1,0 +1,81 @@
+{
+  "classification": "HEALTHY_REPLAYED",
+  "results": [
+    {
+      "label": "GH-1610-separate",
+      "source_id": "occt801-b8f597c67781",
+      "suite": "occt-github-1610-suite@1",
+      "checkpoint": "separate",
+      "receipt": {
+        "path": "research/kernel-regression-v1/rollout-v85/GH-1610-separate.json",
+        "sha256": "a6f8d2df2b87bf156486546b270178449f7fb8e94442cef6c17601c0614c6450"
+      },
+      "measured": {
+        "solids": 2,
+        "material_loss": 0.003545,
+        "valid": true
+      },
+      "analytic_reference": {
+        "helix_radius": 50,
+        "tube_radius": 6,
+        "second_translation_x": 500,
+        "x_bounds": [
+          [
+            -56,
+            56
+          ],
+          [
+            444,
+            556
+          ]
+        ],
+        "minimum_x_gap": 388,
+        "expected_solids": 2,
+        "expected_valid": true,
+        "expected_material_loss": 0,
+        "material_loss_absolute_limit": 0.01
+      },
+      "loaded_occt_libraries": 14,
+      "elapsed_seconds": 0.034
+    },
+    {
+      "label": "M28366-v2-box",
+      "source_id": "occt801-b8f597c67781",
+      "suite": "occt-28366-suite@2",
+      "checkpoint": "box",
+      "receipt": {
+        "path": "research/kernel-regression-v1/rollout-v85/M28366-v2-box.json",
+        "sha256": "698e2ebefac96ecb6268e9d9b3cae3b563f0a0705e0d8ddea05e9bf3e3939903"
+      },
+      "measured": {
+        "plane_area": {
+          "15": 200.0,
+          "40": 0.0
+        }
+      },
+      "analytic_reference": {
+        "box_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "plane_area": {
+          "15": 200,
+          "40": 0
+        },
+        "absolute_tolerance": 1e-08
+      },
+      "loaded_occt_libraries": 11,
+      "elapsed_seconds": 0.01
+    }
+  ]
+}

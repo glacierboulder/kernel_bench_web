@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "occt-30760-disjoint-pieces-version-regression",
+  "version": "1",
+  "title": "M30760 disjoint-pieces geometry regression",
+  "source_ids": [
+    "occt73-30760-b-9324aa2d0db7"
+  ],
+  "group_ids": [
+    "occt-30760-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "30760-disjoint-pieces",
+      "issue_id": "occt-30760",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/version-regressions/4/m30760-disjoint-pieces.cxx",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict healthy pass",
+          "verdict common-ab pass",
+          "verdict common-ba pass",
+          "verdict phantom-solid nonempty_common",
+          "verdict phantom-vertex nonempty_common",
+          "verdict shifted wrong_piece_location",
+          "verdict redistributed wrong_piece_volume",
+          "TEST_DONE"
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/version-regressions/2/case-evidence.hxx"
+  ]
+}

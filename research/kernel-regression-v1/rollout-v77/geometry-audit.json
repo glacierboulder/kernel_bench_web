@@ -1,0 +1,122 @@
+{
+  "native_receipt": {
+    "path": "research/kernel-regression-v1/rollout-v77/receipts/receipt.json",
+    "sha256": "2478701e82aa2e40ccc4530792c580d5fd09d48fde89d848e87cd14f4f650973"
+  },
+  "suite": "occt-29843-suite@1",
+  "checkpoint": "29843-control",
+  "assertion": {
+    "id": "boolean_geometry",
+    "status": "PASS"
+  },
+  "actual": {
+    "common": {
+      "passed": true,
+      "valid": true,
+      "interference_free": true,
+      "faces": 6,
+      "solids": 1,
+      "volume": 36.0,
+      "absolute_volume_error": 0.0
+    },
+    "section": {
+      "passed": true,
+      "edges": 6,
+      "vertices": 6,
+      "total_length": 20.0,
+      "absolute_length_error": 0.0
+    }
+  },
+  "independent_geometry": {
+    "common_volume": 36,
+    "common_bounds": [
+      [
+        3,
+        6
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "section_edges": 6,
+    "section_length": 20,
+    "section_vertices": 6,
+    "left_bounds": [
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "right_bounds": [
+      [
+        3,
+        11
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        7
+      ]
+    ],
+    "section_closed_loop_vertices": [
+      [
+        3,
+        1,
+        4
+      ],
+      [
+        3,
+        5,
+        4
+      ],
+      [
+        3,
+        5,
+        1
+      ],
+      [
+        6,
+        5,
+        1
+      ],
+      [
+        6,
+        1,
+        1
+      ],
+      [
+        6,
+        1,
+        4
+      ]
+    ]
+  },
+  "not_measured_by_registered_control": [
+    "common bounds and material position",
+    "section endpoint positions and per-edge support",
+    "section continuous closed-loop connectivity",
+    "negative-control rejection"
+  ],
+  "locked_build": {
+    "dynamic_files": 48,
+    "occt_libraries": 20,
+    "configure_seconds": 1.692,
+    "build_seconds": 388.004
+  }
+}

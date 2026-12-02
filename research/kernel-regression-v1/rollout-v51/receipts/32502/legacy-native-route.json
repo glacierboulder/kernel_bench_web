@@ -1,0 +1,31 @@
+{
+  "build_helper": {
+    "path": "unified_runtime/occt-v4-clang10-o3-tcl86-build.py",
+    "sha256": "ab412a4268c41c6d6ad58d17ac1095cdae10897087f3158d60eff97658cd4e84"
+  },
+  "checkpoints": {
+    "regression-32502-health-v3-migrated": {
+      "case": "issues/mantis-32502/1/regression_health_migrated.tcl",
+      "case_sha256": "8dd857fc7caabde7008e90e5529e1750a74ab956efc807384f473bf4571f4470",
+      "category": "regression",
+      "checkpoint_id": "regression-32502-health-v3-migrated",
+      "engine": {
+        "kind": "assertions",
+        "path": "unified_runtime/draw_base.py",
+        "sha256": "b49d9c601d5ce7e214d80343c0c05f3fa4d0644ab816447d624e0bfc29a30610"
+      },
+      "expected_assertion_ids": [
+        "disjoint_solid_union"
+      ],
+      "expected_failure_lines": []
+    }
+  },
+  "group_id": "occt-boolean-intersection-v4-mantis-32502",
+  "public_build_profile": {
+    "compiler_output_directory": "clang-o3",
+    "optimization_flags": "-O3 -DNDEBUG"
+  },
+  "schema_version": 1,
+  "source_id": "occt-v4-b41ccce129d0",
+  "suite": "occt-boolean-intersection-v4-mantis-32502@1"
+}

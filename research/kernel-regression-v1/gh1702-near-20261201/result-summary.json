@@ -1,0 +1,76 @@
+{
+  "registration": {
+    "source_id": "occt801-1702-b-b8f597c67781",
+    "suite": "occt-single-github-1702-checks@1",
+    "checkpoint": "1702-near"
+  },
+  "state": "HEALTHY_REPLAYED",
+  "formal_executions": 1,
+  "input_and_output": {
+    "normal_and_exact_brep_valid": true,
+    "input_volume": 4649.644778260886,
+    "output_volume": 4651.487053414485,
+    "added_material_volume": 1.8422751535990756
+  },
+  "target_edges": {
+    "11": {
+      "endpoint_error": 2.1316282072803006e-14,
+      "support_error": 0.0
+    },
+    "21": {
+      "endpoint_error": 8.670953129329167e-15,
+      "support_error": 9.712283061125149e-15
+    }
+  },
+  "witness_counts": {
+    "line_fill": 15,
+    "line_void": 15,
+    "arc_fill": 12,
+    "arc_void": 12,
+    "far_material": 3,
+    "far_exterior": 2
+  },
+  "reported_faults": {
+    "counts": {
+      "SelfIntersect": 1,
+      "TooSmallEdge": 2
+    },
+    "same_topological_edge_and_its_endpoints": true,
+    "incident_faces": 2,
+    "short_edge_length": 0.026186584521468402,
+    "endpoints_distance": 0.02618658452146837,
+    "endpoints_z_gap": 0.026178609655925278,
+    "endpoint_tolerances": [
+      0.02280327130742398,
+      0.019724974776118596
+    ],
+    "sum_endpoint_tolerances": 0.042528246083542574
+  },
+  "receipts": {
+    "build": {
+      "path": "research/kernel-regression-v1/gh1702-near-20261201/receipts/build.json",
+      "sha256": "0eb1ce0c1ab0b021dca0e6cbe4ef57b98d1a4bdefc8ec14023735c90e8734845"
+    },
+    "formal": {
+      "path": "research/kernel-regression-v1/gh1702-near-20261201/receipts/formal/receipt.json",
+      "sha256": "02aaa0d9e3734b9dbdacdba290f7b72c47bf1339ffe424ae59aacb01b810e7b5"
+    },
+    "independent": {
+      "path": "research/kernel-regression-v1/gh1702-near-20261201/receipts/diagnostic.json",
+      "sha256": "2cec05845fa5439108a25a1899c40818479735ca035be683a45f66199c828e92"
+    },
+    "fault_identity": {
+      "path": "research/kernel-regression-v1/gh1702-near-20261201/receipts/fault-identity.json",
+      "sha256": "dfb06c96531d4232236c863d020b7960e5dd1f1ade0087645554cf74a87913c4"
+    }
+  },
+  "analytic_reference": {
+    "path": "research/kernel-regression-v1/gh1702-near-20261201/reference.json",
+    "sha256": "be709bb14ba83f6ff5f121a92730cae14c1fe91e6d0fdc488fe06bc787a0ad3d"
+  },
+  "result_brep_sha256": "b52a399a15194221faab895aa57c0e8fbce86ef0a3ce8b0302c3b9fc720cae9e",
+  "result_brep_on_ws01": "/home/lzy/cad-bench-experiment/rollout38.lb0mgUeB/gh1702-near-20261201/run/near-result.brep",
+  "full_positive_negative_calibration": false,
+  "continuous_end_transition_measured": false,
+  "original_oracle_changed": false
+}

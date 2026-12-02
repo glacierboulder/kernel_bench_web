@@ -1,0 +1,181 @@
+{
+  "protocol": "analytic_controls_only",
+  "results": {
+    "27431": {
+      "center": [
+        0,
+        0,
+        4
+      ],
+      "radius": 3,
+      "length": "6*pi",
+      "sphere_latitude_sin_cos": [
+        "4/5",
+        "3/5"
+      ],
+      "meridian_radius": 3,
+      "controls": {
+        "complete": {
+          "verdict": "pass",
+          "center": [
+            0,
+            0,
+            4
+          ],
+          "radius": 3,
+          "covered_turns": "1",
+          "uv_squared_error": {
+            "sphere": "0",
+            "cylinder": "0"
+          }
+        },
+        "periodic-uv-equivalent": {
+          "verdict": "pass",
+          "center": [
+            0,
+            0,
+            4
+          ],
+          "radius": 3,
+          "covered_turns": "1",
+          "uv_squared_error": {
+            "sphere": "0",
+            "cylinder": "0"
+          }
+        },
+        "offset-circle": {
+          "verdict": "wrong_circle_position",
+          "center": [
+            "1/4",
+            0,
+            4
+          ],
+          "radius": 3,
+          "covered_turns": "1",
+          "uv_squared_error": null
+        },
+        "wrong-sphere-latitude": {
+          "verdict": "wrong_sphere_uv",
+          "center": [
+            0,
+            0,
+            4
+          ],
+          "radius": 3,
+          "covered_turns": "1",
+          "uv_squared_error": {
+            "sphere": "2",
+            "cylinder": "0"
+          }
+        },
+        "wrong-cylinder-phase": {
+          "verdict": "wrong_cylinder_uv",
+          "center": [
+            0,
+            0,
+            4
+          ],
+          "radius": 3,
+          "covered_turns": "1",
+          "uv_squared_error": {
+            "sphere": "0",
+            "cylinder": "18"
+          }
+        },
+        "missing-quarter": {
+          "verdict": "incomplete_circle",
+          "center": [
+            0,
+            0,
+            4
+          ],
+          "radius": 3,
+          "covered_turns": "3/4",
+          "uv_squared_error": {
+            "sphere": "0",
+            "cylinder": "0"
+          }
+        }
+      }
+    },
+    "28492": {
+      "endpoints": [
+        [
+          0,
+          -1,
+          1
+        ],
+        [
+          4,
+          -1,
+          1
+        ]
+      ],
+      "length": 4,
+      "controls": {
+        "complete": {
+          "verdict": "pass",
+          "length": "4",
+          "x_intervals": [
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "valid-subdivision": {
+          "verdict": "pass",
+          "length": "4",
+          "x_intervals": [
+            [
+              "0",
+              "7/4"
+            ],
+            [
+              "7/4",
+              "4"
+            ]
+          ]
+        },
+        "extra-beyond-end": {
+          "verdict": "outside_trim",
+          "length": "17/4",
+          "x_intervals": [
+            [
+              "0",
+              "4"
+            ],
+            [
+              "4",
+              "17/4"
+            ]
+          ]
+        },
+        "offset-support": {
+          "verdict": "wrong_support",
+          "length": "4",
+          "x_intervals": [
+            [
+              "0",
+              "4"
+            ]
+          ]
+        },
+        "duplicate-coverage": {
+          "verdict": "overlapping_coverage",
+          "length": "8",
+          "x_intervals": [
+            [
+              "0",
+              "4"
+            ],
+            [
+              "0",
+              "4"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

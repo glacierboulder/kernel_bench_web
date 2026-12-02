@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "occt-25237-valid-disjoint-arcs-version-regression",
+  "version": "1",
+  "title": "M25237 valid separated conics and Common",
+  "source_ids": [
+    "occt801-b8f597c67781"
+  ],
+  "group_ids": [
+    "occt-25237-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "valid-disjoint-arcs",
+      "issue_id": "occt-25237",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/version-regressions/16/disjoint-arcs.cxx",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "DISJOINT both_orders=empty analytic_plane_gap=10",
+          "OVERLAP endpoints=pass length=1.6",
+          "NEGATIVE extra_edge=rejected extra_vertex=rejected",
+          "TEST_DONE"
+        ]
+      }
+    }
+  ]
+}
