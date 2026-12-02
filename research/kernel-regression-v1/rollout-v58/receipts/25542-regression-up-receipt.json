@@ -1,0 +1,154 @@
+{
+  "protocol": "registered-draw-checkpoint-existing-build-v1",
+  "suite": "occt-single20-25542-checks@2",
+  "manifest_sha256": "8a6484d0cf00e32c7685a713fd7b6d674dede1bf35d311cfc139b1648fd5620e",
+  "source_id": "occt-single20-1511c7e90f1a",
+  "build_proof_sha256": "60e86ef2160fd35a7cf4208c12e2e625535ba501e98b8a0af243fff70d1d9534",
+  "runner_sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5",
+  "route_sha256": "a397124eeeef3df77b8d70edd7a26481a369fa431981344dcde10d10d2c85925",
+  "inputs_sha256": {
+    "evaluation/cases/single20/occt-25542/2/regression_up.tcl": "c158ddc14487a40f0438c4d9abc27b34035f1f764b9cffaa1939fefb7b4e3ff4",
+    "evaluation/cases/single20/assertions.tcl": "f456e1d2e107d2eb3673ff7c5edbf43578516958231578ea53d976a8b6adb2f0",
+    "evaluation/cases/single20/solid_checks.tcl": "16745256c544638967e9478bf60a1bee17ca63b0be28494d103f3f6ef496346a",
+    "evaluation/cases/single20/occt-25542/1/bug25542_cylinder.brep": "1371c9f4a84036066c2acdc0b941535d63448ddf7436f5e4930d1ce7e2fe4fec",
+    "evaluation/cases/single20/occt-25542/1/bug25542_cone.brep": "fc7f2602e2ad5fe2c035aef011c89c579d33fa362f3ff14cbc31a606e292452a",
+    "evaluation/cases/single20/occt-25542/2/axial_common.tcl": "48b4e7b04a9e3162383f782a2e3a1e2c58f9e6d82f37787845456fa11d1cc6ee",
+    "evaluation/cases/single20/occt-25542/2/up-2.03125.points": "e8defd3a5fe1cb33789c67c65e88dd511c68d46096a17d85440c6c8045dcc6bc"
+  },
+  "excluded_unused_support": [
+    "evaluation/cases/single20/occt-25542/1/qualified_geometry.tcl",
+    "evaluation/cases/single20/occt-25542/2/down-16.25.points"
+  ],
+  "operand_precheck_sha256": "b260f594904256e68d8fb9712e6e0fed32e4e19252ba20ff68043601ea34c536",
+  "checkpoint": {
+    "id": "25542-regression_up",
+    "status": "passed",
+    "passed": true,
+    "result": {
+      "protocol": "occt-checkpoint-v1",
+      "checkpoint_id": "25542-regression_up",
+      "category": "regression",
+      "passed": true,
+      "status": "geometry_pass",
+      "oracle_ran": true,
+      "return_code": 0,
+      "test_done_marker": true,
+      "timed_out": false,
+      "runner_process_return_code": 0,
+      "pending_requirements": [],
+      "elapsed_seconds": null,
+      "raw_result": {
+        "passed": true,
+        "status": "geometry_pass",
+        "checkpoint_id": "25542-regression_up",
+        "category": "regression",
+        "expected_assertion_ids": [
+          "operation_completed",
+          "first_valid",
+          "second_valid",
+          "validity",
+          "topology",
+          "draw_area",
+          "centroid_domain",
+          "volume",
+          "area",
+          "operand_membership",
+          "result_membership"
+        ],
+        "observed_assertion_events": [
+          {
+            "status": "PASS",
+            "id": "operation_completed",
+            "kind": "expression"
+          },
+          {
+            "status": "PASS",
+            "id": "first_valid",
+            "kind": "expression"
+          },
+          {
+            "status": "PASS",
+            "id": "second_valid",
+            "kind": "expression"
+          },
+          {
+            "status": "PASS",
+            "id": "validity",
+            "kind": "expression"
+          },
+          {
+            "status": "PASS",
+            "id": "topology",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "draw_area",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "centroid_domain",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "volume",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "area",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "operand_membership",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "result_membership",
+            "kind": "numeric"
+          }
+        ],
+        "missing_assertions": [],
+        "unexpected_assertions": [],
+        "duplicate_assertions": [],
+        "completion_sentinel_count": 1,
+        "summary_pair_valid": true,
+        "expected_geometry_failure_signature_seen": false,
+        "base_runner": {
+          "protocol": "draw_case_oracle_v1",
+          "oracle_scope": "public_script_only",
+          "passed": true,
+          "test_done_marker": true,
+          "tcl_standard_library": {
+            "init_script": "/home/lzy/cad-bench-experiment/runtime/py311/lib/tcl8.6/init.tcl",
+            "sha256": "1ac9b41bc830a1dea9dcc92db00c29db5aaf3cbb83766d6119be5ad48f8a5e89"
+          },
+          "return_code": 0,
+          "timed_out": false,
+          "assertions": 11,
+          "numeric_assertions": 7,
+          "failed_assertions": 0,
+          "tcl_error_detected": false,
+          "expected_oracle_error": false,
+          "infrastructure_tcl_error": false,
+          "occt_error_detected": false,
+          "oracle_summary_found": true,
+          "stdout_tail": "DRAW is running in batch mode\nBENCH_ASSERT_PASS operation_completed Common returned kind=expression\nBENCH_ASSERT_PASS first_valid This shape seems to be valid kind=expression\nBENCH_ASSERT_PASS second_valid This shape seems to be valid kind=expression\nBENCH_ASSERT_PASS validity This shape seems to be valid kind=expression\nBENCH_ASSERT_PASS topology solids=1 valid_closed_solid=1 kind=numeric\nBENCH_ASSERT_PASS draw_area observed=6949.8925743919772 expected=6949.8925742435458 kind=numeric\nBENCH_ASSERT_PASS centroid_domain centroid=-32.637421295374061 29.548654472144381 42.301419053666557 kind=numeric\nBENCH_ASSERT_PASS volume observed=25406.6403489568 expected=25406.640349089968 drift=1.5093974070623517e-7 limit=0.03 kind=numeric\nBENCH_ASSERT_PASS area observed=6949.8925743919754 expected=6949.8925742435458 drift=0.0 limit=0.02 kind=numeric\nBENCH_ASSERT_PASS operand_membership tested=200 mismatched=0 kind=numeric\nBENCH_ASSERT_PASS result_membership tested=200 wrong=0 uncertain=0 kind=numeric\n__BENCH_ORACLE_COMPLETE__\nBENCH_ORACLE_OK assertions=11 numeric_assertions=7\nTEST_DONE assertions=11 numeric_assertions=7\n",
+          "stderr_tail": "",
+          "diagnostic_lines": [],
+          "script": "/workspace/cases/evaluation/cases/single20/occt-25542/2/regression_up.tcl",
+          "draw_executable": "/locked/build/lin64/clang/bin/DRAWEXE-7.0.0",
+          "elapsed_seconds": 0.215
+        },
+        "return_code": 0
+      },
+      "case_sha256": "c158ddc14487a40f0438c4d9abc27b34035f1f764b9cffaa1939fefb7b4e3ff4",
+      "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+    }
+  },
+  "model_called": false
+}

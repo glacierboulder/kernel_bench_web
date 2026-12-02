@@ -1,0 +1,76 @@
+{
+  "previous": {
+    "path": "research/kernel-regression-v1/gh1702-near-20261201/pending-by-reason.json",
+    "sha256": "b74add3af70122f8e254124f8e16dab76387b59ae8eb1bdff015d6a725503fbc"
+  },
+  "counts": {
+    "HEALTHY_REPLAYED": 70,
+    "BASELINE_GEOMETRY_FAILED": 6,
+    "CALIBRATION_FAILED": 32,
+    "CALIBRATED": 65,
+    "NOT_RUN": 2
+  },
+  "rows": [
+    {
+      "source_id": "occt801-b8f597c67781",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "toolchain": "occt1610-gcc",
+      "platforms": [
+        "linux-x86_64"
+      ],
+      "version": "OCCT 8.0.1 GCC",
+      "suite": "occt-25237-suite@2",
+      "checkpoint": "disjoint",
+      "registration_status": "NOT_RUN",
+      "manifest": {
+        "path": "benchmarks/occt/evaluation/suites/occt-25237-suite/2.json",
+        "sha256": "ed0515ac1ba50985e005e05c16fc6bb619f5a4b52b9864492eb31670102264fa"
+      },
+      "case": "evaluation/cases/occt-25237/disjoint.cpp",
+      "runner": "cpp_case_v1",
+      "declared_runtime_inputs": [],
+      "input": "冻结的圆弧 BREP，分离后求 Common。",
+      "input_scope": "归档 BREP",
+      "main_reason": "input_provenance_unqualified",
+      "case_evidence_or_gap": "历史同定义登记有专项证据，当前原登记仍待跑。",
+      "minimum_condition": "核实原登记的输入来源、几何有效性及独立预期。",
+      "local_executable": false,
+      "formal_executions": 0
+    },
+    {
+      "source_id": "occt801-1163-b-6ba582362af7",
+      "commit": "6ba582362af730d90854235c2fd6b472618b6c0d",
+      "materialized_tree_sha256": "a52d6c9ec516040a98a4d3c53f41b24eabd0f59e976964c1058aa235162c73ea",
+      "toolchain": "occt8-gcc13-cpp-20261112",
+      "platforms": [
+        "linux-x86_64"
+      ],
+      "version": "OCCT 8 GCC 13 C++ 本机候选",
+      "suite": "occt-single-github-1163-checks@1",
+      "checkpoint": "1163-copy",
+      "registration_status": "NOT_RUN",
+      "manifest": {
+        "path": "benchmarks/occt/evaluation/suites/single/occt-github-1163/1.json",
+        "sha256": "5bbae20b3def1b7a7f06a9a826f57f16ce80d653c8e6c383ce4005ff64c9643a"
+      },
+      "case": "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/check.cpp",
+      "runner": "cpp_case_v1",
+      "declared_runtime_inputs": [
+        "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+        "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/copy.txt"
+      ],
+      "input": "chamfer007.brep 与 copy.txt 的复制工况。",
+      "input_scope": "归档 BREP",
+      "main_reason": "input_provenance_unqualified",
+      "case_evidence_or_gap": "只有该场景历史通过。已验收的立方体专项是另一输入。",
+      "minimum_condition": "核实原登记的输入来源、几何有效性及独立预期。",
+      "local_executable": false,
+      "formal_executions": 0
+    }
+  ],
+  "frozen_review": {
+    "path": "research/kernel-regression-v1/gh1702-near-20261201/outstanding-review.json",
+    "sha256": "b30e36b7d662db2fcac1bf5f67fab31dce5adebced351f96982bec485e5dda58"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "independent geometric checks for exactly the ordinary GH-1610 thick_solid input on OCCT 8.0.1",
+  "input": {
+    "base_circle_radius": 50,
+    "base_plane_z": 0,
+    "top_octagon_circumradius": 55,
+    "top_plane_z": 100,
+    "polygon_edges": 8,
+    "edge_length": "110*sin(pi/8)",
+    "profile_tolerance": 0.000001,
+    "loft": "one outward-oriented exactly valid solid, caps at 0 and 100, axial material at z=50, positive signed volume"
+  },
+  "offset_reference": {
+    "removed_faces": 0,
+    "offset": 2,
+    "join": "intersection",
+    "interpretation": "parallel outer solid from the closed loft with no opening faces; the empty closing-face branch does not construct a separate inner wall",
+    "raw_representation": "one exactly valid outward-oriented solid with a single shell and no detached faces, edges or vertices",
+    "cap_planes": [-2, 102],
+    "cap_location_tolerance": 0.005,
+    "axial_material_brackets": {"outside": [-2.02, 102.02], "inside": [-1.98, 0, 50, 100, 101.98]},
+    "volume": "positive signed volume, greater than the original loft volume; absolute displaced volume is not asserted",
+    "lateral_normal_distance_bracket": [1.98, 2.02],
+    "classifier_tolerance": 0.000001,
+    "lateral_sampling_uv_fractions": [0.35, 0.50, 0.65],
+    "minimum_qualified_pairs_per_lateral_face": 3,
+    "lateral": "determine the outward normal by an inside/outside bracket on each original smooth face; require each qualified output bracket to be inside at 1.98 and outside at 2.02",
+    "evidence_limit": "point brackets constrain sampled offsets and material orientation, not continuous whole-surface error, inner-wall thickness or correctness for nonempty face removal"
+  },
+  "original_entry": "unchanged registered cpp_case_v1, exit zero and stdout done=1 measure completion only",
+  "stop": "an unqualified input or an inconclusive independent measurement leaves the original registration pending; a signal, timeout or infrastructure denial stops the affected step"
+}

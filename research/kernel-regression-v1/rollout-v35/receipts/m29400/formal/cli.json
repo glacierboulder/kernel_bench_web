@@ -1,0 +1,142 @@
+{
+  "id": "7a84fa70c3a3e3c2",
+  "created_at": "2026-11-25T07:51:02.559657+00:00",
+  "run_id": null,
+  "experiment_id": null,
+  "kind": "reevaluation",
+  "result": {
+    "protocol": "manifest-suite-v1",
+    "suite": {
+      "id": "occt-29400-edge-graph-version-regression",
+      "version": "1"
+    },
+    "tests": [],
+    "checkpoints": [
+      {
+        "id": "hidden-summary",
+        "issue_id": null,
+        "name": "隐藏检查（详情不公开）",
+        "visibility": "hidden",
+        "category_summary": {
+          "declared": 1,
+          "passed": 1,
+          "failed": 0,
+          "timeout": 0,
+          "error": 0,
+          "not_run": 0,
+          "skipped": 0,
+          "inconclusive": 0
+        }
+      }
+    ],
+    "limitations": [
+      "Checks are only those declared in this frozen suite; this is not the full upstream test suite."
+    ],
+    "report": {
+      "provided": false
+    },
+    "patch_bytes": 210,
+    "build": {
+      "configure": {
+        "return_code": 0
+      },
+      "build": {
+        "return_code": 0
+      }
+    },
+    "elapsed_seconds": 907.008,
+    "passed": true,
+    "evaluation_suites": [
+      {
+        "id": "occt-29400-edge-graph-version-regression",
+        "version": "1"
+      }
+    ],
+    "category_summary": {
+      "original": {
+        "declared": 0,
+        "executed": 0,
+        "passed": 0,
+        "failed": 0,
+        "timeout": 0,
+        "error": 0,
+        "not_run": 0,
+        "skipped": 0,
+        "inconclusive": 0,
+        "state": "未配置"
+      },
+      "neighborhood": {
+        "declared": 0,
+        "executed": 0,
+        "passed": 0,
+        "failed": 0,
+        "timeout": 0,
+        "error": 0,
+        "not_run": 0,
+        "skipped": 0,
+        "inconclusive": 0,
+        "state": "未配置"
+      },
+      "regression": {
+        "declared": 1,
+        "executed": 1,
+        "passed": 1,
+        "failed": 0,
+        "timeout": 0,
+        "error": 0,
+        "not_run": 0,
+        "skipped": 0,
+        "inconclusive": 0,
+        "state": "configured"
+      }
+    },
+    "technical_passed": true,
+    "hidden_check_summary": {
+      "declared": 1,
+      "passed": 1,
+      "failed": 0,
+      "timeout": 0,
+      "error": 0,
+      "not_run": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  },
+  "returncode": 0,
+  "stages": [
+    {
+      "name": "submission",
+      "status": "failed"
+    },
+    {
+      "name": "patch_application",
+      "status": "passed"
+    },
+    {
+      "name": "configure",
+      "status": "passed"
+    },
+    {
+      "name": "build",
+      "status": "passed"
+    },
+    {
+      "name": "29400-edge-graph",
+      "status": "passed"
+    }
+  ],
+  "patch_sha256": "b187fd86178b05251b6ecd379a49785fc58a998899adce24acbc5329ec71dfd7",
+  "evaluator_sha256": "544188404e178f2ebd4e396c217161a05feb46cac0297069048ec5fcad9f58f3",
+  "reevaluation": {
+    "source_id": "occt72-29400-b-8197951d7e2f",
+    "source_commit": "8197951d7e2f9e8408f25a5329a6cbca8d172576",
+    "source_tree_sha256": "fff3a0d473f455b8d1a78910008f1def3fa8a7abcf33ad4cf130cc7122e4dffb",
+    "suite_id": "occt-29400-edge-graph-version-regression",
+    "suite_version": "1",
+    "patch_sha256": "b187fd86178b05251b6ecd379a49785fc58a998899adce24acbc5329ec71dfd7",
+    "report_provided": false,
+    "snapshot_sha256": "23debcc7e1b0ecc71aed5641f270802ce9123ac1f915809ad08aabed9499df92",
+    "model_called": false,
+    "baseline_verification": "explicit_source_id_for_patch"
+  }
+}

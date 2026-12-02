@@ -1,0 +1,3770 @@
+{
+  "schema_version": 1,
+  "previous": {
+    "path": "research/kernel-regression-v1/rollout-v39/ledger.json",
+    "sha256": "a6c695a6199f21fca7d85406099d5dd125c7aee93e0f10d9a3c25eef6240d029"
+  },
+  "source_lock": {
+    "path": "benchmarks/occt/sources.lock.json",
+    "sha256": "c0fc67b834ce7f838ff364ead91bdaec66206a1f3932353e72ced43b69ecfd1b"
+  },
+  "counts": {
+    "source_identities": 55,
+    "specialist_calibrated": 51,
+    "common_and_specialist": 51,
+    "specialist_states": {
+      "CALIBRATED": 51,
+      "NOT_RUN": 4
+    },
+    "new_identities_with_archived_reference": 18
+  },
+  "rows": [
+    {
+      "source_id": "occt70-27274-b-66d914e8ea22",
+      "commit": "66d914e8ea22193b4c22fc7bbc37ba20325900d8",
+      "materialized_tree_sha256": "cdf57463bc4edd6178f37d03b6c1a2ff65a5f4f44a3e932956d931de5662355a",
+      "toolchain": "occt70-27274-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-27274-single",
+          "default_suite": {
+            "id": "occt-27274-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "qualification": "CALIBRATED",
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v37/receipts/m27274/verified-source.json",
+          "sha256": "e5d4ad3554022c3ec163bb92be7404f97117f42d07911cbd423c6bf5758d037d"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v37/receipts/m27274/core/common-six.json",
+            "sha256": "810b7cf6d0c1d1acaa2ede17d51a9ff6813da58a58273b81ecdf11ca76f73835"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v37/receipts/m27274/core/copied-build-sha256.txt",
+            "sha256": "ff9d542f3a8cbb04616652c45ddccb056e76da260ed6f0f40c18507d837e4022"
+          }
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v37/receipts/m27274/formal/manifest.json",
+          "sha256": "10e9110fa5bd19666b5cf87997a9eba74338561bf87b2fdc358ed50003d826b5"
+        },
+        "suite": "occt-27274-cylinder-pieces-version-regression@1",
+        "elapsed_seconds": 880.568,
+        "verdicts": {
+          "native": "pass",
+          "healthy": "pass",
+          "shifted": "wrong_axis",
+          "wrong-dimensions": "wrong_radius",
+          "missing-material": "wrong_span"
+        },
+        "geometry": {
+          "input_analytic_gap": 200,
+          "native": {
+            "pieces": [
+              {
+                "volume": 1138827.336926301,
+                "centre": [
+                  2.45337254669998e-15,
+                  1.3002007761083298e-15,
+                  72.50000000000001
+                ]
+              },
+              {
+                "volume": 1138827.3369263012,
+                "centre": [
+                  299.99999999999994,
+                  -51.26524163602469,
+                  51.265241636024705
+                ]
+              }
+            ],
+            "dimensions": [
+              {
+                "radius": 50.0,
+                "axis_error": 0.0,
+                "axial_range": [
+                  0.0,
+                  145.0
+                ]
+              },
+              {
+                "radius": 50.0,
+                "axis_error": 0.0,
+                "axial_range": [
+                  0.0,
+                  145.0
+                ]
+              }
+            ]
+          },
+          "healthy": {
+            "pieces": [
+              {
+                "volume": 1138827.336926301,
+                "centre": [
+                  2.45337254669998e-15,
+                  1.3002007761083298e-15,
+                  72.50000000000001
+                ]
+              },
+              {
+                "volume": 1138827.3369263012,
+                "centre": [
+                  299.99999999999994,
+                  -51.26524163602469,
+                  51.265241636024705
+                ]
+              }
+            ],
+            "dimensions": [
+              {
+                "radius": 50.0,
+                "axis_error": 0.0,
+                "axial_range": [
+                  0.0,
+                  145.0
+                ]
+              },
+              {
+                "radius": 50.0,
+                "axis_error": 0.0,
+                "axial_range": [
+                  0.0,
+                  145.0
+                ]
+              }
+            ]
+          },
+          "shifted": {
+            "pieces": [
+              {
+                "volume": 1138827.336926301,
+                "centre": [
+                  2.45337254669998e-15,
+                  1.3002007761083298e-15,
+                  72.50000000000001
+                ]
+              },
+              {
+                "volume": 1138827.3369263012,
+                "centre": [
+                  325.0,
+                  -51.26524163602469,
+                  51.265241636024705
+                ]
+              }
+            ],
+            "dimensions": [
+              {
+                "radius": 50.0,
+                "axis_error": 0.0,
+                "axial_range": [
+                  0.0,
+                  145.0
+                ]
+              },
+              {
+                "radius": 50.0,
+                "axis_error": 24.999999999999996,
+                "axial_range": [
+                  0.0,
+                  145.0
+                ]
+              }
+            ]
+          },
+          "wrong-dimensions": {
+            "pieces": [
+              {
+                "volume": 1138827.336926301,
+                "centre": [
+                  2.45337254669998e-15,
+                  1.3002007761083298e-15,
+                  72.50000000000001
+                ]
+              },
+              {
+                "volume": 1138827.336926303,
+                "centre": [
+                  300.0,
+                  -42.36796829423535,
+                  42.36796829423536
+                ]
+              }
+            ],
+            "dimensions": [
+              {
+                "radius": 50.0,
+                "axis_error": 0.0,
+                "axial_range": [
+                  0.0,
+                  145.0
+                ]
+              },
+              {
+                "radius": 55.0,
+                "axis_error": 0.0,
+                "axial_range": [
+                  0.0,
+                  119.83471074380199
+                ]
+              }
+            ]
+          },
+          "missing-material": {
+            "pieces": [
+              {
+                "volume": 1138827.336926301,
+                "centre": [
+                  2.45337254669998e-15,
+                  1.3002007761083298e-15,
+                  72.50000000000001
+                ]
+              },
+              {
+                "volume": 785398.163397449,
+                "centre": [
+                  299.99999999999994,
+                  -35.35533905932736,
+                  35.355339059327385
+                ]
+              }
+            ],
+            "dimensions": [
+              {
+                "radius": 50.0,
+                "axis_error": 0.0,
+                "axial_range": [
+                  0.0,
+                  145.0
+                ]
+              },
+              {
+                "radius": 50.0,
+                "axis_error": 0.0,
+                "axial_range": [
+                  0.0,
+                  100.0
+                ]
+              }
+            ]
+          }
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v37/receipts/m27274/formal/run-artifact-sha256.txt",
+          "sha256": "31bc513eb009cd04b7cf06f0cad13a25fecd4b03f1cdc0ba28285574a8009b27"
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt27274/round-offline.json",
+            "sha256": "bb042440b5e20021fce4f2735b5a2dc0a4c21782a4723c7ae441c8f7fca58cda"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt27274/reference.patch",
+            "sha256": "bc455c2b85bb0253b60ee5aa0c155014b7dca3ad1447be3ffabd3d4a86078309"
+          },
+          "regressions": {
+            "27274-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt73-24905-b-5ada54fb790c",
+      "commit": "5ada54fb790c148956349aa2478316a71c3d968a",
+      "materialized_tree_sha256": "c002bc50839e1808b2f24fe5a31ea725c0a7b19dd64fd4f82e904aad8e07a5ce",
+      "toolchain": "occt73-24905-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-24905-single",
+          "default_suite": {
+            "id": "occt-24905-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "qualification": "CALIBRATED",
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v36/receipts/m24905/verified-source.json",
+          "sha256": "f3129ab12cfef97b5db0d96f842078d9dc0b90249d621ddcee7efff385e8273e"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v36/receipts/m24905/core/common-six.json",
+            "sha256": "9d4a32e8013364d09efe3a05e798f62abbea9f5700ced6c9d3f43df006787132"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v36/receipts/m24905/core/copied-build-sha256.txt",
+            "sha256": "c8f5fc2dc826c5b84e34892e99afaf82edc0bf2770e847aa7538b5d376348a03"
+          }
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v36/receipts/m24905/formal/manifest.json",
+          "sha256": "998cd8f6a8f8a4ab692ad7936d269b82b50ec63dab3686775a879f3d233d8ae6"
+        },
+        "suite": "occt-24905-annular-material-version-regression@1",
+        "elapsed_seconds": 900.953,
+        "verdicts": {
+          "cutter": "pass",
+          "native": "pass",
+          "healthy": "pass",
+          "section": "pass",
+          "eccentric-bore": "wrong_wall_axis",
+          "axial-shift": "wrong_wall_span",
+          "filled-bore": "wrong_inventory"
+        },
+        "geometry": {
+          "cutter": {
+            "analytic_gap": 325.0,
+            "brep_x_range": [
+              399.9999998999997,
+              500.0000001000002
+            ]
+          },
+          "section": {
+            "edges": 0,
+            "vertices": 0,
+            "faces": 0
+          },
+          "native": {
+            "solids": 1,
+            "faces": 4,
+            "volume": 4398229.715025714
+          },
+          "healthy": {
+            "solids": 1,
+            "faces": 4,
+            "volume": 4398229.715025714
+          },
+          "eccentric-bore": {
+            "solids": 1,
+            "faces": 4,
+            "volume": 4398229.7150257155
+          },
+          "axial-shift": {
+            "solids": 1,
+            "faces": 4,
+            "volume": 4398229.715025714
+          },
+          "filled-bore": {
+            "solids": 1,
+            "faces": 3,
+            "volume": 17671458.676442605
+          }
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v36/receipts/m24905/formal/run-artifact-sha256.txt",
+          "sha256": "39481dd5130f3525948fbeb792fc607b61f99bdf6221e6a063bf884db900c538"
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt24905/round-offline.json",
+            "sha256": "47bf2239c28c362fe671f9b064e12163d1a241e5720fca41bc6200f7e3a117f1"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt24905/reference.patch",
+            "sha256": "ee8f9097b862e4d517c7073acb02e5a28599075988f4146e695200ceefb17502"
+          },
+          "regressions": {
+            "24905-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt72-29322-b-c5b89fa358ab",
+      "commit": "c5b89fa358ab0932d7edb54af82b86bb4164dd5c",
+      "materialized_tree_sha256": "0c4a8f3ff92bb8cc86894e6e1390b86b3c78fef0ab2dda74c0046118df011f3e",
+      "toolchain": "occt72-29322-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-29322-single",
+          "default_suite": {
+            "id": "occt-29322-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v34/receipts/m29322/verified-source.json",
+          "sha256": "f88f754283d74b2c75fcab0eff3fed86edf81b2af57dce03b709b2278130f33b"
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v34/receipts/m29322/formal/manifest.json",
+          "sha256": "a4f0893c15112b5bdbbf1bf64d47f27166a04edec500fd2039450ef3442fdcd6"
+        },
+        "suite": "occt-29322-bounded-edges-version-regression@1",
+        "elapsed_seconds": 904.443,
+        "qualification": "CALIBRATED",
+        "verdicts": {
+          "native": "pass",
+          "healthy": "pass",
+          "wrong": "duplicate_branch",
+          "truncated": "incomplete_interval"
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v34/receipts/m29322/formal/run-artifact-sha256.txt",
+          "sha256": "fcd4a5068a01dbb15702fcf535c8b461b8697e47b4c47c443d65811b3067121e"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v34/receipts/m29322/core/common-six.json",
+            "sha256": "1b5f3d641c2f65cf26096be7eb08bb0a718416a3f1d0ba94f9057134faf76de2"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v34/receipts/m29322/core/copied-build-sha256.txt",
+            "sha256": "faa8e2eb2778b47b248e6e132d8dc13931c3edcec84e16a81808b2a7ac24fa6e"
+          }
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt29322/round-offline.json",
+            "sha256": "754bb50fb9c2a9ac065757c8f951f8d09585c43afea0e9ad7c10026612a5c34e"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt29322/reference.patch",
+            "sha256": "8ad96b8a2dd85f87545018f9ddff94e6ed274fc770732798fdff05108de5b53c"
+          },
+          "regressions": {
+            "29322-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt71-28486-b-e99816df7f28",
+      "commit": "e99816df7f2820804a5065f552a344bf94ed2d28",
+      "materialized_tree_sha256": "8626f45a4dc81a1e20ccf8bfd9ff2a026601e8e84507168db66ee6d8063f452d",
+      "toolchain": "occt71-28486-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-28486-single",
+          "default_suite": {
+            "id": "occt-28486-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "qualification": "CALIBRATED",
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v39/receipts/m28486/verified-source.json",
+          "sha256": "24f0646b10eeba7d878919f23b2e96e3e3b2fad33e018d9bd89278d3704b17e1"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v39/receipts/m28486/core/common-six.json",
+            "sha256": "84a530a39d21c05a300febd30405d998c400161a16d18d8845466d7796ce6dd9"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v39/receipts/m28486/core/copied-build-sha256.txt",
+            "sha256": "cfe9e8f48e56cd53bc8b8c86d5c9379fa321bb4fdce8372e785f16506c02226a"
+          }
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v39/receipts/m28486/formal/manifest.json",
+          "sha256": "14b1d3cbdde422fea474aa3aec6ec20a06fc0c3cf05325ee9bc552f2072fadcc"
+        },
+        "suite": "occt-28486-face-partitions-version-regression@1",
+        "elapsed_seconds": 899.831,
+        "verdicts": {
+          "native": "pass",
+          "healthy": "pass",
+          "wrong-region": "wrong_face_partition",
+          "moved-edge": "wrong_free_edge_location",
+          "shortened-edge": "wrong_free_edge_span",
+          "missing-edge": "wrong_free_edge_count"
+        },
+        "geometry": {
+          "z_clearance_after_edge_tolerance": 23.69061314540787,
+          "native": {
+            "faces": 4,
+            "area": 799.9999999999999,
+            "region_mask": 15,
+            "free_edges": 1,
+            "free_edge": {
+              "interval": [
+                -8.000000000000002,
+                8.000000000000002
+              ],
+              "support_error": 1.3322676295501878e-15,
+              "length": 16.0
+            }
+          },
+          "healthy": {
+            "faces": 4,
+            "area": 799.9999999999999,
+            "region_mask": 15,
+            "free_edges": 1,
+            "free_edge": {
+              "interval": [
+                -8.000000000000002,
+                8.000000000000002
+              ],
+              "support_error": 1.3322676295501878e-15,
+              "length": 16.0
+            }
+          },
+          "wrong-region": {
+            "faces": 4,
+            "area": 799.9999999999999,
+            "region_mask": 7,
+            "free_edges": 1
+          },
+          "moved-edge": {
+            "faces": 4,
+            "area": 799.9999999999999,
+            "region_mask": 15,
+            "free_edges": 1,
+            "free_edge": {
+              "interval": [
+                -7.652703644666141,
+                8.347296355333862
+              ],
+              "support_error": 1.969615506024415,
+              "length": 16.0
+            }
+          },
+          "shortened-edge": {
+            "faces": 4,
+            "area": 799.9999999999999,
+            "region_mask": 15,
+            "free_edges": 1,
+            "free_edge": {
+              "interval": [
+                -8.000000000000002,
+                6.0
+              ],
+              "support_error": 1.7763568394002505e-15,
+              "length": 14.000000000000002
+            }
+          },
+          "missing-edge": {
+            "faces": 4,
+            "area": 799.9999999999999,
+            "region_mask": 15,
+            "free_edges": 0
+          }
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v39/receipts/m28486/formal/run-artifact-sha256.txt",
+          "sha256": "c95e9bd8fcae5d87b0d79d10e433d0df77dc32f4b77b3e3373edb67f28c6425e"
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt28486/round-offline.json",
+            "sha256": "9ca7bf8613a7f634b95aabdb49775ef0ba16c1a7e18c9981691bdd8f34e558b4"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt28486/reference.patch",
+            "sha256": "7d6beb65460afea1465aef148053733105432c81506f13e861da57362a784e4d"
+          },
+          "regressions": {
+            "28486-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt75-27469-b-a966542b8ac7",
+      "commit": "a966542b8ac754a6bc3a5fd0c1e6978b363aeb71",
+      "materialized_tree_sha256": "b8eeac55f4e290461d2ccec9a9a4210a3f232c42bbc511f2cf8f432ab6a366a4",
+      "toolchain": "occt75-27469-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-27469-single",
+          "default_suite": {
+            "id": "occt-27469-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v34/receipts/m27469/verified-source.json",
+          "sha256": "0158d1e3bfc512456d79668e51f8ba312836ffbc353f1bfdf84d80ca4b8a0d70"
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v34/receipts/m27469/formal/manifest.json",
+          "sha256": "dd11311af6aba9e9c7f246d47858c92459a5afed1e145da30bd9b53805b67011"
+        },
+        "suite": "occt-27469-bounded-edges-version-regression@1",
+        "elapsed_seconds": 958.548,
+        "qualification": "CALIBRATED",
+        "verdicts": {
+          "native": "pass",
+          "healthy": "pass",
+          "wrong": "wrong_position",
+          "truncated": "incomplete_interval"
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v34/receipts/m27469/formal/run-artifact-sha256.txt",
+          "sha256": "43ffa7f7e001e59eaf4e583ab8490adb1e104ccb421f69f86e822c3449a194d5"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v34/receipts/m27469/core/common-six.json",
+            "sha256": "b60bbe69f39ff4800c29b6a30ed65ee81658a4978ff2f0438ea4d33607360e4a"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v34/receipts/m27469/core/copied-build-sha256.txt",
+            "sha256": "d2ced75e5900c2204e523879ec90301a05b3fa3f48330c4f5f6088f51e38ba19"
+          }
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt27469/round-offline.json",
+            "sha256": "496026e5f740faf93248f33a89efd2330e1f7541327d09aa55e904f1e2202b73"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt27469/reference.patch",
+            "sha256": "720ac21f19c0db1463a8ecc8936dfcd69934fc72946c172f19e9b1e50b9b2971"
+          },
+          "regressions": {
+            "27469-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt74-31655-b-210914d5626d",
+      "commit": "210914d5626dec2fa4c717702d873d7b9447473a",
+      "materialized_tree_sha256": "bf4213361e541166b98a1545f9630cb370ef36c448021ed694e6f51a5f9cbe96",
+      "toolchain": "occt74-31655-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-31655-single",
+          "default_suite": {
+            "id": "occt-31655-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "qualification": "CALIBRATED",
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v38/receipts/m31655/verified-source.json",
+          "sha256": "12053056d6702a49e59ba6e96853207a56e3611731fb34941a9472e16df4c0ab"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v38/receipts/m31655/core/common-six.json",
+            "sha256": "faff314c521671114d4748f40e349553113759ea862de74276971560f8921957"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v38/receipts/m31655/core/copied-build-sha256.txt",
+            "sha256": "33fd770e70c62fbd3069f1e99b2bb2f6f7804a1fba52f6c5a822508b37638dc7"
+          }
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v38/receipts/m31655/formal/manifest.json",
+          "sha256": "2a1c307ff76b8b698ae344dfb6935e50a26a2a6ded33eeb5190f90523c22794c"
+        },
+        "suite": "occt-31655-edge-face-roots-version-regression@1",
+        "elapsed_seconds": 979.676,
+        "verdicts": {
+          "native": "pass",
+          "healthy": "pass",
+          "missing-root": "missing_root",
+          "duplicate-root": "duplicate_root",
+          "shifted-roots": "wrong_point_position",
+          "off-plane": "wrong_point_position"
+        },
+        "geometry": {
+          "analytic_roots": [
+            [
+              -2.23606797749979,
+              0,
+              0
+            ],
+            [
+              2.23606797749979,
+              0,
+              0
+            ]
+          ],
+          "actual_ef_records": 2,
+          "native": {
+            "vertices": [
+              [
+                -2.23606797749979,
+                0.0,
+                4.16333634234434e-17
+              ],
+              [
+                2.23606797749979,
+                0.0,
+                4.16333634234434e-17
+              ]
+            ],
+            "max_abs_curve_residual": 3.469446951953617e-17
+          },
+          "healthy": {
+            "vertices": [
+              [
+                -2.23606797749979,
+                0.0,
+                0.0
+              ],
+              [
+                2.23606797749979,
+                0.0,
+                0.0
+              ]
+            ],
+            "max_abs_curve_residual": 6.938893903907228e-18
+          },
+          "missing-root": {
+            "vertices": [
+              [
+                2.23606797749979,
+                0.0,
+                0.0
+              ]
+            ],
+            "max_abs_curve_residual": 6.938893903907228e-18
+          },
+          "duplicate-root": {
+            "vertices": [
+              [
+                2.23606797749979,
+                0.0,
+                0.0
+              ],
+              [
+                2.23606797749979,
+                0.0,
+                0.0
+              ]
+            ],
+            "max_abs_curve_residual": 6.938893903907228e-18
+          },
+          "shifted-roots": {
+            "vertices": [
+              [
+                -2.11106797749979,
+                0.0,
+                0.0
+              ],
+              [
+                2.36106797749979,
+                0.0,
+                0.0
+              ]
+            ],
+            "max_abs_curve_residual": 0.005746419943749484
+          },
+          "off-plane": {
+            "vertices": [
+              [
+                -2.23606797749979,
+                0.0,
+                0.0
+              ],
+              [
+                2.23606797749979,
+                0.0,
+                0.125
+              ]
+            ],
+            "max_abs_curve_residual": 0.125
+          }
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v38/receipts/m31655/formal/run-artifact-sha256.txt",
+          "sha256": "f01b2db581e9416e8ba4156d85b2220ecfeb129a30ffc44ca86afac96173059f"
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt31655/round-offline.json",
+            "sha256": "435985907b692d5d585249cf767ad8de911c56c5d28f8bbe324d55b35cc91eb1"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt31655/reference.patch",
+            "sha256": "f139698caefef9858b08b0a178117075680b4bc6c0e1f27e2563c037f73d0f23"
+          },
+          "regressions": {
+            "31655-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt70-23178-b-fe4fc02d7b90",
+      "commit": "fe4fc02d7b9023eba77428bd6a82948785ad5637",
+      "materialized_tree_sha256": "1c313d77b869e4e2919d8c147353d9128661e39d1b7ea8ed265f1e1f9fca7d06",
+      "toolchain": "occt70-23178-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-23178-single",
+          "default_suite": {
+            "id": "occt-23178-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "qualification": "CALIBRATED",
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v40/receipts/m23178/verified-source.json",
+          "sha256": "87233f9092a04ef669679696b35801e37e1733cbd61b0eb18622158a5d7506b7"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v40/receipts/m23178/core/common-six.json",
+            "sha256": "1d7b8f2a9dcb33e070406b4785d7cb8bb3401b2014df7f0c41a59ade393d058a"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v40/receipts/m23178/core/copied-build-sha256.txt",
+            "sha256": "4a6377b1fe71bda38997397e30d475c51e0a04f9b865b37494586cfe604dffc0"
+          }
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v40/receipts/m23178/formal/manifest.json",
+          "sha256": "561bfba6692e8c0460dea7e5e97311cebd03bde235fd1c8886ce4b94382a1cea"
+        },
+        "suite": "occt-23178-finite-cylinder-section-version-regression@1",
+        "elapsed_seconds": 1463.095,
+        "verdicts": {
+          "native-separated": "pass",
+          "native-intersecting": "pass",
+          "analytic-intersecting": "pass",
+          "false-intersection": "unexpected_intersection",
+          "missing-branch": "incomplete_coverage",
+          "truncated": "incomplete_coverage"
+        },
+        "geometry": {
+          "inputs": {
+            "first": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "radius": 2.0,
+              "uv": [
+                0.0,
+                6.283185307179586,
+                0.0,
+                4.0
+              ],
+              "face_tolerance": 1e-07
+            },
+            "separated": {
+              "origin": [
+                2.0,
+                0.0,
+                0.0
+              ],
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "radius": 2.0,
+              "uv": [
+                0.0,
+                6.283185307179586,
+                7.0,
+                10.0
+              ],
+              "face_tolerance": 1e-07
+            },
+            "intersecting": {
+              "origin": [
+                2.0,
+                0.0,
+                0.0
+              ],
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "radius": 2.0,
+              "uv": [
+                0.0,
+                6.283185307179586,
+                1.0,
+                6.0
+              ],
+              "face_tolerance": 1e-07
+            }
+          },
+          "minimum_gap": 3.0,
+          "analytic_spans": [
+            [
+              [
+                1.0,
+                -1.7320508075688772,
+                1.0
+              ],
+              [
+                1.0,
+                -1.7320508075688772,
+                4.0
+              ]
+            ],
+            [
+              [
+                1.0,
+                1.7320508075688772,
+                1.0
+              ],
+              [
+                1.0,
+                1.7320508075688772,
+                4.0
+              ]
+            ]
+          ],
+          "roles": {
+            "native-separated": {
+              "edges": 0,
+              "vertices": 0,
+              "length": 0.0,
+              "endpoints": []
+            },
+            "native-intersecting": {
+              "edges": 2,
+              "vertices": 4,
+              "length": 6.0,
+              "endpoints": [
+                [
+                  [
+                    1.0,
+                    1.7320508075688772,
+                    1.0
+                  ],
+                  [
+                    1.0,
+                    1.7320508075688772,
+                    4.0
+                  ]
+                ],
+                [
+                  [
+                    1.0,
+                    -1.7320508075688772,
+                    1.0
+                  ],
+                  [
+                    1.0,
+                    -1.7320508075688772,
+                    4.0
+                  ]
+                ]
+              ]
+            },
+            "analytic-intersecting": {
+              "edges": 2,
+              "vertices": 4,
+              "length": 6.0,
+              "endpoints": [
+                [
+                  [
+                    1.0,
+                    -1.7320508075688772,
+                    1.0
+                  ],
+                  [
+                    1.0,
+                    -1.7320508075688772,
+                    4.0
+                  ]
+                ],
+                [
+                  [
+                    1.0,
+                    1.7320508075688772,
+                    1.0
+                  ],
+                  [
+                    1.0,
+                    1.7320508075688772,
+                    4.0
+                  ]
+                ]
+              ]
+            },
+            "false-intersection": {
+              "edges": 1,
+              "vertices": 2,
+              "length": 3.0,
+              "endpoints": []
+            },
+            "missing-branch": {
+              "edges": 1,
+              "vertices": 2,
+              "length": 3.0,
+              "endpoints": [
+                [
+                  [
+                    1.0,
+                    -1.7320508075688772,
+                    1.0
+                  ],
+                  [
+                    1.0,
+                    -1.7320508075688772,
+                    4.0
+                  ]
+                ]
+              ]
+            },
+            "truncated": {
+              "edges": 2,
+              "vertices": 4,
+              "length": 5.75,
+              "endpoints": [
+                [
+                  [
+                    1.0,
+                    -1.7320508075688772,
+                    1.0
+                  ],
+                  [
+                    1.0,
+                    -1.7320508075688772,
+                    4.0
+                  ]
+                ],
+                [
+                  [
+                    1.0,
+                    1.7320508075688772,
+                    1.0
+                  ],
+                  [
+                    1.0,
+                    1.7320508075688772,
+                    3.75
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v40/receipts/m23178/formal/run-artifact-sha256.txt",
+          "sha256": "240f1024ff3c0d55b9eb1cd14539c81ab6f12e86f8250cbfe5f00af4c53d3b1b"
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt23178/round-offline.json",
+            "sha256": "b8490e2137123474cbb1e66f6f18ddf4ae7f9b82c154eb88b2d90ba4722df575"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt23178/reference.patch",
+            "sha256": "cb8a8e9b7c28c292eb7447ecd26b097e44a029a95722c87314c05bb9dd2995b3"
+          },
+          "regressions": {
+            "23178-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt70-27032-b-7d835040071b",
+      "commit": "7d835040071b239e7358d77a25b14cd5456a9f91",
+      "materialized_tree_sha256": "f9f79a9c959aa8652c92e734996b4db31205828dcca58bb234fd75a00ca4ec78",
+      "toolchain": "occt70-27032-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-27032-single",
+          "default_suite": {
+            "id": "occt-27032-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "qualification": "CALIBRATED",
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v40/receipts/m27032/verified-source.json",
+          "sha256": "9a33880ff32a1b399f60af6c9f5923212c32f759eeb70edece85cf03745398b9"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v40/receipts/m27032/core/common-six.json",
+            "sha256": "373dd0f45eb7cd07208d831f52b29c0bb1e588972890e783742a5bf9ecf6fc83"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v40/receipts/m27032/core/copied-build-sha256.txt",
+            "sha256": "f9a66fc56b97e20cdf3f0a7b20e58b8a6b65d0d0a1bed92a243bae9241406b57"
+          }
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v40/receipts/m27032/formal/manifest.json",
+          "sha256": "c2c88c2d6ccae05d897a759394ce3c488c11bfac87d10c0d930e27f98e73baea"
+        },
+        "suite": "occt-27032-box-section-version-regression@1",
+        "elapsed_seconds": 926.402,
+        "verdicts": {
+          "native": "pass",
+          "analytic": "pass",
+          "subdivided": "pass",
+          "shifted": "wrong_support",
+          "interior-gap": "incomplete_coverage",
+          "missing-end": "incomplete_coverage",
+          "unjoined": "disconnected"
+        },
+        "geometry": {
+          "inputs": {
+            "first": [
+              [
+                0.0,
+                -3.0,
+                -3.0
+              ],
+              [
+                4.0,
+                3.0,
+                3.0
+              ]
+            ],
+            "second": [
+              [
+                2.0,
+                -1.0,
+                -2.0
+              ],
+              [
+                6.0,
+                2.0,
+                1.0
+              ]
+            ]
+          },
+          "analytic_spans": [
+            [
+              [
+                4.0,
+                -1.0,
+                -2.0
+              ],
+              [
+                4.0,
+                2.0,
+                -2.0
+              ]
+            ],
+            [
+              [
+                4.0,
+                2.0,
+                -2.0
+              ],
+              [
+                4.0,
+                2.0,
+                1.0
+              ]
+            ],
+            [
+              [
+                4.0,
+                2.0,
+                1.0
+              ],
+              [
+                4.0,
+                -1.0,
+                1.0
+              ]
+            ],
+            [
+              [
+                4.0,
+                -1.0,
+                1.0
+              ],
+              [
+                4.0,
+                -1.0,
+                -2.0
+              ]
+            ]
+          ],
+          "roles": {
+            "native": {
+              "edges": 4,
+              "vertices": 4,
+              "length": 12.0,
+              "endpoints": [
+                [
+                  [
+                    4.0,
+                    2.0,
+                    1.0
+                  ],
+                  [
+                    4.0,
+                    -1.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    2.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    2.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    -1.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    -1.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    2.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    -1.0,
+                    -2.0
+                  ]
+                ]
+              ]
+            },
+            "analytic": {
+              "edges": 4,
+              "vertices": 4,
+              "length": 12.0,
+              "endpoints": [
+                [
+                  [
+                    4.0,
+                    -1.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    2.0,
+                    -2.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    2.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    2.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    2.0,
+                    1.0
+                  ],
+                  [
+                    4.0,
+                    -1.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    -1.0,
+                    1.0
+                  ],
+                  [
+                    4.0,
+                    -1.0,
+                    -2.0
+                  ]
+                ]
+              ]
+            },
+            "subdivided": {
+              "edges": 5,
+              "vertices": 5,
+              "length": 12.0,
+              "endpoints": [
+                [
+                  [
+                    4.0,
+                    -1.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    0.5,
+                    -2.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    0.5,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    2.0,
+                    -2.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    2.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    2.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    2.0,
+                    1.0
+                  ],
+                  [
+                    4.0,
+                    -1.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    -1.0,
+                    1.0
+                  ],
+                  [
+                    4.0,
+                    -1.0,
+                    -2.0
+                  ]
+                ]
+              ]
+            },
+            "shifted": {
+              "edges": 4,
+              "vertices": 4,
+              "length": 12.0,
+              "endpoints": [
+                [
+                  [
+                    4.25,
+                    -1.0,
+                    -2.0
+                  ],
+                  [
+                    4.25,
+                    2.0,
+                    -2.0
+                  ]
+                ],
+                [
+                  [
+                    4.25,
+                    2.0,
+                    -2.0
+                  ],
+                  [
+                    4.25,
+                    2.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.25,
+                    2.0,
+                    1.0
+                  ],
+                  [
+                    4.25,
+                    -1.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.25,
+                    -1.0,
+                    1.0
+                  ],
+                  [
+                    4.25,
+                    -1.0,
+                    -2.0
+                  ]
+                ]
+              ]
+            },
+            "interior-gap": {
+              "edges": 5,
+              "vertices": 6,
+              "length": 11.0,
+              "endpoints": [
+                [
+                  [
+                    4.0,
+                    -1.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    0.0,
+                    -2.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    1.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    2.0,
+                    -2.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    2.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    2.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    2.0,
+                    1.0
+                  ],
+                  [
+                    4.0,
+                    -1.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    -1.0,
+                    1.0
+                  ],
+                  [
+                    4.0,
+                    -1.0,
+                    -2.0
+                  ]
+                ]
+              ]
+            },
+            "missing-end": {
+              "edges": 4,
+              "vertices": 5,
+              "length": 11.75,
+              "endpoints": [
+                [
+                  [
+                    4.0,
+                    -1.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    1.75,
+                    -2.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    2.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    2.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    2.0,
+                    1.0
+                  ],
+                  [
+                    4.0,
+                    -1.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    -1.0,
+                    1.0
+                  ],
+                  [
+                    4.0,
+                    -1.0,
+                    -2.0
+                  ]
+                ]
+              ]
+            },
+            "unjoined": {
+              "edges": 5,
+              "vertices": 6,
+              "length": 12.0,
+              "endpoints": [
+                [
+                  [
+                    4.0,
+                    -1.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    0.5,
+                    -2.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    0.5,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    2.0,
+                    -2.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    2.0,
+                    -2.0
+                  ],
+                  [
+                    4.0,
+                    2.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    2.0,
+                    1.0
+                  ],
+                  [
+                    4.0,
+                    -1.0,
+                    1.0
+                  ]
+                ],
+                [
+                  [
+                    4.0,
+                    -1.0,
+                    1.0
+                  ],
+                  [
+                    4.0,
+                    -1.0,
+                    -2.0
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v40/receipts/m27032/formal/run-artifact-sha256.txt",
+          "sha256": "c663a695a5a80a81058f3959c47e4866dfbe25783f021b82f94abb4eaa68c1d2"
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt27032/round-offline.json",
+            "sha256": "e7db617707e467c75acdedb02a54b1b14c129ac078e843aee594fa496acbde1f"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt27032/reference.patch",
+            "sha256": "99734b0bd52fcfc01d63da7f5367e971831e6915e1f0a9830754ed69d60fd5ae"
+          },
+          "regressions": {
+            "27032-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt71-28690-b-f5b7241978a9",
+      "commit": "f5b7241978a9c2b1033e5e837f5dd7b1db9d69c2",
+      "materialized_tree_sha256": "a1e0f4df1b29dc9fd3bc9264e8d041a86a20b7ead1be8406e50309cf35f4ecec",
+      "toolchain": "occt71-28690-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-28690-single",
+          "default_suite": {
+            "id": "occt-28690-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "NOT_RUN",
+      "specialist": "NOT_RUN",
+      "evidence": {
+        "qualification": "NOT_RUN"
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt28690/round-offline.json",
+            "sha256": "bc69c704842382207ba6b56271c7379e16e13283b49f69cd896047e0d9078616"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt28690/reference.patch",
+            "sha256": "70b59ef760cfb2faf90d0cb7e7c67f0ea0c8e21ef81b7dbdd7965d984bc94f54"
+          },
+          "regressions": {
+            "28690-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt73-30092-b-798a95ed9b10",
+      "commit": "798a95ed9b104d612e87433dc5dd7527f5a62ead",
+      "materialized_tree_sha256": "d403be51e1ee998a859529670411f50720f0e3c2ee265b6b40fdbc2efa89fd53",
+      "toolchain": "occt73-30092-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-30092-single",
+          "default_suite": {
+            "id": "occt-30092-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "NOT_RUN",
+      "specialist": "NOT_RUN",
+      "evidence": {
+        "qualification": "NOT_RUN"
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt30092/round-offline.json",
+            "sha256": "d0c67e7d0b192a4583ea0efcab284ee2c5b746a32d1ccc12797c46c471857394"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt30092/reference.patch",
+            "sha256": "57017386149be6d273f92e9d3f5d6ac2ee34b8fecb04d4435915c2af5acf84ec"
+          },
+          "regressions": {
+            "30092-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt73-30760-b-9324aa2d0db7",
+      "commit": "9324aa2d0db76088d01531a879d0eb5633d9d0fd",
+      "materialized_tree_sha256": "37c18d561d3f97fae274b88d5e47049097f2360ed58c381bb0da22fb8335d275",
+      "toolchain": "occt73-30760-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-30760-single",
+          "default_suite": {
+            "id": "occt-30760-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "qualification": "CALIBRATED",
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v37/receipts/m30760/verified-source.json",
+          "sha256": "62496be3b10776da43695aec50e609f69aab5c3a1e8b78c28a81dd26087291e1"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v37/receipts/m30760/core/common-six.json",
+            "sha256": "6b1b0d8840a888c8081650c07ad717af512b8f3b160326049cb3c418eb0b5f51"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v37/receipts/m30760/core/copied-build-sha256.txt",
+            "sha256": "6b24c3b472f9e06fefaa51cdc7de2ad88f85424a300ac915fc0a8b460d6deaf4"
+          }
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v37/receipts/m30760/formal/manifest.json",
+          "sha256": "5a8ed06ef0d56320cac860d6ac374fee8f3e54c046dd6e5734951d24f710390d"
+        },
+        "suite": "occt-30760-disjoint-pieces-version-regression@1",
+        "elapsed_seconds": 905.971,
+        "verdicts": {
+          "common-ab": "pass",
+          "common-ba": "pass",
+          "phantom-solid": "nonempty_common",
+          "phantom-vertex": "nonempty_common",
+          "native": "pass",
+          "healthy": "pass",
+          "shifted": "wrong_piece_location",
+          "redistributed": "wrong_piece_volume"
+        },
+        "geometry": {
+          "input_analytic_gap": 20,
+          "common-ab": {
+            "solids": 0,
+            "faces": 0,
+            "edges": 0,
+            "vertices": 0
+          },
+          "common-ba": {
+            "solids": 0,
+            "faces": 0,
+            "edges": 0,
+            "vertices": 0
+          },
+          "phantom-solid": {
+            "solids": 1,
+            "faces": 6,
+            "edges": 12,
+            "vertices": 8
+          },
+          "phantom-vertex": {
+            "solids": 0,
+            "faces": 0,
+            "edges": 0,
+            "vertices": 1
+          },
+          "native": {
+            "pieces": [
+              {
+                "volume": 480.0,
+                "centre": [
+                  4.999999999999999,
+                  4.0,
+                  2.9999999999999996
+                ]
+              },
+              {
+                "volume": 210.0,
+                "centre": [
+                  33.0,
+                  6.499999999999999,
+                  3.4999999999999996
+                ]
+              }
+            ]
+          },
+          "healthy": {
+            "pieces": [
+              {
+                "volume": 480.0,
+                "centre": [
+                  4.999999999999999,
+                  4.0,
+                  2.9999999999999996
+                ]
+              },
+              {
+                "volume": 210.0,
+                "centre": [
+                  33.0,
+                  6.499999999999999,
+                  3.4999999999999996
+                ]
+              }
+            ]
+          },
+          "shifted": {
+            "pieces": [
+              {
+                "volume": 480.0,
+                "centre": [
+                  4.999999999999999,
+                  4.0,
+                  2.9999999999999996
+                ]
+              },
+              {
+                "volume": 210.0,
+                "centre": [
+                  33.0,
+                  8.5,
+                  3.4999999999999996
+                ]
+              }
+            ]
+          },
+          "redistributed": {
+            "pieces": [
+              {
+                "volume": 540.0,
+                "centre": [
+                  5.625,
+                  4.0,
+                  3.0
+                ]
+              },
+              {
+                "volume": 149.99999999999991,
+                "centre": [
+                  32.14285714285714,
+                  6.500000000000001,
+                  3.4999999999999996
+                ]
+              }
+            ]
+          }
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v37/receipts/m30760/formal/run-artifact-sha256.txt",
+          "sha256": "cc8a2d4bcbb323027277395ee3300e30fbc1d21a10ba18ae6ed7ce18464ec2b3"
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt30760/round-offline.json",
+            "sha256": "e5a9ac6246c186773ee5488e22917235abfd1e2459a8a469a1361aa4f4c44b5d"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt30760/reference.patch",
+            "sha256": "f866c819a1d1891054a7ff36ff495c5834c258fdb731c3b63936feda73e6467b"
+          },
+          "regressions": {
+            "30760-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt74-29843-b-d7992a77f6fd",
+      "commit": "d7992a77f6fdf558ed7bcfcbd1117ce2d715c9db",
+      "materialized_tree_sha256": "2aa9ad7bf4225feca6aa2b9108af4c13601cdcff2f93941d47345fa3e3dfca45",
+      "toolchain": "occt74-29843-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-29843-single",
+          "default_suite": {
+            "id": "occt-29843-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "qualification": "CALIBRATED",
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v38/receipts/m29843/verified-source.json",
+          "sha256": "ae8e4c78cd88eb57ca18e0751f36d6f35d40be7ec94c4c95cc830dea3024c0dc"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v38/receipts/m29843/core/common-six.json",
+            "sha256": "c1a85fa30d991202216aa9a806bd676fd179b816ca7208f1e6a158d290f1329a"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v38/receipts/m29843/core/copied-build-sha256.txt",
+            "sha256": "8415745156ea1f19a6940050cf81fdcc7271b731c00d9790eada076a8bed7ec2"
+          }
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v38/receipts/m29843/formal/manifest.json",
+          "sha256": "61be6951d065dd29fe79c79e4da7076c0b89d6f1b28e3e4df0f3ca18444e42f3"
+        },
+        "suite": "occt-29843-box-overlap-version-regression@1",
+        "elapsed_seconds": 967.509,
+        "verdicts": {
+          "native-common": "pass",
+          "healthy-common": "pass",
+          "shifted-common": "wrong_common_location",
+          "wrong-common-bounds": "wrong_common_boundary",
+          "native-section": "pass",
+          "healthy-section": "pass",
+          "shifted-section": "wrong_section_support",
+          "truncated-section": "incomplete_section_coverage",
+          "duplicate-branch": "duplicate_section_coverage",
+          "unjoined-section": "open_section_topology"
+        },
+        "geometry": {
+          "native-common": {
+            "solids": 1,
+            "volume": 36.0,
+            "centre": [
+              4.5,
+              3.0,
+              2.5
+            ]
+          },
+          "healthy-common": {
+            "solids": 1,
+            "volume": 36.0,
+            "centre": [
+              4.5,
+              3.0,
+              2.5
+            ]
+          },
+          "shifted-common": {
+            "solids": 1,
+            "volume": 36.0,
+            "centre": [
+              5.0,
+              3.0,
+              2.5
+            ]
+          },
+          "wrong-common-bounds": {
+            "solids": 1,
+            "volume": 36.0,
+            "centre": [
+              4.5,
+              3.0,
+              2.5
+            ]
+          },
+          "native-section": {
+            "edges": 6,
+            "vertices": 6,
+            "length": 20.0,
+            "checked_intervals": [
+              [
+                4,
+                1.0,
+                4.0
+              ],
+              [
+                3,
+                1.0,
+                5.0
+              ],
+              [
+                1,
+                3.0,
+                6.0
+              ],
+              [
+                0,
+                3.0,
+                6.0
+              ],
+              [
+                5,
+                1.0,
+                4.0
+              ],
+              [
+                2,
+                1.0,
+                5.0
+              ]
+            ]
+          },
+          "healthy-section": {
+            "edges": 6,
+            "vertices": 6,
+            "length": 20.0,
+            "checked_intervals": [
+              [
+                0,
+                3.0,
+                6.0
+              ],
+              [
+                1,
+                3.0,
+                6.0
+              ],
+              [
+                2,
+                1.0,
+                5.0
+              ],
+              [
+                3,
+                1.0,
+                5.0
+              ],
+              [
+                4,
+                1.0,
+                4.0
+              ],
+              [
+                5,
+                1.0,
+                4.0
+              ]
+            ]
+          },
+          "shifted-section": {
+            "edges": 6,
+            "vertices": 6,
+            "length": 20.0,
+            "checked_intervals": []
+          },
+          "truncated-section": {
+            "edges": 6,
+            "vertices": 7,
+            "length": 19.0,
+            "checked_intervals": [
+              [
+                0,
+                4.0,
+                6.0
+              ],
+              [
+                1,
+                3.0,
+                6.0
+              ],
+              [
+                2,
+                1.0,
+                5.0
+              ],
+              [
+                3,
+                1.0,
+                5.0
+              ],
+              [
+                4,
+                1.0,
+                4.0
+              ],
+              [
+                5,
+                1.0,
+                4.0
+              ]
+            ]
+          },
+          "duplicate-branch": {
+            "edges": 6,
+            "vertices": 6,
+            "length": 20.0,
+            "checked_intervals": [
+              [
+                0,
+                3.0,
+                6.0
+              ],
+              [
+                0,
+                3.0,
+                6.0
+              ],
+              [
+                2,
+                1.0,
+                5.0
+              ],
+              [
+                3,
+                1.0,
+                5.0
+              ],
+              [
+                4,
+                1.0,
+                4.0
+              ],
+              [
+                5,
+                1.0,
+                4.0
+              ]
+            ]
+          },
+          "unjoined-section": {
+            "edges": 6,
+            "vertices": 12,
+            "length": 20.0,
+            "checked_intervals": [
+              [
+                0,
+                3.0,
+                6.0
+              ],
+              [
+                1,
+                3.0,
+                6.0
+              ],
+              [
+                2,
+                1.0,
+                5.0
+              ],
+              [
+                3,
+                1.0,
+                5.0
+              ],
+              [
+                4,
+                1.0,
+                4.0
+              ],
+              [
+                5,
+                1.0,
+                4.0
+              ]
+            ]
+          }
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v38/receipts/m29843/formal/run-artifact-sha256.txt",
+          "sha256": "f92353152071b34c25d70aea15c3b8e2d1af02d1c73038036ce759f308cb041e"
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt29843/round-offline.json",
+            "sha256": "bc26478f6f2cc4b38515d0b4bae81baca77a8710fd7c13f6e1670f06607e9424"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt29843/reference.patch",
+            "sha256": "979582e7ac642bfb6ba347ce69f1299fa38c201e8e54ef51962580051ff858ee"
+          },
+          "regressions": {
+            "29843-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt77-32701-b-5614b1369a23",
+      "commit": "5614b1369a232f43e59cb9be4f5f8efd2075608d",
+      "materialized_tree_sha256": "6a8c29c545bfd2a9a9a17e261898aa68add8faa724e5bfa963f84de4c28893a6",
+      "toolchain": "occt77-32701-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-32701-single",
+          "default_suite": {
+            "id": "occt-32701-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "qualification": "CALIBRATED",
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v36/receipts/m32701/verified-source.json",
+          "sha256": "e52ba22198821a3676f1a7c7a5f8269853051264ea4e07ddd4fa9b5692e4e9c9"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v36/receipts/m32701/core/common-six.json",
+            "sha256": "d9778d87837af14f58f1c35e72c4d29f75a43a11eea646c5243610358d172936"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v36/receipts/m32701/core/copied-build-sha256.txt",
+            "sha256": "ca0aaad4f6a2cce6031d2f5d9e2ecb3f6bf0f6aeb5bc27ef42f1cda3f629d79c"
+          }
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v36/receipts/m32701/formal/manifest.json",
+          "sha256": "69315acb775d1c597e6039fdf2f3daa5c98691d16f711aa30442fc65ec123280"
+        },
+        "suite": "occt-32701-section-loop-version-regression@1",
+        "elapsed_seconds": 943.885,
+        "verdicts": {
+          "native": "pass",
+          "healthy": "pass",
+          "subdivided": "pass",
+          "shifted-plane": "wrong_plane",
+          "gap": "coverage_gap",
+          "unjoined": "open_topology"
+        },
+        "geometry": {
+          "native": {
+            "edges": 4,
+            "vertices": 4,
+            "length": 40.0,
+            "z_error": 0.0
+          },
+          "healthy": {
+            "edges": 4,
+            "vertices": 4,
+            "length": 40.0,
+            "z_error": 0.0
+          },
+          "subdivided": {
+            "edges": 5,
+            "vertices": 5,
+            "length": 40.0,
+            "z_error": 0.0
+          },
+          "shifted-plane": {
+            "edges": 4,
+            "vertices": 4,
+            "length": 40.0,
+            "z_error": 1.0
+          },
+          "gap": {
+            "edges": 4,
+            "vertices": 5,
+            "length": 39.0,
+            "z_error": 0.0
+          },
+          "unjoined": {
+            "edges": 4,
+            "vertices": 8,
+            "length": 40.0,
+            "z_error": 0.0
+          }
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v36/receipts/m32701/formal/run-artifact-sha256.txt",
+          "sha256": "ba029770864a26a06fe9f85e564cfd29c0eca00c20df38f7d8e6564c18bc3db1"
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt32701/round-offline.json",
+            "sha256": "2598c1da3af95d63821bc79a9840004c305c3d91f61ba37e1af9a9f430026079"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt32701/reference.patch",
+            "sha256": "9e5b1bc66c7dde48f4d9321d834510b22fda3aede90ca7fbf8b43b3e0b0957be"
+          },
+          "regressions": {
+            "32701-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt70-27431-b-416022a12ff2",
+      "commit": "416022a12ff2315850442a0244f59d61888e17e0",
+      "materialized_tree_sha256": "d118091059dce09a56ee781c2fc7d3941b9439312e6444218c1ff93eda19a7bc",
+      "toolchain": "occt70-27431-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-27431-single",
+          "default_suite": {
+            "id": "occt-27431-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "NOT_RUN",
+      "specialist": "NOT_RUN",
+      "evidence": {
+        "qualification": "NOT_RUN"
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt27431/round-offline.json",
+            "sha256": "db0aeb538ae109a0faededcacc0db8da363f2f8758caf63f56818beab14e8b9f"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt27431/reference.patch",
+            "sha256": "bd076415fb1a6bba4a835e0aaf95f5e70bbd3aef21f3fa8210326dfb62de424e"
+          },
+          "regressions": {
+            "27431-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt71-28492-b-176a7959209e",
+      "commit": "176a7959209e938a9b57a6eb900f4a5488829e43",
+      "materialized_tree_sha256": "32df374b44fcc8ac207c773605812369623c3228bee4b422d5843bbbec4dc89c",
+      "toolchain": "occt71-28492-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-28492-single",
+          "default_suite": {
+            "id": "occt-28492-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "NOT_RUN",
+      "specialist": "NOT_RUN",
+      "evidence": {
+        "qualification": "NOT_RUN"
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt28492/round-offline.json",
+            "sha256": "9a5ea0b571ced555a6ba11dd18969e1adcec13b379b9b60c3254d9730542fb36"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt28492/reference.patch",
+            "sha256": "7f0031abf3881d6ca3e15ce9bf2e2ffa06ec952cce7e77c373905d609eb1d6b3"
+          },
+          "regressions": {
+            "28492-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt76-32578-b-3e9cb8064479",
+      "commit": "3e9cb8064479cfe776221f91820a10e995b20431",
+      "materialized_tree_sha256": "4e07e6690053858b175809f2982ea9a75c17022607faca686b7699d64353ceba",
+      "toolchain": "occt76-32578-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-32578-single",
+          "default_suite": {
+            "id": "occt-32578-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "qualification": "CALIBRATED",
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v35/receipts/m32578/verified-source.json",
+          "sha256": "c1ab6d7ffa36f057aa531fb64693bbe4ed5e6f430052650132d5fc5cc6ab6105"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v35/receipts/m32578/core/common-six.json",
+            "sha256": "b6ef36282c7e5b335940a7a853d1a09bc5f9139eff56206f83a1b665e2458b61"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v35/receipts/m32578/core/copied-build-sha256.txt",
+            "sha256": "2936b92a57fe37d0aa8ad4693014f8079b321a72f48ff017eb33d1321c12c905"
+          }
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v35/receipts/m32578/formal/manifest.json",
+          "sha256": "ff6980938923cf13fa5fe82572992401710d7d8b13ed583e5834faa00e8206fd"
+        },
+        "suite": "occt-32578-partition-location-version-regression@1",
+        "elapsed_seconds": 947.514,
+        "verdicts": {
+          "native": "pass",
+          "healthy": "pass",
+          "wrong-cut": "wrong_partition_position",
+          "shifted": "wrong_plane"
+        },
+        "geometry": {
+          "native": {
+            "total_area": 99.99999999999997,
+            "observed_face_areas": [
+              39.99999999999999,
+              59.999999999999986
+            ]
+          },
+          "healthy": {
+            "total_area": 99.99999999999997,
+            "observed_face_areas": [
+              39.99999999999999,
+              59.999999999999986
+            ]
+          },
+          "wrong-cut": {
+            "total_area": 99.99999999999997,
+            "observed_face_areas": [
+              59.999999999999986
+            ]
+          },
+          "shifted": {
+            "total_area": 99.99999999999997,
+            "observed_face_areas": [
+              39.99999999999999
+            ]
+          }
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v35/receipts/m32578/formal/run-artifact-sha256.txt",
+          "sha256": "3c6f9cdad6737ef5607ba1bbe39377e8ba2cf86583fb643014270481f7ab8cb9"
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt32578/round-offline.json",
+            "sha256": "976ee83d5b18f4640cf93eb107e960558f939f05f51ced6f4d060370cdeab4a5"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt32578/reference.patch",
+            "sha256": "76ba11368eaaf0ed01c22979ab6d66435ede3ab2bbbac1b85e5ad3ff4f1aedb7"
+          },
+          "regressions": {
+            "32578-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt72-29400-b-8197951d7e2f",
+      "commit": "8197951d7e2f9e8408f25a5329a6cbca8d172576",
+      "materialized_tree_sha256": "fff3a0d473f455b8d1a78910008f1def3fa8a7abcf33ad4cf130cc7122e4dffb",
+      "toolchain": "occt72-29400-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-29400-single",
+          "default_suite": {
+            "id": "occt-29400-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "qualification": "CALIBRATED",
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v35/receipts/m29400/verified-source.json",
+          "sha256": "eaa06f7be67dca1ebb471594b62e814aca9a7c1de7513f7f8c130cf316ac927c"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v35/receipts/m29400/core/common-six.json",
+            "sha256": "86cc75dc8dea9f410441d4a67edfd4f959e08c3256b8f6f98282e99142679343"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v35/receipts/m29400/core/copied-build-sha256.txt",
+            "sha256": "ddc1de179ea4ec0b67b608962a105c50075d95af43dfea155285cdbcfb4b22c8"
+          }
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v35/receipts/m29400/formal/manifest.json",
+          "sha256": "38b9c89292e358391489624fc12ab65e7435e6568672981bcb9cbe8343893b38"
+        },
+        "suite": "occt-29400-edge-graph-version-regression@1",
+        "elapsed_seconds": 907.008,
+        "verdicts": {
+          "native": "pass",
+          "healthy": "pass",
+          "unsplit": "interior_crossing",
+          "duplicate-centre": "unshared_intersection",
+          "extra-vertex": "unexpected_vertex",
+          "overlap": "overlapping_segments"
+        },
+        "geometry": {
+          "native": {
+            "edges": 4,
+            "vertices": 5,
+            "length": 4.0
+          },
+          "healthy": {
+            "edges": 4,
+            "vertices": 5,
+            "length": 4.0
+          },
+          "unsplit": {
+            "edges": 2,
+            "vertices": 4,
+            "length": 4.0
+          },
+          "duplicate-centre": {
+            "edges": 4,
+            "vertices": 6,
+            "length": 4.0
+          },
+          "extra-vertex": {
+            "edges": 5,
+            "vertices": 6,
+            "length": 4.0
+          },
+          "overlap": {
+            "edges": 5,
+            "vertices": 7,
+            "length": 4.5
+          }
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v35/receipts/m29400/formal/run-artifact-sha256.txt",
+          "sha256": "bf3d3bf3896e031c21ab7fc30fc41aecf75d0366b5ae92404945cf26d2aaf701"
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt29400/round-offline.json",
+            "sha256": "dc2a287f96c65bc01ee880c67666f97e498f4cabe1188efa3c826bf6c8a06c97"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt29400/reference.patch",
+            "sha256": "2a46932b9ceb3ce6ac9ff8bff2b939c303689466bebfd5a936a30283915d4071"
+          },
+          "regressions": {
+            "29400-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt73-30354-b-dc57476a0e47",
+      "commit": "dc57476a0e478cd473400be81495083f2233ce12",
+      "materialized_tree_sha256": "098b25292dcdf3182c1a696245727336b536e4c58a2da2f31b1fdc2d00e72a78",
+      "toolchain": "occt73-30354-gcc13-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-30354-single",
+          "default_suite": {
+            "id": "occt-30354-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": {
+        "qualification": "CALIBRATED",
+        "source": {
+          "path": "research/kernel-regression-v1/rollout-v39/receipts/m30354/verified-source.json",
+          "sha256": "0316b15af7170c4a225584afff7e0446b7647aae9ca6930139dc33133d38b73b"
+        },
+        "common": {
+          "status": "CALIBRATED",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v39/receipts/m30354/core/common-six.json",
+            "sha256": "766dd58d174bcd12baa60d5ce9418511a031360b69d4c93c2f4203a08062bf18"
+          },
+          "copied_build": {
+            "path": "research/kernel-regression-v1/rollout-v39/receipts/m30354/core/copied-build-sha256.txt",
+            "sha256": "3e00af5a7f4845d6f46c306ea1e5db265a641ec89d92c4e0fadb29eb44d2f9bf"
+          }
+        },
+        "formal": {
+          "path": "research/kernel-regression-v1/rollout-v39/receipts/m30354/formal/manifest.json",
+          "sha256": "04c7e3f0d1b9767e0e5194e3ac3740f689016797959c99f60a48312feb4f3126"
+        },
+        "suite": "occt-30354-finite-section-version-regression@1",
+        "elapsed_seconds": 924.253,
+        "verdicts": {
+          "native": "pass",
+          "healthy": "pass",
+          "subdivided": "pass",
+          "shifted": "wrong_support",
+          "omitted-end": "incomplete_coverage",
+          "shifted-window": "outside_trim",
+          "unjoined": "open_topology"
+        },
+        "geometry": {
+          "native": {
+            "edges": 1,
+            "vertices": 2,
+            "length": 4.0,
+            "intervals": [
+              [
+                -2.0,
+                2.0,
+                0.0
+              ]
+            ]
+          },
+          "healthy": {
+            "edges": 1,
+            "vertices": 2,
+            "length": 4.0,
+            "intervals": [
+              [
+                -2.0,
+                2.0,
+                0.0
+              ]
+            ]
+          },
+          "subdivided": {
+            "edges": 2,
+            "vertices": 3,
+            "length": 4.0,
+            "intervals": [
+              [
+                -2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                2.0,
+                0.0
+              ]
+            ]
+          },
+          "shifted": {
+            "edges": 1,
+            "vertices": 2,
+            "length": 4.0,
+            "intervals": [
+              [
+                -2.0,
+                2.0,
+                0.25
+              ]
+            ]
+          },
+          "omitted-end": {
+            "edges": 1,
+            "vertices": 2,
+            "length": 3.75,
+            "intervals": [
+              [
+                -2.0,
+                1.75,
+                0.0
+              ]
+            ]
+          },
+          "shifted-window": {
+            "edges": 1,
+            "vertices": 2,
+            "length": 4.0,
+            "intervals": [
+              [
+                -1.75,
+                2.25,
+                0.0
+              ]
+            ]
+          },
+          "unjoined": {
+            "edges": 2,
+            "vertices": 4,
+            "length": 4.0,
+            "intervals": [
+              [
+                -2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                2.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "artifact_hashes": {
+          "path": "research/kernel-regression-v1/rollout-v39/receipts/m30354/formal/run-artifact-sha256.txt",
+          "sha256": "a69bc9d0f7013b3010f952375f74456b480eedbca53ae6f8f4be76062640460b"
+        }
+      },
+      "archived_reference_results": [
+        {
+          "receipt": {
+            "path": "benchmarks/occt/evaluation/provenance/occt30354/round-offline.json",
+            "sha256": "d4f8dea6d6cbf005c29c595dcf74797fbe5ba885a66fb7b0b97b7e33ec4790c3"
+          },
+          "patch": {
+            "path": "benchmarks/occt/evaluation/provenance/occt30354/reference.patch",
+            "sha256": "0fa6333de59054763924d7088964546254ab31b76494dccbd73953a624df38c8"
+          },
+          "regressions": {
+            "30354-control": "passed"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "occt801-b8f597c67781",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "toolchain": "occt1610-gcc",
+      "groups": [
+        {
+          "group": "occt-28366-single",
+          "default_suite": {
+            "id": "occt-28366-suite",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-25237-single",
+          "default_suite": {
+            "id": "occt-25237-suite",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-github-1610-single",
+          "default_suite": {
+            "id": "occt-github-1610-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt801-b8f597c67781-singularity",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "toolchain": "occt1116-singularity-gcc",
+      "groups": [
+        {
+          "group": "occt-github-1634-singularity-single",
+          "default_suite": {
+            "id": "occt-github-1634-singularity-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt801-b8f597c67781-offset-plane",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "toolchain": "occt1116-offset-plane-gcc",
+      "groups": [
+        {
+          "group": "occt-github-1644-offset-plane-single",
+          "default_suite": {
+            "id": "occt-github-1644-offset-plane-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt23612-derived-e79fa864aeb8-torus",
+      "commit": "e79fa864aeb87e65d0f7550b4c8ad64725b0c1b8",
+      "materialized_tree_sha256": "2bf3e2955ab757ef37300b7b755c45d0788756b610b9738d80d16493b058f10f",
+      "toolchain": "occt1116-torus-gcc",
+      "groups": [
+        {
+          "group": "occt-23612-single",
+          "default_suite": {
+            "id": "occt-23612-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt801-b8f597c67781-offset3d",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "toolchain": "occt1116-offset3d-gcc",
+      "groups": [
+        {
+          "group": "occt-github-1644-offset3d-single",
+          "default_suite": {
+            "id": "occt-github-1644-offset3d-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt801-b8f597c67781-offset2d",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "toolchain": "occt1116-offset2d-gcc",
+      "groups": [
+        {
+          "group": "occt-github-1644-offset2d-single",
+          "default_suite": {
+            "id": "occt-github-1644-offset2d-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt801-b8f597c67781-periodic-fillet",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "toolchain": "occt1115-periodic-fillet-gcc",
+      "groups": [
+        {
+          "group": "occt-github-1501-single",
+          "default_suite": {
+            "id": "occt-github-1501-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt33570-derived-381c5ec350fd-sphere-cut",
+      "commit": "381c5ec350fde3b9808475d8070bf00eda0260c9",
+      "materialized_tree_sha256": "b6e8390a470b05b460277341f325df52d723ede889d72494a0c53a99921a8904",
+      "toolchain": "occt1115-sphere-cut-gcc",
+      "groups": [
+        {
+          "group": "occt-33570-single",
+          "default_suite": {
+            "id": "occt-33570-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt801-b8f597c67781-plane-properties",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "toolchain": "occt1115-plane-properties-gcc",
+      "groups": [
+        {
+          "group": "occt-github-1601-single",
+          "default_suite": {
+            "id": "occt-github-1601-suite",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-github-1587-single",
+          "default_suite": {
+            "id": "occt-github-1587-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt801-b8f597c67781-coons",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "toolchain": "occt1115-coons-gcc",
+      "groups": [
+        {
+          "group": "occt-github-1550-single",
+          "default_suite": {
+            "id": "occt-github-1550-suite",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-3e80fad1779e",
+      "commit": "3e80fad1779e4fab620d1ab1982bfd7722b6c92b",
+      "materialized_tree_sha256": "c53024a6a438c14a4bca3e3aae84bead8890cc7e82fdd9f018f235153e57507f",
+      "toolchain": "occt-clang10-tcl86-v1",
+      "groups": [
+        {
+          "group": "occt_boolean_single_544",
+          "default_suite": {
+            "id": "occt-single-544",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt_boolean_group_visible_544",
+          "default_suite": {
+            "id": "occt-group-544",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt_boolean_active_visible_544",
+          "default_suite": {
+            "id": "occt-active-544",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt_boolean_group_visible_544_506_847",
+          "default_suite": {
+            "id": "occt-visible3",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt_boolean_group_visible_690_693_172",
+          "default_suite": {
+            "id": "occt-visible4",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt_boolean_group_visible_370_872_1452",
+          "default_suite": {
+            "id": "occt-visible5",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt_boolean_group_visible_690_693_172_370_1452",
+          "default_suite": {
+            "id": "occt-visible5all",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-ng04r-derived-fe81a63b",
+      "commit": "75fad89c90cf0390a6a053fa43a290b3fbb05069",
+      "materialized_tree_sha256": "fe81a63b36e22d484a7ddcb49431c40d3d6e9febd2c5ce14631083c99a346c93",
+      "toolchain": "occt-intersection-clang10-v1",
+      "groups": [
+        {
+          "group": "NG-04R-v2",
+          "default_suite": {
+            "id": "NG-04R-checks-v2",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-30082",
+          "default_suite": {
+            "id": "occt-single-30082-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-30202",
+          "default_suite": {
+            "id": "occt-single-30202-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-33541",
+          "default_suite": {
+            "id": "occt-single-33541-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-ng04t-v1-baseline-ef5af939",
+      "commit": "201a54e50b9f24ecd5d9c401461ad64312de9870",
+      "materialized_tree_sha256": "ef5af9392e97caa3a790cdea791453b51f88a3ef4305b47205354795363cf395",
+      "toolchain": "occt-intersection-clang10-v1",
+      "groups": [
+        {
+          "group": "NG-05T-v1",
+          "default_suite": {
+            "id": "NG-05T-v1-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-31602",
+          "default_suite": {
+            "id": "occt-single-31602-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-32850",
+          "default_suite": {
+            "id": "occt-single-32850-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-d9d3107d8df1",
+      "commit": "d9d3107d8df19cacc3d7a0cd46ba51deee0bf6f2",
+      "materialized_tree_sha256": "fdc06c2924af2315e740cec852552d1f9b8d8def2dd13f8a3f592b289885403f",
+      "toolchain": "occt-clang10-tcl86-bf-d9-v1",
+      "groups": [
+        {
+          "group": "occt-bf-group-d9d310-21494-29807-31835",
+          "default_suite": {
+            "id": "occt-bf-suite-d9d310-21494-29807-31835",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-21494",
+          "default_suite": {
+            "id": "occt-single-21494-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-29807",
+          "default_suite": {
+            "id": "occt-single-29807-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-31835",
+          "default_suite": {
+            "id": "occt-single-31835-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-b55bd0235351",
+      "commit": "b55bd02353519ebba14575f8056bb2b14585089e",
+      "materialized_tree_sha256": "b65869dfa1367bb32a63e47accc1552de0fa6a6d5bd8a90a38db64bd4c7aaa77",
+      "toolchain": "occt-gcc9-gcc-o0-bf-b55-v2",
+      "groups": [
+        {
+          "group": "occt-bf-group-b55-27310-27773-27252-oracle-v2",
+          "default_suite": {
+            "id": "occt-bf-suite-b55-27310-27773-27252-geometry-v2",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-27310",
+          "default_suite": {
+            "id": "occt-single-27310-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-27773",
+          "default_suite": {
+            "id": "occt-single-27773-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-27252",
+          "default_suite": {
+            "id": "occt-single-27252-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-2613378e60ff",
+      "commit": "2613378e60ff5e517b2bf73699184d0c6f636bb8",
+      "materialized_tree_sha256": "5ead8e62e4d72f801f43d8bd81dda610925dd2b9704ff51aaebe755def165104",
+      "toolchain": "occt-clang10-tcl86-bf-g3-v1",
+      "groups": [
+        {
+          "group": "occt-bf-group-b2613378-27780-27252-21494-v1",
+          "default_suite": {
+            "id": "occt-bf-suite-b2613378-27780-27252-21494-v1",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-27780",
+          "default_suite": {
+            "id": "occt-single-27780-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-v4-b41ccce129d0",
+      "commit": "41ccce129d0f39b7a8a5edaaaeb2cf782e3bce2d",
+      "materialized_tree_sha256": "3cb819f514037d3ae0e90bda77e4883b03695ad34d0eff66de7dc5edf352d22e",
+      "toolchain": "occt-v4-clang10-o3-tcl86",
+      "groups": [
+        {
+          "group": "occt-boolean-intersection-v4-mantis-32721",
+          "default_suite": {
+            "id": "occt-boolean-intersection-v4-mantis-32721",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-boolean-intersection-v4-mantis-32470",
+          "default_suite": {
+            "id": "occt-boolean-intersection-v4-mantis-32470",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-boolean-intersection-v4-mantis-32502",
+          "default_suite": {
+            "id": "occt-boolean-intersection-v4-mantis-32502",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-boolean-intersection-v4-mantis-33244",
+          "default_suite": {
+            "id": "occt-boolean-intersection-v4-mantis-33244",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-boolean-intersection-v4-mantis-30703",
+          "default_suite": {
+            "id": "occt-boolean-intersection-v4-mantis-30703",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-v4-b84f42008b74",
+      "commit": "84f42008b74b4545e18e0ec361fd14e48d6a961d",
+      "materialized_tree_sha256": "5b99158d0acbca6f7f83138b52a4fc67a128208e4cac3804501834c271004eb4",
+      "toolchain": "occt-v4-clang10-o3-tcl86",
+      "groups": [
+        {
+          "group": "occt-boolean-intersection-v4-mantis-32942",
+          "default_suite": {
+            "id": "occt-boolean-intersection-v4-mantis-32942",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-boolean-intersection-v4-mantis-33615",
+          "default_suite": {
+            "id": "occt-boolean-intersection-v4-mantis-33615",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-v4-bdeea0a89759",
+      "commit": "bdeea0a89759f4f1117022267807f79aad55d3e2",
+      "materialized_tree_sha256": "bafb9568643aa78e29a198267e20ce905525eac77d0bb73f608efd521520d5ff",
+      "toolchain": "occt-v4-clang10-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-boolean-intersection-v4-mantis-31404",
+          "default_suite": {
+            "id": "occt-boolean-intersection-v4-mantis-31404",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-boolean-intersection-v4-mantis-31470",
+          "default_suite": {
+            "id": "occt-boolean-intersection-v4-mantis-31470",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-v4-e6afb5398317",
+      "commit": "e6afb53983172155891ef175943534e0e1a24f75",
+      "materialized_tree_sha256": "a28f641dad6310bece14379db895a7da1482305273ccffd5ebb3b8774d03e841",
+      "toolchain": "occt-v4-clang10-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-boolean-intersection-v4-mantis-29972",
+          "default_suite": {
+            "id": "occt-boolean-intersection-v4-mantis-29972",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-single20-m25818-32ab8bfc4f09",
+      "commit": "32ab8bfc4f09acb95d1f8403f4d44f5afad97b8b",
+      "materialized_tree_sha256": "cca2aa3bd5541ec361da198125ab731fec5cd6849b992136be0de552f77d3df5",
+      "toolchain": "occt-v4-clang10-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-single20-25818",
+          "default_suite": {
+            "id": "occt-single20-25818-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-single20-m24313-78b6b239841f",
+      "commit": "78b6b239841fdbe47b9cf51493739def58c01848",
+      "materialized_tree_sha256": "793845f1abc97f49cbf4570663181ff195688429c8f84e3b65399d52d59eac89",
+      "toolchain": "occt-v4-clang10-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-single20-24313",
+          "default_suite": {
+            "id": "occt-single20-24313-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-single20-1511c7e90f1a",
+      "commit": "1511c7e90f1ab04e3ee01d94fc146a04c07da160",
+      "materialized_tree_sha256": "3fe15cb35ae58e595223d40456ccb8c9c449b45f73cd57ebf2fd32c6cb047c22",
+      "toolchain": "occt-v4-clang10-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-single20-24418",
+          "default_suite": {
+            "id": "occt-single20-24418-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single20-26776",
+          "default_suite": {
+            "id": "occt-single20-26776-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single20-28195",
+          "default_suite": {
+            "id": "occt-single20-28195-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single20-28216",
+          "default_suite": {
+            "id": "occt-single20-28216-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single20-25542",
+          "default_suite": {
+            "id": "occt-single20-25542-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single20-24429",
+          "default_suite": {
+            "id": "occt-single20-24429-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single20-28388",
+          "default_suite": {
+            "id": "occt-single20-28388-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-single20-6435b9c7fafd",
+      "commit": "6435b9c7fafd294680a3be589deb61de2fdb3d3c",
+      "materialized_tree_sha256": "bfcd5874f51898884c55c0e35f4bb701a612ad91bdc6e0ab106b31d45afc692c",
+      "toolchain": "occt-v4-clang10-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-single20-26796",
+          "default_suite": {
+            "id": "occt-single20-26796-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single20-26910",
+          "default_suite": {
+            "id": "occt-single20-26910-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-single20-a016080bf673",
+      "commit": "a016080bf6738d6aeae020badee4e888ad1540a5",
+      "materialized_tree_sha256": "f7257d990aa8dd288fa41dcb9f9aaa06f8eb713568a10b9f1026cf38950c58e7",
+      "toolchain": "occt-v4-clang10-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-single20-github-1543",
+          "default_suite": {
+            "id": "occt-single20-github-1543-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single20-33639",
+          "default_suite": {
+            "id": "occt-single20-33639-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-single20-029311e00f28",
+      "commit": "029311e00f2822c762f676f863f9b932ad8ca8ef",
+      "materialized_tree_sha256": "dbf7237b12b0712f11b7d3fb020950577fdec9eb6b1f66a95bad6a29239248b6",
+      "toolchain": "occt-v4-clang10-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-single20-25111",
+          "default_suite": {
+            "id": "occt-single20-25111-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-single20-5163f4671951",
+      "commit": "5163f4671951fa3929e2814b7765a9956ef6cec5",
+      "materialized_tree_sha256": "f96d15055c09882b1776d3ddda41fe7e385e8518a004bc91e9de050a69bd250f",
+      "toolchain": "occt-v4-clang10-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-single20-26243",
+          "default_suite": {
+            "id": "occt-single20-26243-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single20-25102",
+          "default_suite": {
+            "id": "occt-single20-25102-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single20-25342",
+          "default_suite": {
+            "id": "occt-single20-25342-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single20-24097",
+          "default_suite": {
+            "id": "occt-single20-24097-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-single20-cfde7eebb37b",
+      "commit": "cfde7eebb37b82900f29fd5da99a008bac8d5aa3",
+      "materialized_tree_sha256": "2550e9ae4e714af38d90abd2a90919ee0795f9202db049ac91ed03e8a75c439a",
+      "toolchain": "occt-v4-clang10-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-single20-27227",
+          "default_suite": {
+            "id": "occt-single20-27227-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-single20-ea80ac2f61af",
+      "commit": "ea80ac2f61af25a4bcf4516a89e0b302e10e7e82",
+      "materialized_tree_sha256": "68c2998046770a79ef06930800143bda51405c3ed162bcc91c973c1c40101973",
+      "toolchain": "occt-v4-clang10-o0-tcl86",
+      "groups": [
+        {
+          "group": "occt-single20-26310",
+          "default_suite": {
+            "id": "occt-single20-26310-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt801-1738-b-b8f597c67781",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "toolchain": "occt8-gcc13-cpp-20261112",
+      "groups": [
+        {
+          "group": "occt-single-github-1738",
+          "default_suite": {
+            "id": "occt-single-github-1738-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt-1177-b-cbca11e97518",
+      "commit": "cbca11e97518a66de27bdc5100ceacf9e77e2e87",
+      "materialized_tree_sha256": "5577b347bd0d241e249520b08bf1332e15826d158651ad1fbafc425a77f48351",
+      "toolchain": "occt8-gcc13-cpp-20261112",
+      "groups": [
+        {
+          "group": "occt-single-github-1177",
+          "default_suite": {
+            "id": "occt-single-github-1177-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt75-32929-b-f2724d41b326",
+      "commit": "f2724d41b3261b1e5814c1cb6eadb44ee1603a8a",
+      "materialized_tree_sha256": "45a0c196609235f85b36c2508935b8ceb201876f30ba8606283bad75e3770bf8",
+      "toolchain": "occt75-gcc13-o0-tcl86-32929",
+      "groups": [
+        {
+          "group": "occt-single-32929",
+          "default_suite": {
+            "id": "occt-single-32929-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "oce013-authoring-b-5434272be3ee",
+      "commit": "5434272be3eecaf06f0921f8fa4f1a6df7672033",
+      "materialized_tree_sha256": "f87a2533d98b8816ac2820b9ba0e4a2eb791c1467ef422c41348c1fe3d2ad6ec",
+      "toolchain": "oce013-gcc13-tcl86-v1",
+      "groups": [
+        {
+          "group": "occt-31850-default-single",
+          "default_suite": {
+            "version": "1",
+            "id": "occt-31850-default-checks"
+          }
+        },
+        {
+          "group": "occt-single-24161",
+          "default_suite": {
+            "id": "occt-single-24161-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-24811",
+          "default_suite": {
+            "id": "occt-single-24811-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-25242",
+          "default_suite": {
+            "id": "occt-single-25242-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-25385",
+          "default_suite": {
+            "id": "occt-single-25385-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-25781",
+          "default_suite": {
+            "id": "occt-single-25781-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-25890-section",
+          "default_suite": {
+            "id": "occt-single-25890-section-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-25952-bopcurves",
+          "default_suite": {
+            "id": "occt-single-25952-bopcurves-checks",
+            "version": "1"
+          }
+        },
+        {
+          "group": "occt-single-29028",
+          "default_suite": {
+            "id": "occt-single-29028-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt801-1163-b-6ba582362af7",
+      "commit": "6ba582362af730d90854235c2fd6b472618b6c0d",
+      "materialized_tree_sha256": "a52d6c9ec516040a98a4d3c53f41b24eabd0f59e976964c1058aa235162c73ea",
+      "toolchain": "occt8-gcc13-cpp-20261112",
+      "groups": [
+        {
+          "group": "occt-single-github-1163",
+          "default_suite": {
+            "id": "occt-single-github-1163-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt801-1371-b-b8f597c67781",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "toolchain": "occt8-gcc13-cpp-20261112",
+      "groups": [
+        {
+          "group": "occt-single-github-1371",
+          "default_suite": {
+            "id": "occt-single-github-1371-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt801-1701-b-b8f597c67781",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "toolchain": "occt8-gcc13-cpp-20261112",
+      "groups": [
+        {
+          "group": "occt-single-github-1701",
+          "default_suite": {
+            "id": "occt-single-github-1701-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    },
+    {
+      "source_id": "occt801-1702-b-b8f597c67781",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "toolchain": "occt8-gcc13-cpp-20261112",
+      "groups": [
+        {
+          "group": "occt-single-github-1702",
+          "default_suite": {
+            "id": "occt-single-github-1702-checks",
+            "version": "1"
+          }
+        }
+      ],
+      "common_six": "CALIBRATED",
+      "specialist": "CALIBRATED",
+      "evidence": "rollout-v33"
+    }
+  ],
+  "calibration_environment": {
+    "path": "research/kernel-regression-v1/rollout-v40/receipts/environment.txt",
+    "sha256": "a30073a8d22cef971266badb4178c7338007edcc4bdec4a528fb561051775cdf"
+  },
+  "registered_items": {
+    "path": "research/kernel-regression-v1/rollout-v40/registered-items.json",
+    "sha256": "05c73881534bb1d3ad3810183c654ceb0e54e327e840a00ccc4df6a927840ae0",
+    "registered": 161,
+    "counts": {
+      "NOT_RUN": 83,
+      "CALIBRATION_FAILED": 27,
+      "CALIBRATED": 51
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "occt-27274-cylinder-pieces-version-regression",
+  "version": "1",
+  "title": "M27274 cylinder-pieces geometry regression",
+  "source_ids": [
+    "occt70-27274-b-66d914e8ea22"
+  ],
+  "group_ids": [
+    "occt-27274-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "27274-cylinder-pieces",
+      "issue_id": "occt-27274",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/version-regressions/4/m27274-cylinder-pieces.cxx",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict healthy pass",
+          "verdict shifted wrong_axis",
+          "verdict wrong-dimensions wrong_radius",
+          "verdict missing-material wrong_span",
+          "TEST_DONE"
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/version-regressions/2/case-evidence.hxx"
+  ]
+}

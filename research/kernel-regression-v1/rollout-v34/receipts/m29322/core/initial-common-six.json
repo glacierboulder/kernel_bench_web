@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "source_id": "occt72-29322-b-c5b89fa358ab",
+  "baseline_commit": "c5b89fa358ab0932d7edb54af82b86bb4164dd5c",
+  "baseline_tree_sha256": "0c4a8f3ff92bb8cc86894e6e1390b86b3c78fef0ab2dda74c0046118df011f3e",
+  "toolchain": "occt72-29322-gcc13-o0-tcl86",
+  "role": "neutral-formal-build",
+  "files_sha256": {
+    "probe.cxx": "fa3955b44300951c35f7b5d9e3dcd2b57f6a07e89f14d7221bba295bac195563",
+    "replay.py": "ebd69c4610a4b75384b83e241ccefacca56d3d4705b2bb9023672e845b3a93ef"
+  },
+  "cases": {},
+  "status": "INCONCLUSIVE",
+  "compile_command": [
+    "/usr/bin/g++",
+    "-std=c++17",
+    "-O0",
+    "-I/build/include",
+    "/inputs/probe.cxx",
+    "-L/build/lib",
+    "-o",
+    "/tmp/tmp952s0pz5/probe",
+    "-lTKBO",
+    "-lTKPrim",
+    "-lTKTopAlgo",
+    "-lTKBRep",
+    "-lTKGeomAlgo",
+    "-lTKG3d",
+    "-lTKG2d",
+    "-lTKGeomBase",
+    "-lTKMath",
+    "-lTKernel"
+  ],
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "build": {
+    "status": "INCONCLUSIVE",
+    "log": "In file included from /inputs/probe.cxx:2:\n/build/include/BRepAlgoAPI_Common.hxx:1:10: fatal error: /tmp/manifest-suite-q_d1af7k/source/src/BRepAlgoAPI/BRepAlgoAPI_Common.hxx: No such file or directory\n    1 | #include \"/tmp/manifest-suite-q_d1af7k/source/src/BRepAlgoAPI/BRepAlgoAPI_Common.hxx\"\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\n"
+  },
+  "elapsed_seconds": 0.006
+}

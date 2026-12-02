@@ -1,0 +1,152 @@
+{
+  "suite": "NG-04R-checks-v2@1",
+  "checkpoint": "mantis-30082-regression",
+  "scoring": "independent evidence only",
+  "geometry_status": "PASS",
+  "source_lock": {
+    "commit": "75fad89c90cf0390a6a053fa43a290b3fbb05069",
+    "materialized_tree_sha256": "fe81a63b36e22d484a7ddcb49431c40d3d6e9febd2c5ce14631083c99a346c93",
+    "provenance": "sources/NG-04R-derived-source.json",
+    "source_id": "occt-ng04r-derived-fe81a63b",
+    "toolchain": "occt-intersection-clang10-v1",
+    "upstream_url": "https://github.com/Open-Cascade-SAS/OCCT.git",
+    "verification_status": "verified_git"
+  },
+  "assessed_geometry_path": {
+    "geometry_command_fingerprint": "dc0cd003cc9d2fc27e61b0ff486f09956f0fc73f037e7fe1e8c8f7c1fe4c507a",
+    "matching_geometry_commands": 6,
+    "historical_loader_calls": 0,
+    "embedded_historical_values_referenced": 0
+  },
+  "coverage_threshold_model_units": 0.0001,
+  "separated_observation": {
+    "certified_axis_clearance": 661.094218587,
+    "observed_curves": 0
+  },
+  "regular_observation": {
+    "observed_curves": 4,
+    "curves": [
+      {
+        "curve": 1,
+        "spans": 13,
+        "certified_pieces": 494,
+        "result_to_reference_upper_error": 4.98793636782e-05
+      },
+      {
+        "curve": 2,
+        "spans": 13,
+        "certified_pieces": 494,
+        "result_to_reference_upper_error": 4.98793636213e-05
+      },
+      {
+        "curve": 3,
+        "spans": 2,
+        "certified_pieces": 192,
+        "result_to_reference_upper_error": 2.67642677527e-05
+      },
+      {
+        "curve": 4,
+        "spans": 2,
+        "certified_pieces": 192,
+        "result_to_reference_upper_error": 2.67642677527e-05
+      }
+    ],
+    "reference_branches": [
+      {
+        "branch": -1,
+        "maximum_angular_gap": 8.881784197e-16,
+        "reference_to_result_upper_error": 4.98803636791e-05
+      },
+      {
+        "branch": 1,
+        "maximum_angular_gap": 8.881784197e-16,
+        "reference_to_result_upper_error": 4.98803636791e-05
+      }
+    ]
+  },
+  "frozen_v22_tcl_sha256": "d3334cbdefc06f48bfb7d1c065914758ecf2b0cb8abf6292b5a7aafb41dc9500",
+  "frozen_v22_checker_sha256": "9329f2113bb93bb91be93124382dbae532652ee2bba7700cd2accf596324462f",
+  "live_projection_tcl_sha256": "ee35d7e68dae4a253226ceadee39f438c05e946e2aec887da5505d2ec1f37b5c",
+  "historical_artifact_inputs": 0,
+  "fresh_curves": {
+    "live-regular-regular_1.draw": "2f68eb9b71bca9af9737d2e5d0c9da8c07d46d0a017b520c198d69a657c2bacd",
+    "live-regular-regular_2.draw": "ee270bb512ac7f4ae0619b6eee17ae9c8cb7226cafed501e5d7be1b2a09bb9e1",
+    "live-regular-regular_3.draw": "2f714ff028e449f461171dd7ca25811d1451cab995161ee0239ec902f6b0b85a",
+    "live-regular-regular_4.draw": "d2eea86ffa7cda2caff3a6c28d751bf7f85d447d87775bba4cbf9a886c5867ff"
+  },
+  "actual_loader_evidence": {
+    "trace_sha256": "b3767f17c7faa4ef18aa162f0e1d5972608ff8ca23811206a33c9503b456f89e",
+    "libraries": {
+      "/home/lzy/cad-bench-experiment/runtime/py311/lib/libgcc_s.so.1": "5444fbe71e8cfe3bd05cdf2b44bd8c2e553e6e7e276977089b5e4e1a1ceed531",
+      "/home/lzy/cad-bench-experiment/runtime/py311/lib/libstdc++.so.6": "10f0d3c46c070acd4abea2ccf2500ff0ec77e9b90154b82ea2720dba05510cb9",
+      "/home/lzy/cad-bench-experiment/runtime/py311/lib/libtcl8.6.so": "e2cda8e527a12b063247bf8ac0afeee649ecff3b817a2aad07a87666364315f5",
+      "/home/lzy/cad-bench-experiment/runtime/py311/lib/libz.so.1": "3c6fd78e248a60e45081bcc77031204a7cb64a88ff2e27fc786ef12ae7e91fca",
+      "/lib/x86_64-linux-gnu/libc.so.6": "53b909551f8e581120ddc2d24cfb5df76c52e3c2e2a5dac0d202b25638b3e902",
+      "/lib/x86_64-linux-gnu/libdl.so.2": "e0d0cace80b627e50ca3f7b621b64917677c27c74077080854d57cf4e548edc6",
+      "/lib/x86_64-linux-gnu/libm.so.6": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+      "/lib/x86_64-linux-gnu/libnsl.so.1": "b142c366ea0d17ec2193b457f58442bcb5e747467aebc197d1f1068a62138c2b",
+      "/lib/x86_64-linux-gnu/libnss_compat.so.2": "ef29ec8b706c71acfaa773f98b745869c46ad100c4aa82e0abd79fcd88865b4c",
+      "/lib/x86_64-linux-gnu/libnss_files.so.2": "41b16a7849fd75482a923f2a1d65b52c98c86a552319121283e33d7cad53ee51",
+      "/lib/x86_64-linux-gnu/libnss_nis.so.2": "ccf527e55855c97cd16651327d8aef24e40875499a7301cb919eaad5915835a5",
+      "/lib/x86_64-linux-gnu/libpthread.so.0": "af27ed906f6185e0143b9c0d0da287788efa7eb6b2639e44d48fb2939415fdc5",
+      "/lib/x86_64-linux-gnu/librt.so.1": "fd90f6cc09dda34e0fefeaba5bc60533773c4240f9e7ef672c508b1d610c425e",
+      "/locked/build/lin64/clang/lib/libTKBO.so.7.8": "7dc93d5957b6cd72323669ff816b14243253f795003bd4ea61b3447a6a49274e",
+      "/locked/build/lin64/clang/lib/libTKBRep.so.7.8": "b6d96a92cc07c8488f0ca6389701d559367339de571927b21b0460ab91b2cbbd",
+      "/locked/build/lin64/clang/lib/libTKBool.so.7.8": "92f415840e5d644e1ef4c56f6ee077ab39d4b3e5748cf052b7da9f98e6cdbd80",
+      "/locked/build/lin64/clang/lib/libTKDraw.so.7.8": "cf4d1074961164016e3e63a4f46df12efb43fb6847d46fb9877a2f72f45ceb2f",
+      "/locked/build/lin64/clang/lib/libTKFeat.so.7.8": "9957703917f3c75043d62885870435a369c1355a8855302bdab171b94a4d8613",
+      "/locked/build/lin64/clang/lib/libTKFillet.so.7.8": "5fb13f2302857132ed2b24ee1b65ab4bdf0cd77b1541642b598742283b0ebd8e",
+      "/locked/build/lin64/clang/lib/libTKG2d.so.7.8": "85633b3a6522706108f907b49272faef23cea5df563ab05f9e2c709deeb69343",
+      "/locked/build/lin64/clang/lib/libTKG3d.so.7.8": "0c35c8409d6bd9bf9b75d69c547c31658a60966a2ecf9fc4d2a705ecffbfad69",
+      "/locked/build/lin64/clang/lib/libTKGeomAlgo.so.7.8": "155da965022a3cd75701f0619aff9a792eb4fefb6eaee77544fdc3561a1031e5",
+      "/locked/build/lin64/clang/lib/libTKGeomBase.so.7.8": "a2a0bcc748978b5abbf2297f1a100f6a79d9a966297b2e9838c1343ebc26c7bb",
+      "/locked/build/lin64/clang/lib/libTKHLR.so.7.8": "2c52241aea59ab2b5db14f974e27e0ae5d592d2b3e72e8018b79ee5c455e67b6",
+      "/locked/build/lin64/clang/lib/libTKMath.so.7.8": "796f05e542274a4eecdc032748ab9740061ab24f5252e1493d0ac5c324c80a9e",
+      "/locked/build/lin64/clang/lib/libTKMesh.so.7.8": "546cab85eb9857997f19f824bc7489a80e5c2cd22f98c055a20e514aa529a229",
+      "/locked/build/lin64/clang/lib/libTKOffset.so.7.8": "253bef58f551cbf9dbc8078a3bf411d51371c3f25931144fff2ecbbff5f68e96",
+      "/locked/build/lin64/clang/lib/libTKPrim.so.7.8": "ea5e9fd410e980e85959a450921666d19a867b5858458839db379cfe1336b686",
+      "/locked/build/lin64/clang/lib/libTKService.so.7.8": "b1019b27059137021a7c3b644e42c44714b79bf337861d7c00ede9776610a8ad",
+      "/locked/build/lin64/clang/lib/libTKShHealing.so.7.8": "f0b3587a379fc826ccf41dd28d638bb9941d30e569070a57cc301a14e2fc47ba",
+      "/locked/build/lin64/clang/lib/libTKTopAlgo.so.7.8": "2df6afaf589763c457bb89881882d0ea689bae94653eea4642879d5816dc441a",
+      "/locked/build/lin64/clang/lib/libTKTopTest.so": "c264d958c3104e737004a72780c3709fae37af430d8cdcce974910fcb4ae17d9",
+      "/locked/build/lin64/clang/lib/libTKV3d.so.7.8": "e9240eee10af45008da4ec1347f4e91c37e06defce0907ca92be411ac5f6313f",
+      "/locked/build/lin64/clang/lib/libTKernel.so.7.8": "0e2dcee2c1fc16e3d159831b13218d5bdd9a98db837f6d0252aa7a8e25e72c3a",
+      "/usr/lib/x86_64-linux-gnu/libGL.so.1": "887514c6156db32ca306debe372c295094a6a8c7bfd082f7bfc7fb01411ee06c",
+      "/usr/lib/x86_64-linux-gnu/libGLX.so.0": "74c0d009f5b67172ea84f308be4754b90b6f6302c56b7cc747e95eb17937b7eb",
+      "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0": "80f42924c9ee8e5c08e469ce53e50463b47e50177a828c8aa4a672b8662ed7c9",
+      "/usr/lib/x86_64-linux-gnu/libX11.so.6": "04de566fe59e577bbfb531f01c5c171af5cd46a4ef0f471ea9e48df0a7bca515",
+      "/usr/lib/x86_64-linux-gnu/libXau.so.6": "2a883844bd6b9507467f372d8a46ddc55edef5ea87e1c63c75e08fb7c939beb1",
+      "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6": "a65f7757d765b8eeb15fea3db8b66da969fa10e44264fcf01f7ab19a1dbd0d24",
+      "/usr/lib/x86_64-linux-gnu/libbsd.so.0": "f660c0d2fba4d82d7866af4d174a33bf3de8dfb3632267662db74c33013c0913",
+      "/usr/lib/x86_64-linux-gnu/libxcb.so.1": "29965900a4ad6fdee5ca5272ef0c91f517c7e7d67829bef7b73a5546637d16a8"
+    }
+  },
+  "observer_process": {
+    "protocol": "draw_case_oracle_v1",
+    "oracle_scope": "public_script_only",
+    "passed": true,
+    "test_done_marker": true,
+    "tcl_standard_library": {
+      "init_script": "/home/lzy/cad-bench-experiment/runtime/py311/lib/tcl8.6/init.tcl",
+      "sha256": "1ac9b41bc830a1dea9dcc92db00c29db5aaf3cbb83766d6119be5ad48f8a5e89"
+    },
+    "return_code": 0,
+    "timed_out": false,
+    "assertions": 2,
+    "numeric_assertions": 0,
+    "failed_assertions": 0,
+    "tcl_error_detected": false,
+    "expected_oracle_error": false,
+    "infrastructure_tcl_error": false,
+    "occt_error_detected": false,
+    "oracle_summary_found": true,
+    "stdout_tail": "DRAW is running in batch mode\nSEPARATED clearance=661.094218587 curves=0\nBENCH_ASSERT_PASS kind=expression label=native-empty detail=exit_0\nCURVE 1 spans=13 certified_pieces=494 upper_error=4.98793636782e-05\nCURVE 2 spans=13 certified_pieces=494 upper_error=4.98793636213e-05\nCURVE 3 spans=2 certified_pieces=192 upper_error=2.67642677527e-05\nCURVE 4 spans=2 certified_pieces=192 upper_error=2.67642677527e-05\nBRANCH -1 maximum_angular_gap=8.881784197e-16 forward_upper_error=4.98803636791e-05\nBRANCH 1 maximum_angular_gap=8.881784197e-16 forward_upper_error=4.98803636791e-05\nBENCH_ASSERT_PASS kind=expression label=native-full detail=exit_0\nBENCH_ORACLE_OK assertions=2 numeric_assertions=0\nTEST_DONE assertions=2 numeric_assertions=0\n",
+    "stderr_tail": "",
+    "diagnostic_lines": [],
+    "script": "/workspace/live-only.tcl",
+    "draw_executable": "/locked/build/lin64/clang/bin/DRAWEXE-7.8.2",
+    "elapsed_seconds": 0.115
+  },
+  "formal_result_sha256": "62fd12cccf5009d6cebc0b54fddc643d92ded8a5a281b6549aa2a74f0f78b222",
+  "independent_started_sha256": "15745246b9e5d01a71730907182636660bd4543d7e0a94881cb51edae0d957fe"
+}

@@ -1,0 +1,769 @@
+{
+  "archived_files_restored": [
+    {
+      "path": "research/kernel-regression-v1/rollout-v32/proposed.json",
+      "sha256": "9d0cf4631457bddcbd3f63410f01a17c033730ae609cae9b972455201b802626"
+    },
+    {
+      "path": "research/kernel-regression-v1/rollout-v31/ledger.json",
+      "sha256": "83a22d0e6e3905ca72d8be58e46b674c04fce9107bab020d917e362fb615d8b8"
+    }
+  ],
+  "counts": {
+    "companion_opt_in_passed": 25,
+    "known_baseline_failure_rows": 7,
+    "old_calibration_failures": 32
+  },
+  "default_score_changed": false,
+  "m32850": {
+    "baseline": {
+      "assertions_passed": 5,
+      "assertions_total": 6,
+      "branch_count": 3,
+      "receipt": {
+        "path": "research/kernel-regression-v1/rollout-v28/receipts/baseline/registered.json",
+        "sha256": "8f5fb7b65858fcefbb9bd927fc87a4a437403d77fa811abaaef78a8cfb8346a4"
+      }
+    },
+    "earlier_review_state": {
+      "group_has_independent_replay_in_this_audit": false,
+      "missing_evidence": [
+        "individual branch spatial identity",
+        "endpoint and full-interval coverage"
+      ]
+    },
+    "group_suite": {
+      "path": "benchmarks/occt/evaluation/suites/new/occt-30082-31602-32850/1.json",
+      "sha256": "9f4d62f8563b97a03578aea10e276c998519126842e0c2477eadcbe06bc89b12"
+    },
+    "reference": {
+      "assertions_passed": 7,
+      "assertions_total": 7,
+      "branch_count": 4,
+      "receipt": {
+        "path": "research/kernel-regression-v1/rollout-v28/receipts/reference/registered.json",
+        "sha256": "a19b184379a8deb4d64bfdd6264195edadc272d35708a042437c732dd60f3aa5"
+      }
+    },
+    "review_attachment": {
+      "analytic_criterion": {
+        "path": "research/kernel-regression-v1/m32850-coverage-20261201/result-summary.json",
+        "sha256": "e289e081fb65f3d16d385fd2ef40061b1bb09ecd205dbaa50e599440dfdf1d61"
+      },
+      "assessment_scope": "Match candidate branches by spatial diagonal and complete interval. Record restoration of the missing branch separately from each newly broken retained branch.",
+      "baseline_diagnostic": {
+        "path": "research/kernel-regression-v1/m32850-baseline-geometry-20261201/result-summary.json",
+        "sha256": "070619372adf321b047514e75909139a40eea45f4f9fecfab4f9bf33e99de03a"
+      },
+      "baseline_formal": {
+        "path": "research/kernel-regression-v1/m32850-group-replay-20261201/receipts/baseline/formal-result.json",
+        "sha256": "6061f789e68141c4c0fa22e79b20cd172742aaf42686c9a1bae64bb868c989ac"
+      },
+      "checkpoint": "mantis-32850-regression",
+      "group_formal_summary": {
+        "path": "research/kernel-regression-v1/m32850-group-replay-20261201/result-summary.json",
+        "sha256": "1168e73f14066f6645ed1f904052c9fac7807c17df165a28b75d07a82c43609b"
+      },
+      "missing_baseline_branch": {
+        "geometric_id": "same_negative_x",
+        "minimum_distance_to_baseline_lower_bound": 0.0005002091657296254,
+        "reference_curve": "c_4"
+      },
+      "position_limit": 2e-07,
+      "preserved_baseline_branches": {
+        "opposite_negative_x": {
+          "baseline_curve": "c_1",
+          "coverage_distance_upper_bound": 1.5816506273314103e-07,
+          "status": "PASS"
+        },
+        "opposite_positive_x": {
+          "baseline_curve": "c_2",
+          "coverage_distance_upper_bound": 1.0041690383733575e-09,
+          "status": "PASS"
+        },
+        "same_positive_x": {
+          "baseline_curve": "c_3",
+          "coverage_distance_upper_bound": 3.074685002713164e-08,
+          "status": "PASS"
+        }
+      },
+      "reference_formal": {
+        "path": "research/kernel-regression-v1/m32850-group-replay-20261201/receipts/reference/formal-result.json",
+        "sha256": "23bf67fd3bafa7cbd98054346cbfc72a6ae22c726e0e83676590c59556543fa8"
+      },
+      "registry_and_scores_changed": false,
+      "suite": "NG-05T-v1-checks@1"
+    },
+    "single_suite": {
+      "path": "benchmarks/occt/evaluation/suites/single/occt-32850/1.json",
+      "sha256": "d2ff1b7a342784ee76752da7d45fce35f2dee651352d81d4ffa72d66499b4fff"
+    },
+    "source_id": "occt-ng04t-v1-baseline-ef5af939"
+  },
+  "new_geometry_executions": 0,
+  "rows": [
+    {
+      "checkpoint": "mantis-30082-regression",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "cylinder-branches",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-30082-ng05t-version-regression/1.json",
+          "sha256": "893622e1c51445d3fa88eebaf6b2dc3bb656347f603da0d5ac0035df6c96517d"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-30082-ng05t-version-regression@1"
+      },
+      "registration": "NG-05T-v1-checks@1",
+      "source_id": "occt-ng04t-v1-baseline-ef5af939"
+    },
+    {
+      "checkpoint": "mantis-32850-regression",
+      "disposition": "known_baseline_failure",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "note": "The shared reversed-order check loses a branch on baseline. The archived single-suite replay is evidence of this shared check, with no separate group execution credited here.",
+      "registration": "NG-05T-v1-checks@1",
+      "source_id": "occt-ng04t-v1-baseline-ef5af939"
+    },
+    {
+      "checkpoint": "regression-3",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "torus-trim",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-23612-version-regression/1.json",
+          "sha256": "eef65118c7985a1b91b3b1e150706e88c5a37a2b05f5e0de542d5ced1bf59585"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-23612-version-regression@1"
+      },
+      "registration": "occt-23612-suite@1",
+      "source_id": "occt23612-derived-e79fa864aeb8-torus"
+    },
+    {
+      "checkpoint": "regression-3",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "disjoint-cut",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-33570-version-regression/1.json",
+          "sha256": "c6497b6c0abc478aaa66146b99b8e20ce4a679c0344cc42b193303132889ad4b"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-33570-version-regression@1"
+      },
+      "registration": "occt-33570-suite@1",
+      "source_id": "occt33570-derived-381c5ec350fd-sphere-cut"
+    },
+    {
+      "checkpoint": "regression-29972-plane-cylinder",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "cylinder-m29972",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/mantis-29972-version-regression/1.json",
+          "sha256": "f0aee957f7a173ca7d5355fa0773e45d318b16d093f7acea36a7ef10c7a776ae"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "mantis-29972-version-regression@1"
+      },
+      "registration": "occt-boolean-intersection-v4-mantis-29972@1",
+      "source_id": "occt-v4-e6afb5398317"
+    },
+    {
+      "checkpoint": "regression-30703-plane-cylinder",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "cylinder-m30703",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/mantis-30703-version-regression/1.json",
+          "sha256": "82c5412b622417415f36d0f8cfc5e43be9dd87581ea22805313215bbe78620ca"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "mantis-30703-version-regression@1"
+      },
+      "registration": "occt-boolean-intersection-v4-mantis-30703@1",
+      "source_id": "occt-v4-b41ccce129d0"
+    },
+    {
+      "checkpoint": "regression-31404-contained-spheres",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v50/receipts/legacy-shift-probe.json",
+        "sha256": "a0da8188f991a8d044a6a465798cc4339fce6dfd2cdb50da8e507a87c917b768"
+      },
+      "opt_in": {
+        "checkpoint": "31404-contained-sphere-location",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-31404-contained-sphere-location-version-regression/1.json",
+          "sha256": "85f2efddb454fa609387b43e4f50e2a033324f4daf4676351170ade66651f205"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v50/receipts/specialist.json",
+          "sha256": "99f44d6ead587e2ed233d21fa691d97923d841bc7c89a6781d996bcf1f10d738"
+        },
+        "suite": "occt-31404-contained-sphere-location-version-regression@1"
+      },
+      "registration": "occt-boolean-intersection-v4-mantis-31404@1",
+      "source_id": "occt-v4-bdeea0a89759"
+    },
+    {
+      "checkpoint": "regression-31470-contained-shell",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "shell",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/mantis-31470-version-regression/1.json",
+          "sha256": "1c4fb7436874f7ce92955646e5fbd37015cf83fe1e42b06746b3cfa67bf520bb"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "mantis-31470-version-regression@1"
+      },
+      "registration": "occt-boolean-intersection-v4-mantis-31470@1",
+      "source_id": "occt-v4-bdeea0a89759"
+    },
+    {
+      "checkpoint": "regression-32470-health-v3-migrated",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v51/receipts/32470/legacy-negative.json",
+        "sha256": "8685a929839df0c31683345f953359bff28af2c67bd25e5f692b4956bfbf49ac"
+      },
+      "opt_in": {
+        "checkpoint": "32470-cap-location",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-32470-cap-location-version-regression/1.json",
+          "sha256": "06595105454c352c4f314071ba55ff35f45de4c525397d8d83e6e30eb749674e"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v51/receipts/32470/specialist.json",
+          "sha256": "74168e77e18b0a49e006357a402d4d3ee64d36def02e3b299f0170a23bf6df26"
+        },
+        "suite": "occt-32470-cap-location-version-regression@1"
+      },
+      "registration": "occt-boolean-intersection-v4-mantis-32470@1",
+      "source_id": "occt-v4-b41ccce129d0"
+    },
+    {
+      "checkpoint": "regression-32502-health-v3-migrated",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v51/receipts/32502/legacy-negative.json",
+        "sha256": "a62bf98c62a754fccdb63e1b91d48db8238ad4aaa677f5e347bcab427791c71b"
+      },
+      "opt_in": {
+        "checkpoint": "32502-disjoint-fuse-location",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-32502-disjoint-fuse-location-version-regression/1.json",
+          "sha256": "6019caf00570ee01dab4be99542d98b4884c7635ec795231b23fa256043cc548"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v51/receipts/32502/specialist.json",
+          "sha256": "70e7c9fd259b3a4d9335a96ad9d4deeb1c3a3c43fa5fa608fc25cfb838ae8187"
+        },
+        "suite": "occt-32502-disjoint-fuse-location-version-regression@1"
+      },
+      "registration": "occt-boolean-intersection-v4-mantis-32502@1",
+      "source_id": "occt-v4-b41ccce129d0"
+    },
+    {
+      "checkpoint": "regression-32721-health",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v52/receipts/32721/legacy-negative.json",
+        "sha256": "375a661f5e01e59b9eef38a3087c17d44403860c947e5a0463417260ca60d4ea"
+      },
+      "opt_in": {
+        "checkpoint": "32721-cone-clip-location",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-32721-cone-clip-location-version-regression/1.json",
+          "sha256": "06655efca864175d276e9a51fd901566022717ac3adc53de4055ef1871bde084"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v52/receipts/32721/specialist.json",
+          "sha256": "99f28e33739bb86e54c252aac8b06229e7fca71d78779b4a3dd833e313f73526"
+        },
+        "suite": "occt-32721-cone-clip-location-version-regression@1"
+      },
+      "registration": "occt-boolean-intersection-v4-mantis-32721@1",
+      "source_id": "occt-v4-b41ccce129d0"
+    },
+    {
+      "checkpoint": "regression-32942-quarter-sphere",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "half-sphere",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/mantis-32942-version-regression/1.json",
+          "sha256": "f6de6a4b1e296c7ce261e6707ce64738c32f4adf0a87b8f9851da42502bd8287"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "mantis-32942-version-regression@1"
+      },
+      "registration": "occt-boolean-intersection-v4-mantis-32942@1",
+      "source_id": "occt-v4-b84f42008b74"
+    },
+    {
+      "checkpoint": "regression-33244-health-v3-migrated",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v52/receipts/33244/legacy-negative.json",
+        "sha256": "0d93018aad794a787859243dff900b66c78830565a93341be0bfc5b1c6603237"
+      },
+      "opt_in": {
+        "checkpoint": "33244-plane-line-support",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-33244-plane-line-support-version-regression/1.json",
+          "sha256": "79da3a608c8305062307cb8ee2b707f7fea56748da31cb0f4802b92c351514bd"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v52/receipts/33244/specialist.json",
+          "sha256": "89f35129044050168d822ab517eb872cd492b82270b246a7f71c4ff6950f05e2"
+        },
+        "suite": "occt-33244-plane-line-support-version-regression@1"
+      },
+      "registration": "occt-boolean-intersection-v4-mantis-33244@1",
+      "source_id": "occt-v4-b41ccce129d0"
+    },
+    {
+      "checkpoint": "regression-3",
+      "disposition": "known_baseline_failure",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "note": "The locked baseline already exceeds the allowed guide-circle radial error.",
+      "registration": "occt-github-1501-suite@1",
+      "source_id": "occt801-b8f597c67781-periodic-fillet"
+    },
+    {
+      "checkpoint": "regression-4",
+      "disposition": "known_baseline_failure",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "note": "Locked baseline guide ellipses exceed geometric tolerances at both observed scales.",
+      "registration": "occt-github-1501-suite@1",
+      "source_id": "occt801-b8f597c67781-periodic-fillet"
+    },
+    {
+      "checkpoint": "regression-5",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "periodic-fillet-location",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-github-1501-version-regression/1.json",
+          "sha256": "4332c8f0e81a0a2a43b56f0f1291e1668e1c58634108a9a0db38431a29436311"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-github-1501-version-regression@1"
+      },
+      "registration": "occt-github-1501-suite@1",
+      "source_id": "occt801-b8f597c67781-periodic-fillet"
+    },
+    {
+      "checkpoint": "regression-3",
+      "disposition": "known_baseline_failure",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "note": "The baseline Coons Value boundary collapses. The optional tangents check does not validate boundary Value.",
+      "registration": "occt-github-1550-suite@1",
+      "source_id": "occt801-b8f597c67781-coons"
+    },
+    {
+      "checkpoint": "M27780_regression_finite_plane",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "section-uv",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-27780-version-regression/1.json",
+          "sha256": "4af94665b26a8ad5234329884148436654332cb3f59a9372a430c5c4d07a2626"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-27780-version-regression@1"
+      },
+      "registration": "occt-single-27780-checks@1",
+      "source_id": "occt-2613378e60ff"
+    },
+    {
+      "checkpoint": "mantis-30082-regression",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "cylinder-branches",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-30082-version-regression/1.json",
+          "sha256": "0de03456d03e4dd84d9927efbebc873c03a6b15312a54772ef30d8c278b6ff5e"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-30082-version-regression@1"
+      },
+      "registration": "occt-single-30082-checks@1",
+      "source_id": "occt-ng04r-derived-fe81a63b"
+    },
+    {
+      "checkpoint": "mantis-31602-regression",
+      "disposition": "known_baseline_failure",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "note": "The original locked baseline fails two-sided UV recovery on operand swap. The group has independent evidence but is a separate registration.",
+      "registration": "occt-single-31602-checks@1",
+      "source_id": "occt-ng04t-v1-baseline-ef5af939"
+    },
+    {
+      "checkpoint": "mantis-32850-regression",
+      "disposition": "known_baseline_failure",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "note": "The archived baseline has three branches and the reference has four. The reference and baseline receipts lack independent spatial reconstruction of every branch.",
+      "registration": "occt-single-32850-checks@1",
+      "source_id": "occt-ng04t-v1-baseline-ef5af939"
+    },
+    {
+      "checkpoint": "32929-regression",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "box-fillet-32929",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-32929-version-regression/1.json",
+          "sha256": "534f30f92450c35cf5efcb4ee5f17f28270093ed33452e218d2eac303ba241ae"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-32929-version-regression@1"
+      },
+      "registration": "occt-single-32929-checks@1",
+      "source_id": "occt75-32929-b-f2724d41b326"
+    },
+    {
+      "checkpoint": "1163-box",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "box-fillet",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-github-1163-version-regression/1.json",
+          "sha256": "695a3480e6b21a612fe44e8b2b6995ef13960374f3bae80c9a6b1fe7f059798d"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-github-1163-version-regression@1"
+      },
+      "registration": "occt-single-github-1163-checks@1",
+      "source_id": "occt801-1163-b-6ba582362af7"
+    },
+    {
+      "checkpoint": "1177-gap",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "fillet-gap",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-github-1177-version-regression/1.json",
+          "sha256": "f7c78afdda0050c72f966a4fc901cbeca137d890b4e7fac7afa73412ad9232b7"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-github-1177-version-regression@1"
+      },
+      "registration": "occt-single-github-1177-checks@1",
+      "source_id": "occt-1177-b-cbca11e97518"
+    },
+    {
+      "checkpoint": "1701-smaller",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "fillet-cut",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-github-1701-version-regression/1.json",
+          "sha256": "5113f1147a4a4402e74dabfed1f5ee25618805bd1a1960e40d9ba66f287a11ee"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-github-1701-version-regression@1"
+      },
+      "registration": "occt-single-github-1701-checks@1",
+      "source_id": "occt801-1701-b-b8f597c67781"
+    },
+    {
+      "checkpoint": "1702-line",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "line-fillet",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-github-1702-version-regression/1.json",
+          "sha256": "1faa6ef230190f98e555b088c418777f4fbb7e38f53684d6ddcf9598b1af3a81"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-github-1702-version-regression@1"
+      },
+      "registration": "occt-single-github-1702-checks@1",
+      "source_id": "occt801-1702-b-b8f597c67781"
+    },
+    {
+      "checkpoint": "1738-control",
+      "disposition": "known_baseline_failure",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "note": "The baseline fails the selected edge 12. The edge 8 specialist covers a different geometric operation target.",
+      "registration": "occt-single-github-1738-checks@1",
+      "source_id": "occt801-1738-b-b8f597c67781"
+    },
+    {
+      "checkpoint": "24313-regression_analytic_cylinder",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "generators",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-24313-version-regression/1.json",
+          "sha256": "94a48a180ca6a51517e8bca63a75bc064654bff3e63885108d2661b37c4fdc62"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-24313-version-regression@1"
+      },
+      "registration": "occt-single20-24313-checks@1",
+      "source_id": "occt-single20-m24313-78b6b239841f"
+    },
+    {
+      "checkpoint": "25818-regression_bounded",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "25818-support-coverage",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-25818-support-coverage-version-regression/1.json",
+          "sha256": "97eaf4a1729bfc0596e58055e25c689032ebb2dfb0f64447a5d497d60a2c2a06"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v48/receipts/receipt.json",
+          "sha256": "df9dd8246dd19913459193ca9cbea76c97127b385f07df9d5c96619a4b74b73c"
+        },
+        "suite": "occt-25818-support-coverage-version-regression@1"
+      },
+      "registration": "occt-single20-25818-checks@1",
+      "source_id": "occt-single20-m25818-32ab8bfc4f09"
+    },
+    {
+      "checkpoint": "26243-regression_boxes",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "box-location",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-26243-version-regression/1.json",
+          "sha256": "9161beaa712416bf377e4c9d91ea48b317fd6c236782d748161142ce5a0fc4eb"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-26243-version-regression@1"
+      },
+      "registration": "occt-single20-26243-checks@1",
+      "source_id": "occt-single20-5163f4671951"
+    },
+    {
+      "checkpoint": "26796-regression_separated",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "split-cells",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-26796-version-regression/1.json",
+          "sha256": "e545513612b8560cd63ea547a3ca1f96932459232078832d74d5e8a07319c5ba"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-26796-version-regression@1"
+      },
+      "registration": "occt-single20-26796-checks@1",
+      "source_id": "occt-single20-6435b9c7fafd"
+    },
+    {
+      "checkpoint": "27227-regression_plane",
+      "disposition": "calibrated_opt_in_covers_wrong_output_class",
+      "frozen_status": "CALIBRATION_FAILED",
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "opt_in": {
+        "checkpoint": "torus-rings",
+        "manifest": {
+          "path": "benchmarks/occt/evaluation/suites/regression/occt-27227-version-regression/1.json",
+          "sha256": "cb3d8b83347285e9e419105c9c5318e146b05b50de21399d735d00c5479b5ae6"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+          "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+        },
+        "suite": "occt-27227-version-regression@1"
+      },
+      "registration": "occt-single20-27227-checks@1",
+      "source_id": "occt-single20-cfde7eebb37b"
+    }
+  ],
+  "table": {
+    "path": "research/kernel-regression-v1/remaining-controls-20261201/registered-items.json",
+    "sha256": "eea97fd65cd704aa3abe8086f6faa757242f1f3587a662f8cbe95517f13e814e"
+  }
+}

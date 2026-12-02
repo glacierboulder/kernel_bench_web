@@ -1,0 +1,51 @@
+{
+  "suite": "occt-single20-25102-checks@1",
+  "checkpoint": "25102-regression_healthy",
+  "source_id": "occt-single20-5163f4671951",
+  "host": "ws01",
+  "run_archive": "/home/lzy/cad-bench-experiment/m24097-m25102-m25342-20261126.Uf9F1Mb6/formal/25102",
+  "formal_receipt_matches_local": true,
+  "formal_receipt": {
+    "path": "research/kernel-regression-v1/rollout-v62/receipts/25102-receipt.json",
+    "sha256": "0f44372b7a5e964ff963e41e205e050b13bae72a3a893e60e2dc9e982b924135"
+  },
+  "formal_build_proof": {
+    "path": "research/kernel-regression-v1/rollout-v62/receipts/build.json",
+    "sha256": "f8e8b87d557e2d089e7c6f81f5e66e4d89474078e4b979e25488999d6ef52f47"
+  },
+  "formal_result": {
+    "passed": 7,
+    "total": 7
+  },
+  "archive_inventory": {
+    "regular_files": 15,
+    "checkpoint_scoring_logs_and_scripts_only": true,
+    "output_brep": null,
+    "output_curve_and_parameter_record": null
+  },
+  "cross_checked_health_folders": [
+    "m25102-b-qualification-01/regression_healthy",
+    "m25102-f-qualification-01/regression_healthy",
+    "frozen-replay-07/occt-single20-25102/b/25102-regression_healthy",
+    "frozen-replay-07/occt-single20-25102/f/25102-regression_healthy"
+  ],
+  "result_geometry_status": "INCONCLUSIVE",
+  "unverified": [
+    "actual result edge endpoint coordinates",
+    "continuous coverage of the expected finite segment"
+  ],
+  "retained_build_precheck": {
+    "source_directory_exists": true,
+    "build_directory": "/var/tmp/cad-bench-lzy-single20-20261102/jobs/m26243-natural-b-build-01/build",
+    "matching_artifact_sha256": {
+      "CMakeCache.txt": "85a257d9140019073ffcbea21d85c01503db8e460ab7de2d304187b1a30517b6",
+      "lin64/clang/bin/DRAWEXE": "5c1bdabbf155d4d53ba9a984467600c4b6a70b13d283f4560a3713bbd58d7c08"
+    },
+    "healthy_case_sha256": "a76419a719129efea2cf55c7a9275c705ff2a96614235d7de4e57529c8cb75ff"
+  },
+  "next_scope": "A separate unscored capture using the same healthy planes and locked build would produce independent evidence. Keep its output tied to its own new receipt.",
+  "kernel_runs": 0,
+  "geometry_files_transferred": 0,
+  "scores_changed": false,
+  "pr_changed": false
+}

@@ -1,0 +1,151 @@
+{
+  "protocol": "registered-draw-checkpoint-existing-build-v1",
+  "source_id": "occt-b55bd0235351",
+  "suite": "occt-bf-suite-b55-27310-27773-27252-geometry-v2@1",
+  "manifest_sha256": "bec12761c9ff90c2273bcf077a9ba030836da886098666faaa41b2c18128f7e1",
+  "route_sha256": "51ed62cfb33ce96d80c4ea31ef7f26000074f592048f7e926a19515916e169ff",
+  "runner_sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5",
+  "build_proof_sha256": "39f5ab708694e7e0f23e9417dc8095dca7a0846dc9638ee9d1fcd0af785341fa",
+  "inputs_sha256": {
+    "evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2/M27252_regression_cylinder_plane.tcl": "8a8c92c161210c4c4c3e5db8fde50810835f4af38d76acfceab48895009f1221",
+    "evaluation/cases/evaluator_assets/occt-bf-group-b55-27310-27773-27252-oracle-v2/draw_pure_display_noop.tcl": "6dfd5d87d695385a4c93ffa6c0b2ef9a9607bf43a39e28fa0cea135b11c09bd0",
+    "evaluation/cases/evaluator_assets/occt-bf-group-b55-27310-27773-27252-oracle-v2/tests/m27252_regression.tcl": "e359d80f2464e3207cc07b285eb57b70b69cabc0021ea8b084fa59a596b440c1"
+  },
+  "runtime_assets_sha256": {
+    "occt-bf-group-b55-27310-27773-27252-oracle-v2/routed_run_eval.py": "d065b782f1fe5f843ab57f7a99d11d7c1b333536a1caaaf6abc3be14d633d25b",
+    "five_group_originals/g2/run_draw_case.py": "f50a54b69fc905953a0406bfdbc2cd9100450d18ddc6aa0a15c9bfc54b7623d1",
+    "occt-bf-group-b2613378-27780-27252-21494-v1/routed_run_eval.py": "fca679ca95d2a06adcb56f351002a3fa2c3c19d6716d0a28e89b4451bfa03b0b",
+    "five_group_originals/g2/run_eval.py": "2134072044ca7d8eaa890afba608adc64033899621d2a6ba1fa8f3aa97d04216"
+  },
+  "checkpoint": {
+    "id": "M27252_regression_cylinder_plane",
+    "status": "passed",
+    "passed": true,
+    "result": {
+      "protocol": "occt-checkpoint-v1",
+      "checkpoint_id": "M27252_regression_cylinder_plane",
+      "category": "regression",
+      "passed": true,
+      "status": "geometry_pass",
+      "oracle_ran": true,
+      "return_code": 0,
+      "test_done_marker": true,
+      "timed_out": false,
+      "runner_process_return_code": 0,
+      "pending_requirements": [],
+      "elapsed_seconds": 0.065,
+      "raw_result": {
+        "address_space_limit_gib": 4,
+        "build": {
+          "artifact_verification_path": null,
+          "artifact_verification_sha256": null,
+          "build_record_path": null,
+          "build_record_sha256": null,
+          "compiler": "GCC 9.4.0",
+          "drawexe_path": "/locked/build/lin64/gcc/bin/DRAWEXE",
+          "drawexe_sha256": "a19e1273fb68509d44b2b7b1a0a6349fa34d7572040624014d906acb0b66ea83",
+          "env_script_path": "/locked/build/env.sh",
+          "env_script_sha256": "511a5ce8a6f5fc5f3f01c41c85c917a88fb387a59918130e3eeb2f89bb41b40c",
+          "jobs": 2,
+          "optimization": "-O0 -DNDEBUG",
+          "return_code": 0,
+          "status": "passed",
+          "targets": [
+            "DRAWEXE",
+            "TKTopTest"
+          ]
+        },
+        "case_id": "M27252_regression_cylinder_plane",
+        "case_input_files": [],
+        "command": [
+          "bash",
+          "-lc",
+          "export CSF_OCCTResourcePath=/locked/source/src && source /locked/build/env.sh && export CSF_OCCTResourcePath=/locked/source/src CSF_OCCTLibPath=/locked/build/lin64/gcc/lib CSF_OCCTBinPath=/locked/build/lin64/gcc/bin DRAWHOME=/locked/source/src/DrawResources CSF_DrawPluginDefaults=/locked/source/src/DrawResources && exec /locked/build/lin64/gcc/bin/DRAWEXE -b -f /workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2/M27252_regression_cylinder_plane.tcl"
+        ],
+        "cpu_limit_seconds": 157,
+        "cwd": "/workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2",
+        "draw_process_return_code": 0,
+        "drawexe_path": "/locked/build/lin64/gcc/bin/DRAWEXE",
+        "drawexe_sha256": "a19e1273fb68509d44b2b7b1a0a6349fa34d7572040624014d906acb0b66ea83",
+        "duration_seconds": 0.065,
+        "environment_adaptations": {
+          "DISPLAY": "unset",
+          "LIBGL_ALWAYS_SOFTWARE": "1",
+          "env_script": "/locked/build/env.sh",
+          "required_conda_env": "py311",
+          "resource_root": "/locked/source/src"
+        },
+        "execution": {
+          "duration_seconds": 0.065,
+          "oracle": {
+            "checks": [
+              {
+                "id": "geometry_predicate",
+                "passed": true
+              }
+            ],
+            "detail": {
+              "curve_count": 1,
+              "endpoint_gap": 1.2246467991473533e-15,
+              "max_cylinder_radial_residual": 8.881784197001252e-16,
+              "max_plane_residual": 0.0,
+              "sample_count": 17,
+              "wrong_radius_min_residual": 0.4999999999999991
+            },
+            "status": "geometry_pass"
+          },
+          "oracle_ran": true,
+          "process_return_code": 0,
+          "signal": null,
+          "status": "completed",
+          "tcl_source_return_code": [
+            "0"
+          ],
+          "test_done_marker": true,
+          "timed_out": false
+        },
+        "expected_outcome": "pass",
+        "harness_path": "/workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2/M27252_regression_cylinder_plane.tcl",
+        "harness_sha256": "8a8c92c161210c4c4c3e5db8fde50810835f4af38d76acfceab48895009f1221",
+        "log_path": "/workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2/run_draw_case.log",
+        "log_sha256": "2831db64221d442e4654abfaf5e7d81fcf2bb5aaa260dcc6bf293a5b23e6a381",
+        "materialized_tree_sha256": null,
+        "official_test_or_hidden_oracle_files": [],
+        "oracle": {
+          "checks": [
+            {
+              "id": "geometry_predicate",
+              "passed": true
+            }
+          ],
+          "detail": {
+            "curve_count": 1,
+            "endpoint_gap": 1.2246467991473533e-15,
+            "max_cylinder_radial_residual": 8.881784197001252e-16,
+            "max_plane_residual": 0.0,
+            "sample_count": 17,
+            "wrong_radius_min_residual": 0.4999999999999991
+          },
+          "status": "geometry_pass"
+        },
+        "process_return_code": 0,
+        "role": "agent",
+        "runner_id": "bf-group2-gcc9-tcl-physical-oracle-v1",
+        "runner_process_exit_mapping": {
+          "0": "completed",
+          "1": "completed",
+          "2": "runtime_error",
+          "3": "timeout"
+        },
+        "runner_sha256": "f50a54b69fc905953a0406bfdbc2cd9100450d18ddc6aa0a15c9bfc54b7623d1",
+        "schema_version": "bf-group2-staged-run-v1",
+        "source_commit": null,
+        "timeout_seconds": 160
+      },
+      "case_sha256": "8a8c92c161210c4c4c3e5db8fde50810835f4af38d76acfceab48895009f1221",
+      "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+    }
+  },
+  "draw_log_sha256": "2831db64221d442e4654abfaf5e7d81fcf2bb5aaa260dcc6bf293a5b23e6a381",
+  "model_called": false
+}

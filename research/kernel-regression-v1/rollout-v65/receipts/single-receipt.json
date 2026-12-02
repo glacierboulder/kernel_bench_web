@@ -1,0 +1,50 @@
+{
+  "protocol": "registered-draw-checkpoint-existing-build-v1",
+  "source_id": "occt-d9d3107d8df1",
+  "suite": "occt-single-31835-checks@1",
+  "manifest_sha256": "315e0c2c801f0ca808328d227b434efa45ac66d8af6c4cd629b7ed840bd7e8b3",
+  "route_sha256": "3827834ee312a4cb1b39625e696479f20db47f2c7bdb674ac20f35d273101cd1",
+  "runner_sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5",
+  "build_proof_sha256": "dd213c40a3029c43ca49546c75a36f87ab3b72c3b317b2c9f496b05245450717",
+  "inputs_sha256": {
+    "evaluation/cases/evaluator_tests/occt-bf-group-d9d310-21494-29807-31835/M31835_regression_steinmetz_r80.tcl": "6935600c84c3364e2806f58a9fe1ef705253d434e7ed2f0341e180bac0904283",
+    "issues/occt-31835/1/public/draw_pure_display_noop.tcl": "ca6cd9fd9870a45f06fd2a62f1f40486692d163f879ef10ab10fb4071da1b9fa",
+    "evaluation/cases/evaluator_assets/occt-bf-group-d9d310-21494-29807-31835/M31835_regression_steinmetz_r80.tcl": "e0104a28aba34a70956ca4b2c2f74cebd8867530e5608ad98d709e95f6056f1d",
+    "evaluation/cases/evaluator_assets/occt-bf-group-d9d310-21494-29807-31835/m31835_three_cylinder_oracle.tcl": "1e8005aae8e5913b6bc8a01f948df45082901d882311aa9ca0462d758a4272f8"
+  },
+  "runtime_assets_sha256": {
+    "occt-bf-group-d9d310-21494-29807-31835/routed_run_eval.py": "8aafeeaaf8ad3c012975b74543175084d575ff125a41663cfe3d51f00591e9ba",
+    "five_group_originals/g1/run_draw_case.py": "ae28b446626fd7dadb8869a4f51714aa5f591fc456631e172056aebd037a3072"
+  },
+  "checkpoint": {
+    "id": "M31835_regression_steinmetz_r80",
+    "status": "passed",
+    "passed": true,
+    "result": {
+      "protocol": "occt-checkpoint-v1",
+      "checkpoint_id": "M31835_regression_steinmetz_r80",
+      "category": "regression",
+      "passed": true,
+      "status": "geometry_pass",
+      "oracle_ran": true,
+      "return_code": 0,
+      "test_done_marker": true,
+      "timed_out": false,
+      "runner_process_return_code": 0,
+      "pending_requirements": [],
+      "elapsed_seconds": 0.365,
+      "raw_result": {
+        "script": "/workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-d9d310-21494-29807-31835/M31835_regression_steinmetz_r80.tcl",
+        "return_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 0.365,
+        "test_done_marker": true,
+        "stdout_tail": "DRAW is running in batch mode\nBF_TOPTEST_LOADED=1\nBF_DISPLAY_ADAPTER_LOADED=1\nBF_REQUIRED_COMMANDS_MISSING=\nBF_REQUIRED_HELPERS_MISSING=\nBF_INPUT_C1=c1 is a shape SOLID FORWARD Free Modified\n\nBF_INPUT_C2=c2 is a shape SOLID FORWARD Free Modified\n\nBF_INPUT_C3=c3 is a shape SOLID FORWARD Free Modified\n\nBF_FIRST_COMMON_SHAPE=r is a shape COMPOUND FORWARD Free Modified\n\nBF_CHECKSHAPE_RC_r=0\nBF_CHECKSHAPE_RESULT_r=This shape seems to be valid\nBF_BOPCHECK= This shape seems to be OK.\n\nchecknbshapes r -solid 1\nOK :  is GOOD because number of SOLID entities is equal to number of expected SOLID entities\ncheckprops r -v 2730666.666666667 -eps 2.0e-6 -deps 2.0e-6\nBF_FINAL_COMMON_SHAPE=result is a shape COMPOUND FORWARD Free Modified\n\nBF_CHECKSHAPE_RC_result=0\nBF_CHECKSHAPE_RESULT_result=This shape seems to be valid\nBF_BOPCHECK= This shape seems to be OK.\n\nchecknbshapes result -solid 1\nOK :  is GOOD because number of SOLID entities is equal to number of expected SOLID entities\ncheckprops result -v 2399381.2485198025 -eps 2.0e-6 -deps 2.0e-6\nBF_FIRST_COMMON_VOLUME_EXPECTED=2730666.666666667\nBF_FINAL_COMMON_VOLUME_EXPECTED=2399381.2485198025\nBF_HIDDEN_GEOMETRY_ORACLE=checked\nBF_TEST_SOURCE_RETURNED=1\nBF_SOURCE_RC=0\nBF_WRAPPER_ERROR_COUNT=0\nBF_REQUIRED_HIDDEN_ORACLE_MARKER=1\nBF_CASE_ORACLE=pass\nTEST_DONE\n",
+        "stderr_tail": ""
+      },
+      "case_sha256": "6935600c84c3364e2806f58a9fe1ef705253d434e7ed2f0341e180bac0904283",
+      "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+    }
+  },
+  "model_called": false
+}

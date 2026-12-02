@@ -18,7 +18,7 @@ BUNDLE=ROOT/"benchmarks"/"occt"
 class CatalogContractTests(unittest.TestCase):
     def test_current_catalog_maps_legacy_tasks_and_only_public_issue_material(self):
         bundle=validate_bundle(BUNDLE)
-        self.assertEqual(bundle["counts"],{"issues":121,"groups":121,"evaluation_suites":152})
+        self.assertEqual(bundle["counts"],{"issues":121,"groups":121,"evaluation_suites":179})
         self.assertEqual(len(bundle["groups"]),121)
         self.assertIn(("NG-04R-v2","1"),bundle["groups"])
         task=public_task(bundle,bundle["groups"][("occt_boolean_group_visible_544","1")])
@@ -50,9 +50,18 @@ class CatalogContractTests(unittest.TestCase):
             ("occt-23612-version-regression","1"),
             ("occt-24313-version-regression","1"),
             ("occt-25818-version-regression","1"),
+            ("occt-25818-support-coverage-version-regression","1"),
+            ("occt-33615-box-location-version-regression","1"),
+            ("occt-31404-contained-sphere-location-version-regression","1"),
+            ("occt-32470-cap-location-version-regression","1"),
+            ("occt-32502-disjoint-fuse-location-version-regression","1"),
+            ("occt-32721-cone-clip-location-version-regression","1"),
+            ("occt-33244-plane-line-support-version-regression","1"),
             ("occt-26796-version-regression","1"),
             ("occt-27780-version-regression","1"),
             ("occt-github-1163-version-regression","1"),
+            ("occt-25237-valid-disjoint-arcs-version-regression","1"),
+            ("occt-github-1163-copy-box-version-regression","1"),
             ("occt-30082-version-regression","1"),
             ("occt-30082-ng05t-version-regression","1"),
             ("occt-github-1702-version-regression","1"),
@@ -62,16 +71,34 @@ class CatalogContractTests(unittest.TestCase):
             ("occt-github-1501-version-regression","1"),
             ("occt-github-1550-tangents-version-regression","1"),
             ("occt-github-1738-edge8-version-regression","1"),
+            ("occt-27469-bounded-edges-version-regression","1"),
+            ("occt-29322-bounded-edges-version-regression","1"),
+            ("occt-32578-partition-location-version-regression","1"),
+            ("occt-29400-edge-graph-version-regression","1"),
+            ("occt-24905-annular-material-version-regression","1"),
+            ("occt-32701-section-loop-version-regression","1"),
+            ("occt-27274-cylinder-pieces-version-regression","1"),
+            ("occt-30760-disjoint-pieces-version-regression","1"),
+            ("occt-29843-box-overlap-version-regression","1"),
+            ("occt-31655-edge-face-roots-version-regression","1"),
+            ("occt-28486-face-partitions-version-regression","1"),
+            ("occt-30354-finite-section-version-regression","1"),
+            ("occt-23178-finite-cylinder-section-version-regression","1"),
+            ("occt-27032-box-section-version-regression","1"),
+            ("occt-27431-circle-uv-version-regression","1"),
+            ("occt-28492-bounded-section-version-regression","1"),
+            ("occt-28690-section-extra-edge-version-regression","1"),
+            ("occt-30092-shared-vertex-section-version-regression","1"),
             ("occt-single20-28195-checks","2"),
             ("occt-single20-25542-checks","2"),
             ("occt-25237-suite","2"), ("occt-28366-suite","2")})
         self.assertIn(("occt-bf-suite-b55-27310-27773-27252-geometry-v2","1"),referenced)
         checkpoints=[checkpoint for suite in suites.values() for checkpoint in suite["checkpoints"]]
-        self.assertEqual(len(checkpoints),610)
+        self.assertEqual(len(checkpoints),638)
         self.assertTrue(all(checkpoint["required"] for checkpoint in checkpoints))
         self.assertEqual({category:sum(cp["category"]==category for cp in checkpoints)
                           for category in ("original","neighborhood","regression")},
-                         {"original":162,"neighborhood":281,"regression":167})
+                         {"original":162,"neighborhood":281,"regression":195})
         self.assertEqual(sum(len(suites[key]["checkpoints"]) for key in referenced),544)
 
     def test_extended_common_suites_are_opt_in_and_preserve_v1(self):

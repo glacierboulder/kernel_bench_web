@@ -1,0 +1,138 @@
+{
+  "protocol": "registered-draw-checkpoint-existing-build-v1",
+  "suite": {
+    "id": "occt-33615-box-location-version-regression",
+    "version": "1"
+  },
+  "suite_sha256": "92c2d10c22a279779d7505768cee8decdee434a7fb98b63f65d1b2daf26b397c",
+  "source": {
+    "source_id": "occt-v4-b84f42008b74",
+    "upstream_url": "https://github.com/Open-Cascade-SAS/OCCT.git",
+    "commit": "84f42008b74b4545e18e0ec361fd14e48d6a961d",
+    "materialized_tree_sha256": "5b99158d0acbca6f7f83138b52a4fc67a128208e4cac3804501834c271004eb4",
+    "verification_status": "verified_git",
+    "provenance": "provenance/source-B84f42008.json",
+    "toolchain": "occt-v4-clang10-o3-tcl86"
+  },
+  "toolchain_sha256": "36d26cd94a139ac502457d363c7f246b4cc466169afc7fa817c25e0eb2fcbbe1",
+  "preflight_sha256": "5df51d0d80697e142bc2bb5ffb273b8682dde9b078f1938da4028b8f16bf07be",
+  "build": {
+    "path": "/var/tmp/cad-regression-batch6.bxJ15OcP/sphere-build",
+    "cache_sha256": "7b9c78960c82d9baff11f05794199f9009440c1df79d2f472d6b502a42c262dd",
+    "draw_sha256": "b9466e9d5ae80fd65948dfbe19b3ee12d3999c9ec1c40b40f3dd5fc1588674a4",
+    "library_sha256": {
+      "libTKBO.so": "194534088115d599c868c85e0f3b19ad220558e15b37c16dbd636667a7b294b8",
+      "libTKBRep.so": "ab6041998c654f783d4d9756641c57593ead5e7ecfc6d60e57416656d61bd828",
+      "libTKBool.so": "f9cd7cea958109955ec646efd2d2bb4de45a873ca7de9f4af705b370ca5aaf08",
+      "libTKDraw.so": "d633ad1858b6b57d979d97ca9c948a8549b142404cbcb786287dc57c05d6cc73",
+      "libTKFeat.so": "50bfb1fb43a80cd0c5ddc5516b1c5319a49559384d95f38cbb29d500559d042c",
+      "libTKFillet.so": "914bda0d0171464f8322b0083dd4c44e2a7320a223ebd6ef9c7713e2df33ecc2",
+      "libTKG2d.so": "318c025673bb8ea1c36dcf9dc228006ab94059ad8d629164f0f12923d96bcef4",
+      "libTKG3d.so": "cd9a5f8b7447a90f0bb429109874081e8f23309da99245a364b09d745966940d",
+      "libTKGeomAlgo.so": "41ba8bbf85a18f26d65b3a47bb587f4c4e67436d697ff63cdee7058dd67ed2c5",
+      "libTKGeomBase.so": "0b5dd4fdaf4ed6c2755470d309ddf480c77d8f7aa51f4f46cce02e6adb572e57",
+      "libTKHLR.so": "2b27dbf768d8fe2024545dc098f208a9873b9405611961f73d93f132d5ebc5fc",
+      "libTKMath.so": "81f34689e368cc51cf5daa46d9e19aa7eedfd3acc211d33475a37b3d059e85a2",
+      "libTKMesh.so": "ed2240642733bf5e613ed88fb2cdb238ddf0f97d928e6a0173cfc5e51da16d8c",
+      "libTKOffset.so": "107ebcd16955ec061c58c2c4cea71799425f19738843fc9f9438d3c257a635e0",
+      "libTKPrim.so": "d6dc206d6a4234d163434897dccda2cb59b714b05542af78659c827e1bee523b",
+      "libTKService.so": "a553924585b503aa4d70828819251082bed319fe1fefbb4af7f4fff956522047",
+      "libTKShHealing.so": "ad1116217c175a7b52c939a16230e9296cf498e57cf3101892ec1f7073e65ac4",
+      "libTKTopAlgo.so": "031c7838b65c7746094c37ec4789e594d32a722cbd573139768703b5c4516ffb",
+      "libTKTopTest.so": "f062d072d6af4e59cc320228e5e226cf2a3fcc76022a0a3bba35b549bd040a8a",
+      "libTKV3d.so": "53e8703e4240779a85f1021333c83b47302ea6785d3cf4b5b38e897f9b764db1",
+      "libTKernel.so": "116738360499b82bc46aef15f9c5b5bc6ae39094d0d132591978fb6492509524"
+    }
+  },
+  "runner_sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5",
+  "launcher_sha256": "3439ee1538f7a87a46e9a2dc108e664af6f40137a95664b5fd2ed3130661dda3",
+  "route_sha256": "1a211d95cf051298fcec0552983f3fb7d0b0b01817fe691ea9c2651a2ff8bc89",
+  "inputs_sha256": {
+    "evaluation/cases/version-regressions/12/registered-boxes.tcl": "217e4f53f85b5d1ceed70befcde1ca97e7881b97a5d56cee2329cddcd45eb03b",
+    "evaluation/cases/single20/assertions.tcl": "f456e1d2e107d2eb3673ff7c5edbf43578516958231578ea53d976a8b6adb2f0",
+    "evaluation/cases/version-regressions/12/box-material.tcl": "17f16c79a78126f22e8c6757788ee36a8669c2b5363e6f1282a1cd1e8a48e8b6"
+  },
+  "artifacts_sha256": {
+    "operand_a.brep": "3487110afc4eb245dce055c45b5fd0048f526f3c03cf9b90bc47363a1527e433",
+    "operand_b.brep": "f2389db6febb97b634a99f40c1291a24d3fdba57a06f57ab58cfa04cf0966135",
+    "registered_equal_volume_translation.brep": "1bcfd35fb8aead48df398b69801c5e5621354caf3f5bb7b7b51b549c40073c29",
+    "registered_native.brep": "750e8cba4ca79d5bd4a6d4e2b65a5be9bbd3054627424907c2e336e38b9574b9"
+  },
+  "checkpoint": {
+    "id": "33615-registered-box-position",
+    "status": "passed",
+    "passed": true,
+    "result": {
+      "protocol": "occt-checkpoint-v1",
+      "checkpoint_id": "33615-registered-box-position",
+      "category": "regression",
+      "passed": true,
+      "status": "geometry_pass",
+      "oracle_ran": true,
+      "return_code": 0,
+      "test_done_marker": true,
+      "timed_out": false,
+      "runner_process_return_code": 0,
+      "pending_requirements": [],
+      "elapsed_seconds": null,
+      "raw_result": {
+        "passed": true,
+        "status": "geometry_pass",
+        "checkpoint_id": "33615-registered-box-position",
+        "category": "regression",
+        "expected_assertion_ids": [
+          "registered_native",
+          "registered_equal_volume_translation"
+        ],
+        "observed_assertion_events": [
+          {
+            "status": "PASS",
+            "id": "registered_native",
+            "kind": "expression"
+          },
+          {
+            "status": "PASS",
+            "id": "registered_equal_volume_translation",
+            "kind": "expression"
+          }
+        ],
+        "missing_assertions": [],
+        "unexpected_assertions": [],
+        "duplicate_assertions": [],
+        "completion_sentinel_count": 1,
+        "summary_pair_valid": true,
+        "expected_geometry_failure_signature_seen": false,
+        "base_runner": {
+          "protocol": "draw_case_oracle_v1",
+          "oracle_scope": "public_script_only",
+          "passed": true,
+          "test_done_marker": true,
+          "tcl_standard_library": {
+            "init_script": "/home/lzy/cad-bench-experiment/runtime/py311/lib/tcl8.6/init.tcl",
+            "sha256": "1ac9b41bc830a1dea9dcc92db00c29db5aaf3cbb83766d6119be5ad48f8a5e89"
+          },
+          "return_code": 0,
+          "timed_out": false,
+          "assertions": 2,
+          "numeric_assertions": 0,
+          "failed_assertions": 0,
+          "tcl_error_detected": false,
+          "expected_oracle_error": false,
+          "infrastructure_tcl_error": false,
+          "occt_error_detected": false,
+          "oracle_summary_found": true,
+          "stdout_tail": "DRAW is running in batch mode\nCELL33615 registered_native point=7.5,7.5,7.5 expected=1 actual=1\nBOX33615 registered_native verdict=pass volume=125.0 bounds=5,5,5,10,10,10 missing=0.0 extra=0.0 faces=6 cells=1 occupied=1\nBENCH_ASSERT_PASS registered_native observed=pass expected=pass volume=125.0 kind=expression\nCELL33615 registered_equal_volume_translation point=4.5,7.5,7.5 expected=0 actual=1\nCELL33615 registered_equal_volume_translation point=7.0,7.5,7.5 expected=1 actual=1\nCELL33615 registered_equal_volume_translation point=9.5,7.5,7.5 expected=1 actual=0\nBOX33615 registered_equal_volume_translation verdict=misplaced volume=125.0 bounds=4,5,5,9,10,10 missing=25.0 extra=25.0 faces=6 cells=3 occupied=2\nBENCH_ASSERT_PASS registered_equal_volume_translation observed=misplaced expected=misplaced volume=125.0 kind=expression\n__BENCH_ORACLE_COMPLETE__\nBENCH_ORACLE_OK assertions=2 numeric_assertions=0\nTEST_DONE assertions=2 numeric_assertions=0\n",
+          "stderr_tail": "",
+          "diagnostic_lines": [],
+          "script": "/workspace/cases/evaluation/cases/version-regressions/12/registered-boxes.tcl",
+          "draw_executable": "/locked/build/lin64/clang/bin/DRAWEXE",
+          "elapsed_seconds": 0.032
+        },
+        "return_code": 0
+      },
+      "case_sha256": "217e4f53f85b5d1ceed70befcde1ca97e7881b97a5d56cee2329cddcd45eb03b",
+      "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+    }
+  },
+  "model_called": false
+}

@@ -1,0 +1,202 @@
+diff --git a/src/ModelingAlgorithms/TKBO/BOPAlgo/BOPAlgo_PaveFiller_7.cxx b/src/ModelingAlgorithms/TKBO/BOPAlgo/BOPAlgo_PaveFiller_7.cxx
+index 822b7679..faca19be 100644
+--- a/src/ModelingAlgorithms/TKBO/BOPAlgo/BOPAlgo_PaveFiller_7.cxx
++++ b/src/ModelingAlgorithms/TKBO/BOPAlgo/BOPAlgo_PaveFiller_7.cxx
+@@ -39,7 +39,9 @@
+ #include <BRepLib.hxx>
+ #include <BRep_Builder.hxx>
+ #include <BRep_Tool.hxx>
++#include <BRepAdaptor_Curve.hxx>
+ #include <BRepBndLib.hxx>
++#include <GCPnts_AbscissaPoint.hxx>
+ #include <Geom2d_Curve.hxx>
+ #include <Geom_Curve.hxx>
+ #include <Geom_Plane.hxx>
+@@ -50,13 +52,19 @@
+ #include <GeomAPI_ProjectPointOnSurf.hxx>
+ #include <gp_Pnt.hxx>
+ #include <IntTools_Context.hxx>
++#include <Precision.hxx>
++#include <Standard_Real.hxx>
+ #include <TopExp.hxx>
+ #include <TopExp_Explorer.hxx>
++#include <TopoDS.hxx>
+ #include <TopoDS_Edge.hxx>
+ #include <TopoDS_Face.hxx>
+ #include <TopoDS_Vertex.hxx>
+ #include <TopTools_ShapeMapHasher.hxx>
+ #include <NCollection_IndexedMap.hxx>
++
++#include <algorithm>
++
+ class BOPDS_PaveBlock;
+ 
+ static bool IsBasedOnPlane(const TopoDS_Face& aF);
+@@ -368,6 +376,66 @@ typedef NCollection_DynamicArray<BOPAlgo_BPC> BOPAlgo_VectorOfBPC;
+ 
+ //=================================================================================================
+ 
++static occ::handle<BOPDS_PaveBlock> SelectCommonBlockPaveBlock(
++  const BOPDS_CommonBlock& theBlock, const BOPDS_DS& theDS)
++{
++  const auto& aBlocks = theBlock.PaveBlocks();
++  if (aBlocks.Extent() == 1)
++  {
++    return aBlocks.First();
++  }
++
++  // Prefer the curve range that best fits the shared vertices. For equivalent
++  // endpoint fits, prefer the shorter arc length.
++  const double                 aConfusion     = Precision::Confusion();
++  double                       aBestDeviation = RealLast();
++  double                       aBestLength    = RealLast();
++  bool                         aBestIsWhole   = false;
++  occ::handle<BOPDS_PaveBlock> aBestBlock = aBlocks.First();
++  for (const auto& aBlock : aBlocks)
++  {
++    const int               anEdgeIndex = aBlock->OriginalEdge();
++    const BRepAdaptor_Curve aCurve(TopoDS::Edge(theDS.Shape(anEdgeIndex)));
++    double                  aDeviation = aConfusion;
++    bool                    isInfinite = false;
++    for (const BOPDS_Pave* aPave : {&aBlock->Pave1(), &aBlock->Pave2()})
++    {
++      if (Precision::IsInfinite(aPave->Parameter()))
++      {
++        isInfinite = true;
++        continue;
++      }
++
++      const auto& aVertex = TopoDS::Vertex(theDS.Shape(aPave->Index()));
++      aDeviation = std::max(aDeviation,
++                            aCurve.Value(aPave->Parameter()).Distance(BRep_Tool::Pnt(aVertex)));
++    }
++    if (aDeviation > aBestDeviation)
++    {
++      continue;
++    }
++
++    const double aLength = isInfinite
++                             ? Precision::Infinite()
++                             : GCPnts_AbscissaPoint::Length(aCurve,
++                                                           aBlock->Pave1().Parameter(),
++                                                           aBlock->Pave2().Parameter(),
++                                                           aConfusion);
++    const bool isWhole = theDS.PaveBlocks(anEdgeIndex).Extent() == 1;
++    if (aDeviation < aBestDeviation || aLength < aBestLength
++        || (aLength == aBestLength && isWhole && !aBestIsWhole))
++    {
++      aBestDeviation = aDeviation;
++      aBestLength    = aLength;
++      aBestIsWhole   = isWhole;
++      aBestBlock     = aBlock;
++    }
++  }
++  return aBestBlock;
++}
++
++//=================================================================================================
++
+ void BOPAlgo_PaveFiller::MakeSplitEdges(const Message_ProgressRange& theRange)
+ {
+   NCollection_DynamicArray<NCollection_List<occ::handle<BOPDS_PaveBlock>>>& aPBP =
+@@ -420,60 +488,34 @@ void BOPAlgo_PaveFiller::MakeSplitEdges(const Message_ProgressRange& theRange)
+         continue;
+       }
+ 
+-      aPB->Indices(nV1, nV2);
+-      // Check if it is necessary to make the split of the edge
++      if (bCB)
+       {
+-        bool bV1 = myDS->IsNewShape(nV1);
+-        bool bV2 = myDS->IsNewShape(nV2);
+-
+-        bool bToSplit = true;
+-        if (!bV1 && !bV2) // no new vertices here
++        aPB = SelectCommonBlockPaveBlock(*aCB, *myDS);
++        nE  = aPB->OriginalEdge();
++        if (aPB != aCB->PaveBlock1())
+         {
+-          if (!myNonDestructive || !bCB)
+-          {
+-            if (bCB)
+-            {
+-              // Find the edge with these vertices
+-              NCollection_List<occ::handle<BOPDS_PaveBlock>>::Iterator it(aCB->PaveBlocks());
+-              for (; it.More(); it.Next())
+-              {
+-                nE = it.Value()->OriginalEdge();
+-                if (myDS->PaveBlocks(nE).Extent() == 1)
+-                {
+-                  break;
+-                }
+-              }
+-              if (it.More())
+-              {
+-                // The pave block is found
+-                bToSplit = false;
+-                aCB->SetRealPaveBlock(it.Value());
+-                aCB->SetEdge(nE);
+-                // Compute tolerance of the common block and update the edge
+-                double aTol = BOPAlgo_Tools::ComputeToleranceOfCB(aCB, myDS, myContext);
+-                UpdateEdgeTolerance(nE, aTol);
+-              }
+-            }
+-            else if (aLPB.Extent() == 1)
+-            {
+-              bToSplit = false;
+-              aPB->SetEdge(nE);
+-            }
+-            if (!bToSplit)
+-            {
+-              continue;
+-            }
+-          }
++          aCB->SetRealPaveBlock(aPB);
+         }
+       }
+ 
+-      // Split the edge
+-      if (bCB)
++      aPB->Indices(nV1, nV2);
++      const bool hasNewVertices = myDS->IsNewShape(nV1) || myDS->IsNewShape(nV2);
++      if (!hasNewVertices)
+       {
+-        aPB = aCB->PaveBlock1();
+-        nE  = aPB->OriginalEdge();
+-        aPB->Indices(nV1, nV2);
++        if (bCB && !myNonDestructive && myDS->PaveBlocks(nE).Extent() == 1)
++        {
++          aCB->SetEdge(nE);
++          const double aTol = BOPAlgo_Tools::ComputeToleranceOfCB(aCB, myDS, myContext);
++          UpdateEdgeTolerance(nE, aTol);
++          continue;
++        }
++        if (!bCB && aLPB.Extent() == 1)
++        {
++          aPB->SetEdge(nE);
++          continue;
++        }
+       }
++
+       aPB->Range(aT1, aT2);
+       //
+       aE = (*(TopoDS_Edge*)(&myDS->Shape(nE)));
+diff --git a/tests/bugs/modalg_5/bug25237 b/tests/bugs/modalg_5/bug25237
+index cf591917..1e99065e 100644
+--- a/tests/bugs/modalg_5/bug25237
++++ b/tests/bugs/modalg_5/bug25237
+@@ -13,3 +13,14 @@ bop e1 e2
+ bopcommon result
+ 
+ checknbshapes result -vertex 2 -edge 1 -wire 0 -face 0 -shell 0 -solid 0 -compsolid 0 -compound 1 -shape 4
++
++checkprops result -l 0.100002 -deps 1.0e-5
++
++# Restore fresh operands before checking the swapped operation.
++restore [locate_data_file bug25237_b26.brep] e1
++restore [locate_data_file bug25237_b5.brep] e2
++bop e2 e1
++bopcommon swapped
++checknbshapes swapped -vertex 2 -edge 1 -wire 0 -face 0 -shell 0 -solid 0 -compsolid 0 -compound 1 -shape 4
++checkprops swapped -l 0.100002 -deps 1.0e-5
++checkshape swapped

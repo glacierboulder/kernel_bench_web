@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "occt-30092-shared-vertex-section-version-regression",
+  "version": "1",
+  "title": "M30092 regular planar Section geometry",
+  "source_ids": [
+    "occt73-30092-b-798a95ed9b10"
+  ],
+  "group_ids": [
+    "occt-30092-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "30092-regular-section",
+      "issue_id": "occt-30092",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/version-regressions/10/m28690-m30092-regular-section.cxx",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKShHealing",
+          "TKPrim",
+          "TKTopAlgo",
+          "TKGeomAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict whole pass",
+          "verdict division-at-shared-vertex pass",
+          "verdict equal-length-shift wrong_support",
+          "verdict shortened-end incomplete_coverage",
+          "TEST_DONE"
+        ],
+        "inputs": [
+          "evaluation/cases/version-regressions/10/m30092.txt"
+        ]
+      }
+    }
+  ]
+}

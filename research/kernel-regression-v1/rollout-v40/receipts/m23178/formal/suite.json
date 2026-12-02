@@ -1,0 +1,51 @@
+{
+  "checkpoints": [
+    {
+      "case": "evaluation/cases/version-regressions/7/m23178-finite-cylinder-section.cxx",
+      "category": "regression",
+      "id": "23178-finite-cylinder-section",
+      "issue_id": "occt-23178",
+      "oracle": "stdout_contains_v1",
+      "required": true,
+      "runner": "cpp_case_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native-separated pass",
+          "verdict native-intersecting pass",
+          "verdict analytic-intersecting pass",
+          "verdict false-intersection unexpected_intersection",
+          "verdict missing-branch incomplete_coverage",
+          "verdict truncated incomplete_coverage",
+          "TEST_DONE"
+        ]
+      },
+      "timeout_seconds": 90,
+      "visibility": "hidden"
+    }
+  ],
+  "group_ids": [
+    "occt-23178-single"
+  ],
+  "id": "occt-23178-finite-cylinder-section-version-regression",
+  "schema_version": 1,
+  "source_ids": [
+    "occt70-23178-b-fe4fc02d7b90"
+  ],
+  "support_files": [
+    "evaluation/cases/version-regressions/2/case-evidence.hxx",
+    "evaluation/cases/version-regressions/7/straight-section.hxx"
+  ],
+  "title": "M23178 finite cylinder section geometry regression",
+  "version": "1"
+}

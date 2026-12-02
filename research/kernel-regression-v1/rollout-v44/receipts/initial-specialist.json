@@ -1,0 +1,64 @@
+{
+  "protocol": "registered-cpp-checkpoint-existing-build-v1",
+  "source": {
+    "source_id": "occt70-27431-b-416022a12ff2",
+    "commit": "416022a12ff2315850442a0244f59d61888e17e0",
+    "tree_sha256": "d118091059dce09a56ee781c2fc7d3941b9439312e6444218c1ff93eda19a7bc",
+    "verification_status": "verified_git",
+    "source_origin_kind": "git_archive",
+    "cache_path": "/home/lzy/cad-bench-experiment/m27431-regular.V0n6ymUD/cache/sources/occt70-27431-b-416022a12ff2/source",
+    "reused": false
+  },
+  "toolchain_id": "occt70-27431-gcc13-o0-tcl86",
+  "suite": {
+    "id": "occt-27431-circle-uv-version-regression",
+    "version": "1"
+  },
+  "suite_sha256": "5cb862e9abceef9484cbc9d5c519008ffe5c5a05ff5008d09f7fc363475de0dd",
+  "checkpoint": {
+    "id": "27431-circle-uv",
+    "case": "evaluation/cases/version-regressions/8/m27431-circle-uv.cxx",
+    "status": "passed",
+    "passed": true,
+    "compile": {
+      "return_code": 0,
+      "elapsed_seconds": 0.489,
+      "output_tail": "In file included from /workspace/build/include/opencascade/NCollection_StlIterator.hxx:1,\n                 from /source/src/NCollection/NCollection_Array1.hxx:24,\n                 from /workspace/build/include/opencascade/NCollection_Array1.hxx:1,\n                 from /source/src/TColStd/TColStd_Array1OfReal.hxx:19,\n                 from /workspace/build/include/opencascade/TColStd_Array1OfReal.hxx:1,\n                 from /source/src/TColStd/TColStd_HArray1OfReal.hxx:19,\n                 from /workspace/build/include/opencascade/TColStd_HArray1OfReal.hxx:1,\n                 from /source/src/BSplCLib/BSplCLib_Cache.hxx:29,\n                 from /workspace/build/include/opencascade/BSplCLib_Cache.hxx:1,\n                 from /source/src/GeomAdaptor/GeomAdaptor_Curve.hxx:26,\n                 from /workspace/build/include/opencascade/GeomAdaptor_Curve.hxx:1,\n                 from /source/src/BRepAdaptor/BRepAdaptor_Curve.hxx:25,\n                 from /workspace/build/include/opencascade/BRepAdaptor_Curve.hxx:1,\n                 from /case-input/evaluation/cases/version-regressions/8/m27431-circle-uv.cxx:1:\n/source/src/NCollection/NCollection_StlIterator.hxx:72:15: warning: 'template<class _Category, class _Tp, class _Distance, class _Pointer, class _Reference> struct std::iterator' is deprecated [-Wdeprecated-declarations]\n   72 |   public std::iterator<Category, ItemType, ptrdiff_t,\n      |               ^~~~~~~~\nIn file included from /usr/include/c++/13/bits/stl_algobase.h:65,\n                 from /usr/include/c++/13/bits/specfun.h:43,\n                 from /usr/include/c++/13/cmath:3699,\n                 from /source/src/Standard/Standard_Real.hxx:18,\n                 from /workspace/build/include/opencascade/Standard_Real.hxx:1,\n                 from /source/src/Standard/Standard_PrimitiveTypes.hxx:25,\n                 from /workspace/build/include/opencascade/Standard_PrimitiveTypes.hxx:1,\n                 from /source/src/Standard/Standard_Transient.hxx:20,\n                 from /workspace/build/include/opencascade/Standard_Transient.hxx:1,\n                 from /source/src/Standard/Standard.hxx:92,\n                 from /workspace/build/include/opencascade/Standard.hxx:1,\n                 from /source/src/BRepAdaptor/BRepAdaptor_Curve.hxx:20:\n/usr/include/c++/13/bits/stl_iterator_base_types.h:127:34: note: declared here\n  127 |     struct _GLIBCXX17_DEPRECATED iterator\n      |                                  ^~~~~~~~\n",
+      "timed_out": false
+    },
+    "result": {
+      "return_code": 0,
+      "elapsed_seconds": 0.043,
+      "output_tail": "role native\nfaces sphere_radius=5 sphere_v=-1.2,1.2 cylinder_radius=3 cylinder_v=3,4.5\ncircle center=0,0,4 radius=3 normal_z=1 span=6.28318530717958\nuv sphere certified=1 bound=9.2250555205678411e-16 first=1.8369701987210272e-16 last=1.8369701987210272e-16 middle=1.8369701987210302e-16\nuv cylinder certified=1 bound=3.6739403974420594e-16 first=1.8369701987210272e-16 last=1.8369701987210272e-16 middle=1.8369701987210302e-16\ncoverage edges=1 vertices=1 angle_sum=6.28318530717958 length=18.849555921538741\nverdict native pass\nrole complete\nfaces sphere_radius=5 sphere_v=-1.2,1.2 cylinder_radius=3 cylinder_v=3,4.5\ncircle center=0,0,4 radius=3 normal_z=1 span=6.2831853071795898\nuv sphere certified=1 bound=0 first=6.2803698347351007e-16 last=6.2803698347351007e-16 middle=6.2803698347351007e-16\nuv cylinder certified=1 bound=0 first=0 last=0 middle=0\ncoverage edges=1 vertices=1 angle_sum=6.2831853071795898 length=18.849555921538769\nverdict complete pass\nrole periodic-uv-equivalent\nfaces sphere_radius=5 sphere_v=-1.2,1.2 cylinder_radius=3 cylinder_v=3,4.5\ncircle center=0,0,4 radius=3 normal_z=1 span=6.2831853071795898\nuv sphere certified=1 bound=0 first=9.6661469798921158e-16 last=9.6661469798921079e-16 middle=9.6661469798921079e-16\nuv cylinder certified=1 bound=0 first=7.3478807948841188e-16 last=7.3478807948841247e-16 middle=7.3478807948841168e-16\ncoverage edges=1 vertices=1 angle_sum=6.2831853071795898 length=18.849555921538769\nverdict periodic-uv-equivalent pass\nrole offset-circle\nfaces sphere_radius=5 sphere_v=-1.2,1.2 cylinder_radius=3 cylinder_v=3,4.5\ncircle center=0.25,0,4 radius=3 normal_z=1 span=6.2831853071795898\nverdict offset-circle wrong_circle_position\nrole wrong-sphere-latitude\nfaces sphere_radius=5 sphere_v=-1.2,1.2 cylinder_radius=3 cylinder_v=3,4.5\ncircle center=0,0,4 radius=3 normal_z=1 span=6.2831853071795898\nuv sphere certified=1 bound=1.4189705460416391 first=1.4142135623730951 last=1.4142135623730951 middle=1.4142135623730951\nuv cylinder certified=1 bound=0 first=0 last=0 middle=0\ncoverage edges=1 vertices=1 angle_sum=6.2831853071795898 length=18.849555921538769\nverdict wrong-sphere-latitude wrong_sphere_uv\nrole wrong-cylinder-phase\nfaces sphere_radius=5 sphere_v=-1.2,1.2 cylinder_radius=3 cylinder_v=3,4.5\ncircle center=0,0,4 radius=3 normal_z=1 span=6.2831853071795898\nuv sphere certified=1 bound=0 first=6.2803698347351007e-16 last=6.2803698347351007e-16 middle=6.2803698347351007e-16\nuv cylinder certified=1 bound=4.7123889803846897 first=4.2426406871192848 last=4.2426406871192848 middle=4.2426406871192848\ncoverage edges=1 vertices=1 angle_sum=6.2831853071795898 length=18.849555921538769\nverdict wrong-cylinder-phase wrong_cylinder_uv\nrole missing-quarter\nfaces sphere_radius=5 sphere_v=-1.2,1.2 cylinder_radius=3 cylinder_v=3,4.5\ncircle center=0,0,4 radius=3 normal_z=1 span=4.7123889803846897\nuv sphere certified=1 bound=0 first=6.2803698347351007e-16 last=6.2803698347351007e-16 middle=6.2803698347351007e-16\nuv cylinder certified=1 bound=0 first=0 last=0 middle=0\ncoverage edges=1 vertices=2 angle_sum=4.7123889803846897 length=14.137166941154069\nverdict missing-quarter incomplete_circle\nTEST_DONE\n",
+      "timed_out": false
+    }
+  },
+  "case_sha256": "e3fdaa19048ed9eddca41e0040f57eb0cf19397f92b94b0286161cc2e18e86f1",
+  "runner_sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5",
+  "build_files_sha256": "5a29325c76ff81e42a5be4b899cad3786c998362aacdd89000c8be4929d3c95f",
+  "build_receipt_sha256": "1b7889c14d566c02c8edb32ed44b975eb76a42fed04d4ec153f4a07ed44ef5d1",
+  "linked_libraries_sha256": {
+    "libTKBO.so.7": "371ac762c2a51ffc14b8956e0b4b8904fddd472eb33c1d2b388d7d8bc80cf9a1",
+    "libTKTopAlgo.so.7": "2ae78d31a04f018b3332f5e1f60b0a336414970c3786bd6212e29d63443fe8ee",
+    "libTKBRep.so.7": "87e47d978e5c1e8067b0eb054479379486cae7db9f92cdfeaa4adfb898e2e661",
+    "libTKG3d.so.7": "0dcd010dbf79258d65ebfcb3720826860b2f93434668e8247b7431460f5520c7",
+    "libTKG2d.so.7": "791ce35ceb148e04eb6b70ec10bf875c2fcc2338a65317dc6ea3040de2530434",
+    "libTKMath.so.7": "7dd99744630a8b58c36f8af1d312192b68dbb00b00f4e1dab581f076496af0fb",
+    "libTKernel.so.7": "99d2d822a28eedcf7aa2b5f5961f077618974756a2f6da6c1d9e3f7def8c9733",
+    "libTKPrim.so.7": "701faa8578f6d2e9a68cc2369bb391acc323e3fbea420414885cf97bbd3b1ed2",
+    "libTKShHealing.so.7": "d6d226f27111446c81428812e8ca96faa904340ae38d08f9f0fbee3a0acd0b25",
+    "libTKGeomAlgo.so.7": "9a0fc1a29b2ab3d3af0a9663e96c2554f47035e30afba535ed63b567f33eea28",
+    "libTKGeomBase.so.7": "77b52867b96c739d65d8aadf590dad39ce5a55bfd08e5fb45e1c29042a714b58"
+  },
+  "artifacts_sha256": {
+    "M27431-complete.brep": "3421c817d78f17e11f9aefd4e42921bf5c7949de23a6b5f278439c7a86c0f4f7",
+    "M27431-missing-quarter.brep": "9f47117288f325c74d1bb8226613af2a01d7363c99864e9ce40e572ac3de4b60",
+    "M27431-native.brep": "a0f41625e430761d207a13a19b8e6c58c6654d7a57ae61c08c62f77781cbb986",
+    "M27431-offset-circle.brep": "9cbcd813fa4dee085034a8fd499420fe1d3f547f8655e23fa964bdf8d5baf11c",
+    "M27431-periodic-uv-equivalent.brep": "b253475bcbf71b9036fd989db44eb067bb40b09acf0f6711f9d545a24dc7c446",
+    "M27431-wrong-cylinder-phase.brep": "1b588777cdd38ca942d230b000dc90a3ddbab3febf492859554d1032b5d5f4c8",
+    "M27431-wrong-sphere-latitude.brep": "1c6e58bb54c19fdd84cc18dfce68f5df67aaf6091920aa73725d976078a818c1"
+  },
+  "model_called": false,
+  "authored_inputs_only": true
+}

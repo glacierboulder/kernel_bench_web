@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "scope": "independent analytic controls for ordinary synthetic Section output",
+  "candidates": {
+    "27431": {
+      "source_id": "occt70-27431-b-416022a12ff2",
+      "proposed_suite": "occt-27431-circle-uv-version-regression@1",
+      "registered_suite": "occt-27431-suite@1",
+      "registered_checkpoint": "27431-control",
+      "angular_basis": {"u_zero": [1, 0, 0], "positive_quarter_turn": [0, 1, 0]},
+      "sphere": {"center": [0, 0, 0], "radius": 5},
+      "cylinder": {"origin": [0, 0, 0], "axis": [0, 0, 1], "radius": 3, "z": [3, "9/2"]},
+      "regular_output": {
+        "center": [0, 0, 4],
+        "normal": [0, 0, 1],
+        "radius": 3,
+        "angle_turns": [0, 1],
+        "sphere_uv": {"u_phase_turns": 0, "u_rate": 1, "sin_v": "4/5", "cos_v": "3/5"},
+        "cylinder_uv": {"u_phase_turns": 0, "u_rate": 1, "v": 4}
+      },
+      "controls": {
+        "complete": {"replace": {}, "expected": "pass"},
+        "periodic-uv-equivalent": {
+          "replace": {
+            "sphere_uv": {"u_phase_turns": 1, "u_rate": 1, "sin_v": "4/5", "cos_v": "3/5"},
+            "cylinder_uv": {"u_phase_turns": -1, "u_rate": 1, "v": 4}
+          },
+          "expected": "pass"
+        },
+        "offset-circle": {"replace": {"center": ["1/4", 0, 4]}, "expected": "wrong_circle_position"},
+        "wrong-sphere-latitude": {
+          "replace": {"sphere_uv": {"u_phase_turns": 0, "u_rate": 1, "sin_v": "3/5", "cos_v": "4/5"}},
+          "expected": "wrong_sphere_uv"
+        },
+        "wrong-cylinder-phase": {
+          "replace": {"cylinder_uv": {"u_phase_turns": "1/4", "u_rate": 1, "v": 4}},
+          "expected": "wrong_cylinder_uv"
+        },
+        "missing-quarter": {"replace": {"angle_turns": [0, "3/4"]}, "expected": "incomplete_circle"}
+      }
+    },
+    "28492": {
+      "source_id": "occt71-28492-b-176a7959209e",
+      "proposed_suite": "occt-28492-bounded-section-version-regression@1",
+      "registered_suite": "occt-28492-suite@1",
+      "registered_checkpoint": "28492-control",
+      "xy_face": {"z": 1, "x": [-1, 5], "y": [-3, 2]},
+      "xz_face": {"y": -1, "x": [0, 4], "z": [-2, 3]},
+      "controls": {
+        "complete": {"points": {"L": [0, -1, 1], "R": [4, -1, 1]}, "edges": [["L", "R"]], "expected": "pass"},
+        "valid-subdivision": {
+          "points": {"L": [0, -1, 1], "M": ["7/4", -1, 1], "R": [4, -1, 1]},
+          "edges": [["R", "M"], ["L", "M"]],
+          "expected": "pass"
+        },
+        "extra-beyond-end": {
+          "points": {"L": [0, -1, 1], "R": [4, -1, 1], "X": ["17/4", -1, 1]},
+          "edges": [["L", "R"], ["R", "X"]],
+          "expected": "outside_trim"
+        },
+        "offset-support": {
+          "points": {"L": [0, "-3/4", 1], "R": [4, "-3/4", 1]},
+          "edges": [["L", "R"]],
+          "expected": "wrong_support"
+        },
+        "duplicate-coverage": {
+          "points": {"L": [0, -1, 1], "R": [4, -1, 1], "A": [0, -1, 1], "B": [4, -1, 1]},
+          "edges": [["L", "R"], ["A", "B"]],
+          "expected": "overlapping_coverage"
+        }
+      }
+    }
+  }
+}

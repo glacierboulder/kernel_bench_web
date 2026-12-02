@@ -1,0 +1,132 @@
+{
+  "protocol": "registered-draw-checkpoint-existing-build-v1",
+  "build_proof_sha256": "31f34e3273366896f88dedcaab8fd450088cfffa82336070ed22a4f916d74525",
+  "source_id": "occt-2613378e60ff",
+  "suite": "occt-bf-suite-b2613378-27780-27252-21494-v1@1",
+  "manifest_sha256": "b3795357d8436a2ed3f0bf00d8e5460de149f74afb737e6cc2b2a9ec0b0405e4",
+  "route_sha256": "fed4583ebb478648a3859e49c1e51b3c31b20b916d6b74dc3cd42558d9b5311a",
+  "runner_sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5",
+  "launcher_sha256": "2dfa7d2385befa667e3e75e763e0137960f3ef167253648900e413c6878e69c0",
+  "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7",
+  "inputs_sha256": {
+    "benchmarks/occt/evaluation/cases/evaluator_tests/occt-bf-group-b2613378-27780-27252-21494-v1/M27252_regression_cylinder_plane.tcl": "9447cc01a79d08ff4490859674bcb0390e036211a8067ba076a32b26883acdde",
+    "benchmarks/occt/evaluation/cases/evaluator_assets/occt-bf-group-b2613378-27780-27252-21494-v1/tests/m27252_regression.tcl": "e359d80f2464e3207cc07b285eb57b70b69cabc0021ea8b084fa59a596b440c1"
+  },
+  "runtime_assets_sha256": {
+    "benchmarks/occt/evaluation/cases/evaluator_assets/five_group_originals/g3/run_draw_case.py": "f57bfa6e66d49b070c35f444715d31f295d7d2164ceacca6e2a3e89b013d80f7",
+    "benchmarks/occt/evaluation/cases/evaluator_assets/occt-bf-group-b2613378-27780-27252-21494-v1/routed_run_eval.py": "fca679ca95d2a06adcb56f351002a3fa2c3c19d6716d0a28e89b4451bfa03b0b",
+    "benchmarks/occt/evaluation/cases/evaluator_assets/occt-bf-group-b2613378-27780-27252-21494-v1/geometry_oracle.py": "d1a64053733de910040e56b9f075cbfb3be25f98ba75867bfc48a4ec690a13a3",
+    "benchmarks/occt/evaluation/cases/evaluator_assets/occt-bf-group-b2613378-27780-27252-21494-v1/build_helper.py": "74e25cd4089ab351a11fa6c08d9852563bdf240931935024600a729fa10ad4f9",
+    "benchmarks/occt/evaluation/cases/evaluator_assets/occt-bf-group-b2613378-27780-27252-21494-v1/run_draw_case_core.py": "ab5b3f8e822b3dfcc0ff58cd7c74ad9b7790a796e8de893833b12cb10b61e7db"
+  },
+  "checkpoint": {
+    "id": "M27252_regression_cylinder_plane",
+    "status": "passed",
+    "passed": true,
+    "result": {
+      "protocol": "occt-checkpoint-v1",
+      "checkpoint_id": "M27252_regression_cylinder_plane",
+      "category": "regression",
+      "passed": true,
+      "status": "geometry_pass",
+      "oracle_ran": true,
+      "return_code": 0,
+      "test_done_marker": true,
+      "timed_out": false,
+      "runner_process_return_code": 0,
+      "pending_requirements": [],
+      "elapsed_seconds": 0.033,
+      "raw_result": {
+        "actual_artifact_hashes": {
+          "drawexe_sha256": "6935aa02895da85348d780bd74e7136ea721d44f34f37b854d467500c131ae81",
+          "tktoptest_sha256": "35f2cabe86bade527e1171207fe474fa2c894d0f3f6ed2bc2b5dfac59993c73c"
+        },
+        "build": {
+          "compiler": "Clang 10",
+          "drawexe_sha256": "6935aa02895da85348d780bd74e7136ea721d44f34f37b854d467500c131ae81",
+          "jobs": 2,
+          "optimization": "-O0 -DNDEBUG",
+          "return_code": 0,
+          "status": "passed",
+          "targets": [
+            "DRAWEXE",
+            "TKTopTest"
+          ],
+          "tktoptest_sha256": "35f2cabe86bade527e1171207fe474fa2c894d0f3f6ed2bc2b5dfac59993c73c"
+        },
+        "calibration_identity": null,
+        "case_id": "M27252_regression_cylinder_plane",
+        "command": [
+          "bash",
+          "-lc",
+          "source /locked/build/custom_clang_64.sh '' 64 && source /locked/build/env.sh && export CSF_OCCTResourcePath=/locked/source/src CSF_OCCTLibPath=/locked/build/lin64/clang/lib CSF_OCCTBinPath=/locked/build/lin64/clang/bin DRAWHOME=/locked/source/src/DrawResources CSF_DrawPluginDefaults=/locked/source/src/DrawResources && exec /locked/build/lin64/clang/bin/DRAWEXE -b -f /workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b2613378-27780-27252-21494-v1/M27252_regression_cylinder_plane.tcl"
+        ],
+        "cwd": "/workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b2613378-27780-27252-21494-v1",
+        "draw_process_return_code": 0,
+        "drawexe_sha256": "6935aa02895da85348d780bd74e7136ea721d44f34f37b854d467500c131ae81",
+        "duration_seconds": 0.033,
+        "environment_adaptations": {
+          "DISPLAY": "unset",
+          "LIBGL_ALWAYS_SOFTWARE": "1",
+          "required_conda_env": "py311",
+          "resource_root": "/locked/source/src"
+        },
+        "execution": {
+          "oracle_ran": true,
+          "process_return_code": 0,
+          "raw_tcl_source_return_codes": [
+            "0"
+          ],
+          "signal": null,
+          "status": "completed",
+          "timeout_seconds": null
+        },
+        "framework_runner_path": "/evaluation/private/evaluator_assets/five_group_originals/g3/run_draw_case.py",
+        "framework_runner_sha256": "f57bfa6e66d49b070c35f444715d31f295d7d2164ceacca6e2a3e89b013d80f7",
+        "geometry_core_path": "/evaluation/private/evaluator_assets/occt-bf-group-b2613378-27780-27252-21494-v1/run_draw_case_core.py",
+        "geometry_core_sha256": "ab5b3f8e822b3dfcc0ff58cd7c74ad9b7790a796e8de893833b12cb10b61e7db",
+        "harness_path": "/workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b2613378-27780-27252-21494-v1/M27252_regression_cylinder_plane.tcl",
+        "harness_sha256": "9447cc01a79d08ff4490859674bcb0390e036211a8067ba076a32b26883acdde",
+        "log_path": "/tmp/bf_group3_draw_ke5f_hku/draw.log",
+        "log_sha256": "74b51e680c35a611a308781e536528ec5645c6e4907b7eadb86cabfe86a91b11",
+        "oracle": {
+          "checks": [
+            {
+              "id": "geometry_predicate",
+              "passed": true
+            }
+          ],
+          "detail": {
+            "curve_count": 1,
+            "endpoint_gap": 1.2246467991473533e-15,
+            "max_cylinder_radial_residual": 8.881784197001252e-16,
+            "max_plane_residual": 0.0,
+            "sample_count": 17,
+            "wrong_radius_min_residual": 0.4999999999999991
+          },
+          "status": "geometry_pass"
+        },
+        "process_return_code": 0,
+        "requested_role": "agent",
+        "return_code": 0,
+        "role": "agent",
+        "runner_id": "bf-group3-clang10-case-mapped-v1",
+        "runner_process_exit_mapping": {
+          "0": "completed",
+          "1": "completed",
+          "2": "runtime_error",
+          "3": "timeout"
+        },
+        "runner_sha256": "ab5b3f8e822b3dfcc0ff58cd7c74ad9b7790a796e8de893833b12cb10b61e7db",
+        "schema_version": "bf-group3-staged-run-v1",
+        "test_done_marker": true,
+        "timed_out": false,
+        "tktoptest_sha256": "35f2cabe86bade527e1171207fe474fa2c894d0f3f6ed2bc2b5dfac59993c73c"
+      },
+      "case_sha256": "9447cc01a79d08ff4490859674bcb0390e036211a8067ba076a32b26883acdde",
+      "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+    }
+  },
+  "draw_log_sha256": "74b51e680c35a611a308781e536528ec5645c6e4907b7eadb86cabfe86a91b11",
+  "model_called": false
+}

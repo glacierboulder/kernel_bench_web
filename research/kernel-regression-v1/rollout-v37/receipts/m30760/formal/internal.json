@@ -1,0 +1,169 @@
+{
+  "protocol": "manifest-suite-v1",
+  "suite": {
+    "id": "occt-30760-disjoint-pieces-version-regression",
+    "version": "1"
+  },
+  "tests": [
+    {
+      "test": "30760-disjoint-pieces",
+      "id": "30760-disjoint-pieces",
+      "status": "passed",
+      "passed": true,
+      "result": {
+        "passed": true,
+        "compile": {
+          "return_code": 0,
+          "elapsed_seconds": 0.445,
+          "output_tail": "In file included from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/NCollection_StlIterator.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/NCollection/NCollection_List.hxx:20,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/NCollection_List.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/TopoDS/TopoDS_ListOfShape.hxx:20,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/TopoDS_ListOfShape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/TopoDS/TopoDS_TShape.hxx:23,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/TopoDS_TShape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/TopoDS/TopoDS_Shape.hxx:25,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/TopoDS_Shape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/TopTools/TopTools_IndexedMapOfShape.hxx:20,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/TopTools_IndexedMapOfShape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/BRepTools/BRepTools.hxx:26,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/BRepTools.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/build/evaluator/bundle/evaluation/cases/version-regressions/4/../2/case-evidence.hxx:3,\n                 from /tmp/manifest-suite-0sdz77lv/build/evaluator/bundle/evaluation/cases/version-regressions/4/m30760-disjoint-pieces.cxx:1:\n/tmp/manifest-suite-0sdz77lv/source/src/NCollection/NCollection_StlIterator.hxx:30:15: warning: ‘template<class _Category, class _Tp, class _Distance, class _Pointer, class _Reference> struct std::iterator’ is deprecated [-Wdeprecated-declarations]\n   30 |   public std::iterator<Category, ItemType, ptrdiff_t,\n      |               ^~~~~~~~\nIn file included from /usr/include/c++/13/bits/stl_algobase.h:65,\n                 from /usr/include/c++/13/bits/specfun.h:43,\n                 from /usr/include/c++/13/cmath:3699,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/Standard/Standard_Real.hxx:18,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/Standard_Real.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/Standard/Standard_PrimitiveTypes.hxx:25,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/Standard_PrimitiveTypes.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/Standard/Standard_Transient.hxx:20,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/Standard_Transient.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/Standard/Standard.hxx:91,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/Standard.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/BRepTools/BRepTools.hxx:20:\n/usr/include/c++/13/bits/stl_iterator_base_types.h:127:34: note: declared here\n  127 |     struct _GLIBCXX17_DEPRECATED iterator\n      |                                  ^~~~~~~~\n",
+          "timed_out": false
+        },
+        "result": {
+          "return_code": 0,
+          "elapsed_seconds": 0.031,
+          "output_tail": "analytic_gap=20\nrole common-ab\ncommon solids=0 faces=0 edges=0 vertices=0\nverdict common-ab pass\nrole common-ba\ncommon solids=0 faces=0 edges=0 vertices=0\nverdict common-ba pass\nrole phantom-solid\ncommon solids=1 faces=6 edges=12 vertices=8\nverdict phantom-solid nonempty_common\nrole phantom-vertex\ncommon solids=0 faces=0 edges=0 vertices=1\nverdict phantom-vertex nonempty_common\nrole native\npiece 0 volume=480 centre=4.9999999999999991,4,2.9999999999999996\npiece 1 volume=210 centre=33,6.4999999999999991,3.4999999999999996\nverdict native pass\nrole healthy\npiece 0 volume=480 centre=4.9999999999999991,4,2.9999999999999996\npiece 1 volume=210 centre=33,6.4999999999999991,3.4999999999999996\nverdict healthy pass\nrole shifted\npiece 0 volume=480 centre=4.9999999999999991,4,2.9999999999999996\npiece 1 volume=210 centre=33,8.5,3.4999999999999996\nverdict shifted wrong_piece_location\nrole redistributed\npiece 0 volume=540 centre=5.625,4,3\npiece 1 volume=149.99999999999991 centre=32.142857142857139,6.5000000000000009,3.4999999999999996\nverdict redistributed wrong_piece_volume\nTEST_DONE\n",
+          "timed_out": false
+        }
+      },
+      "category": "regression",
+      "visibility": "hidden",
+      "issue_id": "occt-30760",
+      "elapsed_seconds": 0.031
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "30760-disjoint-pieces",
+      "issue_id": "occt-30760",
+      "case": "evaluation/cases/version-regressions/4/m30760-disjoint-pieces.cxx",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "status": "passed",
+      "elapsed_seconds": 0.031,
+      "evidence": {
+        "passed": true,
+        "compile": {
+          "return_code": 0,
+          "elapsed_seconds": 0.445,
+          "output_tail": "In file included from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/NCollection_StlIterator.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/NCollection/NCollection_List.hxx:20,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/NCollection_List.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/TopoDS/TopoDS_ListOfShape.hxx:20,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/TopoDS_ListOfShape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/TopoDS/TopoDS_TShape.hxx:23,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/TopoDS_TShape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/TopoDS/TopoDS_Shape.hxx:25,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/TopoDS_Shape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/TopTools/TopTools_IndexedMapOfShape.hxx:20,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/TopTools_IndexedMapOfShape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/BRepTools/BRepTools.hxx:26,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/BRepTools.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/build/evaluator/bundle/evaluation/cases/version-regressions/4/../2/case-evidence.hxx:3,\n                 from /tmp/manifest-suite-0sdz77lv/build/evaluator/bundle/evaluation/cases/version-regressions/4/m30760-disjoint-pieces.cxx:1:\n/tmp/manifest-suite-0sdz77lv/source/src/NCollection/NCollection_StlIterator.hxx:30:15: warning: ‘template<class _Category, class _Tp, class _Distance, class _Pointer, class _Reference> struct std::iterator’ is deprecated [-Wdeprecated-declarations]\n   30 |   public std::iterator<Category, ItemType, ptrdiff_t,\n      |               ^~~~~~~~\nIn file included from /usr/include/c++/13/bits/stl_algobase.h:65,\n                 from /usr/include/c++/13/bits/specfun.h:43,\n                 from /usr/include/c++/13/cmath:3699,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/Standard/Standard_Real.hxx:18,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/Standard_Real.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/Standard/Standard_PrimitiveTypes.hxx:25,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/Standard_PrimitiveTypes.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/Standard/Standard_Transient.hxx:20,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/Standard_Transient.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/Standard/Standard.hxx:91,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/Standard.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/BRepTools/BRepTools.hxx:20:\n/usr/include/c++/13/bits/stl_iterator_base_types.h:127:34: note: declared here\n  127 |     struct _GLIBCXX17_DEPRECATED iterator\n      |                                  ^~~~~~~~\n",
+          "timed_out": false
+        },
+        "result": {
+          "return_code": 0,
+          "elapsed_seconds": 0.031,
+          "output_tail": "analytic_gap=20\nrole common-ab\ncommon solids=0 faces=0 edges=0 vertices=0\nverdict common-ab pass\nrole common-ba\ncommon solids=0 faces=0 edges=0 vertices=0\nverdict common-ba pass\nrole phantom-solid\ncommon solids=1 faces=6 edges=12 vertices=8\nverdict phantom-solid nonempty_common\nrole phantom-vertex\ncommon solids=0 faces=0 edges=0 vertices=1\nverdict phantom-vertex nonempty_common\nrole native\npiece 0 volume=480 centre=4.9999999999999991,4,2.9999999999999996\npiece 1 volume=210 centre=33,6.4999999999999991,3.4999999999999996\nverdict native pass\nrole healthy\npiece 0 volume=480 centre=4.9999999999999991,4,2.9999999999999996\npiece 1 volume=210 centre=33,6.4999999999999991,3.4999999999999996\nverdict healthy pass\nrole shifted\npiece 0 volume=480 centre=4.9999999999999991,4,2.9999999999999996\npiece 1 volume=210 centre=33,8.5,3.4999999999999996\nverdict shifted wrong_piece_location\nrole redistributed\npiece 0 volume=540 centre=5.625,4,3\npiece 1 volume=149.99999999999991 centre=32.142857142857139,6.5000000000000009,3.4999999999999996\nverdict redistributed wrong_piece_volume\nTEST_DONE\n",
+          "timed_out": false
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Checks are only those declared in this frozen suite; this is not the full upstream test suite."
+  ],
+  "report": {
+    "provided": false
+  },
+  "patch_bytes": 210,
+  "build": {
+    "occt_version": "7.3",
+    "toolkit_cache_variable": "BUILD_ADDITIONAL_TOOLKITS",
+    "configure": {
+      "command": [
+        "cmake",
+        "-S",
+        "/tmp/manifest-suite-0sdz77lv/source",
+        "-B",
+        "/tmp/manifest-suite-0sdz77lv/build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_C_FLAGS_RELEASE=-O0 -DNDEBUG",
+        "-DCMAKE_CXX_FLAGS_RELEASE=-O0 -DNDEBUG",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_CXX_COMPILER=g++",
+        "-DCMAKE_CXX_FLAGS=-I/tmp/manifest-suite-0sdz77lv/build/compat-include",
+        "-DBUILD_LIBRARY_TYPE=Shared",
+        "-DBUILD_ADDITIONAL_TOOLKITS=TKTopTest;DRAWEXE",
+        "-DBUILD_MODULE_ApplicationFramework=OFF",
+        "-DBUILD_MODULE_DataExchange=OFF",
+        "-DBUILD_MODULE_Draw=OFF",
+        "-DBUILD_MODULE_FoundationClasses=OFF",
+        "-DBUILD_MODULE_ModelingAlgorithms=OFF",
+        "-DBUILD_MODULE_ModelingData=OFF",
+        "-DBUILD_MODULE_Visualization=OFF",
+        "-DUSE_FREETYPE=OFF",
+        "-DUSE_TK=OFF"
+      ],
+      "return_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 2.412,
+      "output_tail": "CMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):\n  Compatibility with CMake < 3.5 will be removed from a future version of\n  CMake.\n\n  Update the VERSION argument <min> value or use a ...<max> suffix to tell\n  CMake that the project does not need compatibility with older versions.\n\n\n-- The C compiler identification is GNU 13.3.0\n-- The CXX compiler identification is GNU 13.3.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/gcc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Info. Detecting doxygen\n-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) (Required is at least version \"1.8.4\")\n-- Info: TCL is used by OCCT\n-- Found Tclsh: /home/lzy/cad-bench-experiment/runtime/py311/bin/tclsh (found version \"8.6\") \n-- Info: TK is used by OCCT\n-- Info: Freetype is used by OCCT\n-- Found Freetype: /usr/lib/x86_64-linux-gnu/libfreetype.so (found version \"2.13.2\") \n-- Info: The directories of 3rdparty headers: \n\t/home/lzy/cad-bench-experiment/runtime/py311/include\n\t/usr/include/freetype2\n-- Info: The directories of 3rdparty libraries: \n\t/usr/lib/x86_64-linux-gnu\n-- \nInfo: (09:05:54) Start collecting all OCCT header files into /tmp/manifest-suite-0sdz77lv/build/inc ...\n-- Info: (09:05:54) Compare FILES with files in package directories...\n-- Info: (09:05:55) Create header-links in inc folder...\n-- Info: (09:05:55) Checking headers in inc folder...\n-- Info: (09:05:56) End the collecting\n-- Info: (09:05:56) OCCT toolkits processed\n-- Info: (09:05:56) OCCT configuration files prepared\n-- Configuring done (1.9s)\n-- Generating done (0.3s)\nCMake Warning:\n  Manually-specified variables were not used by the project:\n\n    USE_TK\n\n\n-- Build files have been written to: /tmp/manifest-suite-0sdz77lv/build\n"
+    },
+    "build": {
+      "command": [
+        "cmake",
+        "--build",
+        "/tmp/manifest-suite-0sdz77lv/build",
+        "--target",
+        "DRAWEXE",
+        "TKTopTest",
+        "--parallel",
+        "2"
+      ],
+      "return_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 901.707,
+      "output_tail": "7%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_CheckCommands.cxx.o\n[ 97%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_CurveCommands.cxx.o\n[ 97%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_DraftAngleCommands.cxx.o\n[ 97%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_DrawableHistory.cxx.o\n[ 97%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_ExtremaCommands.cxx.o\n[ 97%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_FeatureCommands.cxx.o\n[ 97%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_Fillet2DCommands.cxx.o\n[ 97%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_FilletCommands.cxx.o\n[ 97%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_FillingCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_GPropCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_HistoryCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_MatCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_Objects.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_OtherCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_PrimitiveCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_ProjectionCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_SurfaceCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_SweepCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BRepTest/BRepTest_TopologyCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeometryTest/GeometryTest.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeometryTest/GeometryTest_APICommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeometryTest/GeometryTest_ConstraintCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeometryTest/GeometryTest_ContinuityCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeometryTest/GeometryTest_CurveCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeometryTest/GeometryTest_CurveTanCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeometryTest/GeometryTest_DrawableQualifiedCurve2d.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeometryTest/GeometryTest_FairCurveCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeometryTest/GeometryTest_PolyCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeometryTest/GeometryTest_SurfaceCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeometryTest/GeometryTest_TestProjCommands.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/HLRTest/HLRTest.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/HLRTest/HLRTest_DrawableEdgeTool.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/HLRTest/HLRTest_DrawablePolyEdgeTool.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/HLRTest/HLRTest_OutLiner.cxx.o\n[ 98%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/HLRTest/HLRTest_Projector.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/HLRTest/HLRTest_ShapeData.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/MeshTest/MeshTest.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/MeshTest/MeshTest_CheckTopology.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/MeshTest/MeshTest_PluginCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/MeshTest/MeshTest_Debug.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeomliteTest/GeomliteTest.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeomliteTest/GeomliteTest_API2dCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeomliteTest/GeomliteTest_ApproxCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeomliteTest/GeomliteTest_CurveCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeomliteTest/GeomliteTest_ModificationCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/GeomliteTest/GeomliteTest_SurfaceCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/DrawFairCurve/DrawFairCurve_Batten.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/DrawFairCurve/DrawFairCurve_MinimalVariation.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_APICommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_BOPCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_CheckCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_DrawableShape.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_LowCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_MkConnectedCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_ObjCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_Objects.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_OptionCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_PartitionCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_PeriodicityCommands.cxx.o\n[ 99%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_TolerCommands.cxx.o\n[100%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_DebugCommands.cxx.o\n[100%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_CellsCommands.cxx.o\nIn file included from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/NCollection_StlIterator.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/NCollection/NCollection_List.hxx:20,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/NCollection_List.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/TopoDS/TopoDS_ListOfShape.hxx:20,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/TopoDS_ListOfShape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/TopoDS/TopoDS_TShape.hxx:23,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/TopoDS_TShape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/TopoDS/TopoDS_Shape.hxx:25,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/TopoDS_Shape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/TopTools/TopTools_ListOfShape.hxx:20,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/TopTools_ListOfShape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/BOPTest/BOPTest_Objects.hxx:23,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/BOPTest_Objects.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/BOPTest/BOPTest_DebugCommands.cxx:17:\n/tmp/manifest-suite-0sdz77lv/source/src/NCollection/NCollection_StlIterator.hxx: In instantiation of ‘NCollection_StlIterator<Category, BaseIterator, ItemType, IsConstant>::NCollection_StlIterator(const NCollection_StlIterator<Category, BaseIterator, ItemType, false>&) [with Category = std::random_access_iterator_tag; BaseIterator = NCollection_Array1<std::pair<int, int> >::Iterator; ItemType = std::pair<int, int>; bool IsConstant = false]’:\n/tmp/manifest-suite-0sdz77lv/source/src/BVH/BVH_RadixSorter.hxx:126:27:   required from here\n/tmp/manifest-suite-0sdz77lv/source/src/NCollection/NCollection_StlIterator.hxx:46:7: warning: implicitly-declared ‘constexpr NCollection_Array1<std::pair<int, int> >::Iterator::Iterator(const NCollection_Array1<std::pair<int, int> >::Iterator&)’ is deprecated [-Wdeprecated-copy]\n   46 |     : myIterator (theIterator.Iterator())\n      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/NCollection_Array1.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/TColStd/TColStd_Array1OfInteger.hxx:19,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/TColStd_Array1OfInteger.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/DBRep/DBRep_Face.hxx:25,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/DBRep_Face.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/DBRep/DBRep_ListOfFace.hxx:20,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/DBRep_ListOfFace.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/DBRep/DBRep_DrawableShape.hxx:21,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/DBRep_DrawableShape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/BOPTest/BOPTest_DrawableShape.hxx:23,\n                 from /tmp/manifest-suite-0sdz77lv/build/include/opencascade/BOPTest_DrawableShape.hxx:1,\n                 from /tmp/manifest-suite-0sdz77lv/source/src/BOPTest/BOPTest_DebugCommands.cxx:18:\n/tmp/manifest-suite-0sdz77lv/source/src/NCollection/NCollection_Array1.hxx:92:15: note: because ‘NCollection_Array1<std::pair<int, int> >::Iterator’ has user-provided ‘NCollection_Array1<TheItemType>::Iterator& NCollection_Array1<TheItemType>::Iterator::operator=(const NCollection_Array1<TheItemType>::Iterator&) [with TheItemType = std::pair<int, int>]’\n   92 |     Iterator& operator= (const Iterator& theOther)\n      |               ^~~~~~~~\n[100%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_RemoveFeaturesCommands.cxx.o\n[100%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/BOPTest/BOPTest_UtilityCommands.cxx.o\n[100%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/SWDRAW/SWDRAW.cxx.o\n[100%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/SWDRAW/SWDRAW_ShapeAnalysis.cxx.o\n[100%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/SWDRAW/SWDRAW_ShapeCustom.cxx.o\n[100%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/SWDRAW/SWDRAW_ShapeExtend.cxx.o\n[100%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/SWDRAW/SWDRAW_ShapeFix.cxx.o\n[100%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/SWDRAW/SWDRAW_ShapeProcess.cxx.o\n[100%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/SWDRAW/SWDRAW_ShapeProcessAPI.cxx.o\n[100%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/SWDRAW/SWDRAW_ShapeTool.cxx.o\n[100%] Building CXX object src/TKTopTest/CMakeFiles/TKTopTest.dir/__/SWDRAW/SWDRAW_ShapeUpgrade.cxx.o\n[100%] Linking CXX shared library ../../lin64/gcc/lib/libTKTopTest.so\n[100%] Built target TKTopTest\n"
+    },
+    "build_compatibility": [
+      "build-only xlocale.h forwarding to locale.h"
+    ],
+    "build_tree_aliases": []
+  },
+  "elapsed_seconds": 905.971,
+  "passed": true,
+  "evaluation_suites": [
+    {
+      "id": "occt-30760-disjoint-pieces-version-regression",
+      "version": "1"
+    }
+  ],
+  "category_summary": {
+    "original": {
+      "declared": 0,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "timeout": 0,
+      "error": 0,
+      "not_run": 0,
+      "skipped": 0,
+      "inconclusive": 0,
+      "state": "未配置"
+    },
+    "neighborhood": {
+      "declared": 0,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "timeout": 0,
+      "error": 0,
+      "not_run": 0,
+      "skipped": 0,
+      "inconclusive": 0,
+      "state": "未配置"
+    },
+    "regression": {
+      "declared": 1,
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "timeout": 0,
+      "error": 0,
+      "not_run": 0,
+      "skipped": 0,
+      "inconclusive": 0,
+      "state": "configured"
+    }
+  },
+  "technical_passed": true
+}

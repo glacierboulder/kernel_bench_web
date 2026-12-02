@@ -1,0 +1,141 @@
+{
+  "suite": "NG-05T-v1-checks@1",
+  "manifest": {
+    "path": "benchmarks/occt/evaluation/suites/new/occt-30082-31602-32850/1.json",
+    "sha256": "9f4d62f8563b97a03578aea10e276c998519126842e0c2477eadcbe06bc89b12"
+  },
+  "registry": {
+    "path": "benchmarks/occt/evaluation/runtime.json",
+    "sha256": "5110a98abece166fbf39d442207e9bf2668cd2bf60732fafb5b85b1af2b3055d"
+  },
+  "lock_file": {
+    "path": "benchmarks/occt/sources.lock.json",
+    "sha256": "c0fc67b834ce7f838ff364ead91bdaec66206a1f3932353e72ced43b69ecfd1b"
+  },
+  "source_lock": {
+    "commit": "201a54e50b9f24ecd5d9c401461ad64312de9870",
+    "materialized_tree_sha256": "ef5af9392e97caa3a790cdea791453b51f88a3ef4305b47205354795363cf395",
+    "provenance": "sources/NG-04T-v1-derived-source.json",
+    "source_id": "occt-ng04t-v1-baseline-ef5af939",
+    "toolchain": "occt-intersection-clang10-v1",
+    "upstream_url": "https://github.com/Open-Cascade-SAS/OCCT.git",
+    "verification_status": "verified_git"
+  },
+  "official_install": {
+    "path": "backend/occt_runtime.py",
+    "sha256": "fcbd8da16e121f50308b0b924fdcc03a6410a6f8b0c4e38c04221ff4d6d3d39b"
+  },
+  "official_adapter": {
+    "path": "backend/runtime/occt_adapter.py",
+    "sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+  },
+  "official_suite_driver": {
+    "path": "backend/suite_driver.py",
+    "sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5"
+  },
+  "toolchain_profile": {
+    "path": "benchmarks/occt/toolchains/occt-intersection-clang10-v1.json",
+    "sha256": "91babc51e4d826eb9abe7e14e9e31af0ac92e4b7fd90d9fc5d983297e3b5763e"
+  },
+  "checkpoint": "mantis-32850-regression",
+  "excluded_checkpoint_ids": [
+    "mantis-30082-original",
+    "mantis-30082-neighborhood",
+    "mantis-30082-regression",
+    "mantis-31602-original",
+    "mantis-31602-neighborhood",
+    "mantis-31602-regression",
+    "mantis-32850-original",
+    "mantis-32850-neighborhood",
+    "mantis-30082-neighborhood-dense-residual-v4",
+    "mantis-31602-neighborhood-seam-matrix",
+    "mantis-32850-neighborhood-branch-matrix"
+  ],
+  "selected_suite": {
+    "checkpoints": [
+      {
+        "case": "evaluation/cases/mantis-32850/1/regression.tcl",
+        "category": "regression",
+        "id": "mantis-32850-regression",
+        "issue_id": "mantis-32850",
+        "oracle": "draw_test_done_v1",
+        "required": true,
+        "runner": "draw_case_v1",
+        "timeout_seconds": 90,
+        "visibility": "hidden"
+      }
+    ],
+    "group_ids": [
+      "NG-05T-v1"
+    ],
+    "id": "NG-05T-v1-checks",
+    "schema_version": 1,
+    "source_ids": [
+      "occt-ng04t-v1-baseline-ef5af939"
+    ],
+    "title": "WLine boundary point preservation across endpoint sampling, periodic seam insertion, and special-vertex registration\uff1a\u51e0\u4f55\u9a8c\u6536",
+    "version": "1",
+    "support_files": []
+  },
+  "selected_runtime": {
+    "schema_version": 1,
+    "suite": "NG-05T-v1-checks@1",
+    "group_id": "NG-05T-v1",
+    "source_id": "occt-ng04t-v1-baseline-ef5af939",
+    "build_helper": {
+      "path": "five_group_execution/helpers/part1_run_eval.py",
+      "sha256": "1da15e35caccc73c88b97900184543f1912879b696cb5d0405a00184d2373d05"
+    },
+    "checkpoints": {
+      "mantis-32850-regression": {
+        "checkpoint_id": "mantis-32850-regression",
+        "case": "evaluation/cases/mantis-32850/1/regression.tcl",
+        "case_sha256": "afa33395aa692d7b1cac5c1014d8692095b0821a777f07a21684da092b4ccc6d",
+        "category": "regression",
+        "engine": {
+          "kind": "legacy",
+          "path": "five_group_originals/part1/run_draw_case.py",
+          "sha256": "9d93f03e0cb89a580b0a74d6632647cab76bbc2f4c3d32f7fb3fbb5a712a4b80"
+        }
+      }
+    },
+    "public_build_profile": {
+      "compiler_output_directory": "clang",
+      "optimization_flags": "-O3 -DNDEBUG"
+    },
+    "geometry_helper": {
+      "group_id": "occt-bf-group-b2613378-27780-27252-21494-v1",
+      "origin": "g3",
+      "path": "occt-bf-group-b2613378-27780-27252-21494-v1/routed_run_eval.py",
+      "sha256": "fca679ca95d2a06adcb56f351002a3fa2c3c19d6716d0a28e89b4451bfa03b0b"
+    }
+  },
+  "selected_case": {
+    "path": "benchmarks/occt/evaluation/cases/mantis-32850/1/regression.tcl",
+    "sha256": "afa33395aa692d7b1cac5c1014d8692095b0821a777f07a21684da092b4ccc6d"
+  },
+  "engine_assets": [
+    {
+      "path": "benchmarks/occt/evaluation/cases/evaluator_assets/five_group_execution/helpers/part1_run_eval.py",
+      "sha256": "1da15e35caccc73c88b97900184543f1912879b696cb5d0405a00184d2373d05"
+    },
+    {
+      "path": "benchmarks/occt/evaluation/cases/evaluator_assets/five_group_originals/part1/run_draw_case.py",
+      "sha256": "9d93f03e0cb89a580b0a74d6632647cab76bbc2f4c3d32f7fb3fbb5a712a4b80"
+    }
+  ],
+  "generated_input": {
+    "kind": "two finite rectangular trims of perpendicular cylinders",
+    "external_fixture": false,
+    "calls": [
+      "bopcurves f2 f1"
+    ]
+  },
+  "observer_files": {
+    "inputs/observe.tcl": "4ce271b3b3399badd39d2fb4ed1d018c00601291c28c950184565b1e82ae34a7",
+    "inputs/sitecustomize.py": "b84a0a1296dd34a12f0d182ef182700734f488c0435032a06de36c20e16826b8",
+    "inputs/read.cxx": "10e2c291d3938607dfd29a5ba3712c7feef0482c902eb86bc6ff82e7575cc26b",
+    "ws01.py": "24f38ad62926f3d9f3bf74d4c32370c88ccdea35fe121d8da66d307cdf71b2e3",
+    "replay.py": "12485d5872dc0d6c98abb6efb1904c2a2d8086416c9f94a88938adc7916f8c60"
+  }
+}

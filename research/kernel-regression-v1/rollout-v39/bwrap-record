@@ -1,0 +1,34 @@
+#!/usr/bin/python3
+"""Keep native bubblewrap isolation while mounting the fixed local AMD64 userspace."""
+import os
+from pathlib import Path
+import sys
+
+root = Path(__file__).resolve()
+image = root.parents[4] / "cad-v39-image"
+args = sys.argv[1:]
+command = []
+mounted_lib64 = False
+i = 0
+while i < len(args):
+    if args[i] == "--ro-bind" and args[i + 1] in ("/usr", "/bin", "/lib", "/lib64"):
+        origin, destination = args[i + 1:i + 3]
+        command += ["--ro-bind", str(image / origin.lstrip("/")), destination]
+        mounted_lib64 |= origin == "/lib64"
+        i += 3
+    elif args[i:i + 2] == ["--dir", "/etc"]:
+        command += ["--ro-bind", str(image / "etc"), "/etc"]
+        if not mounted_lib64:
+            command += ["--ro-bind", str(image / "lib64"), "/lib64"]
+        i += 2
+    elif args[i:i + 2] == ["--setenv", "PATH"]:
+        command += ["--setenv", "PATH", "/workspace:" + args[i + 2]]
+        i += 3
+    elif args[i] == "--remount-ro":
+        command += ["--ro-bind", str(root.with_name("cmake-receipt")), "/workspace/cmake"]
+        command += args[i:]
+        break
+    else:
+        command.append(args[i])
+        i += 1
+os.execv("/usr/bin/bwrap", ["bwrap", *command])

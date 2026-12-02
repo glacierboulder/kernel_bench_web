@@ -1,0 +1,47 @@
+{
+  "checkpoints": [
+    {
+      "case": "evaluation/cases/version-regressions/2/m32578-partition.cxx",
+      "category": "regression",
+      "id": "32578-partition-location",
+      "issue_id": "occt-32578",
+      "oracle": "stdout_contains_v1",
+      "required": true,
+      "runner": "cpp_case_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict healthy pass",
+          "verdict wrong-cut wrong_partition_position",
+          "verdict shifted wrong_plane",
+          "TEST_DONE"
+        ]
+      },
+      "timeout_seconds": 90,
+      "visibility": "hidden"
+    }
+  ],
+  "group_ids": [
+    "occt-32578-single"
+  ],
+  "id": "occt-32578-partition-location-version-regression",
+  "schema_version": 1,
+  "source_ids": [
+    "occt76-32578-b-3e9cb8064479"
+  ],
+  "support_files": [
+    "evaluation/cases/version-regressions/2/case-evidence.hxx"
+  ],
+  "title": "M32578 partition-location geometry regression",
+  "version": "1"
+}

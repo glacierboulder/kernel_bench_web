@@ -1,0 +1,51 @@
+{
+  "checkpoints": [
+    {
+      "case": "evaluation/cases/version-regressions/6/m30354-finite-section.cxx",
+      "category": "regression",
+      "id": "30354-finite-section",
+      "issue_id": "occt-30354",
+      "oracle": "stdout_contains_v1",
+      "required": true,
+      "runner": "cpp_case_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict healthy pass",
+          "verdict subdivided pass",
+          "verdict shifted wrong_support",
+          "verdict omitted-end incomplete_coverage",
+          "verdict shifted-window outside_trim",
+          "verdict unjoined open_topology",
+          "TEST_DONE"
+        ]
+      },
+      "timeout_seconds": 90,
+      "visibility": "hidden"
+    }
+  ],
+  "group_ids": [
+    "occt-30354-single"
+  ],
+  "id": "occt-30354-finite-section-version-regression",
+  "schema_version": 1,
+  "source_ids": [
+    "occt73-30354-b-dc57476a0e47"
+  ],
+  "support_files": [
+    "evaluation/cases/version-regressions/2/case-evidence.hxx"
+  ],
+  "title": "M30354 finite-section geometry regression",
+  "version": "1"
+}

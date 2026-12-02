@@ -1,0 +1,108 @@
+{
+  "protocol": "registered-draw-checkpoint-existing-build-v1",
+  "suite": "occt-boolean-intersection-v4-mantis-33615@1",
+  "manifest_sha256": "2bdbb534f2189982e1a3c32e65d7e62e56afcd1b38bc0a52d35532e41a4f90d9",
+  "source_id": "occt-v4-b84f42008b74",
+  "build_proof_sha256": "0e642688e7ef09d277c6d52c92731371861e185e8a03445de783d30085e999bb",
+  "runner_sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5",
+  "route_sha256": "9ad520321f7a0d21f476153dfb39051bda812231939509b9540f4532b5035576",
+  "inputs_sha256": {
+    "issues/occt-33615/1/regression_overlap_boxes.tcl": "445a468fe1d8a37fb18c2cf4b1d3275eea6855d5c89be1d4874257027f7d4ccc",
+    "issues/occt-33615/1/bootstrap.tcl": "23b99a16c5fe9bddc5b3cdcd49f8c5587c8ced611d687fb19dfd50dbcb1df54d",
+    "issues/occt-33615/1/regression_overlap_boxes_payload.tcl": "dd4f9efa49cffd6dc848abfc21adcb09a0ccb531fda4a535d1477fe0c2fbc5da"
+  },
+  "frozen_to_registry_paths": {
+    "issues/mantis-33615/1/regression_overlap_boxes.tcl": "issues/occt-33615/1/regression_overlap_boxes.tcl",
+    "issues/mantis-33615/1/bootstrap.tcl": "issues/occt-33615/1/bootstrap.tcl",
+    "issues/mantis-33615/1/regression_overlap_boxes_payload.tcl": "issues/occt-33615/1/regression_overlap_boxes_payload.tcl"
+  },
+  "checkpoint": {
+    "id": "regression-33615-overlap-boxes",
+    "status": "passed",
+    "passed": true,
+    "result": {
+      "protocol": "occt-checkpoint-v1",
+      "checkpoint_id": "regression-33615-overlap-boxes",
+      "category": "regression",
+      "passed": true,
+      "status": "geometry_pass",
+      "oracle_ran": true,
+      "return_code": 0,
+      "test_done_marker": true,
+      "timed_out": false,
+      "runner_process_return_code": 0,
+      "pending_requirements": [],
+      "elapsed_seconds": null,
+      "raw_result": {
+        "passed": true,
+        "status": "geometry_pass",
+        "checkpoint_id": "regression-33615-overlap-boxes",
+        "category": "regression",
+        "expected_assertion_ids": [
+          "reg_area_volume",
+          "reg_shape_check",
+          "reg_topology",
+          "reg_valid"
+        ],
+        "observed_assertion_events": [
+          {
+            "status": "PASS",
+            "id": "reg_shape_check",
+            "kind": "expression"
+          },
+          {
+            "status": "PASS",
+            "id": "reg_topology",
+            "kind": "expression"
+          },
+          {
+            "status": "PASS",
+            "id": "reg_area_volume",
+            "kind": "expression"
+          },
+          {
+            "status": "PASS",
+            "id": "reg_valid",
+            "kind": "expression"
+          }
+        ],
+        "missing_assertions": [],
+        "unexpected_assertions": [],
+        "duplicate_assertions": [],
+        "completion_sentinel_count": 1,
+        "summary_pair_valid": true,
+        "expected_geometry_failure_signature_seen": false,
+        "base_runner": {
+          "protocol": "draw_case_oracle_v1",
+          "oracle_scope": "public_script_only",
+          "passed": true,
+          "test_done_marker": true,
+          "tcl_standard_library": {
+            "init_script": "/home/lzy/cad-bench-experiment/runtime/py311/lib/tcl8.6/init.tcl",
+            "sha256": "1ac9b41bc830a1dea9dcc92db00c29db5aaf3cbb83766d6119be5ad48f8a5e89"
+          },
+          "return_code": 0,
+          "timed_out": false,
+          "assertions": 4,
+          "numeric_assertions": 0,
+          "failed_assertions": 0,
+          "tcl_error_detected": false,
+          "expected_oracle_error": false,
+          "infrastructure_tcl_error": false,
+          "occt_error_detected": false,
+          "oracle_summary_found": true,
+          "stdout_tail": "DRAW is running in batch mode\nBENCH_ASSERT_PASS reg_shape_check  kind=expression\nchecknbshapes result -vertex 8 -edge 12 -wire 6 -face 6 -shell 1 -solid 1\nOK :  is GOOD because number of VERTEX entities is equal to number of expected VERTEX entities\nOK :  is GOOD because number of EDGE entities is equal to number of expected EDGE entities\nOK :  is GOOD because number of WIRE entities is equal to number of expected WIRE entities\nOK :  is GOOD because number of FACE entities is equal to number of expected FACE entities\nOK :  is GOOD because number of SHELL entities is equal to number of expected SHELL entities\nOK :  is GOOD because number of SOLID entities is equal to number of expected SOLID entities\nBENCH_ASSERT_PASS reg_topology  kind=expression\ncheckprops result -s 150 -v 125\nBENCH_ASSERT_PASS reg_area_volume  kind=expression\nBENCH_ASSERT_PASS reg_valid  kind=expression\nM33615_REG observed_area=150 expected=150 observed_volume=125 expected=125\n__BENCH_ORACLE_COMPLETE__\nBENCH_ORACLE_OK assertions=4 numeric_assertions=0\nTEST_DONE assertions=4 numeric_assertions=0\n",
+          "stderr_tail": "",
+          "diagnostic_lines": [],
+          "script": "/workspace/cases/issues/mantis-33615/1/regression_overlap_boxes.tcl",
+          "draw_executable": "/locked/build/lin64/clang/bin/DRAWEXE",
+          "elapsed_seconds": 0.065
+        },
+        "return_code": 0
+      },
+      "case_sha256": "445a468fe1d8a37fb18c2cf4b1d3275eea6855d5c89be1d4874257027f7d4ccc",
+      "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+    }
+  },
+  "model_called": false
+}

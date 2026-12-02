@@ -1,0 +1,72 @@
+{
+  "table": {
+    "path": "research/kernel-regression-v1/gh1702-near-20261201/registered-items.json",
+    "sha256": "c6ac277fb72e8ff1c4ba524a1a0668342f048ceb5da1509e0fb532b4abe33745"
+  },
+  "scope": "read-only review of the exact two remaining registrations",
+  "registration_counts": {
+    "NOT_RUN": 2,
+    "BASELINE_GEOMETRY_FAILED": 6,
+    "CALIBRATION_FAILED": 32,
+    "CALIBRATED": 63,
+    "HEALTHY_REPLAYED": 70
+  },
+  "outstanding": [
+    {
+      "suite": "occt-25237-suite@2",
+      "checkpoint": "disjoint",
+      "source_id": "occt801-b8f597c67781",
+      "status": "NOT_RUN",
+      "blocker": "known invalid archived second input edge",
+      "observed_endpoint_to_curve_error": 0.004819989091223793,
+      "recorded_edge_tolerance": 8.5e-06,
+      "minimum_separation_lower_bound": 9.901623138520444,
+      "evidence": {
+        "input_geometry": {
+          "path": "research/kernel-regression-v1/rollout-v16/results.json",
+          "sha256": "160d45f0a4bc9f8b67d4e7fb78fce7255fe3467b8b3e1d528c513864c64c3606"
+        },
+        "qualification_review": {
+          "path": "research/kernel-regression-v1/rollout-v109/result-summary.json",
+          "sha256": "44d383135d9ab109c840fa2d9bf91c421b4a74cd3af78a6a3f42514b56cb01ff"
+        }
+      },
+      "condition": "Qualified geometry is required for a new separately versioned control, while the frozen registration retains its recorded status."
+    },
+    {
+      "suite": "occt-single-github-1163-checks@1",
+      "checkpoint": "1163-copy",
+      "source_id": "occt801-1163-b-6ba582362af7",
+      "status": "NOT_RUN",
+      "blocker": "no independently qualified target/material reference for this archived copy path",
+      "input_sha256_recorded": "50155294a82f24ddaf47de0f80a604f39c43c13626138220b415e9734d247e13",
+      "evidence": {
+        "source_provenance": {
+          "path": "benchmarks/occt/evaluation/provenance/authoring-fillet-20261112/occt-github-1163/source.json",
+          "sha256": "01b10810ea7913220a56d7e1b0d874a7812652caf9d1e46aa9976f86ed9d0bad"
+        },
+        "legacy": {
+          "frozen-B.json": {
+            "receipt": {
+              "path": "research/occt-authoring-20261114/github-1163/验证证据/frozen-B.json",
+              "sha256": "cb6cffb73356d655c1102bb847a652e5b57e72ccc0ec0c132055df0b5c6124ba"
+            },
+            "recorded_status": "passed",
+            "scope": "completion and validity"
+          },
+          "frozen-F.json": {
+            "receipt": {
+              "path": "research/occt-authoring-20261114/github-1163/验证证据/frozen-F.json",
+              "sha256": "85551090b828fd4d574bb06069eb71b6e089870333e2c58d9982116eb9d51f90"
+            },
+            "recorded_status": "passed",
+            "scope": "completion and validity"
+          }
+        }
+      },
+      "condition": "Existing ordinary box calibration is tracked separately and the archived copy registration remains pending."
+    }
+  ],
+  "kernel_executions_for_outstanding": 0,
+  "frozen_cases_or_scores_edited": false
+}

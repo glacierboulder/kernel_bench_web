@@ -1,0 +1,4152 @@
+{
+  "schema_version": 1,
+  "frozen_previous": {
+    "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+    "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+  },
+  "registered": 173,
+  "counts": {
+    "NOT_RUN": 2,
+    "BASELINE_GEOMETRY_FAILED": 6,
+    "CALIBRATION_FAILED": 32,
+    "CALIBRATED": 63,
+    "HEALTHY_REPLAYED": 70
+  },
+  "rows": [
+    {
+      "source_id": "occt-ng04r-derived-fe81a63b",
+      "suite": "NG-04R-checks-v2@1",
+      "checkpoint": "mantis-30082-regression",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v108/group-formal-result.json",
+        "sha256": "62fd12cccf5009d6cebc0b54fddc643d92ded8a5a281b6549aa2a74f0f78b222"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "frozen two-count assertion checkpoint, one formal run of the ordinary pair controls",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v108/group-formal-result.json",
+          "sha256": "62fd12cccf5009d6cebc0b54fddc643d92ded8a5a281b6549aa2a74f0f78b222"
+        },
+        "loaded_libraries": {
+          "path": "research/kernel-regression-v1/rollout-v108/group-formal-libraries.json",
+          "sha256": "7c096946c3e6e37bb1a0a14be20cffde666159a9e277aba114b24dfb9f22711a"
+        }
+      },
+      "independent_geometry": {
+        "status": "PASS",
+        "scope": "fresh measurements with v22 frozen geometric criteria",
+        "separated_curves": 0,
+        "regular_curves": 4,
+        "analytic_branches": 2,
+        "threshold_model_units": 0.0001,
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v108/independent-result.json",
+          "sha256": "fc814791c028db10f74962f94107303afacdc8edefbbf9d3178a16e3e707f997"
+        },
+        "checker": {
+          "path": "benchmarks/occt/evaluation/cases/version-regressions/1/cylinder-branches/coverage.py",
+          "sha256": "9329f2113bb93bb91be93124382dbae532652ee2bba7700cd2accf596324462f"
+        }
+      }
+    },
+    {
+      "source_id": "occt-ng04r-derived-fe81a63b",
+      "suite": "NG-04R-checks-v2@1",
+      "checkpoint": "mantis-30202-regression",
+      "default_suite": true,
+      "status": "BASELINE_GEOMETRY_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v107/group-middle-result.json",
+        "sha256": "d4b705dc06c25be69ebb4f54b71961667f14058020b2afab81155993e09d2b34"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "this group registration's single frozen two-curve-count oracle",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v107/group-formal-result.json",
+          "sha256": "2ccc3ba9fb464cf24f6de6655f6072949345a7e2cc6ced87adc7c65f0cca6882"
+        },
+        "loaded_libraries": {
+          "path": "research/kernel-regression-v1/rollout-v107/group-formal-libraries.json",
+          "sha256": "7c096946c3e6e37bb1a0a14be20cffde666159a9e277aba114b24dfb9f22711a"
+        }
+      },
+      "independent_geometry": {
+        "status": "GEOMETRY_FAIL",
+        "scope": "frozen length limit on the face-face intersection curves",
+        "input_faces": "PASS",
+        "support": "PASS",
+        "coverage": "PASS",
+        "endpoints": "PASS",
+        "finite_length": "FAIL",
+        "threshold_model_units": 1e-06,
+        "observed_reason": "expected axial work-domain expansion adds 6e-7 per end, causing 1.2e-6 per curve",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v107/group-middle-result.json",
+          "sha256": "d4b705dc06c25be69ebb4f54b71961667f14058020b2afab81155993e09d2b34"
+        },
+        "separate_non_scoring_section": {
+          "status": "PASS",
+          "receipt": {
+            "path": "research/kernel-regression-v1/rollout-v107/section-result.json",
+            "sha256": "5b930922997188c1d6d735074119b09a51d261500fc0d5994d6373b39fbee5c9"
+          }
+        }
+      }
+    },
+    {
+      "source_id": "occt-ng04r-derived-fe81a63b",
+      "suite": "NG-04R-checks-v2@1",
+      "checkpoint": "mantis-33541-regression",
+      "default_suite": true,
+      "status": "BASELINE_GEOMETRY_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v86/M33541-combination/receipt.json",
+        "sha256": "991de16d5c10b0c9381383a6824c4d33db1a30e303d4b375cf80a9cc27551834"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "FAIL",
+        "scope": "ordinary registered geometry on clean locked baseline",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v86/M33541-combination/receipt.json",
+          "sha256": "991de16d5c10b0c9381383a6824c4d33db1a30e303d4b375cf80a9cc27551834"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v86/geometry-audit.json",
+          "sha256": "9eb25d8535719f4c269a04dccd7a542141a3b17800bd4f227d843d2ae76bdd44"
+        }
+      }
+    },
+    {
+      "source_id": "occt-ng04t-v1-baseline-ef5af939",
+      "suite": "NG-05T-v1-checks@1",
+      "checkpoint": "mantis-30082-regression",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-ng04t-v1-baseline-ef5af939",
+      "suite": "NG-05T-v1-checks@1",
+      "checkpoint": "mantis-31602-regression",
+      "default_suite": true,
+      "status": "BASELINE_GEOMETRY_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/m31602-group-replay-20261201/result-summary.json",
+        "sha256": "1c2dc76a0c1fea0c891437d8f1eb1792c1e1d208ca374a6ee23cd9734b073a6c"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "input_validity": {
+        "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/input-check/input-result.json",
+        "sha256": "1056922f150e44c28f4e792e75908152e8639f33846414b2bf7a07d76b254e14"
+      },
+      "native_replay": {
+        "baseline": {
+          "reported_formal_status": "error",
+          "assessment": "BASELINE_GEOMETRY_FAILED",
+          "assertions": 5,
+          "failed_assertions": 2,
+          "failed_predicates": [
+            "BENCH_ASSERT_FAIL kind=numeric label={reversed pair tolerance bound} detail={actual=400.30075250765805 lower=0 upper=2.5e-6}",
+            "BENCH_ASSERT_FAIL kind=numeric label={reversed 3D length invariant} detail={actual=1368.9823242007431 expected=1340.6982492258749 tolerance=0.02 absolute_error=28.28407497486819}"
+          ],
+          "formal_receipt": {
+            "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/baseline/formal-result.json",
+            "sha256": "3f5aadb07dafc4adbb53dba4bb9bfd8add8b80de960e7bc78a2c11a97d4aeaa7"
+          },
+          "loaded_libraries": {
+            "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/baseline/formal-libraries.json",
+            "sha256": "20a180479aacd5ae607de0f25b3dc6a77077f9b2ecbc3c845949b4edf7122580"
+          },
+          "uv_receipt": {
+            "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/baseline/uv-result.json",
+            "sha256": "e1b1ab7547e262fb14ed03ca1a5f0140f29584a53502b7e7ecc2c3387e90bb36"
+          },
+          "source_tree_sha256": "ef5af9392e97caa3a790cdea791453b51f88a3ef4305b47205354795363cf395",
+          "uv": {
+            "domain": [
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              0.0,
+              1.0
+            ],
+            "sample_points_per_face": 257,
+            "threshold_model_units": 2.5e-06,
+            "sides": {
+              "f_1": {
+                "returned_slot": 2,
+                "max_spatial_error": 5.348842291241073,
+                "peak_parameter": 0.99609375,
+                "endpoint_errors": [
+                  2.230784161838533e-06,
+                  2.230784161838533e-06
+                ],
+                "samples_within_candidate_limit": 256
+              },
+              "f_2": {
+                "returned_slot": 1,
+                "max_spatial_error": 2.3776707783332547e-06,
+                "peak_parameter": 0.99609375,
+                "endpoint_errors": [
+                  2.2307837355128982e-06,
+                  2.2307837355128982e-06
+                ],
+                "samples_within_candidate_limit": 257
+              }
+            },
+            "continuous_error_bound": false
+          }
+        },
+        "reference": {
+          "reported_formal_status": "passed",
+          "assessment": "PASS",
+          "assertions": 5,
+          "failed_assertions": 0,
+          "failed_predicates": [],
+          "formal_receipt": {
+            "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/reference/formal-result.json",
+            "sha256": "0165ee4ef7bf5e51cde4d18ad1ee4bae2c4f207d98d9ca5f6e56c6ede69d1c0a"
+          },
+          "loaded_libraries": {
+            "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/reference/formal-libraries.json",
+            "sha256": "2b35dccd57600bf5dba03ef3f07f687889bf068e8c3df4e12b0774d62d0ee773"
+          },
+          "uv_receipt": {
+            "path": "research/kernel-regression-v1/m31602-group-replay-20261201/receipts/reference/uv-result.json",
+            "sha256": "6850ae935644be055de1f4ac5e0f126e19cb90b00722b948321fc5a39a7e66c4"
+          },
+          "source_tree_sha256": "d48e73eb8ad378ef637c25b2b69d7eed6324f4f23f8c02763770d706249ce8bc",
+          "uv": {
+            "domain": [
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              0.0,
+              1.0
+            ],
+            "sample_points_per_face": 257,
+            "threshold_model_units": 2.5e-06,
+            "sides": {
+              "f_1": {
+                "returned_slot": 2,
+                "max_spatial_error": 2.4042599173316542e-06,
+                "peak_parameter": 0.72265625,
+                "endpoint_errors": [
+                  2.230784161838533e-06,
+                  2.2307841618385863e-06
+                ],
+                "samples_within_candidate_limit": 257
+              },
+              "f_2": {
+                "returned_slot": 1,
+                "max_spatial_error": 2.321791108622578e-06,
+                "peak_parameter": 0.71875,
+                "endpoint_errors": [
+                  2.2307837355128982e-06,
+                  2.2307837355128982e-06
+                ],
+                "samples_within_candidate_limit": 257
+              }
+            },
+            "continuous_error_bound": false
+          }
+        }
+      }
+    },
+    {
+      "source_id": "occt-ng04t-v1-baseline-ef5af939",
+      "suite": "NG-05T-v1-checks@1",
+      "checkpoint": "mantis-32850-regression",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-v4-e6afb5398317",
+      "suite": "mantis-29972-version-regression@1",
+      "checkpoint": "cylinder-m29972",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-v4-b41ccce129d0",
+      "suite": "mantis-30703-version-regression@1",
+      "checkpoint": "cylinder-m30703",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-v4-bdeea0a89759",
+      "suite": "mantis-31470-version-regression@1",
+      "checkpoint": "shell",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-v4-b84f42008b74",
+      "suite": "mantis-32942-version-regression@1",
+      "checkpoint": "half-sphere",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt70-23178-b-fe4fc02d7b90",
+      "suite": "occt-23178-finite-cylinder-section-version-regression@1",
+      "checkpoint": "23178-finite-cylinder-section",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v40/receipts/m23178/formal/manifest.json",
+        "sha256": "561bfba6692e8c0460dea7e5e97311cebd03bde235fd1c8886ce4b94382a1cea"
+      }
+    },
+    {
+      "source_id": "occt70-23178-b-fe4fc02d7b90",
+      "suite": "occt-23178-suite@1",
+      "checkpoint": "23178-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt23178/round-offline.json",
+          "sha256": "b8490e2137123474cbb1e66f6f18ddf4ae7f9b82c154eb88b2d90ba4722df575"
+        }
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered geometry on clean locked baseline",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v98/receipts/receipt.json",
+          "sha256": "6f662e46b2851760d7a2edd078416566088d0af3a46d5f34cd94b77918aa9e02"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v98/geometry-audit.json",
+          "sha256": "1ade736711c87aef724d41e6b6b85ca8d174d3b98a333c8229f0a73b1ea9385b"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v98/receipts/receipt.json",
+        "sha256": "6f662e46b2851760d7a2edd078416566088d0af3a46d5f34cd94b77918aa9e02"
+      }
+    },
+    {
+      "source_id": "occt23612-derived-e79fa864aeb8-torus",
+      "suite": "occt-23612-suite@1",
+      "checkpoint": "regression-3",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt23612-derived-e79fa864aeb8-torus",
+      "suite": "occt-23612-version-regression@1",
+      "checkpoint": "torus-trim",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-single20-m24313-78b6b239841f",
+      "suite": "occt-24313-version-regression@1",
+      "checkpoint": "generators",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt73-24905-b-5ada54fb790c",
+      "suite": "occt-24905-annular-material-version-regression@1",
+      "checkpoint": "24905-annular-material",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v36/receipts/m24905/formal/manifest.json",
+        "sha256": "998cd8f6a8f8a4ab692ad7936d269b82b50ec63dab3686775a879f3d233d8ae6"
+      }
+    },
+    {
+      "source_id": "occt73-24905-b-5ada54fb790c",
+      "suite": "occt-24905-suite@1",
+      "checkpoint": "24905-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt24905/round-offline.json",
+          "sha256": "47bf2239c28c362fe671f9b064e12163d1a241e5720fca41bc6200f7e3a117f1"
+        }
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered geometry on clean locked baseline",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v86/M24905/receipt.json",
+          "sha256": "bade398f2943f5ad982592a5611c8f5e720fbc137210a3427dbb09a56ced9556"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v86/geometry-audit.json",
+          "sha256": "9eb25d8535719f4c269a04dccd7a542141a3b17800bd4f227d843d2ae76bdd44"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v86/M24905/receipt.json",
+        "sha256": "bade398f2943f5ad982592a5611c8f5e720fbc137210a3427dbb09a56ced9556"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781",
+      "suite": "occt-25237-suite@1",
+      "checkpoint": "disjoint",
+      "default_suite": true,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781",
+      "suite": "occt-25237-suite@2",
+      "checkpoint": "disjoint",
+      "default_suite": false,
+      "status": "NOT_RUN",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781",
+      "suite": "occt-25237-suite@2",
+      "checkpoint": "overlapping_subarcs",
+      "default_suite": false,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v92/M25237-v2-overlapping-subarcs.json",
+        "sha256": "ecc77aef70c407f7f72ca9c7a62e0264053a3389f54163820d355fde3c0efc35"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy synthetic trimmed circular arcs, two orders",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v92/M25237-v2-overlapping-subarcs.json",
+          "sha256": "ecc77aef70c407f7f72ca9c7a62e0264053a3389f54163820d355fde3c0efc35"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v92/geometry-audit.json",
+          "sha256": "3cc9ed02398edb6d62124001ae77780b816c1419582e786787ff8198484df565"
+        }
+      }
+    },
+    {
+      "source_id": "occt-single20-m25818-32ab8bfc4f09",
+      "suite": "occt-25818-support-coverage-version-regression@1",
+      "checkpoint": "25818-support-coverage",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v48/receipts/receipt.json",
+        "sha256": "df9dd8246dd19913459193ca9cbea76c97127b385f07df9d5c96619a4b74b73c"
+      }
+    },
+    {
+      "source_id": "occt-single20-m25818-32ab8bfc4f09",
+      "suite": "occt-25818-version-regression@1",
+      "checkpoint": "finite-section",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-single20-5163f4671951",
+      "suite": "occt-26243-version-regression@1",
+      "checkpoint": "box-location",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-single20-6435b9c7fafd",
+      "suite": "occt-26796-version-regression@1",
+      "checkpoint": "split-cells",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt70-27032-b-7d835040071b",
+      "suite": "occt-27032-box-section-version-regression@1",
+      "checkpoint": "27032-box-section",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v40/receipts/m27032/formal/manifest.json",
+        "sha256": "c2c88c2d6ccae05d897a759394ce3c488c11bfac87d10c0d930e27f98e73baea"
+      }
+    },
+    {
+      "source_id": "occt70-27032-b-7d835040071b",
+      "suite": "occt-27032-suite@1",
+      "checkpoint": "27032-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt27032/round-offline.json",
+          "sha256": "e7db617707e467c75acdedb02a54b1b14c129ac078e843aee594fa496acbde1f"
+        }
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered geometry on clean locked baseline",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v100/receipts/receipt.json",
+          "sha256": "49cf3d474a525767b1715e2602d8ee6f2ad37d6a3fcfacf4f183c3d31c1f3b71"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v100/geometry-audit.json",
+          "sha256": "5451e576cb17126ce213ee7686ae94dad5d0774900023de2eb557f5ff135a754"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v100/receipts/receipt.json",
+        "sha256": "49cf3d474a525767b1715e2602d8ee6f2ad37d6a3fcfacf4f183c3d31c1f3b71"
+      }
+    },
+    {
+      "source_id": "occt-single20-cfde7eebb37b",
+      "suite": "occt-27227-version-regression@1",
+      "checkpoint": "torus-rings",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt70-27274-b-66d914e8ea22",
+      "suite": "occt-27274-cylinder-pieces-version-regression@1",
+      "checkpoint": "27274-cylinder-pieces",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v37/receipts/m27274/formal/manifest.json",
+        "sha256": "10e9110fa5bd19666b5cf87997a9eba74338561bf87b2fdc358ed50003d826b5"
+      }
+    },
+    {
+      "source_id": "occt70-27274-b-66d914e8ea22",
+      "suite": "occt-27274-suite@1",
+      "checkpoint": "27274-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt27274/round-offline.json",
+          "sha256": "bb042440b5e20021fce4f2735b5a2dc0a4c21782a4723c7ae441c8f7fca58cda"
+        }
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered geometry on clean locked baseline",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v86/M27274/receipt.json",
+          "sha256": "e2d77a35a60a5b6bfdc0f5fff9df92afdbfb39eeb4c096f34345d682e0f22845"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v86/geometry-audit.json",
+          "sha256": "9eb25d8535719f4c269a04dccd7a542141a3b17800bd4f227d843d2ae76bdd44"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v86/M27274/receipt.json",
+        "sha256": "e2d77a35a60a5b6bfdc0f5fff9df92afdbfb39eeb4c096f34345d682e0f22845"
+      }
+    },
+    {
+      "source_id": "occt70-27431-b-416022a12ff2",
+      "suite": "occt-27431-circle-uv-version-regression@1",
+      "checkpoint": "27431-circle-uv",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v44/receipts/output/specialist.json",
+        "sha256": "2af04beb3ef47b330f5ed5fa5806e28dad25bc670cdee1c3ae5431f546907e10"
+      }
+    },
+    {
+      "source_id": "occt70-27431-b-416022a12ff2",
+      "suite": "occt-27431-suite@1",
+      "checkpoint": "27431-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt27431/round-offline.json",
+          "sha256": "db0aeb538ae109a0faededcacc0db8da363f2f8758caf63f56818beab14e8b9f"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v76/receipts/receipt.json",
+        "sha256": "41409c4c8ed5df6a0d2a145c0163c5900ae21c186a5b0023eff38781ed26eb5d"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v76/receipts/receipt.json",
+          "sha256": "41409c4c8ed5df6a0d2a145c0163c5900ae21c186a5b0023eff38781ed26eb5d"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v76/geometry-audit.json",
+          "sha256": "7f72bb01a9e023d2e355fde2c6e7ff4b7a7d96cbc3e33f24f04172bd57e56b27"
+        },
+        "loaded_libraries": {
+          "path": "research/kernel-regression-v1/rollout-v76/receipts/actual-libraries.json",
+          "sha256": "fa29dc04c85494f8d235503df2f238887040e8ae30dfcf82b63d987de7207846"
+        }
+      }
+    },
+    {
+      "source_id": "occt75-27469-b-a966542b8ac7",
+      "suite": "occt-27469-bounded-edges-version-regression@1",
+      "checkpoint": "27469-bounded-edges",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v34/receipts/m27469/formal/manifest.json",
+        "sha256": "dd11311af6aba9e9c7f246d47858c92459a5afed1e145da30bd9b53805b67011"
+      }
+    },
+    {
+      "source_id": "occt75-27469-b-a966542b8ac7",
+      "suite": "occt-27469-suite@1",
+      "checkpoint": "27469-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt27469/round-offline.json",
+          "sha256": "496026e5f740faf93248f33a89efd2330e1f7541327d09aa55e904f1e2202b73"
+        }
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered geometry on clean locked baseline",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v86/M27469/receipt.json",
+          "sha256": "88eb09f090e32342761b6884009d6ee4ff2ed652b03cf0c06d56f87167fbde65"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v86/geometry-audit.json",
+          "sha256": "9eb25d8535719f4c269a04dccd7a542141a3b17800bd4f227d843d2ae76bdd44"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v86/M27469/receipt.json",
+        "sha256": "88eb09f090e32342761b6884009d6ee4ff2ed652b03cf0c06d56f87167fbde65"
+      }
+    },
+    {
+      "source_id": "occt-2613378e60ff",
+      "suite": "occt-27780-version-regression@1",
+      "checkpoint": "section-uv",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781",
+      "suite": "occt-28366-suite@1",
+      "checkpoint": "box",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v110/formal-result.json",
+        "sha256": "8701fa6ef0f34ad938dfe46caece25d195dd0394a78e4ac3d43259a48d168095"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "one registered v1 box replay under the matching archived GCC 13 build",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v110/formal-result.json",
+          "sha256": "8701fa6ef0f34ad938dfe46caece25d195dd0394a78e4ac3d43259a48d168095"
+        },
+        "preflight": {
+          "path": "research/kernel-regression-v1/rollout-v110/preflight.json",
+          "sha256": "f46f7db5f81c09295cc1cfa94caef7c4e6d645ac6312704a96d878e3cbdfe6d5"
+        }
+      },
+      "analytic_area_check": {
+        "status": "PASS",
+        "expected": {
+          "15": 200,
+          "40": 0
+        },
+        "measured": {
+          "15": 200.0,
+          "40": 0.0
+        },
+        "abs_tolerance": 1e-08,
+        "topology_measured": false
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781",
+      "suite": "occt-28366-suite@2",
+      "checkpoint": "box",
+      "default_suite": false,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v85/M28366-v2-box.json",
+        "sha256": "698e2ebefac96ecb6268e9d9b3cae3b563f0a0705e0d8ddea05e9bf3e3939903"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered healthy input",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v85/M28366-v2-box.json",
+          "sha256": "698e2ebefac96ecb6268e9d9b3cae3b563f0a0705e0d8ddea05e9bf3e3939903"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v85/geometry-audit.json",
+          "sha256": "70ab3c8bcbe34abb93abb823409ce9482db16c775b554c47c74ae200531d7c2f"
+        }
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781",
+      "suite": "occt-28366-suite@2",
+      "checkpoint": "offset_section",
+      "default_suite": false,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v112/formal-result.json",
+        "sha256": "1731017bf2988db4fcb2e4973c37d11d968f2fcc6ce72829d502d354862b9c65"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "one registered offset_section replay with the exact sealed, independently qualified solid",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v112/formal-result.json",
+          "sha256": "1731017bf2988db4fcb2e4973c37d11d968f2fcc6ce72829d502d354862b9c65"
+        },
+        "preflight": {
+          "path": "research/kernel-regression-v1/rollout-v112/preflight.json",
+          "sha256": "e68843cdf0cb34b284444425999a7757e757e6d1f07f243949ae2f75171adbdd"
+        }
+      },
+      "input_validity": {
+        "path": "research/kernel-regression-v1/rollout-v112/input-result.json",
+        "sha256": "dbc1abfb94a5ac6229901642234746f78f789f0771ce82a6e3984b2bb7663f15"
+      },
+      "reference_check": {
+        "status": "PASS",
+        "scope": "frozen independent mesh reference compared to fresh area, plane and witnesses",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v112/geometry-reference-check.json",
+          "sha256": "d0b780218c0b87ed58a415488bcde709b79308e4d4676f2a36ca16566b1447bd"
+        }
+      }
+    },
+    {
+      "source_id": "occt71-28486-b-e99816df7f28",
+      "suite": "occt-28486-face-partitions-version-regression@1",
+      "checkpoint": "28486-face-partitions",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v39/receipts/m28486/formal/manifest.json",
+        "sha256": "14b1d3cbdde422fea474aa3aec6ec20a06fc0c3cf05325ee9bc552f2072fadcc"
+      }
+    },
+    {
+      "source_id": "occt71-28486-b-e99816df7f28",
+      "suite": "occt-28486-suite@1",
+      "checkpoint": "28486-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt28486/round-offline.json",
+          "sha256": "9ca7bf8613a7f634b95aabdb49775ef0ba16c1a7e18c9981691bdd8f34e558b4"
+        }
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered geometry on clean locked baseline",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v99/receipts/receipt.json",
+          "sha256": "05d95857e149a14a8274ce0eb44a2bbb8e4794f676400785d851cfd1e411a425"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v99/geometry-audit.json",
+          "sha256": "ca36763d52308c156be15e4e66d6d528af761370b681448f4acb54bc2d2591b4"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v99/receipts/receipt.json",
+        "sha256": "05d95857e149a14a8274ce0eb44a2bbb8e4794f676400785d851cfd1e411a425"
+      }
+    },
+    {
+      "source_id": "occt71-28492-b-176a7959209e",
+      "suite": "occt-28492-bounded-section-version-regression@1",
+      "checkpoint": "28492-bounded-section",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v46/receipts/entry-check/workspace/output/specialist.json",
+        "sha256": "f847c5a82455f855b3983c00b0c87c815accfb300be6d8bd18caa85051f8ca70"
+      }
+    },
+    {
+      "source_id": "occt71-28492-b-176a7959209e",
+      "suite": "occt-28492-suite@1",
+      "checkpoint": "28492-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt28492/round-offline.json",
+          "sha256": "9a5ea0b571ced555a6ba11dd18969e1adcec13b379b9b60c3254d9730542fb36"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v74/receipts/receipt.json",
+        "sha256": "6fab271c7e466ee0a46c35cca3875c7525e5c4c5e895464909a0c796b1ea91f6"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v74/receipts/receipt.json",
+          "sha256": "6fab271c7e466ee0a46c35cca3875c7525e5c4c5e895464909a0c796b1ea91f6"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v74/geometry-audit.json",
+          "sha256": "f1e586d24cc78e6b5ddc5c8d44d35d9254b38680723e5542c4e5ef2fb55681a0"
+        },
+        "loaded_libraries": {
+          "path": "research/kernel-regression-v1/rollout-v74/receipts/actual-libraries.json",
+          "sha256": "5483ffeaac547070a48ac7d76e373f35eebe3ddefa36de8edb3a725910fa5ae7"
+        }
+      }
+    },
+    {
+      "source_id": "occt71-28690-b-f5b7241978a9",
+      "suite": "occt-28690-section-extra-edge-version-regression@1",
+      "checkpoint": "28690-regular-section",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v47/receipts/m28690/entry-check/workspace/output/specialist.json",
+        "sha256": "9a56d65e73ede73f3c920499d690271a70667238711f210d6aa9d8f230e5744e"
+      }
+    },
+    {
+      "source_id": "occt71-28690-b-f5b7241978a9",
+      "suite": "occt-28690-suite@1",
+      "checkpoint": "28690-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt28690/round-offline.json",
+          "sha256": "bc69c704842382207ba6b56271c7379e16e13283b49f69cd896047e0d9078616"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v75/receipts/28690/receipt.json",
+        "sha256": "8d6085cd83edab7abb9c51f02ca14182f6abfd656e80be462ec4c5297b79ea87"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v75/receipts/28690/receipt.json",
+          "sha256": "8d6085cd83edab7abb9c51f02ca14182f6abfd656e80be462ec4c5297b79ea87"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v75/geometry-28690-control.json",
+          "sha256": "2b5603489ab012581b66aad34dd7f0de9181b46075eeaf18b6bfbc34011e775b"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v75/receipts/28690/draw-stdout.txt",
+          "sha256": "bf9f35e95c014c3d508e39741b1015b20fae83a9e07805de3aff58f0ebe89c0b"
+        },
+        "loaded_libraries": {
+          "path": "research/kernel-regression-v1/rollout-v75/receipts/28690/actual-libraries.json",
+          "sha256": "54bc5a563744343510cecd0df412c9caed51d945dff676c570c059214fdb1125"
+        }
+      }
+    },
+    {
+      "source_id": "occt72-29322-b-c5b89fa358ab",
+      "suite": "occt-29322-bounded-edges-version-regression@1",
+      "checkpoint": "29322-bounded-edges",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v34/receipts/m29322/formal/manifest.json",
+        "sha256": "a4f0893c15112b5bdbbf1bf64d47f27166a04edec500fd2039450ef3442fdcd6"
+      }
+    },
+    {
+      "source_id": "occt72-29322-b-c5b89fa358ab",
+      "suite": "occt-29322-suite@1",
+      "checkpoint": "29322-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt29322/round-offline.json",
+          "sha256": "754bb50fb9c2a9ac065757c8f951f8d09585c43afea0e9ad7c10026612a5c34e"
+        }
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered geometry on clean locked baseline",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v86/M29322/receipt.json",
+          "sha256": "32893a223a9c6368545063ee8e0100a3b19966a4b9f96ae40d66468819be8aaf"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v86/geometry-audit.json",
+          "sha256": "9eb25d8535719f4c269a04dccd7a542141a3b17800bd4f227d843d2ae76bdd44"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v86/M29322/receipt.json",
+        "sha256": "32893a223a9c6368545063ee8e0100a3b19966a4b9f96ae40d66468819be8aaf"
+      }
+    },
+    {
+      "source_id": "occt72-29400-b-8197951d7e2f",
+      "suite": "occt-29400-edge-graph-version-regression@1",
+      "checkpoint": "29400-edge-graph",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v35/receipts/m29400/formal/manifest.json",
+        "sha256": "38b9c89292e358391489624fc12ab65e7435e6568672981bcb9cbe8343893b38"
+      }
+    },
+    {
+      "source_id": "occt72-29400-b-8197951d7e2f",
+      "suite": "occt-29400-suite@1",
+      "checkpoint": "29400-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt29400/round-offline.json",
+          "sha256": "dc2a287f96c65bc01ee880c67666f97e498f4cabe1188efa3c826bf6c8a06c97"
+        }
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered geometry on clean locked baseline",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v86/M29400/receipt.json",
+          "sha256": "c914847a4bed8fb7e656be6e210749be2ce45622a388fbbafbfdc5332d68ab60"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v86/geometry-audit.json",
+          "sha256": "9eb25d8535719f4c269a04dccd7a542141a3b17800bd4f227d843d2ae76bdd44"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v86/M29400/receipt.json",
+        "sha256": "c914847a4bed8fb7e656be6e210749be2ce45622a388fbbafbfdc5332d68ab60"
+      }
+    },
+    {
+      "source_id": "occt74-29843-b-d7992a77f6fd",
+      "suite": "occt-29843-box-overlap-version-regression@1",
+      "checkpoint": "29843-box-overlap",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v38/receipts/m29843/formal/manifest.json",
+        "sha256": "61be6951d065dd29fe79c79e4da7076c0b89d6f1b28e3e4df0f3ca18444e42f3"
+      }
+    },
+    {
+      "source_id": "occt74-29843-b-d7992a77f6fd",
+      "suite": "occt-29843-suite@1",
+      "checkpoint": "29843-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt29843/round-offline.json",
+          "sha256": "bc26478f6f2cc4b38515d0b4bae81baca77a8710fd7c13f6e1670f06607e9424"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v77/receipts/receipt.json",
+        "sha256": "2478701e82aa2e40ccc4530792c580d5fd09d48fde89d848e87cd14f4f650973"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v77/receipts/receipt.json",
+          "sha256": "2478701e82aa2e40ccc4530792c580d5fd09d48fde89d848e87cd14f4f650973"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v77/geometry-audit.json",
+          "sha256": "8a0b8359d8a2807d490d5d5889bf98078e9c3de6811ccf9dcef9df34f56043b3"
+        },
+        "loaded_libraries": {
+          "path": "research/kernel-regression-v1/rollout-v77/receipts/actual-libraries.json",
+          "sha256": "485a4c43a9205c5c259dd5d9705e4f9f9c39fd9bdafb9c426ab3073db3cd346c"
+        }
+      }
+    },
+    {
+      "source_id": "occt-ng04t-v1-baseline-ef5af939",
+      "suite": "occt-30082-ng05t-version-regression@1",
+      "checkpoint": "cylinder-branches",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-ng04r-derived-fe81a63b",
+      "suite": "occt-30082-version-regression@1",
+      "checkpoint": "cylinder-branches",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt73-30092-b-798a95ed9b10",
+      "suite": "occt-30092-shared-vertex-section-version-regression@1",
+      "checkpoint": "30092-regular-section",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v47/receipts/m30092/entry-check/workspace/output/specialist.json",
+        "sha256": "0a9d25d6730771cad05a2aef94e1fb5c5f86847c5e90f7acf9a44f649efcfe15"
+      }
+    },
+    {
+      "source_id": "occt73-30092-b-798a95ed9b10",
+      "suite": "occt-30092-suite@1",
+      "checkpoint": "30092-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt30092/round-offline.json",
+          "sha256": "d0c67e7d0b192a4583ea0efcab284ee2c5b746a32d1ccc12797c46c471857394"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v75/receipts/30092/receipt.json",
+        "sha256": "008f857ce25ad1ef066f002bc07cba885d042ec558c95d5f3a3a56a192db123e"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v75/receipts/30092/receipt.json",
+          "sha256": "008f857ce25ad1ef066f002bc07cba885d042ec558c95d5f3a3a56a192db123e"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v75/geometry-30092-control.json",
+          "sha256": "6c346d85ba17f6e0343b484d3863d842b765b562ff1020648c051925d2f92ae2"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v75/receipts/30092/draw-stdout.txt",
+          "sha256": "e56add3e793646d00be725ac91b90de05276e4a58361aaaa1891e0ee71beb368"
+        },
+        "loaded_libraries": {
+          "path": "research/kernel-regression-v1/rollout-v75/receipts/30092/actual-libraries.json",
+          "sha256": "21324eaa6985871bae75a73904968809d76f0efba2db9f52b5c83218a9f9a079"
+        }
+      }
+    },
+    {
+      "source_id": "occt73-30354-b-dc57476a0e47",
+      "suite": "occt-30354-finite-section-version-regression@1",
+      "checkpoint": "30354-finite-section",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v39/receipts/m30354/formal/manifest.json",
+        "sha256": "04c7e3f0d1b9767e0e5194e3ac3740f689016797959c99f60a48312feb4f3126"
+      }
+    },
+    {
+      "source_id": "occt73-30354-b-dc57476a0e47",
+      "suite": "occt-30354-suite@1",
+      "checkpoint": "30354-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt30354/round-offline.json",
+          "sha256": "d4f8dea6d6cbf005c29c595dcf74797fbe5ba885a66fb7b0b97b7e33ec4790c3"
+        }
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered geometry on clean locked baseline",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v96/receipts/receipt.json",
+          "sha256": "c3533de14732acb6e0c546aeac763e2c3370ef061b347fc70786294e99dda8fd"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v96/geometry-audit.json",
+          "sha256": "d57bc4767e82261c1821d87394a5f48aa50ffaeae4032334c96d002e90a90dd5"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v96/receipts/receipt.json",
+        "sha256": "c3533de14732acb6e0c546aeac763e2c3370ef061b347fc70786294e99dda8fd"
+      }
+    },
+    {
+      "source_id": "occt73-30760-b-9324aa2d0db7",
+      "suite": "occt-30760-disjoint-pieces-version-regression@1",
+      "checkpoint": "30760-disjoint-pieces",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v37/receipts/m30760/formal/manifest.json",
+        "sha256": "5a8ed06ef0d56320cac860d6ac374fee8f3e54c046dd6e5734951d24f710390d"
+      }
+    },
+    {
+      "source_id": "occt73-30760-b-9324aa2d0db7",
+      "suite": "occt-30760-suite@1",
+      "checkpoint": "30760-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt30760/round-offline.json",
+          "sha256": "e5a9ac6246c186773ee5488e22917235abfd1e2459a8a469a1361aa4f4c44b5d"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v113/receipts/formal/receipt.json",
+        "sha256": "8d31505197118ae3a0e7167d9bfd2ef0e928bd1dd183e32287287a1adf3c5775"
+      },
+      "input_validity": {
+        "path": "research/kernel-regression-v1/rollout-v113/receipts/input-audit.json",
+        "sha256": "2dea3f419ea66a1b4043623f388e5d77c6212ccea8c2c3299bc8b9df095446c9"
+      },
+      "native_replay": {
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v113/receipts/formal/receipt.json",
+          "sha256": "8d31505197118ae3a0e7167d9bfd2ef0e928bd1dd183e32287287a1adf3c5775"
+        },
+        "loaded_libraries": {
+          "path": "research/kernel-regression-v1/rollout-v113/receipts/formal/actual-libraries.json",
+          "sha256": "7aa6b59f0077780d97b0bc7290f0188258f2e375a79a440a31a12c7001eab2da"
+        },
+        "scope": "unchanged 30760-control, one formal replay using previously archived and independently qualified input",
+        "status": "PASS"
+      },
+      "result_summary": {
+        "path": "research/kernel-regression-v1/rollout-v113/result-summary.json",
+        "sha256": "d71213280d7054cc02c386b4c4ec05992914c48b867ea435839e51bafabd7c09"
+      }
+    },
+    {
+      "source_id": "occt-v4-bdeea0a89759",
+      "suite": "occt-31404-contained-sphere-location-version-regression@1",
+      "checkpoint": "31404-contained-sphere-location",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v50/receipts/specialist.json",
+        "sha256": "99f44d6ead587e2ed233d21fa691d97923d841bc7c89a6781d996bcf1f10d738"
+      }
+    },
+    {
+      "source_id": "occt74-31655-b-210914d5626d",
+      "suite": "occt-31655-edge-face-roots-version-regression@1",
+      "checkpoint": "31655-edge-face-roots",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v38/receipts/m31655/formal/manifest.json",
+        "sha256": "2a1c307ff76b8b698ae344dfb6935e50a26a2a6ded33eeb5190f90523c22794c"
+      }
+    },
+    {
+      "source_id": "occt74-31655-b-210914d5626d",
+      "suite": "occt-31655-suite@1",
+      "checkpoint": "31655-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt31655/round-offline.json",
+          "sha256": "435985907b692d5d585249cf767ad8de911c56c5d28f8bbe324d55b35cc91eb1"
+        }
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered geometry on clean locked baseline",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v86/M31655/receipt.json",
+          "sha256": "9dc7d2cf9b2c6a6295286776b796cc35ab6e18f4ef46f93fffaf1dbf4bedac15"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v86/geometry-audit.json",
+          "sha256": "9eb25d8535719f4c269a04dccd7a542141a3b17800bd4f227d843d2ae76bdd44"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v86/M31655/receipt.json",
+        "sha256": "9dc7d2cf9b2c6a6295286776b796cc35ab6e18f4ef46f93fffaf1dbf4bedac15"
+      }
+    },
+    {
+      "source_id": "occt-d9d3107d8df1",
+      "suite": "occt-31835-version-regression@1",
+      "checkpoint": "orthogonal-cylinders",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "oce013-authoring-b-5434272be3ee",
+      "suite": "occt-31850-default-checks@1",
+      "checkpoint": "regression",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v80/M31850.json",
+        "sha256": "fcfe3b70f4cbcaa04f1b66732a97610df7641665a12535f9d7c55cc27b11ebe8"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v80/M31850.json",
+          "sha256": "fcfe3b70f4cbcaa04f1b66732a97610df7641665a12535f9d7c55cc27b11ebe8"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v80/geometry-audit.json",
+          "sha256": "e858c5742384c38bc471133ac4b071d9c87518196b7d6c2b4069a35fe70a9fa9"
+        }
+      }
+    },
+    {
+      "source_id": "occt-v4-b41ccce129d0",
+      "suite": "occt-32470-cap-location-version-regression@1",
+      "checkpoint": "32470-cap-location",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v51/receipts/32470/specialist.json",
+        "sha256": "74168e77e18b0a49e006357a402d4d3ee64d36def02e3b299f0170a23bf6df26"
+      }
+    },
+    {
+      "source_id": "occt-v4-b41ccce129d0",
+      "suite": "occt-32502-disjoint-fuse-location-version-regression@1",
+      "checkpoint": "32502-disjoint-fuse-location",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v51/receipts/32502/specialist.json",
+        "sha256": "70e7c9fd259b3a4d9335a96ad9d4deeb1c3a3c43fa5fa608fc25cfb838ae8187"
+      }
+    },
+    {
+      "source_id": "occt76-32578-b-3e9cb8064479",
+      "suite": "occt-32578-partition-location-version-regression@1",
+      "checkpoint": "32578-partition-location",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v35/receipts/m32578/formal/manifest.json",
+        "sha256": "ff6980938923cf13fa5fe82572992401710d7d8b13ed583e5834faa00e8206fd"
+      }
+    },
+    {
+      "source_id": "occt76-32578-b-3e9cb8064479",
+      "suite": "occt-32578-suite@1",
+      "checkpoint": "32578-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt32578/round-offline.json",
+          "sha256": "976ee83d5b18f4640cf93eb107e960558f939f05f51ced6f4d060370cdeab4a5"
+        }
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered geometry on clean locked baseline",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v86/M32578/receipt.json",
+          "sha256": "d86990b3a37bdb8ea723f6f3434952f3b9d0d52ffa7a8fa13acd0031ebd7338e"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v86/geometry-audit.json",
+          "sha256": "9eb25d8535719f4c269a04dccd7a542141a3b17800bd4f227d843d2ae76bdd44"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v86/M32578/receipt.json",
+        "sha256": "d86990b3a37bdb8ea723f6f3434952f3b9d0d52ffa7a8fa13acd0031ebd7338e"
+      }
+    },
+    {
+      "source_id": "occt77-32701-b-5614b1369a23",
+      "suite": "occt-32701-section-loop-version-regression@1",
+      "checkpoint": "32701-section-loop",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v36/receipts/m32701/formal/manifest.json",
+        "sha256": "69315acb775d1c597e6039fdf2f3daa5c98691d16f711aa30442fc65ec123280"
+      }
+    },
+    {
+      "source_id": "occt77-32701-b-5614b1369a23",
+      "suite": "occt-32701-suite@1",
+      "checkpoint": "32701-control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "archived_reference": {
+        "status": "passed",
+        "receipt": {
+          "path": "benchmarks/occt/evaluation/provenance/occt32701/round-offline.json",
+          "sha256": "2598c1da3af95d63821bc79a9840004c305c3d91f61ba37e1af9a9f430026079"
+        }
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered geometry on clean locked baseline",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v86/M32701/receipt.json",
+          "sha256": "8c0e3fa7febabfea5e6d80da5bdded75cdcb4adbb9fe3dc3c65479eaed0d213a"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v86/geometry-audit.json",
+          "sha256": "9eb25d8535719f4c269a04dccd7a542141a3b17800bd4f227d843d2ae76bdd44"
+        }
+      },
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v86/M32701/receipt.json",
+        "sha256": "8c0e3fa7febabfea5e6d80da5bdded75cdcb4adbb9fe3dc3c65479eaed0d213a"
+      }
+    },
+    {
+      "source_id": "occt-v4-b41ccce129d0",
+      "suite": "occt-32721-cone-clip-location-version-regression@1",
+      "checkpoint": "32721-cone-clip-location",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v52/receipts/32721/specialist.json",
+        "sha256": "99f28e33739bb86e54c252aac8b06229e7fca71d78779b4a3dd833e313f73526"
+      }
+    },
+    {
+      "source_id": "occt75-32929-b-f2724d41b326",
+      "suite": "occt-32929-version-regression@1",
+      "checkpoint": "box-fillet-32929",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-v4-b41ccce129d0",
+      "suite": "occt-33244-plane-line-support-version-regression@1",
+      "checkpoint": "33244-plane-line-support",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v52/receipts/33244/specialist.json",
+        "sha256": "89f35129044050168d822ab517eb872cd492b82270b246a7f71c4ff6950f05e2"
+      }
+    },
+    {
+      "source_id": "occt33570-derived-381c5ec350fd-sphere-cut",
+      "suite": "occt-33570-suite@1",
+      "checkpoint": "regression-3",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt33570-derived-381c5ec350fd-sphere-cut",
+      "suite": "occt-33570-version-regression@1",
+      "checkpoint": "disjoint-cut",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-v4-b84f42008b74",
+      "suite": "occt-33615-box-location-version-regression@1",
+      "checkpoint": "33615-registered-box-position",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v49/receipts/33615-registered-box-position.json",
+        "sha256": "03a33b003b6999d6f72a569efd172fb7be165575bd76c075794f1d9ec879f9b1"
+      }
+    },
+    {
+      "source_id": "occt-v4-b84f42008b74",
+      "suite": "occt-33615-box-location-version-regression@1",
+      "checkpoint": "33615-synthetic-box-coverage",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v49/receipts/33615-synthetic-box-coverage.json",
+        "sha256": "464369a2f5f4cc03d46a21fabd9276409f6ef74a14517fdd651887d7a3eb6a5c"
+      }
+    },
+    {
+      "source_id": "occt-3e80fad1779e",
+      "suite": "occt-544-samedomain-regression@1",
+      "checkpoint": "544-merge-boxes",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-2613378e60ff",
+      "suite": "occt-bf-suite-b2613378-27780-27252-21494-v1@1",
+      "checkpoint": "M21494_regression_cone10_sphere9",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v70/receipts/receipt.json",
+        "sha256": "a064cef62e8e06118fb8b8e9b7fc67eedd1ef898ab3318f458043263ecadfe42"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy registered checkpoint replay",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v70/receipts/receipt.json",
+          "sha256": "a064cef62e8e06118fb8b8e9b7fc67eedd1ef898ab3318f458043263ecadfe42"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v70/receipts/draw.txt",
+          "sha256": "f4f1552ba87636afc51acb5cb43f4df7940ee125d954a925fefb33c39d26becb"
+        },
+        "route": {
+          "path": "research/kernel-regression-v1/rollout-v70/receipts/route.json",
+          "sha256": "654fdc0087583597c1535e46539be24f5b98e21ba3c45d5a968eb39cd2cadb64"
+        },
+        "loaded_libraries": {
+          "path": "research/kernel-regression-v1/rollout-v70/receipts/loaded-libraries.json",
+          "sha256": "ed4fb26cbc65ab14f26634ce1ae297f0e242adc661f4ea46790798566dbdd0bc"
+        },
+        "geometry_audit": {
+          "path": "research/kernel-regression-v1/rollout-v70/geometry-audit.json",
+          "sha256": "eb38e5d3481423d53d2c89be3dc56ed98ebd060d52e0153f99afb6a8bc0cbf23"
+        },
+        "geometry": {
+          "curve_count": 2,
+          "isolated_point_count": 0,
+          "branches": [
+            {
+              "curve": "res_1",
+              "type": "trimmed circle",
+              "center": [
+                0.0,
+                0.0,
+                8.93700393700591
+              ],
+              "axis": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "radius": 1.0629960629941,
+              "bounds": [
+                1.5707963267948966,
+                7.853981633974483
+              ],
+              "span": 6.283185307179586,
+              "full_circle": true,
+              "endpoint_gap": 2.6035894521039137e-16,
+              "analytic_root": {
+                "z": 8.937003937005905,
+                "radius": 1.0629960629940953
+              },
+              "center_error": 5.329070518200751e-15,
+              "radius_error": 4.6629367034256575e-15,
+              "matching_formal_samples": 8,
+              "max_formal_sample_difference": 0.0
+            },
+            {
+              "curve": "res_2",
+              "type": "trimmed circle",
+              "center": [
+                0.0,
+                0.0,
+                1.0629960629941
+              ],
+              "axis": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "radius": 8.9370039370059,
+              "bounds": [
+                1.5707963267948966,
+                7.853981633974483
+              ],
+              "span": 6.283185307179586,
+              "full_circle": true,
+              "endpoint_gap": 2.188934653084315e-15,
+              "analytic_root": {
+                "z": 1.0629960629940944,
+                "radius": 8.937003937005905
+              },
+              "center_error": 5.551115123125783e-15,
+              "radius_error": 5.329070518200751e-15,
+              "matching_formal_samples": 8,
+              "max_formal_sample_difference": 0.0
+            }
+          ],
+          "coverage_evidence": "A circular basis and a trim span of 2*pi in a separate geometry probe; all eight interior coordinates per branch match the formal log."
+        }
+      }
+    },
+    {
+      "source_id": "occt-2613378e60ff",
+      "suite": "occt-bf-suite-b2613378-27780-27252-21494-v1@1",
+      "checkpoint": "M27252_regression_cylinder_plane",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v69/receipts/circle-receipt.json",
+        "sha256": "2c364bd34a3b6de66839568d2c9dee42644b850359abb170122a10c871a47dbd"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v69/receipts/circle-receipt.json",
+          "sha256": "2c364bd34a3b6de66839568d2c9dee42644b850359abb170122a10c871a47dbd"
+        },
+        "route": {
+          "path": "research/kernel-regression-v1/rollout-v69/receipts/circle-route.json",
+          "sha256": "fed4583ebb478648a3859e49c1e51b3c31b20b916d6b74dc3cd42558d9b5311a"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v69/receipts/circle-draw.txt",
+          "sha256": "74b51e680c35a611a308781e536528ec5645c6e4907b7eadb86cabfe86a91b11"
+        },
+        "scope": "healthy registered checkpoint replay",
+        "geometry": {
+          "sample_count": 17,
+          "curve_count": 1,
+          "reported_bounds": [
+            0.0,
+            6.283185307179586
+          ],
+          "sampled_turns": 1.0,
+          "max_radial_residual": 8.881784197001252e-16,
+          "max_plane_residual": 0.0,
+          "closure_gap": 1.2246467991473533e-15
+        }
+      }
+    },
+    {
+      "source_id": "occt-2613378e60ff",
+      "suite": "occt-bf-suite-b2613378-27780-27252-21494-v1@1",
+      "checkpoint": "M27780_regression_finite_plane",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v69/receipts/plane-receipt.json",
+        "sha256": "10496765fde9a1a1ea6c6ac8cf5f833a4f08266f602f7e63f89e4c7999049bd6"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v69/receipts/plane-receipt.json",
+          "sha256": "10496765fde9a1a1ea6c6ac8cf5f833a4f08266f602f7e63f89e4c7999049bd6"
+        },
+        "route": {
+          "path": "research/kernel-regression-v1/rollout-v69/receipts/plane-route.json",
+          "sha256": "3fe6edc295bb172e0f2e8e4cc0cabc795556b372fe6a06127f3d20d0f9d06eca"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v69/receipts/plane-draw.txt",
+          "sha256": "31306691d3cf807f964f42dcf7d3e8fbe573537b3263e200ac91acb6c3eaae4f"
+        },
+        "scope": "healthy registered checkpoint replay",
+        "geometry": {
+          "sample_count": 17,
+          "endpoints": [
+            [
+              0.0,
+              -5.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.0,
+              0.0
+            ]
+          ],
+          "length": 10.0,
+          "max_uv_back_map_error": 0.0
+        }
+      }
+    },
+    {
+      "source_id": "occt-b55bd0235351",
+      "suite": "occt-bf-suite-b55-27310-27773-27252-geometry-v2@1",
+      "checkpoint": "M27252_regression_cylinder_plane",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v66/receipts/geometry-v2-receipt.json",
+        "sha256": "89c0deb3aad2365c983818afcc3a1debbeec2831f1b9828ab3704a0ef450cb4e"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v66/receipts/geometry-v2-receipt.json",
+          "sha256": "89c0deb3aad2365c983818afcc3a1debbeec2831f1b9828ab3704a0ef450cb4e"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v66/receipts/geometry-v2-draw.txt",
+          "sha256": "2831db64221d442e4654abfaf5e7d81fcf2bb5aaa260dcc6bf293a5b23e6a381"
+        },
+        "geometry": {
+          "curves": 1,
+          "samples": 17,
+          "parameter_range": [
+            0.0,
+            6.283185307179586
+          ],
+          "closure_gap": 1.2246467991473533e-15,
+          "max_height_error": 0.0,
+          "max_radius_error": 8.881784197001252e-16
+        },
+        "shared_geometry_in_batch": "M27252 ordinary cylinder and perpendicular plane",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-b55bd0235351",
+      "suite": "occt-bf-suite-b55-27310-27773-27252-geometry-v2@1",
+      "checkpoint": "M27310_regression_two_loops",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v68/receipts/geometry-v2-receipt.json",
+        "sha256": "83de51daa7339ad56f459d0dde6e9fc7110b1788892e02fe5dc68217cca0fa5c"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v68/receipts/geometry-v2-receipt.json",
+          "sha256": "83de51daa7339ad56f459d0dde6e9fc7110b1788892e02fe5dc68217cca0fa5c"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v68/receipts/geometry-v2-draw.txt",
+          "sha256": "2ca885d6d888bfaa50eedf3da9e7ee34c5bbf1a6a16511bf243183a3ced6ab22"
+        },
+        "geometry": {
+          "closed_loops": 2,
+          "curve_pieces_observed": 4,
+          "components": [
+            {
+              "all_endpoint_degrees_two": true,
+              "branch": "positive_x",
+              "curve_ids_observed": [
+                1,
+                2,
+                3
+              ],
+              "endpoint_node_count": 3,
+              "winding_turns_about_yz_origin": 1.0000000000000002
+            },
+            {
+              "all_endpoint_degrees_two": true,
+              "branch": "negative_x",
+              "curve_ids_observed": [
+                4
+              ],
+              "endpoint_node_count": 1,
+              "winding_turns_about_yz_origin": -1.0
+            }
+          ],
+          "max_radial_residual": 4.037487855157451e-08
+        },
+        "shared_geometry_in_batch": "M27310 ordinary perpendicular cylindrical surfaces",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-b55bd0235351",
+      "suite": "occt-bf-suite-b55-27310-27773-27252-geometry-v2@1",
+      "checkpoint": "M27773_regression_circle_line",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v67/receipts/geometry-v2-receipt.json",
+        "sha256": "729f69ce269217e4c15c5692f80a1c60ccd27df85c2c64d46ccd296b078c69e5"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v67/receipts/geometry-v2-receipt.json",
+          "sha256": "729f69ce269217e4c15c5692f80a1c60ccd27df85c2c64d46ccd296b078c69e5"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v67/receipts/geometry-v2-draw.txt",
+          "sha256": "58be907e7cdc6e1bd5219c9870e6fd111368c820da095e74974446b2d2befe9f"
+        },
+        "geometry": {
+          "vertices": 2,
+          "coordinates": [
+            [
+              -1.730837695390619e-13,
+              -19.97498435543816,
+              0.0
+            ],
+            [
+              -1.617594946878853e-13,
+              19.974984355438163,
+              0.0
+            ]
+          ],
+          "max_analytic_root_error": 1.7399291836146522e-13,
+          "tolerance": 1e-06
+        },
+        "shared_geometry_in_batch": "M27773 ordinary circle and finite line segment",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-b55bd0235351",
+      "suite": "occt-bf-suite-b55-27310-27773-27252-oracle-v2@1",
+      "checkpoint": "M27252_regression_cylinder_plane",
+      "default_suite": false,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v66/receipts/oracle-v2-receipt.json",
+        "sha256": "b05375c39dc1b86cc17ec75b05aba39c5741dfb87c3e144f4229d0a31581aeeb"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v66/receipts/oracle-v2-receipt.json",
+          "sha256": "b05375c39dc1b86cc17ec75b05aba39c5741dfb87c3e144f4229d0a31581aeeb"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v66/receipts/oracle-v2-draw.txt",
+          "sha256": "2831db64221d442e4654abfaf5e7d81fcf2bb5aaa260dcc6bf293a5b23e6a381"
+        },
+        "geometry": {
+          "curves": 1,
+          "samples": 17,
+          "parameter_range": [
+            0.0,
+            6.283185307179586
+          ],
+          "closure_gap": 1.2246467991473533e-15,
+          "max_height_error": 0.0,
+          "max_radius_error": 8.881784197001252e-16
+        },
+        "shared_geometry_in_batch": "M27252 ordinary cylinder and perpendicular plane",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-b55bd0235351",
+      "suite": "occt-bf-suite-b55-27310-27773-27252-oracle-v2@1",
+      "checkpoint": "M27310_regression_two_loops",
+      "default_suite": false,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v68/receipts/oracle-v2-receipt.json",
+        "sha256": "7f57ab7a14cd8af119692964d2b9f33350a1e93fa7317ddbd3e761fbe0151ce2"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v68/receipts/oracle-v2-receipt.json",
+          "sha256": "7f57ab7a14cd8af119692964d2b9f33350a1e93fa7317ddbd3e761fbe0151ce2"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v68/receipts/oracle-v2-draw.txt",
+          "sha256": "2ca885d6d888bfaa50eedf3da9e7ee34c5bbf1a6a16511bf243183a3ced6ab22"
+        },
+        "geometry": {
+          "closed_loops": 2,
+          "curve_pieces_observed": 4,
+          "components": [
+            {
+              "all_endpoint_degrees_two": true,
+              "branch": "positive_x",
+              "curve_ids_observed": [
+                1,
+                2,
+                3
+              ],
+              "endpoint_node_count": 3,
+              "winding_turns_about_yz_origin": 1.0000000000000002
+            },
+            {
+              "all_endpoint_degrees_two": true,
+              "branch": "negative_x",
+              "curve_ids_observed": [
+                4
+              ],
+              "endpoint_node_count": 1,
+              "winding_turns_about_yz_origin": -1.0
+            }
+          ],
+          "max_radial_residual": 4.037487855157451e-08
+        },
+        "shared_geometry_in_batch": "M27310 ordinary perpendicular cylindrical surfaces",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-b55bd0235351",
+      "suite": "occt-bf-suite-b55-27310-27773-27252-oracle-v2@1",
+      "checkpoint": "M27773_regression_circle_line",
+      "default_suite": false,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v67/receipts/oracle-v2-receipt.json",
+        "sha256": "c7601ea30deb86088d2e7fad12c342f45175c9a19262c03610c67422f8a71c91"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v67/receipts/oracle-v2-receipt.json",
+          "sha256": "c7601ea30deb86088d2e7fad12c342f45175c9a19262c03610c67422f8a71c91"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v67/receipts/oracle-v2-draw.txt",
+          "sha256": "58be907e7cdc6e1bd5219c9870e6fd111368c820da095e74974446b2d2befe9f"
+        },
+        "geometry": {
+          "vertices": 2,
+          "coordinates": [
+            [
+              -1.730837695390619e-13,
+              -19.97498435543816,
+              0.0
+            ],
+            [
+              -1.617594946878853e-13,
+              19.974984355438163,
+              0.0
+            ]
+          ],
+          "max_analytic_root_error": 1.7399291836146522e-13,
+          "tolerance": 1e-06
+        },
+        "shared_geometry_in_batch": "M27773 ordinary circle and finite line segment",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-d9d3107d8df1",
+      "suite": "occt-bf-suite-d9d310-21494-29807-31835@1",
+      "checkpoint": "M21494_regression_cone10_sphere9",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v64/receipts/combined-receipt.json",
+        "sha256": "2499400cdea0f160520e2fcd205f406411316fa529bb6dc5c6fb7fb7a9429757"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v64/receipts/combined-receipt.json",
+          "sha256": "2499400cdea0f160520e2fcd205f406411316fa529bb6dc5c6fb7fb7a9429757"
+        },
+        "geometry": {
+          "curves": 2,
+          "isolated_points": 0,
+          "branches": [
+            {
+              "curve": "res_1",
+              "analytic_root_index": 1,
+              "z": 8.937003937005905,
+              "radius": 1.0629960629940953,
+              "closure_gap": 2.6035894521039137e-16,
+              "samples": 8,
+              "max_height_error": 1.7763568394002505e-15,
+              "max_radius_error": 4.440892098500626e-16
+            },
+            {
+              "curve": "res_2",
+              "analytic_root_index": 0,
+              "z": 1.0629960629940944,
+              "radius": 8.937003937005905,
+              "closure_gap": 2.188934653084315e-15,
+              "samples": 8,
+              "max_height_error": 8.881784197001252e-16,
+              "max_radius_error": 1.7763568394002505e-15
+            }
+          ]
+        },
+        "shared_geometry_in_batch": "M21494 ordinary cone and sphere, two circular branches",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-d9d3107d8df1",
+      "suite": "occt-bf-suite-d9d310-21494-29807-31835@1",
+      "checkpoint": "M29807_cone_plane_ring_control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v63/receipts/combined-receipt.json",
+        "sha256": "23701e229e66b12118c4cc8a1c0c64dfbea0719cf67511a880673a0a3c485e5e"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v63/receipts/combined-receipt.json",
+          "sha256": "23701e229e66b12118c4cc8a1c0c64dfbea0719cf67511a880673a0a3c485e5e"
+        },
+        "geometry": {
+          "curves": 1,
+          "isolated_points": 0,
+          "endpoint_gap": 2.204364238465236e-15,
+          "samples": 16,
+          "max_plane_deviation": 0.0,
+          "max_radius_deviation": 1.7763568394002505e-15
+        },
+        "shared_geometry_in_batch": "M29807 cone and perpendicular plane ring",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-d9d3107d8df1",
+      "suite": "occt-bf-suite-d9d310-21494-29807-31835@1",
+      "checkpoint": "M31835_regression_steinmetz_r80",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v65/receipts/combined-receipt.json",
+        "sha256": "69e0482eef0b5c1283ff0d165775d5a0220d06f40158353d80f523ff7f4f42b6"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v65/receipts/combined-receipt.json",
+          "sha256": "69e0482eef0b5c1283ff0d165775d5a0220d06f40158353d80f523ff7f4f42b6"
+        },
+        "geometry": {
+          "common_stages": [
+            {
+              "result": "r",
+              "reference_volume": 2730666.6666666665,
+              "relative_tolerance": 2e-06,
+              "registered_volume_check": "PASS",
+              "observed_volume": null,
+              "shape_valid": true,
+              "solids": 1,
+              "bopcheck": "PASS"
+            },
+            {
+              "result": "result",
+              "reference_volume": 2399381.2485198025,
+              "relative_tolerance": 2e-06,
+              "registered_volume_check": "PASS",
+              "observed_volume": null,
+              "shape_valid": true,
+              "solids": 1,
+              "bopcheck": "PASS"
+            }
+          ]
+        },
+        "shared_geometry_in_batch": "M31835 centered orthogonal R80 cylinders",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-v4-e6afb5398317",
+      "suite": "occt-boolean-intersection-v4-mantis-29972@1",
+      "checkpoint": "regression-29972-plane-cylinder",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-v4-b41ccce129d0",
+      "suite": "occt-boolean-intersection-v4-mantis-30703@1",
+      "checkpoint": "regression-30703-plane-cylinder",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-v4-bdeea0a89759",
+      "suite": "occt-boolean-intersection-v4-mantis-31404@1",
+      "checkpoint": "regression-31404-contained-spheres",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v50/receipts/legacy-shift-probe.json",
+        "sha256": "a0da8188f991a8d044a6a465798cc4339fce6dfd2cdb50da8e507a87c917b768"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v50/receipts/legacy-native.json",
+          "sha256": "71b5224f59ef3be28d9cc1f87fc550107c7591e379667f58fc95dfa13c2ca041"
+        }
+      }
+    },
+    {
+      "source_id": "occt-v4-bdeea0a89759",
+      "suite": "occt-boolean-intersection-v4-mantis-31470@1",
+      "checkpoint": "regression-31470-contained-shell",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-v4-b41ccce129d0",
+      "suite": "occt-boolean-intersection-v4-mantis-32470@1",
+      "checkpoint": "regression-32470-health-v3-migrated",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v51/receipts/32470/legacy-negative.json",
+        "sha256": "8685a929839df0c31683345f953359bff28af2c67bd25e5f692b4956bfbf49ac"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v51/receipts/32470/legacy-native.json",
+          "sha256": "5bb1307a36d1101344403b9b2bc9a19e3d2daddd8ed0fb5fc9f48961f84a9f60"
+        }
+      }
+    },
+    {
+      "source_id": "occt-v4-b41ccce129d0",
+      "suite": "occt-boolean-intersection-v4-mantis-32502@1",
+      "checkpoint": "regression-32502-health-v3-migrated",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v51/receipts/32502/legacy-negative.json",
+        "sha256": "a62bf98c62a754fccdb63e1b91d48db8238ad4aaa677f5e347bcab427791c71b"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v51/receipts/32502/legacy-native.json",
+          "sha256": "a3c8b06719cb53b023f3a6407091bbcb62409999be53cb825ee8cc5cb7417d90"
+        }
+      }
+    },
+    {
+      "source_id": "occt-v4-b41ccce129d0",
+      "suite": "occt-boolean-intersection-v4-mantis-32721@1",
+      "checkpoint": "regression-32721-health",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v52/receipts/32721/legacy-negative.json",
+        "sha256": "375a661f5e01e59b9eef38a3087c17d44403860c947e5a0463417260ca60d4ea"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v52/receipts/32721/legacy-native.json",
+          "sha256": "f95c5a4b045f412afd23cb87d0403e776f3396f12188adb3e277309324289015"
+        }
+      }
+    },
+    {
+      "source_id": "occt-v4-b84f42008b74",
+      "suite": "occt-boolean-intersection-v4-mantis-32942@1",
+      "checkpoint": "regression-32942-quarter-sphere",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-v4-b41ccce129d0",
+      "suite": "occt-boolean-intersection-v4-mantis-33244@1",
+      "checkpoint": "regression-33244-health-v3-migrated",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v52/receipts/33244/legacy-negative.json",
+        "sha256": "0d93018aad794a787859243dff900b66c78830565a93341be0bfc5b1c6603237"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v52/receipts/33244/legacy-native.json",
+          "sha256": "7f0a6341bceeabb4c2b3984fd32b847b70288e3b258a35a052591f34b7dde081"
+        }
+      }
+    },
+    {
+      "source_id": "occt-v4-b84f42008b74",
+      "suite": "occt-boolean-intersection-v4-mantis-33615@1",
+      "checkpoint": "regression-33615-overlap-boxes",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v60/receipts/registered-receipt.json",
+        "sha256": "0a0bb1b895156aa4a917225909516ff5f81df26f1dcc7333d4c4ed728e702df9"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "reg_area_volume",
+          "reg_shape_check",
+          "reg_topology",
+          "reg_valid"
+        ],
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v60/receipts/registered-receipt.json",
+          "sha256": "0a0bb1b895156aa4a917225909516ff5f81df26f1dcc7333d4c4ed728e702df9"
+        },
+        "geometry_observation": {
+          "path": "research/kernel-regression-v1/rollout-v60/receipts/observation.json",
+          "sha256": "4f926e1e9d2b1e523dc991aa0a4933f5c9d42c906fedbd4099668b607ae203ba"
+        },
+        "geometry": {
+          "axis_ranges": [
+            [
+              5,
+              10
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              5,
+              10
+            ]
+          ],
+          "volume": 125.0,
+          "surface_area": 150.0,
+          "solids": 1,
+          "faces": 6,
+          "vertices": 8
+        }
+      }
+    },
+    {
+      "source_id": "occt-single20-1511c7e90f1a",
+      "suite": "occt-boolean-regression-1511c7e9@1",
+      "checkpoint": "28195-regression_z90",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-1163-b-6ba582362af7",
+      "suite": "occt-github-1163-version-regression@1",
+      "checkpoint": "box-fillet",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-1177-b-cbca11e97518",
+      "suite": "occt-github-1177-version-regression@1",
+      "checkpoint": "fillet-gap",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-1371-b-b8f597c67781",
+      "suite": "occt-github-1371-version-regression@1",
+      "checkpoint": "rim",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781-periodic-fillet",
+      "suite": "occt-github-1501-suite@1",
+      "checkpoint": "regression-3",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781-periodic-fillet",
+      "suite": "occt-github-1501-suite@1",
+      "checkpoint": "regression-4",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781-periodic-fillet",
+      "suite": "occt-github-1501-suite@1",
+      "checkpoint": "regression-5",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781-periodic-fillet",
+      "suite": "occt-github-1501-version-regression@1",
+      "checkpoint": "periodic-fillet-location",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781-coons",
+      "suite": "occt-github-1550-suite@1",
+      "checkpoint": "regression-3",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781-coons",
+      "suite": "occt-github-1550-tangents-version-regression@1",
+      "checkpoint": "coons-d1u-d1v",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781-plane-properties",
+      "suite": "occt-github-1587-suite@1",
+      "checkpoint": "regression-3",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v79/gh1587-receipt.json",
+        "sha256": "fcc1d28099750cf3630595a7fa3d74e31c55bf8c19d60eb211d293b0e2690227"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v79/gh1587-receipt.json",
+          "sha256": "fcc1d28099750cf3630595a7fa3d74e31c55bf8c19d60eb211d293b0e2690227"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v79/geometry-audit.json",
+          "sha256": "0323105d9674bc9aad25c29ac689bbe4631ff2c186eaf722b7f01e9cb4c54656"
+        }
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781-plane-properties",
+      "suite": "occt-github-1601-suite@1",
+      "checkpoint": "regression-3",
+      "default_suite": true,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781",
+      "suite": "occt-github-1610-suite@1",
+      "checkpoint": "separate",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v85/GH-1610-separate.json",
+        "sha256": "a6f8d2df2b87bf156486546b270178449f7fb8e94442cef6c17601c0614c6450"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "ordinary registered healthy input",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v85/GH-1610-separate.json",
+          "sha256": "a6f8d2df2b87bf156486546b270178449f7fb8e94442cef6c17601c0614c6450"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v85/geometry-audit.json",
+          "sha256": "70ab3c8bcbe34abb93abb823409ce9482db16c775b554c47c74ae200531d7c2f"
+        }
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781",
+      "suite": "occt-github-1610-suite@1",
+      "checkpoint": "thick_solid",
+      "default_suite": true,
+      "status": "BASELINE_GEOMETRY_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v89/geometry-audit.json",
+        "sha256": "7dfcee9e2f0072d33aef655f75cb58fa49ffa780ddcde6a37e0f4514d229db6f"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "registered done marker and exit code",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v89/GH-1610-thick-solid.json",
+          "sha256": "6384e9c58d1c5223848c1f28cfa993ffb89d234954107d06f5085cd35cf7f733"
+        }
+      },
+      "independent_geometry": {
+        "status": "GEOMETRY_FAIL",
+        "measurements": {
+          "INPUT_PROFILES": [
+            {
+              "circle_ok": "1",
+              "octagon_ok": "1",
+              "octagon_vertices": "8",
+              "octagon_edges": "8"
+            }
+          ],
+          "INPUT_SOLID": [
+            {
+              "exact_valid": "1",
+              "count": "1",
+              "outward": "1",
+              "input_caps": "1",
+              "center_material": "1",
+              "volume": "820476.157145"
+            }
+          ],
+          "CAP": [
+            {
+              "stage": "input",
+              "z": "0"
+            },
+            {
+              "stage": "input",
+              "z": "100"
+            }
+          ],
+          "OFFSET_RESULT": [
+            {
+              "done": "1",
+              "no_shape": "1"
+            }
+          ],
+          "OFFSET_GEOMETRY": [],
+          "LATERAL_FACE": [],
+          "LATERAL_SUMMARY": []
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v89/thick-solid-geometry.json",
+          "sha256": "ce395aab8afd1417330bccb5390df6590d7b3a3bfc255c1642d2e3c03813c57f"
+        },
+        "reference": {
+          "path": "research/kernel-regression-v1/rollout-v88/criteria.json",
+          "sha256": "5b50b48add828da0f51754806ea94c09d45db9ee08e3a63b95bbcd2481f08590"
+        }
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781-singularity",
+      "suite": "occt-github-1634-singularity-suite@1",
+      "checkpoint": "regression-3",
+      "default_suite": true,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781-offset-plane",
+      "suite": "occt-github-1644-offset-plane-suite@1",
+      "checkpoint": "regression-3",
+      "default_suite": true,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781-offset2d",
+      "suite": "occt-github-1644-offset2d-suite@1",
+      "checkpoint": "regression-3",
+      "default_suite": true,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-b8f597c67781-offset3d",
+      "suite": "occt-github-1644-offset3d-suite@1",
+      "checkpoint": "regression-3",
+      "default_suite": true,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-1701-b-b8f597c67781",
+      "suite": "occt-github-1701-version-regression@1",
+      "checkpoint": "fillet-cut",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-1702-b-b8f597c67781",
+      "suite": "occt-github-1702-version-regression@1",
+      "checkpoint": "line-fillet",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-1738-b-b8f597c67781",
+      "suite": "occt-github-1738-edge8-version-regression@1",
+      "checkpoint": "fillet-edge8",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-d9d3107d8df1",
+      "suite": "occt-single-21494-checks@1",
+      "checkpoint": "M21494_regression_cone10_sphere9",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v64/receipts/single-receipt.json",
+        "sha256": "dbc5dbb292abbaeed15a8594f0f361b844e6d8117779ff555cddf29f3268fcad"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v64/receipts/single-receipt.json",
+          "sha256": "dbc5dbb292abbaeed15a8594f0f361b844e6d8117779ff555cddf29f3268fcad"
+        },
+        "geometry": {
+          "curves": 2,
+          "isolated_points": 0,
+          "branches": [
+            {
+              "curve": "res_1",
+              "analytic_root_index": 1,
+              "z": 8.937003937005905,
+              "radius": 1.0629960629940953,
+              "closure_gap": 2.6035894521039137e-16,
+              "samples": 8,
+              "max_height_error": 1.7763568394002505e-15,
+              "max_radius_error": 4.440892098500626e-16
+            },
+            {
+              "curve": "res_2",
+              "analytic_root_index": 0,
+              "z": 1.0629960629940944,
+              "radius": 8.937003937005905,
+              "closure_gap": 2.188934653084315e-15,
+              "samples": 8,
+              "max_height_error": 8.881784197001252e-16,
+              "max_radius_error": 1.7763568394002505e-15
+            }
+          ]
+        },
+        "shared_geometry_in_batch": "M21494 ordinary cone and sphere, two circular branches",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "oce013-authoring-b-5434272be3ee",
+      "suite": "occt-single-24161-checks@1",
+      "checkpoint": "regression",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v81/M24161.json",
+        "sha256": "4fc6afa23ef9768b20ff5af9fb1cdee6085677911e3a1c5cd95592eaa365786c"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v81/M24161.json",
+          "sha256": "4fc6afa23ef9768b20ff5af9fb1cdee6085677911e3a1c5cd95592eaa365786c"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v81/geometry-audit.json",
+          "sha256": "4687ee7e3488ee5f7568f95eb8a7585c27f2bf25ab954f8109cd32f1f18139c1"
+        }
+      }
+    },
+    {
+      "source_id": "oce013-authoring-b-5434272be3ee",
+      "suite": "occt-single-24811-checks@1",
+      "checkpoint": "regression",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v80/M24811.json",
+        "sha256": "b3850945e2643e694fcdf8d7589cd83266aa1dfde5377c09441dd48d4b3cb1de"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v80/M24811.json",
+          "sha256": "b3850945e2643e694fcdf8d7589cd83266aa1dfde5377c09441dd48d4b3cb1de"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v80/geometry-audit.json",
+          "sha256": "e858c5742384c38bc471133ac4b071d9c87518196b7d6c2b4069a35fe70a9fa9"
+        }
+      }
+    },
+    {
+      "source_id": "oce013-authoring-b-5434272be3ee",
+      "suite": "occt-single-25242-checks@1",
+      "checkpoint": "overlap",
+      "default_suite": true,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "oce013-authoring-b-5434272be3ee",
+      "suite": "occt-single-25385-checks@1",
+      "checkpoint": "regression",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v82/M25385.json",
+        "sha256": "1aba7b85055995b4d0ed42b8bdb1d299e5fea6efa654b127451fff89d12361a0"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v82/M25385.json",
+          "sha256": "1aba7b85055995b4d0ed42b8bdb1d299e5fea6efa654b127451fff89d12361a0"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v82/geometry-audit.json",
+          "sha256": "21a11f4c56b8e936c2bec6f053258a458f214a016a004b772e2426292b540e19"
+        }
+      }
+    },
+    {
+      "source_id": "oce013-authoring-b-5434272be3ee",
+      "suite": "occt-single-25781-checks@1",
+      "checkpoint": "regression",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v81/M25781.json",
+        "sha256": "9254443a5f8327d5f3c39326d817406607683feda8d90aafea4bb5b3e94953e6"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v81/M25781.json",
+          "sha256": "9254443a5f8327d5f3c39326d817406607683feda8d90aafea4bb5b3e94953e6"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v81/geometry-audit.json",
+          "sha256": "4687ee7e3488ee5f7568f95eb8a7585c27f2bf25ab954f8109cd32f1f18139c1"
+        }
+      }
+    },
+    {
+      "source_id": "oce013-authoring-b-5434272be3ee",
+      "suite": "occt-single-25890-section-checks@1",
+      "checkpoint": "regression",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v80/M25890.json",
+        "sha256": "7739aabc62d356c1d491c7e97ee15e5ff4e7324439e4e919897b42d0739ee838"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v80/M25890.json",
+          "sha256": "7739aabc62d356c1d491c7e97ee15e5ff4e7324439e4e919897b42d0739ee838"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v80/geometry-audit.json",
+          "sha256": "e858c5742384c38bc471133ac4b071d9c87518196b7d6c2b4069a35fe70a9fa9"
+        }
+      }
+    },
+    {
+      "source_id": "oce013-authoring-b-5434272be3ee",
+      "suite": "occt-single-25952-bopcurves-checks@1",
+      "checkpoint": "regression",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v81/M25952.json",
+        "sha256": "63a73cf3325960533246db1182f458db66139ae6561f06d55c3f06001fa75f33"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v81/M25952.json",
+          "sha256": "63a73cf3325960533246db1182f458db66139ae6561f06d55c3f06001fa75f33"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v81/geometry-audit.json",
+          "sha256": "4687ee7e3488ee5f7568f95eb8a7585c27f2bf25ab954f8109cd32f1f18139c1"
+        }
+      }
+    },
+    {
+      "source_id": "occt-b55bd0235351",
+      "suite": "occt-single-27252-checks@1",
+      "checkpoint": "M27252_regression_cylinder_plane",
+      "default_suite": true,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-b55bd0235351",
+      "suite": "occt-single-27310-checks@1",
+      "checkpoint": "M27310_regression_two_loops",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v68/receipts/single-receipt.json",
+        "sha256": "556b4d6be218a546587c519188278b8a01039e2a1ba7384698bffa2f08a5cca4"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v68/receipts/single-receipt.json",
+          "sha256": "556b4d6be218a546587c519188278b8a01039e2a1ba7384698bffa2f08a5cca4"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v68/receipts/single-draw.txt",
+          "sha256": "2ca885d6d888bfaa50eedf3da9e7ee34c5bbf1a6a16511bf243183a3ced6ab22"
+        },
+        "geometry": {
+          "closed_loops": 2,
+          "curve_pieces_observed": 4,
+          "components": [
+            {
+              "all_endpoint_degrees_two": true,
+              "branch": "positive_x",
+              "curve_ids_observed": [
+                1,
+                2,
+                3
+              ],
+              "endpoint_node_count": 3,
+              "winding_turns_about_yz_origin": 1.0000000000000002
+            },
+            {
+              "all_endpoint_degrees_two": true,
+              "branch": "negative_x",
+              "curve_ids_observed": [
+                4
+              ],
+              "endpoint_node_count": 1,
+              "winding_turns_about_yz_origin": -1.0
+            }
+          ],
+          "max_radial_residual": 4.037487855157451e-08
+        },
+        "shared_geometry_in_batch": "M27310 ordinary perpendicular cylindrical surfaces",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-b55bd0235351",
+      "suite": "occt-single-27773-checks@1",
+      "checkpoint": "M27773_regression_circle_line",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v67/receipts/single-receipt.json",
+        "sha256": "857098e223704e2c0d30b5fe3695580fe851e1aac2aa194567e6a0856ef31edc"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v67/receipts/single-receipt.json",
+          "sha256": "857098e223704e2c0d30b5fe3695580fe851e1aac2aa194567e6a0856ef31edc"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v67/receipts/single-draw.txt",
+          "sha256": "58be907e7cdc6e1bd5219c9870e6fd111368c820da095e74974446b2d2befe9f"
+        },
+        "geometry": {
+          "vertices": 2,
+          "coordinates": [
+            [
+              -1.730837695390619e-13,
+              -19.97498435543816,
+              0.0
+            ],
+            [
+              -1.617594946878853e-13,
+              19.974984355438163,
+              0.0
+            ]
+          ],
+          "max_analytic_root_error": 1.7399291836146522e-13,
+          "tolerance": 1e-06
+        },
+        "shared_geometry_in_batch": "M27773 ordinary circle and finite line segment",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-2613378e60ff",
+      "suite": "occt-single-27780-checks@1",
+      "checkpoint": "M27780_regression_finite_plane",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "oce013-authoring-b-5434272be3ee",
+      "suite": "occt-single-29028-checks@1",
+      "checkpoint": "regression",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v82/M29028.json",
+        "sha256": "ec34a49caf8dea4c19f155eb049c9b397f1c14ca997f262ff5d52ad2f18b5df2"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "healthy ordinary registered checkpoint",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v82/M29028.json",
+          "sha256": "ec34a49caf8dea4c19f155eb049c9b397f1c14ca997f262ff5d52ad2f18b5df2"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v82/geometry-audit.json",
+          "sha256": "21a11f4c56b8e936c2bec6f053258a458f214a016a004b772e2426292b540e19"
+        }
+      }
+    },
+    {
+      "source_id": "occt-d9d3107d8df1",
+      "suite": "occt-single-29807-checks@1",
+      "checkpoint": "M29807_cone_plane_ring_control",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v63/receipts/single-receipt.json",
+        "sha256": "cf4ca476c60216fd0ef27686c279ab6f9082d817429067c93a7c2e5c0ab8bf13"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v63/receipts/single-receipt.json",
+          "sha256": "cf4ca476c60216fd0ef27686c279ab6f9082d817429067c93a7c2e5c0ab8bf13"
+        },
+        "geometry": {
+          "curves": 1,
+          "isolated_points": 0,
+          "endpoint_gap": 2.204364238465236e-15,
+          "samples": 16,
+          "max_plane_deviation": 0.0,
+          "max_radius_deviation": 1.7763568394002505e-15
+        },
+        "shared_geometry_in_batch": "M29807 cone and perpendicular plane ring",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-ng04r-derived-fe81a63b",
+      "suite": "occt-single-30082-checks@1",
+      "checkpoint": "mantis-30082-regression",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-ng04r-derived-fe81a63b",
+      "suite": "occt-single-30202-checks@1",
+      "checkpoint": "mantis-30202-regression",
+      "default_suite": true,
+      "status": "BASELINE_GEOMETRY_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v105/independent-geometry.json",
+        "sha256": "b72be7aa8a331375ebf378273198684e67e7a76e5922ae8499e652581c1b7443"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "one official positive control, two returned curves by count",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v105/formal-result.json",
+          "sha256": "88eed62b1cc547eec3612cd1bfe9fdf2829f37a9dbff2c48161c8e5f5abb9be9"
+        },
+        "loaded_libraries": {
+          "path": "research/kernel-regression-v1/rollout-v105/formal-library-evidence.json",
+          "sha256": "dbd177164f6afe954b60d99c315ef94895458d516f7b4692ab518caf8402bd1f"
+        }
+      },
+      "independent_geometry": {
+        "status": "GEOMETRY_FAIL",
+        "input_faces": "PASS",
+        "support": "PASS",
+        "coverage": "PASS",
+        "endpoints": "PASS",
+        "finite_length": "FAIL",
+        "threshold_model_units": 1e-06,
+        "reason": "both valid supports cover the full analytic interval, but each returned curve exceeds the frozen 1e-6 length error limit",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v105/independent-geometry.json",
+          "sha256": "b72be7aa8a331375ebf378273198684e67e7a76e5922ae8499e652581c1b7443"
+        },
+        "reference": {
+          "path": "research/kernel-regression-v1/rollout-v101/geometry-plan.md",
+          "sha256": "88fa00097161e2a1b5c43c868f377688ce28c9aa5c6dbc5826278fb5b1569113"
+        }
+      }
+    },
+    {
+      "source_id": "occt-ng04t-v1-baseline-ef5af939",
+      "suite": "occt-single-31602-checks@1",
+      "checkpoint": "mantis-31602-regression",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-d9d3107d8df1",
+      "suite": "occt-single-31835-checks@1",
+      "checkpoint": "M31835_regression_steinmetz_r80",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v65/receipts/single-receipt.json",
+        "sha256": "2794aa82af168903133d2b0fbe4266d86f3c5db3a2ee4cd32892e6e65beff75e"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v65/receipts/single-receipt.json",
+          "sha256": "2794aa82af168903133d2b0fbe4266d86f3c5db3a2ee4cd32892e6e65beff75e"
+        },
+        "geometry": {
+          "common_stages": [
+            {
+              "result": "r",
+              "reference_volume": 2730666.6666666665,
+              "relative_tolerance": 2e-06,
+              "registered_volume_check": "PASS",
+              "observed_volume": null,
+              "shape_valid": true,
+              "solids": 1,
+              "bopcheck": "PASS"
+            },
+            {
+              "result": "result",
+              "reference_volume": 2399381.2485198025,
+              "relative_tolerance": 2e-06,
+              "registered_volume_check": "PASS",
+              "observed_volume": null,
+              "shape_valid": true,
+              "solids": 1,
+              "bopcheck": "PASS"
+            }
+          ]
+        },
+        "shared_geometry_in_batch": "M31835 centered orthogonal R80 cylinders",
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-ng04t-v1-baseline-ef5af939",
+      "suite": "occt-single-32850-checks@1",
+      "checkpoint": "mantis-32850-regression",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt75-32929-b-f2724d41b326",
+      "suite": "occt-single-32929-checks@1",
+      "checkpoint": "32929-regression",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-ng04r-derived-fe81a63b",
+      "suite": "occt-single-33541-checks@1",
+      "checkpoint": "mantis-33541-regression",
+      "default_suite": true,
+      "status": "BASELINE_GEOMETRY_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v71/receipts/receipt.json",
+        "sha256": "22e17b5cf95135fe26e593a3e85a46681822df6b79cdd97c8e3fa58e33211989"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "scope": "single native replay of the ordinary CAD regression on the clean baseline",
+        "assessment": "BASELINE_GEOMETRY_FAILED",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v71/receipts/receipt.json",
+          "sha256": "22e17b5cf95135fe26e593a3e85a46681822df6b79cdd97c8e3fa58e33211989"
+        },
+        "geometry_audit": {
+          "path": "research/kernel-regression-v1/rollout-v71/geometry-audit.json",
+          "sha256": "fa845b1fc522acd6b389b3c02ff19cf2f72d0f425bccd031fe0e38e86c288c5e"
+        },
+        "loaded_libraries": {
+          "path": "research/kernel-regression-v1/rollout-v71/receipts/loaded-libraries.json",
+          "sha256": "ea9f4ae5b9df9e62b03ceec24e4238d24d5b1f4e353c83111008dd920bc902f7"
+        }
+      }
+    },
+    {
+      "source_id": "occt801-1163-b-6ba582362af7",
+      "suite": "occt-single-github-1163-checks@1",
+      "checkpoint": "1163-box",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-1163-b-6ba582362af7",
+      "suite": "occt-single-github-1163-checks@1",
+      "checkpoint": "1163-copy",
+      "default_suite": true,
+      "status": "NOT_RUN",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-1177-b-cbca11e97518",
+      "suite": "occt-single-github-1177-checks@1",
+      "checkpoint": "1177-gap",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-1701-b-b8f597c67781",
+      "suite": "occt-single-github-1701-checks@1",
+      "checkpoint": "1701-larger",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v109/formal-result.json",
+        "sha256": "7ef614eb1451a48392bd7f29c72e57b63f83dacc88e0c204498b3d2c690800f1"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "exact frozen larger-radius control",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v109/formal-result.json",
+          "sha256": "7ef614eb1451a48392bd7f29c72e57b63f83dacc88e0c204498b3d2c690800f1"
+        }
+      },
+      "independent_geometry": {
+        "status": "PASS",
+        "scope": "target fillet and cut location from fresh geometry",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v109/independent-result.json",
+          "sha256": "1e09362df2d7f8a1689fe4a6fda17bb8cb87aabfacba5559337f318eb3998732"
+        }
+      }
+    },
+    {
+      "source_id": "occt801-1701-b-b8f597c67781",
+      "suite": "occt-single-github-1701-checks@1",
+      "checkpoint": "1701-smaller",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-1702-b-b8f597c67781",
+      "suite": "occt-single-github-1702-checks@1",
+      "checkpoint": "1702-arc",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/gh1702-arc-20261201/result-summary.json",
+        "sha256": "d5fb5590db55c425fc8ea8fdc7c2cd0b92c6035e5fb70d8803e4da3eddf70dae"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "Original 1702-arc only, with the secondary diagnostic warning recorded.",
+        "receipt": {
+          "path": "research/kernel-regression-v1/gh1702-arc-20261201/receipts/formal/receipt.json",
+          "sha256": "9b2ad1262a1941c9bcaeb50850ce8510e974902ee60673c0f2ea79e454b175e3"
+        }
+      },
+      "independent_geometry": {
+        "receipt": {
+          "path": "research/kernel-regression-v1/gh1702-arc-20261201/result-summary.json",
+          "sha256": "d5fb5590db55c425fc8ea8fdc7c2cd0b92c6035e5fb70d8803e4da3eddf70dae"
+        },
+        "scope": "29 interior and distant witness checks, analytic edge identity, and distances of the saved fault pair"
+      }
+    },
+    {
+      "source_id": "occt801-1702-b-b8f597c67781",
+      "suite": "occt-single-github-1702-checks@1",
+      "checkpoint": "1702-line",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt801-1702-b-b8f597c67781",
+      "suite": "occt-single-github-1702-checks@1",
+      "checkpoint": "1702-near",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/gh1702-near-20261201/result-summary.json",
+        "sha256": "5f09212c42b70c30652f6e461719b10be4176131647180ff8fbbb1366c257be0"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "Original 1702-near only; all three secondary warning records preserved.",
+        "receipt": {
+          "path": "research/kernel-regression-v1/gh1702-near-20261201/receipts/formal/receipt.json",
+          "sha256": "02aaa0d9e3734b9dbdacdba290f7b72c47bf1339ffe424ae59aacb01b810e7b5"
+        }
+      },
+      "independent_geometry": {
+        "receipt": {
+          "path": "research/kernel-regression-v1/gh1702-near-20261201/result-summary.json",
+          "sha256": "5f09212c42b70c30652f6e461719b10be4176131647180ff8fbbb1366c257be0"
+        },
+        "scope": "Both target edges, 59 material witness points, exact validity and identification of the three secondary warnings"
+      }
+    },
+    {
+      "source_id": "occt801-1738-b-b8f597c67781",
+      "suite": "occt-single-github-1738-checks@1",
+      "checkpoint": "1738-control",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-single20-5163f4671951",
+      "suite": "occt-single20-24097-checks@1",
+      "checkpoint": "24097-regression_healthy",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v62/receipts/24097-receipt.json",
+        "sha256": "5c25b42214f2b58074690783b09aa0e17c76fd3306999feaa551ed751dc04f21"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "component_count",
+          "measure",
+          "centroid_domain",
+          "endpoints",
+          "independent_curve_coverage"
+        ],
+        "geometry": {
+          "edges": 1,
+          "length": 10.0,
+          "centroid": [
+            0,
+            0,
+            0
+          ],
+          "vertices": 2,
+          "independent_witnesses": 3,
+          "maximum_witness_distance": 0
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v62/receipts/24097-receipt.json",
+          "sha256": "5c25b42214f2b58074690783b09aa0e17c76fd3306999feaa551ed751dc04f21"
+        },
+        "scope": "healthy registered checkpoint replay",
+        "shared_geometry_in_batch": "two perpendicular bounded planes, one section segment"
+      }
+    },
+    {
+      "source_id": "occt-single20-m24313-78b6b239841f",
+      "suite": "occt-single20-24313-checks@1",
+      "checkpoint": "24313-regression_analytic_cylinder",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-single20-1511c7e90f1a",
+      "suite": "occt-single20-24418-checks@1",
+      "checkpoint": "24418-regression_separated",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v53/receipts/24418-receipt.json",
+        "sha256": "858a575fdb857b29abb5554cc6fe97dc6b874a342016e11b5a892d4314323281"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "operation_completed",
+          "nonempty_result",
+          "support_residual",
+          "branch_closed",
+          "analytic_coverage"
+        ],
+        "geometry": {
+          "curve_fragments": 0
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v53/receipts/24418-receipt.json",
+          "sha256": "858a575fdb857b29abb5554cc6fe97dc6b874a342016e11b5a892d4314323281"
+        }
+      }
+    },
+    {
+      "source_id": "occt-single20-1511c7e90f1a",
+      "suite": "occt-single20-24429-checks@1",
+      "checkpoint": "24429-regression_plane",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v53/receipts/24429-receipt.json",
+        "sha256": "d41a0d31978b44f4f70cd440b5f52ad58bc31331a852193261839f3c62494d72"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "operation_completed",
+          "nonempty",
+          "support",
+          "coverage"
+        ],
+        "geometry": {
+          "curves": 1,
+          "witnesses": 4,
+          "support_deviation": 2.9976021664879227e-15,
+          "witness_deviation": 1.7763568394002505e-15
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v53/receipts/24429-receipt.json",
+          "sha256": "d41a0d31978b44f4f70cd440b5f52ad58bc31331a852193261839f3c62494d72"
+        }
+      }
+    },
+    {
+      "source_id": "occt-single20-5163f4671951",
+      "suite": "occt-single20-25102-checks@1",
+      "checkpoint": "25102-regression_healthy",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v62/receipts/25102-receipt.json",
+        "sha256": "0f44372b7a5e964ff963e41e205e050b13bae72a3a893e60e2dc9e982b924135"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "component_count",
+          "measure",
+          "centroid_domain",
+          "endpoint_graph"
+        ],
+        "geometry": {
+          "edges": 1,
+          "length": 10.0,
+          "centroid": [
+            0,
+            0,
+            0
+          ],
+          "degree_one_endpoints": 2
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v62/receipts/25102-receipt.json",
+          "sha256": "0f44372b7a5e964ff963e41e205e050b13bae72a3a893e60e2dc9e982b924135"
+        },
+        "scope": "healthy registered checkpoint replay",
+        "shared_geometry_in_batch": "two perpendicular bounded planes, one section segment"
+      }
+    },
+    {
+      "source_id": "occt-single20-029311e00f28",
+      "suite": "occt-single20-25111-checks@1",
+      "checkpoint": "25111-regression_cone_plane",
+      "default_suite": true,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-single20-5163f4671951",
+      "suite": "occt-single20-25342-checks@1",
+      "checkpoint": "25342-regression_healthy",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v62/receipts/25342-receipt.json",
+        "sha256": "814a34e66a216dd9725d2b88ee2be2f077b590f3750d9fcd2ca3c8debe4bac67"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "component_count",
+          "measure",
+          "centroid_domain"
+        ],
+        "geometry": {
+          "edges": 1,
+          "length": 10.0,
+          "centroid": [
+            0,
+            0,
+            0
+          ]
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v62/receipts/25342-receipt.json",
+          "sha256": "814a34e66a216dd9725d2b88ee2be2f077b590f3750d9fcd2ca3c8debe4bac67"
+        },
+        "scope": "healthy registered checkpoint replay",
+        "shared_geometry_in_batch": "two perpendicular bounded planes, one section segment"
+      }
+    },
+    {
+      "source_id": "occt-single20-1511c7e90f1a",
+      "suite": "occt-single20-25542-checks@1",
+      "checkpoint": "25542-regression_healthy",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v54/receipts/25542-receipt.json",
+        "sha256": "7a433d26c919394fa5ecbc9ef2fa8debb0b9b01defc9c129bbc214a842e16bac"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "component_count",
+          "measure",
+          "centroid_domain"
+        ],
+        "geometry": {
+          "solids": 1,
+          "surface_area": 399.99999999999994,
+          "surface_centroid": [
+            7.5,
+            5.0,
+            5.0
+          ]
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v54/receipts/25542-receipt.json",
+          "sha256": "7a433d26c919394fa5ecbc9ef2fa8debb0b9b01defc9c129bbc214a842e16bac"
+        }
+      }
+    },
+    {
+      "source_id": "occt-single20-1511c7e90f1a",
+      "suite": "occt-single20-25542-checks@2",
+      "checkpoint": "25542-regression_healthy",
+      "default_suite": false,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v57/receipts/25542-receipt.json",
+        "sha256": "b432c0e38d896b7bb74859a21c724f1ffdbf5918d9b7e37e9a6ed8eff0376913"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "component_count",
+          "measure",
+          "centroid_domain"
+        ],
+        "geometry": {
+          "solids": 1,
+          "surface_area": 399.99999999999994,
+          "surface_centroid": [
+            7.5,
+            5.0,
+            5.0
+          ]
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v57/receipts/25542-receipt.json",
+          "sha256": "b432c0e38d896b7bb74859a21c724f1ffdbf5918d9b7e37e9a6ed8eff0376913"
+        },
+        "geometry_already_observed_in": "occt-single20-25542-checks@1",
+        "additional_geometry_cases": 0
+      }
+    },
+    {
+      "source_id": "occt-single20-1511c7e90f1a",
+      "suite": "occt-single20-25542-checks@2",
+      "checkpoint": "25542-regression_up",
+      "default_suite": false,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v58/receipts/25542-regression-up-receipt.json",
+        "sha256": "f97314ab7a408c88862465f293f77fc779c5cc1c283284d3e4e2186d1ae0eb20"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "operation_completed",
+          "first_valid",
+          "second_valid",
+          "validity",
+          "topology",
+          "draw_area",
+          "centroid_domain",
+          "volume",
+          "area",
+          "operand_membership",
+          "result_membership"
+        ],
+        "geometry": {
+          "solids": 1,
+          "volume": 25406.6403489568,
+          "area": 6949.892574391975,
+          "witnesses": 200,
+          "wrong": 0,
+          "uncertain": 0
+        },
+        "operand_precheck": {
+          "path": "research/kernel-regression-v1/rollout-v58/receipts/operand-precheck.json",
+          "sha256": "b260f594904256e68d8fb9712e6e0fed32e4e19252ba20ff68043601ea34c536"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v58/receipts/25542-regression-up-receipt.json",
+          "sha256": "f97314ab7a408c88862465f293f77fc779c5cc1c283284d3e4e2186d1ae0eb20"
+        },
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-single20-m25818-32ab8bfc4f09",
+      "suite": "occt-single20-25818-checks@1",
+      "checkpoint": "25818-regression_bounded",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-single20-5163f4671951",
+      "suite": "occt-single20-26243-checks@1",
+      "checkpoint": "26243-regression_boxes",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-single20-ea80ac2f61af",
+      "suite": "occt-single20-26310-checks@1",
+      "checkpoint": "26310-regression_separated",
+      "default_suite": true,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-single20-1511c7e90f1a",
+      "suite": "occt-single20-26776-checks@1",
+      "checkpoint": "26776-regression_healthy",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v54/receipts/26776-receipt.json",
+        "sha256": "600792fbdbd707e8159a7168cff74758f0509a78a372866205faab127e3945b1"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "component_count",
+          "measure",
+          "centroid_domain",
+          "endpoints"
+        ],
+        "geometry": {
+          "edges": 1,
+          "length": 10.0,
+          "vertices": 2,
+          "centroid": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v54/receipts/26776-receipt.json",
+          "sha256": "600792fbdbd707e8159a7168cff74758f0509a78a372866205faab127e3945b1"
+        }
+      }
+    },
+    {
+      "source_id": "occt-single20-6435b9c7fafd",
+      "suite": "occt-single20-26796-checks@1",
+      "checkpoint": "26796-regression_separated",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-single20-6435b9c7fafd",
+      "suite": "occt-single20-26910-checks@1",
+      "checkpoint": "26910-regression_separated",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v61/receipts/registered-receipt.json",
+        "sha256": "300ddb29527128ca9085666d24895b34fa22047637c33b1cd723e25b70557ab5"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "operation_completed",
+          "split_topology",
+          "analytic_vertex_set",
+          "junction_incidence",
+          "preserved_length",
+          "shape_valid"
+        ],
+        "geometry": {
+          "edges": 2,
+          "vertices": 4,
+          "maximum_vertex_deviation": 0,
+          "new_junctions": 0,
+          "total_length": 597.8506378332205,
+          "operand_z_bounds_gap": 985.280377064037
+        },
+        "operand_precheck": {
+          "path": "research/kernel-regression-v1/rollout-v61/receipts/operand-precheck.json",
+          "sha256": "49803533daaf8e470874b99710cd9ee88519031545b2670dd429da91ebf89e41"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v61/receipts/registered-receipt.json",
+          "sha256": "300ddb29527128ca9085666d24895b34fa22047637c33b1cd723e25b70557ab5"
+        },
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-single20-cfde7eebb37b",
+      "suite": "occt-single20-27227-checks@1",
+      "checkpoint": "27227-regression_plane",
+      "default_suite": true,
+      "status": "CALIBRATION_FAILED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-single20-1511c7e90f1a",
+      "suite": "occt-single20-28195-checks@1",
+      "checkpoint": "28195-regression_healthy",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v55/receipts/28195-receipt.json",
+        "sha256": "96ff640347e61c89dab641ff0a4ea6af6d6f3ff1401e948be9d52f327ebe31b6"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "topology",
+          "volume_bounds",
+          "volume_membership"
+        ],
+        "geometry": {
+          "solids": 1,
+          "volume": 499.9999999999999,
+          "witnesses": 125,
+          "inside": 25,
+          "outside": 100,
+          "mismatches": 0
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v55/receipts/28195-receipt.json",
+          "sha256": "96ff640347e61c89dab641ff0a4ea6af6d6f3ff1401e948be9d52f327ebe31b6"
+        }
+      }
+    },
+    {
+      "source_id": "occt-single20-1511c7e90f1a",
+      "suite": "occt-single20-28195-checks@2",
+      "checkpoint": "28195-regression_healthy",
+      "default_suite": false,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v57/receipts/28195-receipt.json",
+        "sha256": "c20be4a9ea6b625ab8914f20121f2d3b9ddbd5e817c1e3f93aa60e2a33e67907"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "topology",
+          "volume_bounds",
+          "volume_membership"
+        ],
+        "geometry": {
+          "solids": 1,
+          "volume": 499.9999999999999,
+          "witnesses": 125,
+          "inside": 25,
+          "outside": 100,
+          "mismatches": 0
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v57/receipts/28195-receipt.json",
+          "sha256": "c20be4a9ea6b625ab8914f20121f2d3b9ddbd5e817c1e3f93aa60e2a33e67907"
+        },
+        "geometry_already_observed_in": "occt-single20-28195-checks@1",
+        "additional_geometry_cases": 0
+      }
+    },
+    {
+      "source_id": "occt-single20-1511c7e90f1a",
+      "suite": "occt-single20-28195-checks@2",
+      "checkpoint": "28195-regression_z90",
+      "default_suite": false,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v59/receipts/28195-regression-z90-receipt.json",
+        "sha256": "6aaf8c3d573b9882fea0fea0a80c7348b4908731dd97f6b65cddd7b7e784ac51"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "operation_completed",
+          "input_1_qualified",
+          "input_2_qualified",
+          "validity",
+          "topology",
+          "volume",
+          "operand_membership",
+          "grid_membership",
+          "exclusion_membership"
+        ],
+        "geometry": {
+          "solids": 1,
+          "volume": 172191312.60483032,
+          "reference_volume": 172189705.92920932,
+          "relative_error": 9.330845954655671e-06,
+          "witnesses": 129,
+          "targeted_exclusions": 4,
+          "mismatches": 0
+        },
+        "operand_precheck": {
+          "path": "research/kernel-regression-v1/rollout-v59/receipts/operand-precheck.json",
+          "sha256": "dcab3a2f19891ccf5f9fffbdbe0637d7726dc842d3bc6f800621d5e604fed7dd"
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v59/receipts/28195-regression-z90-receipt.json",
+          "sha256": "6aaf8c3d573b9882fea0fea0a80c7348b4908731dd97f6b65cddd7b7e784ac51"
+        },
+        "scope": "healthy registered checkpoint replay"
+      }
+    },
+    {
+      "source_id": "occt-single20-1511c7e90f1a",
+      "suite": "occt-single20-28216-checks@1",
+      "checkpoint": "28216-regression_healthy",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v55/receipts/28216-receipt.json",
+        "sha256": "6af03c3b03c949a9e2790d992865f3843493da6b90307bc6becec5da28e29af5"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "topology",
+          "area_bounds",
+          "analytic_membership"
+        ],
+        "geometry": {
+          "faces": 1,
+          "edges": 4,
+          "vertices": 4,
+          "area": 99.99999999999999,
+          "inside": 9,
+          "outside": 72,
+          "maximum_inside_distance": 0.0,
+          "mismatches": 0
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v55/receipts/28216-receipt.json",
+          "sha256": "6af03c3b03c949a9e2790d992865f3843493da6b90307bc6becec5da28e29af5"
+        }
+      }
+    },
+    {
+      "source_id": "occt-single20-1511c7e90f1a",
+      "suite": "occt-single20-28388-checks@1",
+      "checkpoint": "28388-regression_healthy",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v56/receipts/28388-receipt.json",
+        "sha256": "b568381435951e76143a449c965b569dba59ca759a13a7350e0788011eda5cad"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "assertions": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "topology",
+          "area_bounds",
+          "analytic_membership"
+        ],
+        "geometry": {
+          "faces": 1,
+          "edges": 4,
+          "vertices": 4,
+          "area": 99.99999999999999,
+          "inside": 9,
+          "outside": 72,
+          "maximum_inside_distance": 0.0,
+          "mismatches": 0
+        },
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v56/receipts/28388-receipt.json",
+          "sha256": "b568381435951e76143a449c965b569dba59ca759a13a7350e0788011eda5cad"
+        }
+      }
+    },
+    {
+      "source_id": "occt-single20-a016080bf673",
+      "suite": "occt-single20-33639-checks@1",
+      "checkpoint": "33639-regression_separated",
+      "default_suite": true,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      }
+    },
+    {
+      "source_id": "occt-single20-a016080bf673",
+      "suite": "occt-single20-github-1543-checks@1",
+      "checkpoint": "github-1543-regression_passing_phase",
+      "default_suite": true,
+      "status": "HEALTHY_REPLAYED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/rollout-v72/receipts/receipt.json",
+        "sha256": "381833a919f9482f12e3a5df4f062f693adf5cf1746af79d71d983e1da2b90f5"
+      },
+      "historical_evidence": {
+        "path": "research/kernel-regression-v1/rollout-v33/ledger.json",
+        "sha256": "df719adf45cd19a904a0a7ae692e38540613d1edaeb7dc9857401d0dccdc81ed"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "one healthy replay through the current registered oracle",
+        "receipt": {
+          "path": "research/kernel-regression-v1/rollout-v72/receipts/receipt.json",
+          "sha256": "381833a919f9482f12e3a5df4f062f693adf5cf1746af79d71d983e1da2b90f5"
+        },
+        "geometry": {
+          "path": "research/kernel-regression-v1/rollout-v72/geometry-audit.json",
+          "sha256": "8ed0640a6d49536479d53503156321c716f8fe11e7840101604dc0b8154022f8"
+        },
+        "draw_log": {
+          "path": "research/kernel-regression-v1/rollout-v72/receipts/checkpoint-stdout.txt",
+          "sha256": "12827096c5f6c0cf4cba8fb503987974df5aaa595dd5330dfd18eeb1838d7583"
+        },
+        "loaded_libraries": {
+          "path": "research/kernel-regression-v1/rollout-v72/receipts/loaded-libraries.json",
+          "sha256": "8cdc87a29ec08521bb0816e82dc9b6bed0decacb3aa331afa3a26f45d20ae50c"
+        }
+      }
+    }
+  ],
+  "blocked_proposals": [],
+  "previous": {
+    "path": "research/kernel-regression-v1/gh1702-arc-20261201/registered-items.json",
+    "sha256": "51d3740c06150010059c22ad5e6e9c87faeb9be83f4386dd57e1ce91e1d8227c"
+  }
+}

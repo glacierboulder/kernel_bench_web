@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "occt-33244-plane-line-support-version-regression",
+  "version": "1",
+  "title": "M33244 perpendicular plane intersection support",
+  "source_ids": [
+    "occt-v4-b41ccce129d0"
+  ],
+  "group_ids": [
+    "occt-boolean-intersection-v4-mantis-33244"
+  ],
+  "checkpoints": [
+    {
+      "id": "33244-plane-line-support",
+      "issue_id": "mantis-33244",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/version-regressions/15/plane-line-support.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": [
+          "native_plane_support",
+          "reversed_line_accepted",
+          "off_plane_line_rejected"
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/single20/assertions.tcl"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "protocol": "registered-draw-checkpoint-existing-build-v1",
+  "suite": "occt-single20-26910-checks@1",
+  "manifest_sha256": "6ec72112b36ce4f5a67772e059bec32a7ad5cd63b0f566a5af558a1d24c317b8",
+  "source_id": "occt-single20-6435b9c7fafd",
+  "build_proof_sha256": "14cb3ead8895671505bf4ef3af26a444c524bcaaede69d83eee37eb412a5fda7",
+  "runner_sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5",
+  "route_sha256": "3e080f950ed8d457e3c5ed134299942b93788408020af24d0b782e6882385e14",
+  "inputs_sha256": {
+    "evaluation/cases/single20/occt-26910/1/regression_separated.tcl": "c1051b4fa60e029f0c227452efdb432d34cf194163689eb86361e161c20a2484",
+    "evaluation/cases/single20/assertions.tcl": "f456e1d2e107d2eb3673ff7c5edbf43578516958231578ea53d976a8b6adb2f0",
+    "evaluation/cases/single20/solid_checks.tcl": "16745256c544638967e9478bf60a1bee17ca63b0be28494d103f3f6ef496346a",
+    "evaluation/cases/single20/occt-26910/1/line_circle_fuse.tcl": "70457f339c7f5efc984ae52c13ca32fbffd94f7f3ff4c93ed21443c4f8dbc088",
+    "evaluation/cases/single20/occt-26910/1/bug26910.brep": "c44ed9ac5aaedc8f55fca884f279af69f34dc7d416effdb535a18370fa8f496e"
+  },
+  "operand_precheck_sha256": "49803533daaf8e470874b99710cd9ee88519031545b2670dd429da91ebf89e41",
+  "checkpoint": {
+    "id": "26910-regression_separated",
+    "status": "passed",
+    "passed": true,
+    "result": {
+      "protocol": "occt-checkpoint-v1",
+      "checkpoint_id": "26910-regression_separated",
+      "category": "regression",
+      "passed": true,
+      "status": "geometry_pass",
+      "oracle_ran": true,
+      "return_code": 0,
+      "test_done_marker": true,
+      "timed_out": false,
+      "runner_process_return_code": 0,
+      "pending_requirements": [],
+      "elapsed_seconds": null,
+      "raw_result": {
+        "passed": true,
+        "status": "geometry_pass",
+        "checkpoint_id": "26910-regression_separated",
+        "category": "regression",
+        "expected_assertion_ids": [
+          "operation_completed",
+          "split_topology",
+          "analytic_vertex_set",
+          "junction_incidence",
+          "preserved_length",
+          "shape_valid"
+        ],
+        "observed_assertion_events": [
+          {
+            "status": "PASS",
+            "id": "operation_completed",
+            "kind": "expression"
+          },
+          {
+            "status": "PASS",
+            "id": "split_topology",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "analytic_vertex_set",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "junction_incidence",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "preserved_length",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "shape_valid",
+            "kind": "expression"
+          }
+        ],
+        "missing_assertions": [],
+        "unexpected_assertions": [],
+        "duplicate_assertions": [],
+        "completion_sentinel_count": 1,
+        "summary_pair_valid": true,
+        "expected_geometry_failure_signature_seen": false,
+        "base_runner": {
+          "protocol": "draw_case_oracle_v1",
+          "oracle_scope": "public_script_only",
+          "passed": true,
+          "test_done_marker": true,
+          "tcl_standard_library": {
+            "init_script": "/home/lzy/cad-bench-experiment/runtime/py311/lib/tcl8.6/init.tcl",
+            "sha256": "1ac9b41bc830a1dea9dcc92db00c29db5aaf3cbb83766d6119be5ad48f8a5e89"
+          },
+          "return_code": 0,
+          "timed_out": false,
+          "assertions": 6,
+          "numeric_assertions": 4,
+          "failed_assertions": 0,
+          "tcl_error_detected": false,
+          "expected_oracle_error": false,
+          "infrastructure_tcl_error": false,
+          "occt_error_detected": false,
+          "oracle_summary_found": true,
+          "stdout_tail": "DRAW is running in batch mode\nBENCH_ASSERT_PASS operation_completed error=0 report= kind=expression\nBENCH_ASSERT_PASS split_topology vertices=4 edges=2 expected_vertices=4 expected_edges=2 kind=numeric\nBENCH_ASSERT_PASS analytic_vertex_set max_distance=0.0 limit=1e-6 kind=numeric\nBENCH_ASSERT_PASS junction_incidence degree=0 expected=0 kind=numeric\nBENCH_ASSERT_PASS preserved_length observed=597.8506378332205 expected=597.8506378332205 limit=1e-5 kind=numeric\nBENCH_ASSERT_PASS shape_valid checkshape=This shape seems to be valid kind=expression\n__BENCH_ORACLE_COMPLETE__\nBENCH_ORACLE_OK assertions=6 numeric_assertions=4\nTEST_DONE assertions=6 numeric_assertions=4\n",
+          "stderr_tail": "",
+          "diagnostic_lines": [],
+          "script": "/workspace/cases/evaluation/cases/single20/occt-26910/1/regression_separated.tcl",
+          "draw_executable": "/locked/build/lin64/clang/bin/DRAWEXE",
+          "elapsed_seconds": 0.033
+        },
+        "return_code": 0
+      },
+      "case_sha256": "c1051b4fa60e029f0c227452efdb432d34cf194163689eb86361e161c20a2484",
+      "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+    }
+  },
+  "model_called": false
+}

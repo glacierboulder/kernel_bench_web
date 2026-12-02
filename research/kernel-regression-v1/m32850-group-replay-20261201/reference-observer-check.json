@@ -1,0 +1,13 @@
+{
+  "stage": "reference only",
+  "reason": "DRAW variables resolve at the original global Tcl command scope",
+  "changed_calls": [
+    "save f1",
+    "save f2",
+    "save c_N"
+  ],
+  "original_observer_sha256": "4ce271b3b3399badd39d2fb4ed1d018c00601291c28c950184565b1e82ae34a7",
+  "corrected_observer_sha256": "e4558a42999c300c890c4743b159546e676f36629ee16f4e3d0dcd5c41107def",
+  "mock_global_scope_capture": true,
+  "real_draw_runs": 0
+}

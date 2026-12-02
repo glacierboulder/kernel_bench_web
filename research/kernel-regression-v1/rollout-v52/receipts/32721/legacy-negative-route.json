@@ -1,0 +1,34 @@
+{
+  "build_helper": {
+    "path": "unified_runtime/public_build.py",
+    "sha256": "a200915acaf228097a82268139c53f7198420f92b8f0c77ae836dad42b580c42"
+  },
+  "checkpoints": {
+    "m32721-legacy-geometry-probe": {
+      "case": "probe/32721.tcl",
+      "case_sha256": "6f44cd0f9e53c538a2c8ef35f4803fcd2fa3bf229b9ff34e46172ded1e5a9e1a",
+      "category": "regression",
+      "checkpoint_id": "m32721-legacy-geometry-probe",
+      "engine": {
+        "kind": "assertions",
+        "path": "unified_runtime/draw_base.py",
+        "sha256": "b49d9c601d5ce7e214d80343c0c05f3fa4d0644ab816447d624e0bfc29a30610"
+      },
+      "expected_assertion_ids": [
+        "bop_valid",
+        "analytic_volume"
+      ],
+      "expected_failure_lines": [],
+      "pending_requirements": []
+    }
+  },
+  "group_id": "occt-boolean-intersection-v4-mantis-32721",
+  "public_build_profile": {
+    "compiler_output_directory": "clang-o3",
+    "optimization_flags": "-O3 -DNDEBUG"
+  },
+  "schema_version": 1,
+  "source_id": "occt-v4-b41ccce129d0",
+  "standard_build": true,
+  "suite": "m32721-legacy-geometry-probe@1"
+}
