@@ -54,7 +54,7 @@ export async function invokeFullDsh({versionDir, config, layout, request, accoun
     const prompt = `Read /workspace/input/request.json and /workspace/agent-tools/draw-reference.md.\n` +
       `Explore and submit diverse neighborhood cases for the original defect. Both B and F are available via ` +
       `python /workspace/agent-tools/preview-draw-strategy.py YOUR_GENERATOR.py --paired. ` +
-      `B means baseline; patched means the official F reference. You may use F readings as the basis for fixed expected values. ` +
+      `B means baseline; patched means the benchmark's recorded F reference. You may use F readings as the basis for fixed expected values. ` +
       `For multi-step operations use kf_run_script as described in the reference; keep operation setup inside its script. ` +
       `Boolean observations must be literal JSON true or false. ` +
       `Never substitute invented numbers or booleans for properties that could not be measured. ` +

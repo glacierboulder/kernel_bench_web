@@ -75,6 +75,13 @@ def cleanup(root, issue):
     patch = root / 'references' / (issue + '.patch')
     if check.returncode or not patch.is_file() or hashlib.sha256(patch.read_bytes()).hexdigest() != choices[0]['reference_sha256']:
         raise ValueError('locked source or reference patch is unavailable')
+    reference = manifest.get('reference')
+    if reference:
+        commit = subprocess.run(
+            ['git', '--no-replace-objects', '-C', reference['repository'], 'rev-parse', '--verify',
+             reference['commit'] + '^{tree}'], capture_output=True, text=True)
+        if commit.returncode or commit.stdout.strip() != reference['tree']:
+            raise ValueError('locked reference commit is unavailable')
     targets = []
     for name in TARGETS:
         target = case / name

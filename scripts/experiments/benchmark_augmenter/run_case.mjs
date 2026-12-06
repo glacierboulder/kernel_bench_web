@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {assert,command,copyTree,inventory,json,sha256,writeJson} from '../../../../kernforge/src/io.mjs';
+import {assert,command,copyTree,inventory,json,mustCommand,sha256,writeJson} from '../../../../kernforge/src/io.mjs';
 import {digest} from '../../../../kernforge/src/campaign-support/evidence.mjs';
 import {prepareSource,layoutFor} from '../../../../kernforge/src/execution/workspace.mjs';
 import {runChecks,allExitZero} from '../../../../kernforge/src/execution/checks.mjs';
@@ -32,8 +32,15 @@ for(const asset of rawTask.public_assets)
   assert(sha256(await fs.readFile(asset.source))===chosen.public_assets[asset.destination],'frozen task asset changed');
 const task={id:issue,stratum:'development',source_commit:rawTask.source.commit,sha256:digest(rawTask)};
 const patch={path:chosen.reference,sha256:chosen.reference_sha256,empty:false};
+const reference=chosen.reference_source?.kind==='recorded_commit'?chosen.reference_source:null;
 assert(sha256(await fs.readFile(patch.path))===patch.sha256,'reference changed');
-const spec={public_exploration:true,compiler_jobs:2,budgets:{max_model_requests_per_test_augmentation_challenge:150}};
+const qualificationFile=path.join(caseDir,'reference-qualification.json');
+if(mode==='run'&&chosen.qualification_required){
+  const qualification=await json(qualificationFile);
+  assert(qualification.qualified&&qualification.task_sha256===task.sha256&&
+    qualification.reference_sha256===patch.sha256,'upstream candidate lacks matching B/F qualification');
+}
+const spec={public_exploration:true,compiler_jobs:1,budgets:{max_model_requests_per_test_augmentation_challenge:150}};
 const config={conda_prefix:'/home/wz/anaconda3/envs/consisqa',node_binary:'/usr/bin/node',bwrap_binary:'/usr/bin/bwrap',
   dsh_runtime_root:path.resolve('runtime/dsh'),state_dir:path.join(root,'asset-store'),
   model:{provider:'deepseek-official',name:'deepseek-flash'},forward_env:[],finalization_steps:8,
@@ -49,11 +56,24 @@ try{manifest=await json(manifestFile);}catch(e){
   if(e.code!=='ENOENT')throw e;
   try{await fs.access(path.join(sourceJob,'control')); await fs.rename(sourceJob,sourceJob+'.incomplete-'+Date.now()); await fs.mkdir(sourceJob,{recursive:true});}catch(error){if(error.code!=='ENOENT')throw error;}
   const prepared=await prepareSource(rawTask,sourceJob);
-  await copyTree(prepared.baseline,path.join(sourceJob,'repairer-source'));
-  await applyReference(prepared.baseline,path.join(sourceJob,'repairer-source'),patch.path);
-  manifest={task:rawTask,prepared}; await writeJson(manifestFile,manifest,true,{durable:true});
+  const repaired=path.join(sourceJob,'repairer-source');
+  if(reference){
+    const git=['git','--no-replace-objects','-C',reference.repository];
+    assert(await mustCommand([...git,'rev-parse','--verify',reference.commit+'^{tree}'])===reference.tree,
+      'locked reference tree changed');
+    const archive=path.join(sourceJob,'control','reference.tar');
+    await mustCommand([...git,'archive','--format=tar','--output='+archive,reference.commit]);
+    await fs.mkdir(repaired);
+    await mustCommand(['tar','--extract','--file',archive,'--directory',repaired,'--no-same-owner']);
+    await fs.unlink(archive);
+  }else{
+    await copyTree(prepared.baseline,repaired);
+    await applyReference(prepared.baseline,repaired,patch.path);
+  }
+  manifest={task:rawTask,prepared,reference}; await writeJson(manifestFile,manifest,true,{durable:true});
 }
 assert(digest(manifest.task)===task.sha256,'task changed after preparation');
+assert(digest(manifest.reference??null)===digest(reference),'reference changed after preparation');
 assert(digest(await inventory(manifest.prepared.baseline))!==digest(await inventory(path.join(sourceJob,'repairer-source'))),
   'reference patch did not change the source tree');
 const builds={};
@@ -98,8 +118,35 @@ for(const side of ['baseline','patched']){
   assert(builds[side],`${side} build receipt changed`);
 }
 assert(builds.baseline.libraries_sha256!==builds.patched.libraries_sha256,
-  'B and F library sets are identical after applying the reference patch');
+  'B and F library sets are identical');
 if(mode==='build')process.exit(0);
+if(mode==='qualify'){
+  const pair={};
+  for(const side of ['baseline','patched']){
+    const source=side==='baseline'?manifest.prepared.baseline:path.join(sourceJob,'repairer-source');
+    const dir=path.join(caseDir,'build-'+side);
+    const layout={source,...Object.fromEntries(['input','build','tests','output','state','logs'].map(n=>[n,path.join(dir,n)]))};
+    const checks=await runChecks(compilerConfig(config,spec),layout,rawTask.commands.regression,'qualification');
+    pair[side]=checks.map(check=>{
+      try{
+        return {...JSON.parse(check.stdout),exit_code:check.exit_code,process_status:check.status};
+      }catch{
+        return {status:'runner_error',exit_code:check.exit_code,process_status:check.status};
+      }
+    });
+  }
+  const qualified=pair.baseline.length>0&&pair.baseline.length===pair.patched.length&&
+    pair.baseline.every((b,i)=>{
+      const f=pair.patched[i];
+      return b.checkpoint_id===f.checkpoint_id&&b.process_status==='exited'&&f.process_status==='exited'&&
+        f.exit_code===0&&f.status==='geometry_pass'&&
+        ((b.exit_code===0&&b.status==='geometry_pass')||
+         (b.exit_code===1&&b.status==='geometry_fail'&&b.verdict?.assertion_failure===true));
+    })&&pair.baseline.some(b=>b.status==='geometry_fail');
+  await writeJson(qualificationFile,{issue,qualified,task_sha256:task.sha256,reference_sha256:patch.sha256,...pair},true,{durable:true});
+  console.log(JSON.stringify({issue,qualified}));
+  process.exit(qualified?0:1);
+}
 const startupRoot=path.join(caseDir,'startup');
 await fs.mkdir(startupRoot,{recursive:true});
 for(const side of ['baseline','patched']){
