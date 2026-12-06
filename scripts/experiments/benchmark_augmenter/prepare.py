@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -27,12 +28,75 @@ def toolchain_limit(group, bundle):
     return profile['compiler_jobs_max']
 
 
+def git_object(repository, revision):
+    if not repository.is_dir():
+        return None
+    result = subprocess.run(
+        ['git', '--no-replace-objects', '-C', str(repository), 'rev-parse', '--verify', revision],
+        capture_output=True, text=True)
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
+def resolve_reference(provenance, patches, repositories, baseline, baseline_repository):
+    reference = provenance.get('reference') or {}
+    patch_hash = (provenance.get('reference_patch_sha256') or provenance.get('reference_sha256')
+                  or reference.get('patch_sha256') or reference.get('reference_patch_sha256'))
+    if patch_hash in patches:
+        return patches[patch_hash].read_bytes(), {'kind': 'recorded_patch'}
+    commit = reference.get('source_commit') or reference.get('commit') or provenance.get('F')
+    if not commit or commit == baseline:
+        raise ValueError('no matching reference patch or distinct recorded F commit')
+    for repository in repositories:
+        if git_object(repository, commit + '^{commit}') != commit:
+            continue
+        tree = git_object(repository, commit + '^{tree}')
+        if reference.get('git_tree', tree) != tree:
+            raise ValueError('recorded F tree does not match the local commit')
+        if baseline_repository is None:
+            continue
+        objects = subprocess.check_output(
+            ['git', '-C', str(baseline_repository), 'rev-parse', '--path-format=absolute', '--git-path', 'objects'],
+            text=True).strip()
+        delta = subprocess.check_output([
+            'git', '--no-replace-objects', '-C', str(repository), 'diff', '--binary',
+            '--no-ext-diff', '--no-textconv', '--no-renames', baseline, commit, '--'],
+            env={**os.environ, 'GIT_ALTERNATE_OBJECT_DIRECTORIES': objects})
+        if not delta:
+            raise ValueError('recorded B and F trees are identical')
+        return delta, {'kind': 'recorded_commit', 'commit': commit, 'tree': tree,
+                       'repository': str(repository), 'provenance_kind': reference.get('kind'),
+                       'recorded_patch_sha256': patch_hash}
+    raise ValueError('recorded F commit or locked B unavailable locally: ' + commit)
+
+
+def upstream_patch(candidates, repository, baseline):
+    applicable = [row for row in candidates if row.get('apply_check') == 'applies' and row.get('baseline') == baseline]
+    preferred = [row for row in applicable if row.get('baseline_is_parent')] or applicable
+    if len(preferred) != 1:
+        raise ValueError('upstream repair candidate is missing or ambiguous')
+    candidate = preferred[0]
+    commit = candidate['commit']
+    git = ['git', '--no-replace-objects', '-C', str(repository)]
+    parents = subprocess.check_output([*git, 'show', '-s', '--format=%P', commit], text=True).split()
+    if parents != candidate['parents'] or len(parents) != 1:
+        raise ValueError('upstream repair commit parent changed')
+    delta = subprocess.check_output([*git, 'diff', '--no-ext-diff', '--no-textconv',
+                                     '--no-renames', '--binary', parents[0], commit, '--'])
+    if not delta or b'\nGIT binary patch\n' in delta:
+        raise ValueError('upstream repair delta is empty or needs a binary patch adapter')
+    return delta, {'kind': 'upstream_candidate', 'commit': commit, 'parent': parents[0],
+                   'subject': candidate['subject']}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--root', required=True, type=Path)
     parser.add_argument('--seed', required=True, type=int)
     parser.add_argument('--count', type=int, default=8)
+    parser.add_argument('--upstream-candidates', type=Path, help='stage audited upstream deltas for B/F qualification')
     args = parser.parse_args()
+    candidates_to_qualify = (json.loads(args.upstream_candidates.read_text())['candidates']
+                             if args.upstream_candidates else {})
     root = args.root.resolve()
     root.mkdir(parents=True, exist_ok=False)
     tools = root / 'augmenter-bundle'
@@ -46,7 +110,7 @@ def main():
     text = text.replace('with an independent expectation', 'with a fixed expectation from an existing oracle, a mathematical relation, or a measured F value')
     text = text.replace('state the independent public geometry', 'state the mathematical, existing-test, or measured F basis')
     text = text.replace('Reference builds, private replay results and hidden checks are unavailable.',
-                        'The paired build is the official F reference. Existing neighborhood tests are in /workspace/input/assets/existing-neighborhood/.')
+                        'The paired build is the benchmark’s recorded F reference. Existing neighborhood tests are in /workspace/input/assets/existing-neighborhood/.')
     text += ('\nFor multi-step geometry operations use kf_run_script RESULT {OPERANDS...} {DRAW commands}. '
              'Put the complete operation setup and execution inside its script argument so precondition checks cannot alter it. '
              'kf_run_script checks and records each input B-Rep before the operation. '
@@ -76,8 +140,14 @@ def main():
         suite = bundle['suites'][(group['evaluation_suite']['id'], group['evaluation_suite']['version'])]
         row = {'group': group['id'], 'issue': item['issue_id']}
         try:
-            if occt_runtime.configuration(BENCH, suite) is None:
-                raise ValueError('no compatible locked runtime')
+            runtime = occt_runtime.configuration(BENCH, suite)
+            if runtime is None:
+                originals = [cp for cp in suite['checkpoints'] if cp['category'] == 'original']
+                if not originals or any(cp['runner'] != 'draw_case_v1' for cp in originals):
+                    row['runtime_blocker'] = 'original checkpoint needs a non-DRAW adapter'
+                elif any(not (cp.get('runner_options', {}).get('expected_assertion_ids')
+                              or cp.get('runner_options', {}).get('expected_failure_lines')) for cp in originals):
+                    row['runtime_blocker'] = 'original DRAW checkpoint lacks an explicit geometry verdict contract'
             source_file = BENCH / source['provenance']
             provenance = json.loads(source_file.read_text())
             issue_source = BENCH / 'evaluation/provenance/single20' / item['issue_id'] / 'source.json'
@@ -85,19 +155,29 @@ def main():
                 detail = json.loads(issue_source.read_text())
                 if detail.get('source_commit') == source['commit']:
                     source_file, provenance = issue_source, detail
-            patch_hash = (provenance.get('reference_patch_sha256') or provenance.get('reference_sha256')
-                          or (provenance.get('reference') or {}).get('patch_sha256'))
-            patch = by_hash.get(patch_hash)
-            if patch is None:
-                raise ValueError('reference patch with matching recorded hash unavailable')
-            repository = next((p for p in repositories if p.is_dir() and subprocess.run(
-                ['git', '--no-replace-objects', '-C', str(p), 'cat-file', '-e', source['commit'] + '^{commit}'],
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0), None)
+            repository = next((p for p in repositories if git_object(p, source['commit'] + '^{commit}')
+                               == source['commit']), None)
             if repository is None:
-                raise ValueError('locked source commit unavailable in local repositories')
+                row['source_blocker'] = 'locked source commit unavailable in local repositories'
+            try:
+                patch, reference_source = resolve_reference(provenance, by_hash, repositories, source['commit'], repository)
+                row['reference_source'] = reference_source
+            except ValueError as exc:
+                row['reference_blocker'] = str(exc)
+                if not (row.get('runtime_blocker') or row.get('source_blocker')) and item['issue_id'] in candidates_to_qualify:
+                    try:
+                        patch, reference_source = upstream_patch(
+                            candidates_to_qualify[item['issue_id']], repositories[0], source['commit'])
+                        row.update(reference_source=reference_source, qualification_required=True)
+                        del row['reference_blocker']
+                    except ValueError as candidate_error:
+                        row['upstream_blocker'] = str(candidate_error)
+            blockers = [row[key] for key in ('runtime_blocker', 'source_blocker', 'reference_blocker') if key in row]
+            if blockers:
+                raise ValueError('; '.join(blockers))
             task_id, task_file, task, toolchain = dataset._export_public_task(
                 group, bundle, catalog, refs, repository, Path('/home/wz/anaconda3/envs/consisqa'),
-                root, ROOT, compiler_jobs=min(2, toolchain_limit(group, bundle)))
+                root, ROOT, compiler_jobs=min(1, toolchain_limit(group, bundle)))
             build_args = task['commands']['build'][0]['argv']
             for index, value in enumerate(build_args):
                 if not value.startswith('BENCH_CMAKE='):
@@ -124,9 +204,9 @@ def main():
             task_file.write_text(json.dumps(task, indent=2, ensure_ascii=False) + '\n')
             reference = root / 'references' / (task_id + '.patch')
             reference.parent.mkdir(exist_ok=True)
-            shutil.copy2(patch, reference)
+            reference.write_bytes(patch)
             row.update(status='selected', task_file=str(task_file), reference=str(reference),
-                       reference_sha256=patch_hash, source_provenance=str(source_file),
+                       reference_sha256=hashlib.sha256(patch).hexdigest(), source_provenance=str(source_file),
                        task_sha256=hashlib.sha256(task_file.read_bytes()).hexdigest(),
                        public_assets={a['destination']: hashlib.sha256(Path(a['source']).read_bytes()).hexdigest()
                                       for a in task['public_assets']})
