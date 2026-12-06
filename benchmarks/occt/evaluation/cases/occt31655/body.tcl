@@ -26,17 +26,22 @@ proc check_case {mode} {
     set newVertices [bopnews v]
     set xs {}
     set inPlane 1
+    set coordinateTolerance [expr {$mode eq "control" ? 1e-6 : 1e-9}]
     foreach v $newVertices {
         mkpoint pos $v
         coord pos px py pz
         lappend xs [dval px]
-        if {abs([dval py]) > 1e-6 || abs([dval pz]) > 1e-6} {set inPlane 0}
+        if {abs([dval py]) > $coordinateTolerance || abs([dval pz]) > $coordinateTolerance} {set inPlane 0}
     }
     set xs [lsort -real $xs]
     set points [regexp -all {\([0-9]+, [0-9]+, [0-9]+\)} $interferences]
     puts "$mode depth=$depth interferencePoints=$points x=$xs inPlane=$inPlane"
     if {$points != 2 || [llength $xs] != 2} {return 0}
     set root [expr {10*sqrt($depth)}]
-    return [expr {$inPlane && abs([lindex $xs 0] - ($xOffset-$root)) < 1e-6 &&
-                  abs([lindex $xs 1] - ($xOffset+$root)) < 1e-6}]
+    if {$mode eq "control"} {
+        return [expr {$inPlane && abs([lindex $xs 0] - ($xOffset-$root)) < $coordinateTolerance &&
+                      abs([lindex $xs 1] - ($xOffset+$root)) < $coordinateTolerance}]
+    }
+    return [expr {$inPlane && abs([lindex $xs 0] - ($xOffset-$root)) <= $coordinateTolerance &&
+                  abs([lindex $xs 1] - ($xOffset+$root)) <= $coordinateTolerance}]
 }

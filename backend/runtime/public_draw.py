@@ -22,11 +22,22 @@ OCCT_ERROR_RE = re.compile(r"^\s*(?:Error\b|An exception was caught\b|\*\* Excep
 
 
 def limit_child(cpu_seconds: int, address_space_bytes: int) -> None:
-    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds + 2))
-    resource.setrlimit(resource.RLIMIT_AS, (address_space_bytes, address_space_bytes))
-    resource.setrlimit(resource.RLIMIT_FSIZE, (256 * 1024**2, 256 * 1024**2))
-    resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
+    # A runner can itself be inside a fixed Host sandbox. Never attempt to
+    # raise its inherited soft/hard limits (setrlimit would fail in preexec).
+    for kind, soft, hard in [
+        (resource.RLIMIT_CORE, 0, 0),
+        (resource.RLIMIT_CPU, cpu_seconds, cpu_seconds + 2),
+        (resource.RLIMIT_AS, address_space_bytes, address_space_bytes),
+        (resource.RLIMIT_FSIZE, 256 * 1024**2, 256 * 1024**2),
+        (resource.RLIMIT_NOFILE, 256, 256),
+    ]:
+        inherited_soft, inherited_hard = resource.getrlimit(kind)
+        if inherited_hard != resource.RLIM_INFINITY:
+            hard = min(hard, inherited_hard)
+        soft = min(soft, hard)
+        if inherited_soft != resource.RLIM_INFINITY:
+            soft = min(soft, inherited_soft)
+        resource.setrlimit(kind, (soft, hard))
 
 
 def tail(handle, limit: int = 32768) -> str:
@@ -230,7 +241,7 @@ def main() -> int:
         if not case_dir.is_dir():
             raise ValueError("case-dir must be a directory")
         script = (case_dir / args.script).resolve(strict=True)
-        if not script.is_file() or not script.is_relative_to(case_dir):
+        if not script.is_file() or case_dir not in script.parents:
             raise ValueError("script must be a file contained in case-dir")
         resources, draw_resources = resolve_resource_dirs(args.resource_dir)
         toolchain_name = os.environ.get("BENCH_TOOLCHAIN_NAME", "clang")
