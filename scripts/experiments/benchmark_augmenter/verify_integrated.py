@@ -9,6 +9,7 @@ from backend.occt_runtime import install
 from backend.catalog import validate_bundle
 from backend.freeze import normalize_suite_case_material
 from backend.suite_driver import _execute, checkpoint_status
+from cleanup_case import cleanup
 
 
 def verify(root, issue, checkpoint_ids):
@@ -21,6 +22,7 @@ def verify(root, issue, checkpoint_ids):
     if len(selected) != len(checkpoint_ids):
         raise ValueError('unknown or duplicate checkpoint IDs')
     results = []
+    controls = []
     with tempfile.TemporaryDirectory(prefix='augmenter-native-') as temp:
         work = Path(temp)
         (work / 'legacy/scripts').mkdir(parents=True)
@@ -28,6 +30,7 @@ def verify(root, issue, checkpoint_ids):
         catalog = json.loads((bench / 'catalog.json').read_text())
         suite, _ = normalize_suite_case_material(validate_bundle(bench), catalog, suite, frozen)
         selected = [row for row in suite['checkpoints'] if row['id'] in checkpoint_ids]
+        control_checkpoints = [row for row in suite['checkpoints'] if row['category'] == 'regression']
         install(bench, suite, work, case_root=frozen)
         for checkpoint in selected:
             row = {'id': checkpoint['id']}
@@ -47,10 +50,27 @@ def verify(root, issue, checkpoint_ids):
                               not failure['infrastructure_tcl_error'])
             results.append(row)
             print(json.dumps(row), flush=True)
+        for checkpoint in control_checkpoints:
+            row = {'id': checkpoint['id']}
+            for side in ('baseline', 'patched'):
+                source = case / ('source-job/control/baseline' if side == 'baseline' else 'source-job/repairer-source')
+                build = Path(json.loads((case / f'build-{side}.json').read_text())['directory'])
+                verdict = _execute(checkpoint, case_root=frozen, build=build, source=source,
+                                   work=work, draw_runner=work / 'legacy/scripts/run_draw_case.py')
+                row[side] = checkpoint_status(verdict)
+            row['matches'] = (row['baseline'], row['patched']) == ('passed', 'passed')
+            controls.append(row)
+            print(json.dumps(row), flush=True)
     output = case / 'integrated-validation.json'
-    output.write_text(json.dumps({'results': results}, indent=2) + '\n')
-    if not all(row['matches'] for row in results):
+    output.write_text(json.dumps({'results': results, 'controls': controls,
+                                  'control_checkpoint_ids': [row['id'] for row in control_checkpoints]}, indent=2) + '\n')
+    if not all(row['matches'] for row in results + controls):
         raise SystemExit(1)
+    try:
+        cleaned = cleanup(root, issue)
+        print(json.dumps({'cleanup': cleaned['status'], 'issue': issue}), flush=True)
+    except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+        print(json.dumps({'cleanup': 'skipped', 'issue': issue, 'reason': str(exc)}), flush=True)
 
 
 if __name__ == '__main__':

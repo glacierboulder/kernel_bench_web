@@ -2,6 +2,8 @@
 
 本目录是 OCCT 题目邻域样例的离线生成、B/F 评测和独立重放流程。历史试跑方案见 [试跑方案](../../../docs/benchmark-augmenter-pilot-plan.md)，已增强题目及实际断言见 [增强清单](../../../docs/benchmark-augmentations.md)。试跑方案中“先不修改正式套件”是当时的阶段要求；后续已根据用户要求，将核对通过的样例接入正式套件。
 
+新会话可直接使用[全面增强启动提示词](../../../docs/benchmark-augmenter-launch-prompt.md)。
+
 ## 前提与边界
 
 - 从项目根目录运行，使用已有 Conda 环境 `consisqa`。当前代码固定使用 `/home/wz/anaconda3/envs/consisqa`、`/usr/bin/node` 和 `/usr/bin/bwrap`；迁移环境前须检查 `prepare.py` 和 `run_case.mjs`。
@@ -55,3 +57,15 @@ conda run -n consisqa python scripts/experiments/benchmark_augmenter/summarize.p
 正式合入前，确保输入和操作合法、必要断言实际执行、B 的目标断言确实失败、F 全通过，并独立重放；按实际几何测量输出精度设置容差。输入重复但断言有增量时合并到原检查点，否则不重复计分。`integrate_candidates.py` 和 `integrate_32578.py` 是本次试跑的导入工具，不是任意题的通用自动合入器；对新题先适配、检查资源引用、断言和 suite 的 `support_files`。新增正式检查点须能在没有历史实验目录的情况下运行。
 
 合入后用项目的材料冻结和真实 suite-driver 在 B/F 上验证；`verify_integrated.py RUN ISSUE CHECKPOINT...` 现按本次试跑的 suite 路径约定工作，新题若布局不同须适配。还要验证受影响的原检查点和 control，在 `docs/benchmark-augmentations.md` 列出每题新增场景及真实断言。不要将探索阶段测得但最终未断言的性质写成得分点。最终报告区分不兼容、无有效样例、重复、增强原断言、新增检查点和失败原因，并汇总可核对的请求数、费用、时间及磁盘用量；缺失用量不得按零计算。
+
+## 单题完成后的自动清理
+
+先完成该题去重、正式套件合入以及受影响检查点的 B/F 验证。更新原断言后，重新运行 `duplicate_check.py`，使审计记录体现 `assertions_merged`。`verify_integrated.py` 除所选检查点外，还会验证套件中 `regression` 检查点在 B 和 F 上均通过；全部成功后自动调用 `cleanup_case.py`。清理前要求标准验证和去重记录齐全，所有 `different_input` 和 `assertions_merged` 对应的正式检查点均已在同一份 `integrated-validation.json` 中验证通过，且锁定源码提交和参考补丁可重建。若有未决去重项、只验证了部分检查点、回归检查未通过或缺少重建材料，则跳过清理并输出原因；失败题保留现场。对基线本应失败的其他回归题，须先按该题真实契约适配验证方式。
+
+已完成验证但清理被中断时，可在确认没有其他进程使用该题构建和源码后重试：
+
+```bash
+conda run -n consisqa python scripts/experiments/benchmark_augmenter/cleanup_case.py "$RUN" "$ISSUE"
+```
+
+该脚本只删除当前题目的 `build-baseline/build`、`build-patched/build` 和 `source-job` 内指定的源码副本、临时 Git 仓库及归档，保留候选、日志、账本、公开材料、参考补丁及验证回执，并写入 `cases/$ISSUE/cleanup.json`。重复调用已完成清理是安全的；未生成候选或尚未完成正式合入的题目不会自动清理。清理后再次执行 B/F 重放前须重新准备源码并编译；不要在运行中或仍需这些构建时手动调用。
