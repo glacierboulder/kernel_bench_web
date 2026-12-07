@@ -1,0 +1,506 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-23612",
+    "version": "1",
+    "title": "Build a partial torus with reversed endpoint heights",
+    "manifest": {
+      "path": "issues/occt-23612/1/issue.json",
+      "sha256": "949d7aff50c7406a19ef01b6bda7126c2e2d62788d6c4ffb0316635324fed693",
+      "bytes": 275
+    }
+  },
+  "task": {
+    "id": "occt-23612-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-23612-single/1.json",
+      "sha256": "bea2aa36cd7ed656600f7d4b2a2b5c1f0116797e3c2cc5adbb0619d319d4e935",
+      "bytes": 572
+    }
+  },
+  "source": {
+    "id": "occt23612-derived-e79fa864aeb8-torus",
+    "commit": "e79fa864aeb87e65d0f7550b4c8ad64725b0c1b8",
+    "tree_sha256": "2bf3e2955ab757ef37300b7b755c45d0788756b610b9738d80d16493b058f10f",
+    "toolchain_id": "occt1116-torus-gcc",
+    "toolchain_manifest": {
+      "path": "toolchains/occt1116-torus-gcc.json",
+      "sha256": "167fc4435b3bbc7a220a55d94b342cf58ca47d9bfca911b99bed27528462d578",
+      "bytes": 498
+    }
+  },
+  "suite": {
+    "id": "occt-23612-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-23612-suite/1.json",
+      "sha256": "7af8e80cfb81de63b7af164b95504e072e17e7daa0beaac149992ea0da1e7e93",
+      "bytes": 2840
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "original-0",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-23612/original-0.cpp",
+          "sha256": "21ac4002e416454f1b84d85bf06529604756ba6698aaf937ef89372f949fb3ff",
+          "bytes": 1100
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "original-0",
+          "operation": "BRepPrimAPI_MakeTorus",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "major_radius": 10,
+          "minor_radius": 2,
+          "v_start_rad": "0.5*pi",
+          "v_end_rad": "1.5*pi",
+          "sweep_rad": "0.25*pi"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            25
+          ],
+          "actual": null
+        },
+        {
+          "id": "torus_face_count",
+          "label": "环面侧面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            25
+          ],
+          "actual": null
+        },
+        {
+          "id": "u_span",
+          "label": "环面侧面 U 参数跨度",
+          "expected": "0.25*pi",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-10
+          },
+          "when": "对每个类型为 GeomAbs_Torus 的面",
+          "evidence_lines": [
+            21
+          ],
+          "actual": null
+        },
+        {
+          "id": "v_span",
+          "label": "环面侧面 V 参数跨度",
+          "expected": "pi",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-10
+          },
+          "when": "对每个类型为 GeomAbs_Torus 的面",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "比较的是参数区间长度，未断言起止参数的绝对值；构造异常不能记为跨度不合格。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-1",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-23612/neighborhood-1.cpp",
+          "sha256": "62ee237cd83edcf1e93a6e2b510239d1f9d94e026c9be6745409b0761ea69f8c",
+          "bytes": 1100
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "neighborhood-1",
+          "operation": "BRepPrimAPI_MakeTorus",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "major_radius": 15,
+          "minor_radius": 3,
+          "v_start_rad": "0.5*pi",
+          "v_end_rad": "1.5*pi",
+          "sweep_rad": "0.25*pi"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            25
+          ],
+          "actual": null
+        },
+        {
+          "id": "torus_face_count",
+          "label": "环面侧面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            25
+          ],
+          "actual": null
+        },
+        {
+          "id": "u_span",
+          "label": "环面侧面 U 参数跨度",
+          "expected": "0.25*pi",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-10
+          },
+          "when": "对每个类型为 GeomAbs_Torus 的面",
+          "evidence_lines": [
+            21
+          ],
+          "actual": null
+        },
+        {
+          "id": "v_span",
+          "label": "环面侧面 V 参数跨度",
+          "expected": "pi",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-10
+          },
+          "when": "对每个类型为 GeomAbs_Torus 的面",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "比较的是参数区间长度，未断言起止参数的绝对值；构造异常不能记为跨度不合格。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-2",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-23612/neighborhood-2.cpp",
+          "sha256": "5ba1dca9b98ebd773b77c168d0d586c4ea8fdbcd4cd9afb0cf2f957a62aa6f4e",
+          "bytes": 1099
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "neighborhood-2",
+          "operation": "BRepPrimAPI_MakeTorus",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "major_radius": 10,
+          "minor_radius": 2,
+          "v_start_rad": "0.5*pi",
+          "v_end_rad": "1.5*pi",
+          "sweep_rad": "0.5*pi"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            25
+          ],
+          "actual": null
+        },
+        {
+          "id": "torus_face_count",
+          "label": "环面侧面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            25
+          ],
+          "actual": null
+        },
+        {
+          "id": "u_span",
+          "label": "环面侧面 U 参数跨度",
+          "expected": "0.5*pi",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-10
+          },
+          "when": "对每个类型为 GeomAbs_Torus 的面",
+          "evidence_lines": [
+            21
+          ],
+          "actual": null
+        },
+        {
+          "id": "v_span",
+          "label": "环面侧面 V 参数跨度",
+          "expected": "pi",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-10
+          },
+          "when": "对每个类型为 GeomAbs_Torus 的面",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "比较的是参数区间长度，未断言起止参数的绝对值；构造异常不能记为跨度不合格。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression-3",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-23612/regression-3.cpp",
+          "sha256": "8cce99f5da6cf8cdd3f8e1c71037e787bebae214e1d8e8ff713d28cb9ce82558",
+          "bytes": 1102
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "regression-3",
+          "operation": "BRepPrimAPI_MakeTorus",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "major_radius": 10,
+          "minor_radius": 2,
+          "v_start_rad": "-0.25*pi",
+          "v_end_rad": "0.25*pi",
+          "sweep_rad": "0.25*pi"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            25
+          ],
+          "actual": null
+        },
+        {
+          "id": "torus_face_count",
+          "label": "环面侧面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            25
+          ],
+          "actual": null
+        },
+        {
+          "id": "u_span",
+          "label": "环面侧面 U 参数跨度",
+          "expected": "0.25*pi",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-10
+          },
+          "when": "对每个类型为 GeomAbs_Torus 的面",
+          "evidence_lines": [
+            21
+          ],
+          "actual": null
+        },
+        {
+          "id": "v_span",
+          "label": "环面侧面 V 参数跨度",
+          "expected": "0.5*pi",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-10
+          },
+          "when": "对每个类型为 GeomAbs_Torus 的面",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "比较的是参数区间长度，未断言起止参数的绝对值；构造异常不能记为跨度不合格。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

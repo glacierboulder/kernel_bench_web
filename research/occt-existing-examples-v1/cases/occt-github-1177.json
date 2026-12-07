@@ -1,0 +1,594 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-github-1177",
+    "version": "1",
+    "title": "相对边的两个圆角恰好相接",
+    "manifest": {
+      "path": "issues/occt-github-1177/1/issue.json",
+      "sha256": "e3a3319c444bb42bda1f356ce3fce3fc63f8d5eb6a266d16782bea7ea7e266c2",
+      "bytes": 280
+    }
+  },
+  "task": {
+    "id": "occt-single-github-1177",
+    "version": "1",
+    "manifest": {
+      "path": "groups/single/occt-github-1177/1.json",
+      "sha256": "07b722169608011c8054c0dcd778b1b33c5ebf61e875bf2ebefc4d9823ec717d",
+      "bytes": 569
+    }
+  },
+  "source": {
+    "id": "occt-1177-b-cbca11e97518",
+    "commit": "cbca11e97518a66de27bdc5100ceacf9e77e2e87",
+    "tree_sha256": "5577b347bd0d241e249520b08bf1332e15826d158651ad1fbafc425a77f48351",
+    "toolchain_id": "occt8-gcc13-cpp-20261112",
+    "toolchain_manifest": {
+      "path": "toolchains/occt8-gcc13-cpp-20261112.json",
+      "sha256": "859802cd60dc1127b7f5951f0688ac27d953d653b4c915fa6b4231620d8d39a0",
+      "bytes": 501
+    }
+  },
+  "suite": {
+    "id": "occt-single-github-1177-checks",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/single/occt-github-1177/1.json",
+      "sha256": "a8a1b46f356a311f4274bf2aa8aa49755fd653c9c88b539d106cae7e26a2ce71",
+      "bytes": 3658
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "1177-original",
+      "category": "original",
+      "visibility": "public",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/check.cpp",
+          "sha256": "94f27e45db493741efa8348f85e2c235ddc0428778726ccd50bd23810617f20b",
+          "bytes": 2852
+        },
+        "argument_files": [
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/original.txt",
+            "sha256": "7ccdd490f6b3380bf5ef76529f8a33c3d0d324062b190d63706eaa7ffd0ce85a",
+            "bytes": 4
+          }
+        ],
+        "fixtures": [],
+        "parameters": {
+          "立方体边长": 10,
+          "边序号": [
+            10,
+            9
+          ],
+          "顺序对应半径": [
+            5,
+            5
+          ],
+          "残留平面筛选": "abs(法向Y)>1-1e-8 且 abs(平面原点Y)<1e-8",
+          "期望体积公式": "1000 - 10*(1-pi/4)*(a^2+b^2)"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45,
+          "inputs": [
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/original.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKTopAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKGeomBase",
+            "TKGeomAlgo"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "fillet_done",
+          "label": "圆角构造完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "solids",
+          "label": "实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "cylinders",
+          "label": "圆柱面数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "remaining_planes",
+          "label": "筛选后的残留平面数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "结果体积",
+          "expected": 892.6990816987242,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 0.0001
+          },
+          "when": null,
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "读取场景文本中的一对半径，不是依次执行源文件里列出的全部半径。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "1177-asymmetric",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/check.cpp",
+          "sha256": "94f27e45db493741efa8348f85e2c235ddc0428778726ccd50bd23810617f20b",
+          "bytes": 2852
+        },
+        "argument_files": [
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/asymmetric.txt",
+            "sha256": "77c185504ee5b5306f538b5a41fa91b6fd2e085789ec5ebe3ff09faec3af7671",
+            "bytes": 4
+          }
+        ],
+        "fixtures": [],
+        "parameters": {
+          "立方体边长": 10,
+          "边序号": [
+            10,
+            9
+          ],
+          "顺序对应半径": [
+            4,
+            6
+          ],
+          "残留平面筛选": "abs(法向Y)>1-1e-8 且 abs(平面原点Y)<1e-8",
+          "期望体积公式": "1000 - 10*(1-pi/4)*(a^2+b^2)"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45,
+          "inputs": [
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/asymmetric.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKTopAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKGeomBase",
+            "TKGeomAlgo"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "fillet_done",
+          "label": "圆角构造完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "solids",
+          "label": "实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "cylinders",
+          "label": "圆柱面数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "remaining_planes",
+          "label": "筛选后的残留平面数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "结果体积",
+          "expected": 888.4070449666731,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 0.0001
+          },
+          "when": null,
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "读取场景文本中的一对半径，不是依次执行源文件里列出的全部半径。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "1177-reversed-radii",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/check.cpp",
+          "sha256": "94f27e45db493741efa8348f85e2c235ddc0428778726ccd50bd23810617f20b",
+          "bytes": 2852
+        },
+        "argument_files": [
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/reversed-radii.txt",
+            "sha256": "76afe424e6daa1b5a886504758a483364122c2f5ccd4f5e4e3f02b69c8ad8c2e",
+            "bytes": 4
+          }
+        ],
+        "fixtures": [],
+        "parameters": {
+          "立方体边长": 10,
+          "边序号": [
+            10,
+            9
+          ],
+          "顺序对应半径": [
+            6,
+            4
+          ],
+          "残留平面筛选": "abs(法向Y)>1-1e-8 且 abs(平面原点Y)<1e-8",
+          "期望体积公式": "1000 - 10*(1-pi/4)*(a^2+b^2)"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45,
+          "inputs": [
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/reversed-radii.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKTopAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKGeomBase",
+            "TKGeomAlgo"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "fillet_done",
+          "label": "圆角构造完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "solids",
+          "label": "实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "cylinders",
+          "label": "圆柱面数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "remaining_planes",
+          "label": "筛选后的残留平面数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "结果体积",
+          "expected": 888.4070449666731,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 0.0001
+          },
+          "when": null,
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "读取场景文本中的一对半径，不是依次执行源文件里列出的全部半径。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "1177-gap",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/check.cpp",
+          "sha256": "94f27e45db493741efa8348f85e2c235ddc0428778726ccd50bd23810617f20b",
+          "bytes": 2852
+        },
+        "argument_files": [
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/gap.txt",
+            "sha256": "0ffe1abf5f1a57cc20a81f24d38b43b697fcb0342365afe608917192288de92f",
+            "bytes": 10
+          }
+        ],
+        "fixtures": [],
+        "parameters": {
+          "立方体边长": 10,
+          "边序号": [
+            10,
+            9
+          ],
+          "顺序对应半径": [
+            4.99,
+            4.99
+          ],
+          "残留平面筛选": "abs(法向Y)>1-1e-8 且 abs(平面原点Y)<1e-8",
+          "期望体积公式": "1000 - 10*(1-pi/4)*(a^2+b^2)"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45,
+          "inputs": [
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/gap.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKTopAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKGeomBase",
+            "TKGeomAlgo"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "fillet_done",
+          "label": "圆角构造完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "solids",
+          "label": "实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "cylinders",
+          "label": "圆柱面数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "remaining_planes",
+          "label": "筛选后的残留平面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "结果体积",
+          "expected": 893.127856168256,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 0.0001
+          },
+          "when": null,
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "读取场景文本中的一对半径，不是依次执行源文件里列出的全部半径。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

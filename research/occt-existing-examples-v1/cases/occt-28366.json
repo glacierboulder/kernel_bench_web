@@ -1,0 +1,761 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-28366",
+    "version": "1",
+    "title": "Plane and fuselage Boolean common",
+    "manifest": {
+      "path": "issues/occt-28366/1/issue.json",
+      "sha256": "93032c87b3c5e0401e505226e3884124630a770cff34f69c55828dddb7522445",
+      "bytes": 278
+    }
+  },
+  "task": {
+    "id": "occt-28366-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-28366-single/1.json",
+      "sha256": "50bd4ab7bfdbdd38051b5f583558d2ae89030d02b95937c8f8010710d0bcc1fc",
+      "bytes": 536
+    }
+  },
+  "source": {
+    "id": "occt801-b8f597c67781",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+    "toolchain_id": "occt1610-gcc",
+    "toolchain_manifest": {
+      "path": "toolchains/occt1610-gcc.json",
+      "sha256": "864c2f95ce420d8d400f661fddbe9b063978bdd9bd78abfd446cd6c97bb8a4f3",
+      "bytes": 480
+    }
+  },
+  "suite": {
+    "id": "occt-28366-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-28366-suite/1.json",
+      "sha256": "383dd194e2a6ae6637c2fe05f9a7b42a50bdb25dd83b6aa2a0f53bfed769e40c",
+      "bytes": 2653
+    },
+    "support_files": [
+      {
+        "path": "evaluation/cases/occt-28366/fuselage-derived.brep",
+        "sha256": "02c10ad52b39cfdc5f4ca38b1ab5e7b5e9c6561282d5992bcf53aac808ddfc05",
+        "bytes": 24809
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "original",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-28366/original.cpp",
+          "sha256": "b60d0bd8cee0249517629b6817c87fdc308494489da645695b705b7691c1bac6",
+          "bytes": 2067
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/occt-28366/fuselage-derived.brep",
+            "sha256": "02c10ad52b39cfdc5f4ca38b1ab5e7b5e9c6561282d5992bcf53aac808ddfc05",
+            "bytes": 24809
+          }
+        ],
+        "parameters": {
+          "variant": "original",
+          "operation": "BRepAlgoAPI_Common",
+          "adaptive_integration_epsilon": 1e-08,
+          "model_inputs": [
+            "fuselage-derived.brep"
+          ],
+          "angles_degrees": [
+            0
+          ],
+          "operand_order": [
+            "平面",
+            "机身"
+          ],
+          "plane_origin": [
+            0,
+            0,
+            0
+          ],
+          "plane_normal": [
+            0,
+            0,
+            1
+          ],
+          "plane_x_direction": [
+            "cos(angle_rad)",
+            "sin(angle_rad)",
+            0
+          ],
+          "reference": "当前程序在 0 度时求得的 adaptive.Mass()"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 45,
+        "options": {
+          "libraries": [
+            "TKBO",
+            "TKPrim",
+            "TKGeomBase",
+            "TKBRep",
+            "TKTopAlgo",
+            "TKMath",
+            "TKernel"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "angle_0_face_count",
+          "label": "0 度的面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_no_warnings",
+          "label": "0 度公共运算无警告",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_shape_valid",
+          "label": "0 度的结果有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_area_finite",
+          "label": "0 度自适应积分面积有限",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            48
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_area_positive",
+          "label": "0 度自适应积分面积为正",
+          "expected": "> 0",
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            48
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_reference_area",
+          "label": "0 度自适应面积与零度基准的一致性",
+          "expected": "adaptive_area_at_0_degrees",
+          "tolerance": {
+            "metric": "relative_to_expected",
+            "comparison": "<=",
+            "value": 0.0001
+          },
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            49
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "零度先将自身自适应面积赋给 reference；并非已知的固定面积。默认积分面积只打印，不与自适应值作差。面数为 Explorer 遍历次数。",
+        "读模失败、未完成或空句柄时无有效面积读数。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "rotate37",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-28366/rotate37.cpp",
+          "sha256": "ed5dcc0886fdd531a11e9c2ccca0d9512ac57270c85f15e3fa5cbf15aeee977e",
+          "bytes": 2071
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/occt-28366/fuselage-derived.brep",
+            "sha256": "02c10ad52b39cfdc5f4ca38b1ab5e7b5e9c6561282d5992bcf53aac808ddfc05",
+            "bytes": 24809
+          }
+        ],
+        "parameters": {
+          "variant": "rotate37",
+          "operation": "BRepAlgoAPI_Common",
+          "adaptive_integration_epsilon": 1e-08,
+          "model_inputs": [
+            "fuselage-derived.brep"
+          ],
+          "angles_degrees": [
+            0,
+            37
+          ],
+          "operand_order": [
+            "平面",
+            "机身"
+          ],
+          "plane_origin": [
+            0,
+            0,
+            0
+          ],
+          "plane_normal": [
+            0,
+            0,
+            1
+          ],
+          "plane_x_direction": [
+            "cos(angle_rad)",
+            "sin(angle_rad)",
+            0
+          ],
+          "reference": "当前程序在 0 度时求得的 adaptive.Mass()"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 45,
+        "options": {
+          "libraries": [
+            "TKBO",
+            "TKPrim",
+            "TKGeomBase",
+            "TKBRep",
+            "TKTopAlgo",
+            "TKMath",
+            "TKernel"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "angle_0_face_count",
+          "label": "0 度的面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_no_warnings",
+          "label": "0 度公共运算无警告",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_shape_valid",
+          "label": "0 度的结果有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_area_finite",
+          "label": "0 度自适应积分面积有限",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            48
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_area_positive",
+          "label": "0 度自适应积分面积为正",
+          "expected": "> 0",
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            48
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_reference_area",
+          "label": "0 度自适应面积与零度基准的一致性",
+          "expected": "adaptive_area_at_0_degrees",
+          "tolerance": {
+            "metric": "relative_to_expected",
+            "comparison": "<=",
+            "value": 0.0001
+          },
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            49
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_37_face_count",
+          "label": "37 度的面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "angle=37 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_37_no_warnings",
+          "label": "37 度公共运算无警告",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=37 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_37_shape_valid",
+          "label": "37 度的结果有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=37 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_37_area_finite",
+          "label": "37 度自适应积分面积有限",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=37 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            48
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_37_area_positive",
+          "label": "37 度自适应积分面积为正",
+          "expected": "> 0",
+          "tolerance": null,
+          "when": "angle=37 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            48
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_37_reference_area",
+          "label": "37 度自适应面积与零度基准的一致性",
+          "expected": "adaptive_area_at_0_degrees",
+          "tolerance": {
+            "metric": "relative_to_expected",
+            "comparison": "<=",
+            "value": 0.0001
+          },
+          "when": "angle=37 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            49
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "零度先将自身自适应面积赋给 reference；并非已知的固定面积。默认积分面积只打印，不与自适应值作差。面数为 Explorer 遍历次数。",
+        "读模失败、未完成或空句柄时无有效面积读数。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "rotate90",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-28366/rotate90.cpp",
+          "sha256": "ac5dde53c612d6f81e065f10cc49276b7eb086d0200af1bbee6852c13db21d16",
+          "bytes": 2071
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/occt-28366/fuselage-derived.brep",
+            "sha256": "02c10ad52b39cfdc5f4ca38b1ab5e7b5e9c6561282d5992bcf53aac808ddfc05",
+            "bytes": 24809
+          }
+        ],
+        "parameters": {
+          "variant": "rotate90",
+          "operation": "BRepAlgoAPI_Common",
+          "adaptive_integration_epsilon": 1e-08,
+          "model_inputs": [
+            "fuselage-derived.brep"
+          ],
+          "angles_degrees": [
+            0,
+            90
+          ],
+          "operand_order": [
+            "平面",
+            "机身"
+          ],
+          "plane_origin": [
+            0,
+            0,
+            0
+          ],
+          "plane_normal": [
+            0,
+            0,
+            1
+          ],
+          "plane_x_direction": [
+            "cos(angle_rad)",
+            "sin(angle_rad)",
+            0
+          ],
+          "reference": "当前程序在 0 度时求得的 adaptive.Mass()"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 45,
+        "options": {
+          "libraries": [
+            "TKBO",
+            "TKPrim",
+            "TKGeomBase",
+            "TKBRep",
+            "TKTopAlgo",
+            "TKMath",
+            "TKernel"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "angle_0_face_count",
+          "label": "0 度的面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_no_warnings",
+          "label": "0 度公共运算无警告",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_shape_valid",
+          "label": "0 度的结果有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_area_finite",
+          "label": "0 度自适应积分面积有限",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            48
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_area_positive",
+          "label": "0 度自适应积分面积为正",
+          "expected": "> 0",
+          "tolerance": null,
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            48
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_0_reference_area",
+          "label": "0 度自适应面积与零度基准的一致性",
+          "expected": "adaptive_area_at_0_degrees",
+          "tolerance": {
+            "metric": "relative_to_expected",
+            "comparison": "<=",
+            "value": 0.0001
+          },
+          "when": "angle=0 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            49
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_90_face_count",
+          "label": "90 度的面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "angle=90 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_90_no_warnings",
+          "label": "90 度公共运算无警告",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=90 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_90_shape_valid",
+          "label": "90 度的结果有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=90 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_90_area_finite",
+          "label": "90 度自适应积分面积有限",
+          "expected": true,
+          "tolerance": null,
+          "when": "angle=90 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            48
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_90_area_positive",
+          "label": "90 度自适应积分面积为正",
+          "expected": "> 0",
+          "tolerance": null,
+          "when": "angle=90 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            48
+          ],
+          "actual": null
+        },
+        {
+          "id": "angle_90_reference_area",
+          "label": "90 度自适应面积与零度基准的一致性",
+          "expected": "adaptive_area_at_0_degrees",
+          "tolerance": {
+            "metric": "relative_to_expected",
+            "comparison": "<=",
+            "value": 0.0001
+          },
+          "when": "angle=90 度，Common 已完成且结果句柄非空",
+          "evidence_lines": [
+            49
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "零度先将自身自适应面积赋给 reference；并非已知的固定面积。默认积分面积只打印，不与自适应值作差。面数为 Explorer 遍历次数。",
+        "读模失败、未完成或空句柄时无有效面积读数。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "box",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-28366/box.cpp",
+          "sha256": "8b5b0fe07ef755794f0753a7dfb871debcac30b522faf90bc62480a77b7ca562",
+          "bytes": 1004
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "box",
+          "operation": "BRepAlgoAPI_Common",
+          "adaptive_integration_epsilon": 1e-08,
+          "box_dimensions": [
+            10,
+            20,
+            30
+          ],
+          "plane_z": [
+            15,
+            40
+          ],
+          "plane_normal": [
+            0,
+            0,
+            1
+          ],
+          "operand_order": [
+            "平面",
+            "方体"
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 45,
+        "options": {
+          "libraries": [
+            "TKBO",
+            "TKPrim",
+            "TKGeomBase",
+            "TKBRep",
+            "TKTopAlgo",
+            "TKMath",
+            "TKernel"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "z_15_no_warnings",
+          "label": "z=15 公共运算无警告",
+          "expected": true,
+          "tolerance": null,
+          "when": "z=15，Common 已完成",
+          "evidence_lines": [
+            23
+          ],
+          "actual": null
+        },
+        {
+          "id": "z_15_area",
+          "label": "z=15 的自适应积分面积",
+          "expected": 200,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "reject_if_gt",
+            "value": 1e-08
+          },
+          "when": "z=15，Common 已完成且无警告",
+          "evidence_lines": [
+            27
+          ],
+          "actual": null
+        },
+        {
+          "id": "z_40_no_warnings",
+          "label": "z=40 公共运算无警告",
+          "expected": true,
+          "tolerance": null,
+          "when": "z=40，Common 已完成",
+          "evidence_lines": [
+            23
+          ],
+          "actual": null
+        },
+        {
+          "id": "z_40_area",
+          "label": "z=40 的自适应积分面积",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "reject_if_gt",
+            "value": 1e-08
+          },
+          "when": "z=40，Common 已完成且无警告",
+          "evidence_lines": [
+            27
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "z=40 时平面在方体外，零面积是正确结果。此例仅在误差 > 1e-8 时拒绝，未另断言有限性、面数或有效性。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

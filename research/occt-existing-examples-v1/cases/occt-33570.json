@@ -1,0 +1,598 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-33570",
+    "version": "1",
+    "title": "Subtract partially overlapping spheres",
+    "manifest": {
+      "path": "issues/occt-33570/1/issue.json",
+      "sha256": "e448b8a902e4b5b3c7edaa572897cf40ee4cd2bf071bc945b4f1605600bda556",
+      "bytes": 266
+    }
+  },
+  "task": {
+    "id": "occt-33570-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-33570-single/1.json",
+      "sha256": "47237e098767e41ba45c6aabc48521de0f729a4a39cb202c9eda4d33c981aaac",
+      "bytes": 564
+    }
+  },
+  "source": {
+    "id": "occt33570-derived-381c5ec350fd-sphere-cut",
+    "commit": "381c5ec350fde3b9808475d8070bf00eda0260c9",
+    "tree_sha256": "b6e8390a470b05b460277341f325df52d723ede889d72494a0c53a99921a8904",
+    "toolchain_id": "occt1115-sphere-cut-gcc",
+    "toolchain_manifest": {
+      "path": "toolchains/occt1115-sphere-cut-gcc.json",
+      "sha256": "bc4b7662e2d021a2a182b17158cf94e0fc5fea589476cfc12e563131bc93ab3a",
+      "bytes": 513
+    }
+  },
+  "suite": {
+    "id": "occt-33570-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-33570-suite/1.json",
+      "sha256": "b6e2d050b7eff0f0591308477953a39d0d4e87b13798b9adf07dd5e11ab79ba9",
+      "bytes": 3005
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "original-0",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-33570/original-0.cpp",
+          "sha256": "7a5c342bac0c2f5fa6a853d16993f2d1b775279d226f991395e227b9a0b2a443",
+          "bytes": 1449
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "original-0",
+          "operation": "BRepAlgoAPI_Cut",
+          "subtraction": "sphere_1 - sphere_2",
+          "center_1": [
+            0,
+            5.5,
+            18
+          ],
+          "center_2": [
+            0,
+            4.5,
+            14
+          ],
+          "r1": 4,
+          "r2": 1,
+          "d": "distance(center_1, center_2)",
+          "sum": "r1+r2",
+          "gap": "r1-r2",
+          "lens": "0 if d>=sum else pi*(sum-d)^2*(d^2+2*d*sum-3*gap^2)/(12*d)",
+          "lens_branch": "d < sum"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "差集相对球交叠解析式的体积",
+          "expected": "4*pi*r1^3/3 - lens",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-05
+          },
+          "when": null,
+          "evidence_lines": [
+            27
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 7,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "分离分支的交叠体积为零，差集保留第一球的完整体积；缩放分支按原代码使用 8e-5 的绝对体积容差。差集未完成时没有几何测量值。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-1",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-33570/neighborhood-1.cpp",
+          "sha256": "f96406e344e5b4e93eb4a7622a6a039efd1cfcb8d82aef08c2197ae8b910b369",
+          "bytes": 1452
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "neighborhood-1",
+          "operation": "BRepAlgoAPI_Cut",
+          "subtraction": "sphere_1 - sphere_2",
+          "center_1": [
+            7,
+            -2.5,
+            30
+          ],
+          "center_2": [
+            7,
+            -3.5,
+            26
+          ],
+          "r1": 4,
+          "r2": 1,
+          "d": "distance(center_1, center_2)",
+          "sum": "r1+r2",
+          "gap": "r1-r2",
+          "lens": "0 if d>=sum else pi*(sum-d)^2*(d^2+2*d*sum-3*gap^2)/(12*d)",
+          "lens_branch": "d < sum"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "差集相对球交叠解析式的体积",
+          "expected": "4*pi*r1^3/3 - lens",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-05
+          },
+          "when": null,
+          "evidence_lines": [
+            27
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 7,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "分离分支的交叠体积为零，差集保留第一球的完整体积；缩放分支按原代码使用 8e-5 的绝对体积容差。差集未完成时没有几何测量值。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-2",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-33570/neighborhood-2.cpp",
+          "sha256": "d109db9750f3f96e24100d773da52c289079af2da93b87c08a8761cc9555b243",
+          "bytes": 1447
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "neighborhood-2",
+          "operation": "BRepAlgoAPI_Cut",
+          "subtraction": "sphere_1 - sphere_2",
+          "center_1": [
+            0,
+            11,
+            36
+          ],
+          "center_2": [
+            0,
+            9,
+            28
+          ],
+          "r1": 8,
+          "r2": 2,
+          "d": "distance(center_1, center_2)",
+          "sum": "r1+r2",
+          "gap": "r1-r2",
+          "lens": "0 if d>=sum else pi*(sum-d)^2*(d^2+2*d*sum-3*gap^2)/(12*d)",
+          "lens_branch": "d < sum"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "差集相对球交叠解析式的体积",
+          "expected": "4*pi*r1^3/3 - lens",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 8e-05
+          },
+          "when": null,
+          "evidence_lines": [
+            27
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 7,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "分离分支的交叠体积为零，差集保留第一球的完整体积；缩放分支按原代码使用 8e-5 的绝对体积容差。差集未完成时没有几何测量值。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression-3",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-33570/regression-3.cpp",
+          "sha256": "22674c1cf22c5c926f71088c6eacf8830ff38fc65090778878dd43a545726278",
+          "bytes": 1450
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "regression-3",
+          "operation": "BRepAlgoAPI_Cut",
+          "subtraction": "sphere_1 - sphere_2",
+          "center_1": [
+            0,
+            5.5,
+            18
+          ],
+          "center_2": [
+            0,
+            4.5,
+            10
+          ],
+          "r1": 4,
+          "r2": 1,
+          "d": "distance(center_1, center_2)",
+          "sum": "r1+r2",
+          "gap": "r1-r2",
+          "lens": "0 if d>=sum else pi*(sum-d)^2*(d^2+2*d*sum-3*gap^2)/(12*d)",
+          "lens_branch": "d >= sum"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "差集相对球交叠解析式的体积",
+          "expected": "4*pi*r1^3/3 - lens",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-05
+          },
+          "when": null,
+          "evidence_lines": [
+            27
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 3,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "分离分支的交叠体积为零，差集保留第一球的完整体积；缩放分支按原代码使用 8e-5 的绝对体积容差。差集未完成时没有几何测量值。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

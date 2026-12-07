@@ -1,0 +1,490 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-25242",
+    "version": "1",
+    "title": "OCCT 25242 对分离实体的并集做减法后错误保留被减实体",
+    "manifest": {
+      "path": "issues/occt-25242/1/issue.json",
+      "sha256": "13289f761a1bcda564284bbaad39c0ad8957cb7c219ac9fa65c9ecb26d964dd2",
+      "bytes": 289
+    }
+  },
+  "task": {
+    "id": "occt-single-25242",
+    "version": "1",
+    "manifest": {
+      "path": "groups/single/occt-25242/1.json",
+      "sha256": "7d3d037c0a44a816250ec062d8a9d7584aa26740e2c11c9b317432392e9f5606",
+      "bytes": 593
+    }
+  },
+  "source": {
+    "id": "oce013-authoring-b-5434272be3ee",
+    "commit": "5434272be3eecaf06f0921f8fa4f1a6df7672033",
+    "tree_sha256": "f87a2533d98b8816ac2820b9ba0e4a2eb791c1467ef422c41348c1fe3d2ad6ec",
+    "toolchain_id": "oce013-gcc13-tcl86-v1",
+    "toolchain_manifest": {
+      "path": "toolchains/oce013-gcc13-tcl86-v1.json",
+      "sha256": "72a58ad78cd4237c378520d12ae5e6b104dc3a66fdb0c686199d0dccbd50b601",
+      "bytes": 521
+    }
+  },
+  "suite": {
+    "id": "occt-single-25242-checks",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/single/occt-25242/1.json",
+      "sha256": "e6bdf4710ff2a821535eefd176555dc686a08681aa7b192187c7c2ca74551bf8",
+      "bytes": 1905
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "mirror",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25242/mirror.tcl",
+          "sha256": "981ecd6b77651da32e0438f28466d49687558c6a0ba90898e09a384dc552ba56",
+          "bytes": 712
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "operation": "先融合 a、b，再从融合结果中减去 a",
+          "boxes": {
+            "a": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            },
+            "b": {
+              "origin": [
+                -20,
+                0,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            }
+          }
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "solid_count",
+          "label": "结果实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            13
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "差集体积",
+          "expected": 1000,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": "体积和质心 X 均已解析",
+          "evidence_lines": [
+            16
+          ],
+          "actual": null
+        },
+        {
+          "id": "centroid_x",
+          "label": "差集质心 X",
+          "expected": -15,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": "体积和质心 X 均已解析",
+          "evidence_lines": [
+            16
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "原脚本用一个或条件同时检查体积与质心 X；缺读数与超差分开记录。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "original",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25242/original.tcl",
+          "sha256": "d7c410eb05a70f85c6ec0da08b9739596fa3b500d294e83867437e7c9bd422c7",
+          "bytes": 710
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "operation": "先融合 a、b，再从融合结果中减去 a",
+          "boxes": {
+            "a": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            },
+            "b": {
+              "origin": [
+                20,
+                0,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            }
+          }
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "solid_count",
+          "label": "结果实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            13
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "差集体积",
+          "expected": 1000,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": "体积和质心 X 均已解析",
+          "evidence_lines": [
+            16
+          ],
+          "actual": null
+        },
+        {
+          "id": "centroid_x",
+          "label": "差集质心 X",
+          "expected": 25,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": "体积和质心 X 均已解析",
+          "evidence_lines": [
+            16
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "原脚本用一个或条件同时检查体积与质心 X；缺读数与超差分开记录。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "overlap",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25242/overlap.tcl",
+          "sha256": "f3e6d05dc745d8a71421dbc85394e49af94324732c2b50b99802459d852f089e",
+          "bytes": 710
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "operation": "先融合 a、b，再从融合结果中减去 a",
+          "boxes": {
+            "a": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            },
+            "b": {
+              "origin": [
+                5,
+                0,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            }
+          }
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "solid_count",
+          "label": "结果实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            13
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "差集体积",
+          "expected": 500,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": "体积和质心 X 均已解析",
+          "evidence_lines": [
+            16
+          ],
+          "actual": null
+        },
+        {
+          "id": "centroid_x",
+          "label": "差集质心 X",
+          "expected": 12.5,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": "体积和质心 X 均已解析",
+          "evidence_lines": [
+            16
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "原脚本用一个或条件同时检查体积与质心 X；缺读数与超差分开记录。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "shift",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25242/shift.tcl",
+          "sha256": "c073ce861ce22521b7ff906db34310309b3105a5ddab61e9bfcf092ac181fe3f",
+          "bytes": 714
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "operation": "先融合 a、b，再从融合结果中减去 a",
+          "boxes": {
+            "a": {
+              "origin": [
+                100,
+                0,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            },
+            "b": {
+              "origin": [
+                120,
+                0,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            }
+          }
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "solid_count",
+          "label": "结果实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            13
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "差集体积",
+          "expected": 1000,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": "体积和质心 X 均已解析",
+          "evidence_lines": [
+            16
+          ],
+          "actual": null
+        },
+        {
+          "id": "centroid_x",
+          "label": "差集质心 X",
+          "expected": 125,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": "体积和质心 X 均已解析",
+          "evidence_lines": [
+            16
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "原脚本用一个或条件同时检查体积与质心 X；缺读数与超差分开记录。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

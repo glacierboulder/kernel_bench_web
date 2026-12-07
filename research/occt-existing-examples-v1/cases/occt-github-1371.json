@@ -1,0 +1,454 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-github-1371",
+    "version": "1",
+    "title": "闭合 B 样条圆角返回无效自交形状却声称成功",
+    "manifest": {
+      "path": "issues/occt-github-1371/1/issue.json",
+      "sha256": "69faba09b2e739e9847cbd8a6e33a09bc927df2b2637508c50397d86372352e8",
+      "bytes": 291
+    }
+  },
+  "task": {
+    "id": "occt-single-github-1371",
+    "version": "1",
+    "manifest": {
+      "path": "groups/single/occt-github-1371/1.json",
+      "sha256": "52cf5aa199a4a906e8fe049288e460baa9cbf5ad01dbeafba827d9306ccf8d47",
+      "bytes": 605
+    }
+  },
+  "source": {
+    "id": "occt801-1371-b-b8f597c67781",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+    "toolchain_id": "occt8-gcc13-cpp-20261112",
+    "toolchain_manifest": {
+      "path": "toolchains/occt8-gcc13-cpp-20261112.json",
+      "sha256": "859802cd60dc1127b7f5951f0688ac27d953d653b4c915fa6b4231620d8d39a0",
+      "bytes": 501
+    }
+  },
+  "suite": {
+    "id": "occt-single-github-1371-checks",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/single/occt-github-1371/1.json",
+      "sha256": "559fd68d30fec011187c4805c63176fe24e42edfc9543a6d9029167267a8e7e9",
+      "bytes": 3134
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "1371-radius-0.35",
+      "category": "original",
+      "visibility": "public",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1371/1/check.cpp",
+          "sha256": "6b05a388aabde8f5c8d0a5064a7a13cf73d972cb9a729159626ab1de452683d8",
+          "bytes": 6879
+        },
+        "argument_files": [
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1371/1/0.35.txt",
+            "sha256": "a976726b1d1bda3e1f271287f3aa7229ca3204ff8bf9cb2b581c610b9c811bef",
+            "bytes": 4
+          }
+        ],
+        "fixtures": [],
+        "parameters": {
+          "圆角半径": 0.35,
+          "拉伸高度": 10,
+          "输入半径范围": "0 < r <= 0.35",
+          "目标边": "上下端均落在 z=10 的开区间 +/-1e-6 内的顶口边",
+          "截面": [
+            "圆",
+            "单边闭合 B 样条",
+            "周期 B 样条",
+            "四条分段边"
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 120,
+        "options": {
+          "case_timeout_seconds": 100,
+          "inputs": [
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1371/1/0.35.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKBool",
+            "TKShHealing",
+            "TKTopAlgo",
+            "TKGeomAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKG2d",
+            "TKGeomBase"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "circle_outcome",
+          "label": "圆截面",
+          "expected": "必须完成且通过有效性与干涉检查",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            168
+          ],
+          "actual": null
+        },
+        {
+          "id": "periodic_outcome",
+          "label": "周期样条截面",
+          "expected": "必须完成且通过有效性与干涉检查",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            168
+          ],
+          "actual": null
+        },
+        {
+          "id": "four_edge_outcome",
+          "label": "四边截面",
+          "expected": "必须完成且通过有效性与干涉检查",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            168
+          ],
+          "actual": null
+        },
+        {
+          "id": "single_edge_outcome",
+          "label": "单边闭合样条截面",
+          "expected": "完成且两项检查通过，或构造正常报告未完成",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            168
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "已完成结果的拓扑有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "各截面构造完成时",
+          "evidence_lines": [
+            131
+          ],
+          "actual": null
+        },
+        {
+          "id": "interference_valid",
+          "label": "已完成结果的干涉检查通过",
+          "expected": true,
+          "tolerance": null,
+          "when": "各截面构造完成时",
+          "evidence_lines": [
+            131
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "三个半径均使用相同的四截面分支；单边样条返回无效形体仍然失败，不等于正常未完成。",
+        "缺陷计数、自交/过小边/其他原因分类及无效面状态用于解释失败，没有独立数量阈值。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "1371-radius-0.2",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1371/1/check.cpp",
+          "sha256": "6b05a388aabde8f5c8d0a5064a7a13cf73d972cb9a729159626ab1de452683d8",
+          "bytes": 6879
+        },
+        "argument_files": [
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1371/1/0.2.txt",
+            "sha256": "44896b09365746b5f7167ee4d64988a38f7f4628803cbf86224e74eeb7c69e9d",
+            "bytes": 3
+          }
+        ],
+        "fixtures": [],
+        "parameters": {
+          "圆角半径": 0.2,
+          "拉伸高度": 10,
+          "输入半径范围": "0 < r <= 0.35",
+          "目标边": "上下端均落在 z=10 的开区间 +/-1e-6 内的顶口边",
+          "截面": [
+            "圆",
+            "单边闭合 B 样条",
+            "周期 B 样条",
+            "四条分段边"
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 120,
+        "options": {
+          "case_timeout_seconds": 100,
+          "inputs": [
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1371/1/0.2.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKBool",
+            "TKShHealing",
+            "TKTopAlgo",
+            "TKGeomAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKG2d",
+            "TKGeomBase"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "circle_outcome",
+          "label": "圆截面",
+          "expected": "必须完成且通过有效性与干涉检查",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            168
+          ],
+          "actual": null
+        },
+        {
+          "id": "periodic_outcome",
+          "label": "周期样条截面",
+          "expected": "必须完成且通过有效性与干涉检查",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            168
+          ],
+          "actual": null
+        },
+        {
+          "id": "four_edge_outcome",
+          "label": "四边截面",
+          "expected": "必须完成且通过有效性与干涉检查",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            168
+          ],
+          "actual": null
+        },
+        {
+          "id": "single_edge_outcome",
+          "label": "单边闭合样条截面",
+          "expected": "完成且两项检查通过，或构造正常报告未完成",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            168
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "已完成结果的拓扑有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "各截面构造完成时",
+          "evidence_lines": [
+            131
+          ],
+          "actual": null
+        },
+        {
+          "id": "interference_valid",
+          "label": "已完成结果的干涉检查通过",
+          "expected": true,
+          "tolerance": null,
+          "when": "各截面构造完成时",
+          "evidence_lines": [
+            131
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "三个半径均使用相同的四截面分支；单边样条返回无效形体仍然失败，不等于正常未完成。",
+        "缺陷计数、自交/过小边/其他原因分类及无效面状态用于解释失败，没有独立数量阈值。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "1371-radius-0.1",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1371/1/check.cpp",
+          "sha256": "6b05a388aabde8f5c8d0a5064a7a13cf73d972cb9a729159626ab1de452683d8",
+          "bytes": 6879
+        },
+        "argument_files": [
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1371/1/0.1.txt",
+            "sha256": "14be4b45f18e0d8c67b4f719b5144eee88497e413709d11d85b096d8e2346310",
+            "bytes": 3
+          }
+        ],
+        "fixtures": [],
+        "parameters": {
+          "圆角半径": 0.1,
+          "拉伸高度": 10,
+          "输入半径范围": "0 < r <= 0.35",
+          "目标边": "上下端均落在 z=10 的开区间 +/-1e-6 内的顶口边",
+          "截面": [
+            "圆",
+            "单边闭合 B 样条",
+            "周期 B 样条",
+            "四条分段边"
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 120,
+        "options": {
+          "case_timeout_seconds": 100,
+          "inputs": [
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1371/1/0.1.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKBool",
+            "TKShHealing",
+            "TKTopAlgo",
+            "TKGeomAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKG2d",
+            "TKGeomBase"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "circle_outcome",
+          "label": "圆截面",
+          "expected": "必须完成且通过有效性与干涉检查",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            168
+          ],
+          "actual": null
+        },
+        {
+          "id": "periodic_outcome",
+          "label": "周期样条截面",
+          "expected": "必须完成且通过有效性与干涉检查",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            168
+          ],
+          "actual": null
+        },
+        {
+          "id": "four_edge_outcome",
+          "label": "四边截面",
+          "expected": "必须完成且通过有效性与干涉检查",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            168
+          ],
+          "actual": null
+        },
+        {
+          "id": "single_edge_outcome",
+          "label": "单边闭合样条截面",
+          "expected": "完成且两项检查通过，或构造正常报告未完成",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            168
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "已完成结果的拓扑有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "各截面构造完成时",
+          "evidence_lines": [
+            131
+          ],
+          "actual": null
+        },
+        {
+          "id": "interference_valid",
+          "label": "已完成结果的干涉检查通过",
+          "expected": true,
+          "tolerance": null,
+          "when": "各截面构造完成时",
+          "evidence_lines": [
+            131
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "三个半径均使用相同的四截面分支；单边样条返回无效形体仍然失败，不等于正常未完成。",
+        "缺陷计数、自交/过小边/其他原因分类及无效面状态用于解释失败，没有独立数量阈值。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

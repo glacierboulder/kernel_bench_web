@@ -1,0 +1,771 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-github-1610",
+    "version": "1",
+    "title": "Fuse two helical tubes across a shallow joint",
+    "manifest": {
+      "path": "issues/occt-github-1610/1/issue.json",
+      "sha256": "390a3cd318e1f8e7fb60c5aaf94d740fb2365e37a811d160b183aabe3e13f9b1",
+      "bytes": 258
+    }
+  },
+  "task": {
+    "id": "occt-github-1610-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-github-1610-single/1.json",
+      "sha256": "504cabfd788ab9476b6899ae053d1cd7bfce7a5b02b50bcc8f7e388859273e41",
+      "bytes": 566
+    }
+  },
+  "source": {
+    "id": "occt801-b8f597c67781",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+    "toolchain_id": "occt1610-gcc",
+    "toolchain_manifest": {
+      "path": "toolchains/occt1610-gcc.json",
+      "sha256": "864c2f95ce420d8d400f661fddbe9b063978bdd9bd78abfd446cd6c97bb8a4f3",
+      "bytes": 480
+    }
+  },
+  "suite": {
+    "id": "occt-github-1610-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-github-1610-suite/1.json",
+      "sha256": "b264e56727d81467de62b5fe445168f72b736e77e81a55c76fe60a73d67e8238",
+      "bytes": 3812
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "original",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1610/original.cpp",
+          "sha256": "264844e935ce6e3f151e14790f8b64daab1a67948ec5d17d0b94e1d82ace4d24",
+          "bytes": 4927
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "场景": 0,
+          "螺旋半径": 50,
+          "管半径": 6,
+          "圈数": [
+            1,
+            6
+          ],
+          "第一管螺旋角（度）": 2.278524728621996,
+          "第二管螺旋角增量（度）": 5.724061592216415,
+          "扫掠模式": "Frenet",
+          "扫掠容差": [
+            1e-05,
+            1e-05,
+            0.01
+          ],
+          "体积积分精度请求": 1e-06,
+          "操作数顺序": [
+            "A",
+            "B"
+          ],
+          "平移": "无"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing",
+            "TKOffset"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "sweep_done",
+          "label": "两根管的扫掠均完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            71
+          ],
+          "actual": null
+        },
+        {
+          "id": "sweep_solid",
+          "label": "两根管的扫掠结果均能固化",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            71
+          ],
+          "actual": null
+        },
+        {
+          "id": "fuse_done",
+          "label": "融合完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            114
+          ],
+          "actual": null
+        },
+        {
+          "id": "fuse_errors",
+          "label": "融合错误标志",
+          "expected": false,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            114
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "融合结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            123
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_solids",
+          "label": "结果的不同实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            123
+          ],
+          "actual": null
+        },
+        {
+          "id": "overlap_removed",
+          "label": "融合移除的重叠体积",
+          "expected": 14.398121,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.01
+          },
+          "when": null,
+          "evidence_lines": [
+            124
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "重叠量 = 两原管体积之和 - 融合体积；第一条打印语句中的固定 expected 字样不是判据。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "swapped",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1610/swapped.cpp",
+          "sha256": "f83e7d0a39f514a02b6dbd11729a86923d41d0c3046ca3f32151c94fdcf1d4ba",
+          "bytes": 4927
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "场景": 1,
+          "螺旋半径": 50,
+          "管半径": 6,
+          "圈数": [
+            1,
+            6
+          ],
+          "第一管螺旋角（度）": 2.278524728621996,
+          "第二管螺旋角增量（度）": 5.724061592216415,
+          "扫掠模式": "Frenet",
+          "扫掠容差": [
+            1e-05,
+            1e-05,
+            0.01
+          ],
+          "体积积分精度请求": 1e-06,
+          "操作数顺序": [
+            "B",
+            "A"
+          ],
+          "平移": "无"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing",
+            "TKOffset"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "sweep_done",
+          "label": "两根管的扫掠均完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            71
+          ],
+          "actual": null
+        },
+        {
+          "id": "sweep_solid",
+          "label": "两根管的扫掠结果均能固化",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            71
+          ],
+          "actual": null
+        },
+        {
+          "id": "fuse_done",
+          "label": "融合完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            114
+          ],
+          "actual": null
+        },
+        {
+          "id": "fuse_errors",
+          "label": "融合错误标志",
+          "expected": false,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            114
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "融合结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            123
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_solids",
+          "label": "结果的不同实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            123
+          ],
+          "actual": null
+        },
+        {
+          "id": "overlap_removed",
+          "label": "融合移除的重叠体积",
+          "expected": 14.398121,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.01
+          },
+          "when": null,
+          "evidence_lines": [
+            124
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "重叠量 = 两原管体积之和 - 融合体积；第一条打印语句中的固定 expected 字样不是判据。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "translated",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1610/translated.cpp",
+          "sha256": "eb955924bb6f157cc147c38c2851fd34e121728fc058b0544fc17ae9a015904f",
+          "bytes": 4927
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "场景": 2,
+          "螺旋半径": 50,
+          "管半径": 6,
+          "圈数": [
+            1,
+            6
+          ],
+          "第一管螺旋角（度）": 2.278524728621996,
+          "第二管螺旋角增量（度）": 5.724061592216415,
+          "扫掠模式": "Frenet",
+          "扫掠容差": [
+            1e-05,
+            1e-05,
+            0.01
+          ],
+          "体积积分精度请求": 1e-06,
+          "操作数顺序": [
+            "A",
+            "B"
+          ],
+          "平移": {
+            "A及B": [
+              40,
+              -25,
+              15
+            ]
+          }
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing",
+            "TKOffset"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "sweep_done",
+          "label": "两根管的扫掠均完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            71
+          ],
+          "actual": null
+        },
+        {
+          "id": "sweep_solid",
+          "label": "两根管的扫掠结果均能固化",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            71
+          ],
+          "actual": null
+        },
+        {
+          "id": "fuse_done",
+          "label": "融合完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            114
+          ],
+          "actual": null
+        },
+        {
+          "id": "fuse_errors",
+          "label": "融合错误标志",
+          "expected": false,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            114
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "融合结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            123
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_solids",
+          "label": "结果的不同实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            123
+          ],
+          "actual": null
+        },
+        {
+          "id": "overlap_removed",
+          "label": "融合移除的重叠体积",
+          "expected": 14.398121,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.01
+          },
+          "when": null,
+          "evidence_lines": [
+            124
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "重叠量 = 两原管体积之和 - 融合体积；第一条打印语句中的固定 expected 字样不是判据。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "separate",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1610/separate.cpp",
+          "sha256": "5f28ded5b2a144fa260e933c159c2d8f288708a19bc0d6bb91ee0f70df84d97a",
+          "bytes": 4927
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "场景": 3,
+          "螺旋半径": 50,
+          "管半径": 6,
+          "圈数": [
+            1,
+            6
+          ],
+          "第一管螺旋角（度）": 2.278524728621996,
+          "第二管螺旋角增量（度）": 5.724061592216415,
+          "扫掠模式": "Frenet",
+          "扫掠容差": [
+            1e-05,
+            1e-05,
+            0.01
+          ],
+          "体积积分精度请求": 1e-06,
+          "操作数顺序": [
+            "A",
+            "B"
+          ],
+          "平移": {
+            "仅B": [
+              500,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing",
+            "TKOffset"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "sweep_done",
+          "label": "两根管的扫掠均完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            71
+          ],
+          "actual": null
+        },
+        {
+          "id": "sweep_solid",
+          "label": "两根管的扫掠结果均能固化",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            71
+          ],
+          "actual": null
+        },
+        {
+          "id": "fuse_done",
+          "label": "融合完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            114
+          ],
+          "actual": null
+        },
+        {
+          "id": "fuse_errors",
+          "label": "融合错误标志",
+          "expected": false,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            114
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "融合结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            123
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_solids",
+          "label": "结果的不同实体数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            123
+          ],
+          "actual": null
+        },
+        {
+          "id": "overlap_removed",
+          "label": "融合移除的重叠体积",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.01
+          },
+          "when": null,
+          "evidence_lines": [
+            124
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "重叠量 = 两原管体积之和 - 融合体积；第一条打印语句中的固定 expected 字样不是判据。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "thick_solid",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1610/thick_solid.cpp",
+          "sha256": "d9581d3f2bd9baa7248fd4cda88ef2fec492beec257cd2b3643283bd1c69cb66",
+          "bytes": 3460
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "几何": "圆形截面与正八边形截面放样后加厚",
+          "圆截面": {
+            "中心": [
+              0,
+              0,
+              0
+            ],
+            "半径": 50
+          },
+          "八边形截面": {
+            "中心": [
+              0,
+              0,
+              100
+            ],
+            "外接半径": 55,
+            "边数": 8
+          },
+          "加厚距离": 2,
+          "加厚构造容差": 0.001,
+          "连接": "GeomAbs_Intersection"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing",
+            "TKOffset"
+          ],
+          "stdout_contains": [
+            "done=1"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "circle_wire_present",
+          "label": "圆截面线框非空",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            85
+          ],
+          "actual": null
+        },
+        {
+          "id": "octagon_wire_present",
+          "label": "八边形截面线框非空",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            89
+          ],
+          "actual": null
+        },
+        {
+          "id": "loft_done",
+          "label": "放样完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            96
+          ],
+          "actual": null
+        },
+        {
+          "id": "thick_solid_done",
+          "label": "加厚构造完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            114
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "此健康回归以 done=1 验收加厚完成；没有螺旋管融合，也没有检查体积、实体数或成品有效性。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

@@ -1,0 +1,729 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-25982",
+    "version": "1",
+    "title": "镜像自由曲面进行广义融合时丢失一侧分割面",
+    "manifest": {
+      "path": "issues/occt-25982/1/issue.json",
+      "sha256": "23c9c9d2a52722090e597cd6eb5da2c2c2bdb400abffa5a496224d5df7d2fd3b",
+      "bytes": 440
+    }
+  },
+  "task": {
+    "id": "occt-25982-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-25982-single/1.json",
+      "sha256": "1b81d0a86af8d8ec4bee08ab4de088f147137628d09a901edcee2c6f1a0b5d71",
+      "bytes": 570
+    }
+  },
+  "source": {
+    "id": "occt68-25982-b-1804bb99a682",
+    "commit": "1804bb99a682a8653a8228408b476a811553b54e",
+    "tree_sha256": "893966c430123523d8d30962e1d8ea2ec8728218b0d46f51d51e60d003be24ff",
+    "toolchain_id": "occt68-wok25982-gcc13",
+    "toolchain_manifest": {
+      "path": "toolchains/occt68-wok25982-gcc13.json",
+      "sha256": "9469dfc4a4898bb3f3f1b3a95e55cad209e258fc597163312c707490540030c3",
+      "bytes": 503
+    }
+  },
+  "suite": {
+    "id": "occt-25982-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-25982-suite/1.json",
+      "sha256": "aaa23a3dcb85eb927395a1cb80f3fed6af265d52ee1dc97e23ed5582e1b1dabb",
+      "bytes": 2602
+    },
+    "support_files": [
+      {
+        "path": "issues/occt-25982/1/public/cdl-toolchain.tar.xz",
+        "sha256": "42c080c1fa48fbc144c2292b920eed81d30036054c0e3beccf136f0edbc93a74",
+        "bytes": 6423356
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "25982-original",
+      "category": "original",
+      "visibility": "public",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "issues/occt-25982/1/public/reproduce.cxx",
+          "sha256": "79085d53335a87da0e833d1b12cae43d3dc75095dddf5ec65d4f3263a57e4d3e",
+          "bytes": 2125
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25982/1/public/bug25982_human_head_3.brep",
+            "sha256": "dab2bea24d9fd0ab438be06df0d8750104911f686e176437efaf4049d84de120",
+            "bytes": 93732
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25982/1/public/bug25982_human_head_3.brep",
+            "sha256": "dab2bea24d9fd0ab438be06df0d8750104911f686e176437efaf4049d84de120",
+            "bytes": 93732
+          }
+        ],
+        "parameters": {
+          "variant": "original",
+          "operation": "BOPAlgo_Builder / BOPAlgo_PaveFiller",
+          "model_inputs": [
+            "bug25982_human_head_3.brep"
+          ],
+          "operand_order": [
+            "原形体的第 4 个面",
+            "镜像副本的第 4 个面"
+          ],
+          "mirror_plane": {
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          },
+          "face_index": 4
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25982/1/public/bug25982_human_head_3.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 6,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 11,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "shell_count",
+          "label": "壳数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "实体数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "总体面积",
+          "expected": 306.285,
+          "tolerance": {
+            "metric": "relative_to_expected",
+            "comparison": "<=",
+            "value": 0.01
+          },
+          "when": null,
+          "evidence_lines": [
+            52
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "判据是结果整体的拓扑计数和面积；未单独断言哪侧被分割，也未检查 BRepCheck 有效性。filler 或 builder 异常不计为几何误差。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25982-swapped",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25982/swapped.cxx",
+          "sha256": "796deec1a3545398fbb89b9ea0f6aef922072ed616ee7a09b0f14d3415c57d1e",
+          "bytes": 4019
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25982/1/public/bug25982_human_head_3.brep",
+            "sha256": "dab2bea24d9fd0ab438be06df0d8750104911f686e176437efaf4049d84de120",
+            "bytes": 93732
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25982/1/public/bug25982_human_head_3.brep",
+            "sha256": "dab2bea24d9fd0ab438be06df0d8750104911f686e176437efaf4049d84de120",
+            "bytes": 93732
+          }
+        ],
+        "parameters": {
+          "variant": "swapped",
+          "operation": "BOPAlgo_Builder / BOPAlgo_PaveFiller",
+          "model_inputs": [
+            "bug25982_human_head_3.brep"
+          ],
+          "operand_order": [
+            "镜像副本的第 4 个面",
+            "原形体的第 4 个面"
+          ],
+          "mirror_plane": {
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          },
+          "face_index": 4,
+          "filler_and_builder_parallel": false
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25982/1/public/bug25982_human_head_3.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "area_finite",
+          "label": "结果面积为有限数",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            77
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 6,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 11,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "shell_count",
+          "label": "壳数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "实体数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "总体面积",
+          "expected": 306.285,
+          "tolerance": {
+            "metric": "relative_to_expected",
+            "comparison": "<=",
+            "value": 0.01
+          },
+          "when": null,
+          "evidence_lines": [
+            77
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "判据是结果整体的拓扑计数和面积；未单独断言哪侧被分割，也未检查 BRepCheck 有效性。filler 或 builder 异常不计为几何误差。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25982-translated",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25982/translated.cxx",
+          "sha256": "002d1cc20feddbeaed318a19a1b624cf0300d086bca0a0b84da7954df98c654e",
+          "bytes": 4022
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25982/1/public/bug25982_human_head_3.brep",
+            "sha256": "dab2bea24d9fd0ab438be06df0d8750104911f686e176437efaf4049d84de120",
+            "bytes": 93732
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25982/1/public/bug25982_human_head_3.brep",
+            "sha256": "dab2bea24d9fd0ab438be06df0d8750104911f686e176437efaf4049d84de120",
+            "bytes": 93732
+          }
+        ],
+        "parameters": {
+          "variant": "translated",
+          "operation": "BOPAlgo_Builder / BOPAlgo_PaveFiller",
+          "model_inputs": [
+            "bug25982_human_head_3.brep"
+          ],
+          "operand_order": [
+            "原形体的第 4 个面",
+            "镜像副本的第 4 个面"
+          ],
+          "translation_both": [
+            0.125,
+            -0.25,
+            0.5
+          ],
+          "mirror_plane": {
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          },
+          "face_index": 4,
+          "filler_and_builder_parallel": false
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25982/1/public/bug25982_human_head_3.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "area_finite",
+          "label": "结果面积为有限数",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            77
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 6,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 11,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "shell_count",
+          "label": "壳数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "实体数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "总体面积",
+          "expected": 306.285,
+          "tolerance": {
+            "metric": "relative_to_expected",
+            "comparison": "<=",
+            "value": 0.01
+          },
+          "when": null,
+          "evidence_lines": [
+            77
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "判据是结果整体的拓扑计数和面积；未单独断言哪侧被分割，也未检查 BRepCheck 有效性。filler 或 builder 异常不计为几何误差。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25982-normal",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25982/normal.cxx",
+          "sha256": "8cefa326a7c9ea94774b637024100b735fb962ede8b2938c78d299c16d86f6da",
+          "bytes": 4018
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25982/1/public/bug25982_human_head_3.brep",
+            "sha256": "dab2bea24d9fd0ab438be06df0d8750104911f686e176437efaf4049d84de120",
+            "bytes": 93732
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25982/1/public/bug25982_human_head_3.brep",
+            "sha256": "dab2bea24d9fd0ab438be06df0d8750104911f686e176437efaf4049d84de120",
+            "bytes": 93732
+          }
+        ],
+        "parameters": {
+          "variant": "normal",
+          "operation": "BOPAlgo_Builder / BOPAlgo_PaveFiller",
+          "plane_origin": [
+            0,
+            0,
+            0
+          ],
+          "plane_normal": [
+            0,
+            0,
+            1
+          ],
+          "face_uv": [
+            [
+              [
+                -2,
+                -1
+              ],
+              [
+                -1,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                -1,
+                1
+              ]
+            ]
+          ],
+          "filler_and_builder_parallel": false
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25982/1/public/bug25982_human_head_3.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "area_finite",
+          "label": "结果面积为有限数",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            77
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 8,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 8,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "shell_count",
+          "label": "壳数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "实体数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            87
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "总体面积",
+          "expected": 4,
+          "tolerance": {
+            "metric": "relative_to_expected",
+            "comparison": "<=",
+            "value": 0.01
+          },
+          "when": null,
+          "evidence_lines": [
+            77
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "判据是结果整体的拓扑计数和面积；未单独断言哪侧被分割，也未检查 BRepCheck 有效性。filler 或 builder 异常不计为几何误差。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

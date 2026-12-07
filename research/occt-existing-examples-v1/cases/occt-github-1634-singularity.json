@@ -1,0 +1,410 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-github-1634-singularity",
+    "version": "1",
+    "title": "Keep a converged parameter hint on a collapsed surface boundary",
+    "manifest": {
+      "path": "issues/occt-github-1634-singularity/1/issue.json",
+      "sha256": "ff28d538fe15b58ac1c00c69aaf07bc87e0f13515be8349ffa9e19b7731d052d",
+      "bytes": 300
+    }
+  },
+  "task": {
+    "id": "occt-github-1634-singularity-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-github-1634-singularity-single/1.json",
+      "sha256": "a2136fc9951b59ea4c6b0663fee196da5512c11f279088b683aa8ef0ae80acb8",
+      "bytes": 632
+    }
+  },
+  "source": {
+    "id": "occt801-b8f597c67781-singularity",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+    "toolchain_id": "occt1116-singularity-gcc",
+    "toolchain_manifest": {
+      "path": "toolchains/occt1116-singularity-gcc.json",
+      "sha256": "35e0c0e5439fb37b19e5f3f7ba35948887c46815e280eb81ed5b59ffc6d56df5",
+      "bytes": 516
+    }
+  },
+  "suite": {
+    "id": "occt-github-1634-singularity-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-github-1634-singularity-suite/1.json",
+      "sha256": "c54c27b3992e0683ebd8acdaff3b12ea53d4c7899d0d5e9eea70a1d2a05a696b",
+      "bytes": 3047
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "original-0",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1634-singularity/original-0.cpp",
+          "sha256": "7fa2b5ed829710879218d17201594bf2f073c50fe5e5eddaeb8934976e960b9f",
+          "bytes": 1402
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "UV提示": [
+            0.375,
+            0.0
+          ],
+          "模型缩放倍数": 1.0,
+          "X向位移": 0.0,
+          "U和V次数": [
+            1,
+            1
+          ],
+          "塌缩边": "v=0",
+          "位置求解精度": "Precision::Confusion()",
+          "采样位置": "塌缩边"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKShHealing"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "uv_hint",
+          "label": "返回的参数位置",
+          "expected": [
+            0.375,
+            0.0
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "space_residual",
+          "label": "重新求值得到的空间残差",
+          "expected": 0,
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "UV 距离是二维范数；空间残差是曲面求值点到目标点的三维距离，不能相互代替。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-1",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1634-singularity/neighborhood-1.cpp",
+          "sha256": "a88cee5940faf2f942a79b8dfd4fec48b90571f84b568122d5d3d15549ab7208",
+          "bytes": 1402
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "UV提示": [
+            0.625,
+            0.0
+          ],
+          "模型缩放倍数": 1.0,
+          "X向位移": 0.0,
+          "U和V次数": [
+            1,
+            1
+          ],
+          "塌缩边": "v=0",
+          "位置求解精度": "Precision::Confusion()",
+          "采样位置": "塌缩边"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKShHealing"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "uv_hint",
+          "label": "返回的参数位置",
+          "expected": [
+            0.625,
+            0.0
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "space_residual",
+          "label": "重新求值得到的空间残差",
+          "expected": 0,
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "UV 距离是二维范数；空间残差是曲面求值点到目标点的三维距离，不能相互代替。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-2",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1634-singularity/neighborhood-2.cpp",
+          "sha256": "1d857600d60fcfa13d1cba2cc586205ac1610e2128bb67b9463c2f14e715be11",
+          "bytes": 1403
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "UV提示": [
+            0.375,
+            0.0
+          ],
+          "模型缩放倍数": 3.0,
+          "X向位移": 12.0,
+          "U和V次数": [
+            1,
+            1
+          ],
+          "塌缩边": "v=0",
+          "位置求解精度": "Precision::Confusion()",
+          "采样位置": "塌缩边"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKShHealing"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "uv_hint",
+          "label": "返回的参数位置",
+          "expected": [
+            0.375,
+            0.0
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "space_residual",
+          "label": "重新求值得到的空间残差",
+          "expected": 0,
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "UV 距离是二维范数；空间残差是曲面求值点到目标点的三维距离，不能相互代替。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression-3",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1634-singularity/regression-3.cpp",
+          "sha256": "6f4c8057c22c4ea401dc4842e3d880e2fc0a0ca81c8fa6830f2e811111342bc8",
+          "bytes": 1404
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "UV提示": [
+            0.375,
+            0.25
+          ],
+          "模型缩放倍数": 1.0,
+          "X向位移": 0.0,
+          "U和V次数": [
+            1,
+            1
+          ],
+          "塌缩边": "v=0",
+          "位置求解精度": "Precision::Confusion()",
+          "采样位置": "内部点"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKShHealing"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "uv_hint",
+          "label": "返回的参数位置",
+          "expected": [
+            0.375,
+            0.25
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "space_residual",
+          "label": "重新求值得到的空间残差",
+          "expected": 0,
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "UV 距离是二维范数；空间残差是曲面求值点到目标点的三维距离，不能相互代替。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

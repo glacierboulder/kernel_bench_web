@@ -1,0 +1,540 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-github-1702",
+    "version": "1",
+    "title": "双边圆角报告成功但产生无效线框",
+    "manifest": {
+      "path": "issues/occt-github-1702/1/issue.json",
+      "sha256": "1eeb6d94163a9e0059231b2ed644f933d728e0a56bf7369b4be9f97f42acff72",
+      "bytes": 388
+    }
+  },
+  "task": {
+    "id": "occt-single-github-1702",
+    "version": "1",
+    "manifest": {
+      "path": "groups/single/occt-github-1702/1.json",
+      "sha256": "d0a9f1cb8645ac80ca99f5f20e3531ab6630b37c298ba53cc67683660400837f",
+      "bytes": 609
+    }
+  },
+  "source": {
+    "id": "occt801-1702-b-b8f597c67781",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+    "toolchain_id": "occt8-gcc13-cpp-20261112",
+    "toolchain_manifest": {
+      "path": "toolchains/occt8-gcc13-cpp-20261112.json",
+      "sha256": "859802cd60dc1127b7f5951f0688ac27d953d653b4c915fa6b4231620d8d39a0",
+      "bytes": 501
+    }
+  },
+  "suite": {
+    "id": "occt-single-github-1702-checks",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/single/occt-github-1702/1.json",
+      "sha256": "8cba11d5d01cb92ca5989b20b6102781d257af721a541cee56e632798e37add7",
+      "bytes": 4072
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "1702-original",
+      "category": "original",
+      "visibility": "public",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1702/1/check.cpp",
+          "sha256": "8818acb8ebd95c1b079bb0caa1bf3830af9fb5ce0744fa0186547d5eb4cd3971",
+          "bytes": 4163
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-github-1702/1/public/inputs/bar_plate_r1.6.brep",
+            "sha256": "975b482d5a38fb930a0720b42bd2c48a352e7b0dd53c773fca686ee8884d35a0",
+            "bytes": 21821
+          },
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1702/1/original.txt",
+            "sha256": "f8540475a5a8f3dd3276bfe2d7d9251e2f42f538229a8d123f31bd0639c1d118",
+            "bytes": 25
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-github-1702/1/public/inputs/bar_plate_r1.6.brep",
+            "sha256": "975b482d5a38fb930a0720b42bd2c48a352e7b0dd53c773fca686ee8884d35a0",
+            "bytes": 21821
+          }
+        ],
+        "parameters": {
+          "输入形体": "bar_plate_r1.6.brep",
+          "半径": 1.3,
+          "索引边": [
+            11,
+            21
+          ],
+          "干涉检查模式": [
+            "SelfInterMode",
+            "SmallEdgeMode"
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45,
+          "inputs": [
+            "issues/occt-github-1702/1/public/inputs/bar_plate_r1.6.brep",
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1702/1/original.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKTopAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKGeomBase",
+            "TKGeomAlgo"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "input_valid",
+          "label": "输入非空且拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "controlled_refusal",
+          "label": "是否允许构造正常报告未完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            60
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_present",
+          "label": "圆角结果非空",
+          "expected": true,
+          "tolerance": null,
+          "when": "构造报告完成时",
+          "evidence_lines": [
+            63
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "圆角结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "构造报告完成时",
+          "evidence_lines": [
+            66
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "场景文件决定模式、半径、选边；共享源码中其他模式的判据不属于此检查点。",
+        "正常未完成可直接通过，后续几何量不适用；没有承认异常退出。",
+        "执行自交和小边分析但只打印 faults；没有空故障列表断言，也没有顶点容差、体积或高度阈值。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "1702-line",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1702/1/check.cpp",
+          "sha256": "8818acb8ebd95c1b079bb0caa1bf3830af9fb5ce0744fa0186547d5eb4cd3971",
+          "bytes": 4163
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-github-1702/1/public/inputs/bar_plate_r1.6.brep",
+            "sha256": "975b482d5a38fb930a0720b42bd2c48a352e7b0dd53c773fca686ee8884d35a0",
+            "bytes": 21821
+          },
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1702/1/line.txt",
+            "sha256": "edb94ac39670fc48c07a47d01b01002f46e3638745f2cfb0794fb5b9b7e11cfa",
+            "bytes": 20
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-github-1702/1/public/inputs/bar_plate_r1.6.brep",
+            "sha256": "975b482d5a38fb930a0720b42bd2c48a352e7b0dd53c773fca686ee8884d35a0",
+            "bytes": 21821
+          }
+        ],
+        "parameters": {
+          "输入形体": "bar_plate_r1.6.brep",
+          "半径": 1.3,
+          "索引边": [
+            11
+          ],
+          "干涉检查模式": [
+            "SelfInterMode",
+            "SmallEdgeMode"
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45,
+          "inputs": [
+            "issues/occt-github-1702/1/public/inputs/bar_plate_r1.6.brep",
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1702/1/line.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKTopAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKGeomBase",
+            "TKGeomAlgo"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "input_valid",
+          "label": "输入非空且拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "controlled_refusal",
+          "label": "是否允许构造正常报告未完成",
+          "expected": false,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            61
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_present",
+          "label": "圆角结果非空",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            63
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "圆角结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            66
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "场景文件决定模式、半径、选边；共享源码中其他模式的判据不属于此检查点。",
+        "必须完成圆角，未完成和空形体都不是通过分支。",
+        "执行自交和小边分析但只打印 faults；没有空故障列表断言，也没有顶点容差、体积或高度阈值。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "1702-arc",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1702/1/check.cpp",
+          "sha256": "8818acb8ebd95c1b079bb0caa1bf3830af9fb5ce0744fa0186547d5eb4cd3971",
+          "bytes": 4163
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-github-1702/1/public/inputs/bar_plate_r1.6.brep",
+            "sha256": "975b482d5a38fb930a0720b42bd2c48a352e7b0dd53c773fca686ee8884d35a0",
+            "bytes": 21821
+          },
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1702/1/arc.txt",
+            "sha256": "db441852daf04a6acdb4faa10d505f1adeb41c304299419f7055249e44561b8a",
+            "bytes": 19
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-github-1702/1/public/inputs/bar_plate_r1.6.brep",
+            "sha256": "975b482d5a38fb930a0720b42bd2c48a352e7b0dd53c773fca686ee8884d35a0",
+            "bytes": 21821
+          }
+        ],
+        "parameters": {
+          "输入形体": "bar_plate_r1.6.brep",
+          "半径": 1.3,
+          "索引边": [
+            21
+          ],
+          "干涉检查模式": [
+            "SelfInterMode",
+            "SmallEdgeMode"
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45,
+          "inputs": [
+            "issues/occt-github-1702/1/public/inputs/bar_plate_r1.6.brep",
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1702/1/arc.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKTopAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKGeomBase",
+            "TKGeomAlgo"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "input_valid",
+          "label": "输入非空且拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "controlled_refusal",
+          "label": "是否允许构造正常报告未完成",
+          "expected": false,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            61
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_present",
+          "label": "圆角结果非空",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            63
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "圆角结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            66
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "场景文件决定模式、半径、选边；共享源码中其他模式的判据不属于此检查点。",
+        "必须完成圆角，未完成和空形体都不是通过分支。",
+        "执行自交和小边分析但只打印 faults；没有空故障列表断言，也没有顶点容差、体积或高度阈值。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "1702-near",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1702/1/check.cpp",
+          "sha256": "8818acb8ebd95c1b079bb0caa1bf3830af9fb5ce0744fa0186547d5eb4cd3971",
+          "bytes": 4163
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-github-1702/1/public/inputs/bar_plate_r1.5.brep",
+            "sha256": "fdb9f4743fde9b2b7535b3a7a292ee40243ff318bf767fd51e91fdddce01457c",
+            "bytes": 21855
+          },
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1702/1/near.txt",
+            "sha256": "7bb190a6677e1fdb4c905b6ea1f32c07cd09ce043527ff68d60497f3401e9683",
+            "bytes": 21
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-github-1702/1/public/inputs/bar_plate_r1.5.brep",
+            "sha256": "fdb9f4743fde9b2b7535b3a7a292ee40243ff318bf767fd51e91fdddce01457c",
+            "bytes": 21855
+          }
+        ],
+        "parameters": {
+          "输入形体": "bar_plate_r1.5.brep",
+          "半径": 1.3,
+          "索引边": [
+            11,
+            21
+          ],
+          "干涉检查模式": [
+            "SelfInterMode",
+            "SmallEdgeMode"
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45,
+          "inputs": [
+            "issues/occt-github-1702/1/public/inputs/bar_plate_r1.5.brep",
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1702/1/near.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKTopAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKGeomBase",
+            "TKGeomAlgo"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "input_valid",
+          "label": "输入非空且拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "controlled_refusal",
+          "label": "是否允许构造正常报告未完成",
+          "expected": false,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            61
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_present",
+          "label": "圆角结果非空",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            63
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "圆角结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            66
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "场景文件决定模式、半径、选边；共享源码中其他模式的判据不属于此检查点。",
+        "必须完成圆角，未完成和空形体都不是通过分支。",
+        "执行自交和小边分析但只打印 faults；没有空故障列表断言，也没有顶点容差、体积或高度阈值。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

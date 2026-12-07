@@ -1,0 +1,756 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-github-1587",
+    "version": "1",
+    "title": "Centroidal inertia from adaptive plane integration",
+    "manifest": {
+      "path": "issues/occt-github-1587/1/issue.json",
+      "sha256": "e3b698e443d6ef10228af024f0a3d690e26ddd6b8a7961628a5f563a031c0140",
+      "bytes": 280
+    }
+  },
+  "task": {
+    "id": "occt-github-1587-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-github-1587-single/1.json",
+      "sha256": "d6f47b070822fe217ab75d000d5ecadbd13cb573c72d68e39c40c929bb827e21",
+      "bytes": 588
+    }
+  },
+  "source": {
+    "id": "occt801-b8f597c67781-plane-properties",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+    "toolchain_id": "occt1115-plane-properties-gcc",
+    "toolchain_manifest": {
+      "path": "toolchains/occt1115-plane-properties-gcc.json",
+      "sha256": "99014a8309ac311df3df00f32a35e779c156ce04bcdb8fcb47a0a175376ef279",
+      "bytes": 531
+    }
+  },
+  "suite": {
+    "id": "occt-github-1587-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-github-1587-suite/1.json",
+      "sha256": "33d0c5fdf03a06e48c2c6c6dddbe54b199587b4a68937a3b55b18ad0ea27750e",
+      "bytes": 2899
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "original-0",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1587/original-0.cpp",
+          "sha256": "b5c2973f46c50e5b9a20a51dad03dfa55594138944c3c38a09d96813f6406ab4",
+          "bytes": 1256
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "宽": 3.0,
+          "深": 4.0,
+          "高": 2.0,
+          "参考平面Z": 0.0,
+          "表面Z": 2.0,
+          "惯性对角解析式": [
+            "m*(d^2+h^2)/12",
+            "m*(w^2+h^2)/12",
+            "m*(w^2+d^2)/12"
+          ],
+          "积分路径": "BRepGProp_Vinert 平面参考、自适应重载",
+          "积分位置点": [
+            0,
+            0,
+            0
+          ],
+          "积分精度请求": 1e-08
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "face_done",
+          "label": "平面面片构造成功",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        },
+        {
+          "id": "mass",
+          "label": "质量",
+          "expected": 24.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            24
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_xx",
+          "label": "质心惯性矩阵分量 Ixx",
+          "expected": 40.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_xy",
+          "label": "质心惯性矩阵分量 Ixy",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_xz",
+          "label": "质心惯性矩阵分量 Ixz",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_yy",
+          "label": "质心惯性矩阵分量 Iyy",
+          "expected": 26.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_yz",
+          "label": "质心惯性矩阵分量 Iyz",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_zz",
+          "label": "质心惯性矩阵分量 Izz",
+          "expected": 50.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "积分精度请求与结果的绝对误差上限不同；没有额外的质心位置断言。",
+        "只验上三角的六个独立分量，没有对称位置的重复读数。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-1",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1587/neighborhood-1.cpp",
+          "sha256": "b4823ce8bf0611275052e586bf9c03d827f60690010a51af1e7f13730de439ca",
+          "bytes": 1258
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "宽": 2.5,
+          "深": 6.0,
+          "高": 2.0,
+          "参考平面Z": 0.0,
+          "表面Z": 2.0,
+          "惯性对角解析式": [
+            "m*(d^2+h^2)/12",
+            "m*(w^2+h^2)/12",
+            "m*(w^2+d^2)/12"
+          ],
+          "积分路径": "BRepGProp_Vinert 平面参考、自适应重载",
+          "积分位置点": [
+            0,
+            0,
+            0
+          ],
+          "积分精度请求": 1e-08
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "face_done",
+          "label": "平面面片构造成功",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        },
+        {
+          "id": "mass",
+          "label": "质量",
+          "expected": 30.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            24
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_xx",
+          "label": "质心惯性矩阵分量 Ixx",
+          "expected": 100.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_xy",
+          "label": "质心惯性矩阵分量 Ixy",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_xz",
+          "label": "质心惯性矩阵分量 Ixz",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_yy",
+          "label": "质心惯性矩阵分量 Iyy",
+          "expected": 25.625,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_yz",
+          "label": "质心惯性矩阵分量 Iyz",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_zz",
+          "label": "质心惯性矩阵分量 Izz",
+          "expected": 105.625,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "积分精度请求与结果的绝对误差上限不同；没有额外的质心位置断言。",
+        "只验上三角的六个独立分量，没有对称位置的重复读数。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-2",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1587/neighborhood-2.cpp",
+          "sha256": "d1c74daed68277c4134cc1613dabce85eb6e74fc6d1ec65391981fff070425a0",
+          "bytes": 1256
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "宽": 3.0,
+          "深": 4.0,
+          "高": 5.0,
+          "参考平面Z": 0.0,
+          "表面Z": 5.0,
+          "惯性对角解析式": [
+            "m*(d^2+h^2)/12",
+            "m*(w^2+h^2)/12",
+            "m*(w^2+d^2)/12"
+          ],
+          "积分路径": "BRepGProp_Vinert 平面参考、自适应重载",
+          "积分位置点": [
+            0,
+            0,
+            0
+          ],
+          "积分精度请求": 1e-08
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "face_done",
+          "label": "平面面片构造成功",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        },
+        {
+          "id": "mass",
+          "label": "质量",
+          "expected": 60.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            24
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_xx",
+          "label": "质心惯性矩阵分量 Ixx",
+          "expected": 205.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_xy",
+          "label": "质心惯性矩阵分量 Ixy",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_xz",
+          "label": "质心惯性矩阵分量 Ixz",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_yy",
+          "label": "质心惯性矩阵分量 Iyy",
+          "expected": 170.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_yz",
+          "label": "质心惯性矩阵分量 Iyz",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_zz",
+          "label": "质心惯性矩阵分量 Izz",
+          "expected": 125.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "积分精度请求与结果的绝对误差上限不同；没有额外的质心位置断言。",
+        "只验上三角的六个独立分量，没有对称位置的重复读数。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression-3",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1587/regression-3.cpp",
+          "sha256": "7b4bbdb516b3ffca82820acb04cc48ccef82dccb33c23bcb49b68b28f12840a4",
+          "bytes": 1355
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "宽": 3.0,
+          "深": 4.0,
+          "高": 2.0,
+          "参考平面Z": 0.0,
+          "表面Z": 2.0,
+          "惯性对角解析式": [
+            "m*(d^2+h^2)/12",
+            "m*(w^2+h^2)/12",
+            "m*(w^2+d^2)/12"
+          ],
+          "积分路径": "长方体 BRepGProp::VolumeProperties"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "face_done",
+          "label": "平面面片构造成功",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            16
+          ],
+          "actual": null
+        },
+        {
+          "id": "mass",
+          "label": "质量",
+          "expected": 24.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            26
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_xx",
+          "label": "质心惯性矩阵分量 Ixx",
+          "expected": 40.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_xy",
+          "label": "质心惯性矩阵分量 Ixy",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_xz",
+          "label": "质心惯性矩阵分量 Ixz",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_yy",
+          "label": "质心惯性矩阵分量 Iyy",
+          "expected": 26.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_yz",
+          "label": "质心惯性矩阵分量 Iyz",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        },
+        {
+          "id": "i_zz",
+          "label": "质心惯性矩阵分量 Izz",
+          "expected": 50.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-09
+          },
+          "when": null,
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "此对照使用实体质量属性，不把平面自适应积分视为已测试。",
+        "只验上三角的六个独立分量，没有对称位置的重复读数。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

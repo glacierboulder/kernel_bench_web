@@ -1,0 +1,723 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-github-1501",
+    "version": "1",
+    "title": "Continuity of fillets on periodic spines",
+    "manifest": {
+      "path": "issues/occt-github-1501/1/issue.json",
+      "sha256": "9a2a1670e6c9cdc95690fb94d970a47bc10c8b6d1c1b778b7691e503f8db1074",
+      "bytes": 269
+    }
+  },
+  "task": {
+    "id": "occt-github-1501-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-github-1501-single/1.json",
+      "sha256": "98d1b38495c6c5e980ae68692d3d5d3866f3a7c4843aec0a88dad1ef916a7555",
+      "bytes": 579
+    }
+  },
+  "source": {
+    "id": "occt801-b8f597c67781-periodic-fillet",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+    "toolchain_id": "occt1115-periodic-fillet-gcc",
+    "toolchain_manifest": {
+      "path": "toolchains/occt1115-periodic-fillet-gcc.json",
+      "sha256": "1346fc507e7d3a79dd4733409bc9e2b753a7a3023a988a97ad7e5411a5152b43",
+      "bytes": 528
+    }
+  },
+  "suite": {
+    "id": "occt-github-1501-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-github-1501-suite/1.json",
+      "sha256": "6710a1bbabc7b4c9eb92b4d82cef531b6df9018aca5e1ef9f231702b55cea2d0",
+      "bytes": 4834
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "original-0",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1501/original-0.cpp",
+          "sha256": "a3229d7a74aac62233cc404514626bf4a10b8a989d177312ac4566bbfcd3a521",
+          "bytes": 14877
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "entrypoint": "PeriodicSpine_TangentCurvatureJump_DoesNotCreateC0Surface",
+          "底矩形尺寸": [
+            50,
+            70
+          ],
+          "高度": 30,
+          "外倾角（度）": 10,
+          "贯高边圆角半径": 10,
+          "底口圆角半径": 5,
+          "底口圆角": "Rational",
+          "SetParams": [
+            0.01,
+            0.0001,
+            1e-05,
+            0.0001,
+            1e-05,
+            0.001
+          ],
+          "连续性": "C1",
+          "连续性角度容差": 0.01
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing",
+            "TKOffset",
+            "TKFillet",
+            "TKBool"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "loft_done",
+          "label": "放样完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            323
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertical_edges",
+          "label": "贯高边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            338
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertical_fillet_done",
+          "label": "贯高边圆角完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            340
+          ],
+          "actual": null
+        },
+        {
+          "id": "bottom_edges",
+          "label": "底口备选边数",
+          "expected": 8,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            353
+          ],
+          "actual": null
+        },
+        {
+          "id": "bottom_fillet_done",
+          "label": "底口圆角完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            362
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_present",
+          "label": "圆角结果非空",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            365
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "圆角结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            366
+          ],
+          "actual": null
+        },
+        {
+          "id": "distinct_faces",
+          "label": "结果的不同面数",
+          "expected": 18,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            371
+          ],
+          "actual": null
+        },
+        {
+          "id": "distinct_edges",
+          "label": "结果的不同边数",
+          "expected": 40,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            372
+          ],
+          "actual": null
+        },
+        {
+          "id": "c_zero_faces",
+          "label": "内部结点达到 C0 判据的样条面数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            373
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "逐一选取八条底口边为种子；每一份结果都要满足完成、有效性、计数和连续性判据。",
+        "只扫描 B 样条面的内部 U/V 结点；任一方向重数 >= 对应次数，即将该面计一次。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-1",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1501/neighborhood-1.cpp",
+          "sha256": "aca4caca29166dbc3ca0e9a9b24203708944c84af9da1c3eefbc90261c755298",
+          "bytes": 14879
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "entrypoint": "TangentCurvatureJump_ScaledGuide_ReducesClosureMultiplicity",
+          "脊线拟合容差": 0.0001,
+          "连续性请求": "C1",
+          "导线": "两直线与两半圆组成的闭合跑道",
+          "基准半径": 10,
+          "基准直线长": 50,
+          "缩放倍数": [
+            1,
+            10000.0
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing",
+            "TKOffset",
+            "TKFillet",
+            "TKBool"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "curve_present",
+          "label": "脊线 B 样条非空",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            307
+          ],
+          "actual": null
+        },
+        {
+          "id": "curve_periodic",
+          "label": "脊线 B 样条周期性",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            308
+          ],
+          "actual": null
+        },
+        {
+          "id": "closure_multiplicity",
+          "label": "首结点重数",
+          "expected": "<= 曲线次数 - 2",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            309
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "这里直接检查脊线曲线，不把原例的圆角成品拓扑计数用于该分支。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-2",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1501/neighborhood-2.cpp",
+          "sha256": "30a16ded81cb2f1477911fb3a8879f47d7cb516d8451a7f0506dd9956d4bbde7",
+          "bytes": 14836
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "entrypoint": "SingleSmallScale",
+          "脊线拟合容差": 0.0001,
+          "连续性请求": "C1",
+          "导线": "两直线与两半圆组成的闭合跑道",
+          "基准半径": 10,
+          "基准直线长": 50,
+          "缩放倍数": [
+            0.1
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing",
+            "TKOffset",
+            "TKFillet",
+            "TKBool"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "curve_present",
+          "label": "脊线 B 样条非空",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            385
+          ],
+          "actual": null
+        },
+        {
+          "id": "curve_periodic",
+          "label": "脊线 B 样条周期性",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            386
+          ],
+          "actual": null
+        },
+        {
+          "id": "closure_multiplicity",
+          "label": "首结点重数",
+          "expected": "<= 曲线次数 - 2",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            387
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "这里直接检查脊线曲线，不把原例的圆角成品拓扑计数用于该分支。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression-3",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1501/regression-3.cpp",
+          "sha256": "4bc8312a421ed7f88621d3614b5a771f6e62d337f02a65017f808142db5b0ce1",
+          "bytes": 14881
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "entrypoint": "ExactMultiEdgeCircle_NoApproximation_KeepsClosureMultiplicity",
+          "脊线拟合容差": 0.0001,
+          "连续性请求": "C1",
+          "导线": "四条四分之一圆弧",
+          "圆半径": 20
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing",
+            "TKOffset",
+            "TKFillet",
+            "TKBool"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "curve_present",
+          "label": "脊线 B 样条非空",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            227
+          ],
+          "actual": null
+        },
+        {
+          "id": "curve_periodic",
+          "label": "脊线 B 样条周期性",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            228
+          ],
+          "actual": null
+        },
+        {
+          "id": "closure_multiplicity",
+          "label": "首结点重数",
+          "expected": "= 曲线次数",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            229
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "这里直接检查脊线曲线，不把原例的圆角成品拓扑计数用于该分支。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression-4",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1501/regression-4.cpp",
+          "sha256": "f2b56b09d835667d60dc22e1107bc45f564d5992c018abe84297d69aa39a5228",
+          "bytes": 14882
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "entrypoint": "ExactMultiEdgeEllipse_NoApproximation_KeepsClosureMultiplicity",
+          "脊线拟合容差": 0.0001,
+          "连续性请求": "C1",
+          "导线": "两条半椭圆弧",
+          "基准长短半轴": [
+            30,
+            20
+          ],
+          "缩放倍数": [
+            1,
+            10000.0
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing",
+            "TKOffset",
+            "TKFillet",
+            "TKBool"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "curve_present",
+          "label": "脊线 B 样条非空",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            241
+          ],
+          "actual": null
+        },
+        {
+          "id": "curve_periodic",
+          "label": "脊线 B 样条周期性",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            242
+          ],
+          "actual": null
+        },
+        {
+          "id": "closure_multiplicity",
+          "label": "首结点重数",
+          "expected": "= 曲线次数",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            243
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "这里直接检查脊线曲线，不把原例的圆角成品拓扑计数用于该分支。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression-5",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1501/regression-5.cpp",
+          "sha256": "032a3fb38525246b74cdb135a6655309e2946e74d5d27314a523fbd8499a3010",
+          "bytes": 14863
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "entrypoint": "PeriodicAnalyticSpineKeepsParticularSurface",
+          "圆柱": {
+            "半径": 20,
+            "高度": 50
+          },
+          "圆台": {
+            "底半径": 25,
+            "顶半径": 12,
+            "高度": 50
+          },
+          "圆角": "Rational",
+          "圆角半径": 4
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKBRep",
+            "TKGeomAlgo",
+            "TKTopAlgo",
+            "TKPrim",
+            "TKBO",
+            "TKShHealing",
+            "TKOffset",
+            "TKFillet",
+            "TKBool"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "input_circle_edges",
+          "label": "每个输入的圆边数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            295
+          ],
+          "actual": null
+        },
+        {
+          "id": "fillet_done",
+          "label": "圆边圆角完成",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            270
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_present",
+          "label": "结果非空",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            274
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            276
+          ],
+          "actual": null
+        },
+        {
+          "id": "torus_faces",
+          "label": "每个结果中的环面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            290
+          ],
+          "actual": null
+        },
+        {
+          "id": "bspline_faces",
+          "label": "每个结果中的 B 样条面数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            292
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "分别对每个解析实体的每条圆边做圆角，不沿用原例的面数、边数或 C0 面判据。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

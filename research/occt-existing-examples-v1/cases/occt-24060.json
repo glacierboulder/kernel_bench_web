@@ -1,0 +1,640 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-24060",
+    "version": "1",
+    "title": "General Fuse 在方形面的角点保留了重复顶点",
+    "manifest": {
+      "path": "issues/occt-24060/1/issue.json",
+      "sha256": "fb15ff4d47529d1861faab4e61a0758047cf201d46d3c469a582e38046794bef",
+      "bytes": 394
+    }
+  },
+  "task": {
+    "id": "occt-24060-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-24060-single/1.json",
+      "sha256": "27fd26fe0f8867380056af0edf0b556a82c1a9966259453b2e7d77b307c6e291",
+      "bytes": 565
+    }
+  },
+  "source": {
+    "id": "occt66-24060-b-9733d9b31b3f",
+    "commit": "9733d9b31b3f77a68443654541ddea5030b3d1f7",
+    "tree_sha256": "88193b113d78d65bbbcd30bcf85dfef8228e0ff764e003f70911c0d96f70b045",
+    "toolchain_id": "occt66-wok24060-gcc13",
+    "toolchain_manifest": {
+      "path": "toolchains/occt66-wok24060-gcc13.json",
+      "sha256": "d3b3e2a34b77d0d96e63750314ceec567f170d49cf4c0f07750d6ce6d8327bd2",
+      "bytes": 503
+    }
+  },
+  "suite": {
+    "id": "occt-24060-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-24060-suite/1.json",
+      "sha256": "7a2edab3a9e003f6e4735da8dc6c33f1ffcb0ad55b4af73044a9258405f2b9ed",
+      "bytes": 2297
+    },
+    "support_files": [
+      {
+        "path": "issues/occt-24060/1/public/cdl-toolchain.tar.xz",
+        "sha256": "4046800860cbee4d05e8a4758ba4be3cd551e1fd19d3b6ed9c2b0f36093b26ac",
+        "bytes": 6424144
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "24060-original",
+      "category": "original",
+      "visibility": "public",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "issues/occt-24060/1/public/reproduce.cxx",
+          "sha256": "22562c346b10b7af610a55062cb131ade66e4fdb4e000492b3dcd7a45cea3383",
+          "bytes": 1966
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "original",
+          "operation": "BOPAlgo_Builder",
+          "face_corners": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "added_point": [
+            0,
+            0,
+            1
+          ],
+          "operand_order": [
+            "面",
+            "顶点"
+          ],
+          "coincident_selection": {
+            "distance_to": "added_point",
+            "operator": "<",
+            "value": 1e-08
+          }
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "coincident_vertex_count",
+          "label": "新增点位置处不同拓扑顶点数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "结果面积",
+          "expected": 1,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-07
+          },
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "按拓扑身份去重后，以距新增点严格小于 1e-8 计数。builder 报错或返回空句柄时虽写 FAIL，未测共点数。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "24060-swapped",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt24060/swapped.cxx",
+          "sha256": "6ce592dc38494c690c7bdb48c20af6853a462a1aec42c3f5f2e37befb5821e15",
+          "bytes": 1966
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "swapped",
+          "operation": "BOPAlgo_Builder",
+          "face_corners": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "added_point": [
+            0,
+            0,
+            1
+          ],
+          "operand_order": [
+            "顶点",
+            "面"
+          ],
+          "coincident_selection": {
+            "distance_to": "added_point",
+            "operator": "<",
+            "value": 1e-08
+          }
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "coincident_vertex_count",
+          "label": "新增点位置处不同拓扑顶点数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "结果面积",
+          "expected": 1,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-07
+          },
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "按拓扑身份去重后，以距新增点严格小于 1e-8 计数。builder 报错或返回空句柄时虽写 FAIL，未测共点数。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "24060-translated",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt24060/translated.cxx",
+          "sha256": "7e09a82642f616b07d3b31122f63a4204261ccfe274ced17141881eae352c1c5",
+          "bytes": 1966
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "translated",
+          "operation": "BOPAlgo_Builder",
+          "face_corners": [
+            [
+              3.5,
+              0,
+              0
+            ],
+            [
+              3.5,
+              0,
+              1
+            ],
+            [
+              4.5,
+              0,
+              1
+            ],
+            [
+              4.5,
+              0,
+              0
+            ]
+          ],
+          "added_point": [
+            3.5,
+            0,
+            1
+          ],
+          "operand_order": [
+            "面",
+            "顶点"
+          ],
+          "coincident_selection": {
+            "distance_to": "added_point",
+            "operator": "<",
+            "value": 1e-08
+          }
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "coincident_vertex_count",
+          "label": "新增点位置处不同拓扑顶点数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "结果面积",
+          "expected": 1,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-07
+          },
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "按拓扑身份去重后，以距新增点严格小于 1e-8 计数。builder 报错或返回空句柄时虽写 FAIL，未测共点数。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "24060-normal",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt24060/normal.cxx",
+          "sha256": "306f0a7fc7ae236fe68bf7a5eacbfa54fd12ded32ee230666a63fe0de9c342a8",
+          "bytes": 1966
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "normal",
+          "operation": "BOPAlgo_Builder",
+          "face_corners": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "added_point": [
+            0,
+            2,
+            1
+          ],
+          "operand_order": [
+            "面",
+            "顶点"
+          ],
+          "coincident_selection": {
+            "distance_to": "added_point",
+            "operator": "<",
+            "value": 1e-08
+          }
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 5,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "coincident_vertex_count",
+          "label": "新增点位置处不同拓扑顶点数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "结果面积",
+          "expected": 1,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-07
+          },
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "按拓扑身份去重后，以距新增点严格小于 1e-8 计数。builder 报错或返回空句柄时虽写 FAIL，未测共点数。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-25828",
+    "version": "1",
+    "title": "两个复杂形体的截交结果缺少一段曲线",
+    "manifest": {
+      "path": "issues/occt-25828/1/issue.json",
+      "sha256": "5240f6d6769015ff27a59e57605b892acb3a9a4131eca625d44ef345a3772050",
+      "bytes": 448
+    }
+  },
+  "task": {
+    "id": "occt-25828-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-25828-single/1.json",
+      "sha256": "5feb22595c33fcc440381aca9684de89d7c250423b8fe78f9068a1ed12e82410",
+      "bytes": 561
+    }
+  },
+  "source": {
+    "id": "occt68-25828-b-5bffb8828265",
+    "commit": "5bffb8828265a829f7f938639a92076294a62cff",
+    "tree_sha256": "55dc5b618b8bab0c05bee5c352fcf769d1c918fc4ed3ff3cce98f81c0fe63ab5",
+    "toolchain_id": "occt68-wok25828-gcc13",
+    "toolchain_manifest": {
+      "path": "toolchains/occt68-wok25828-gcc13.json",
+      "sha256": "a177e9e0e3521db719f874976b4d2673d9dab9da36c7d199b5b8239aab66f2df",
+      "bytes": 503
+    }
+  },
+  "suite": {
+    "id": "occt-25828-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-25828-suite/1.json",
+      "sha256": "2154f9ad5f43decb51138b0201e8e3eaff3fab88e34c676009fbc38ba3609cd9",
+      "bytes": 2649
+    },
+    "support_files": [
+      {
+        "path": "issues/occt-25828/1/public/cdl-toolchain.tar.xz",
+        "sha256": "42c080c1fa48fbc144c2292b920eed81d30036054c0e3beccf136f0edbc93a74",
+        "bytes": 6423356
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "25828-original",
+      "category": "original",
+      "visibility": "public",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "issues/occt-25828/1/public/reproduce.cxx",
+          "sha256": "df95014e818af1b8629fb8f2865a8c10f28301279d73f45bbb29eec482949c6c",
+          "bytes": 2113
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25828/1/public/buc60462a.brep",
+            "sha256": "b8e56a69ce345327c41391c5268297758dead009337e4b8b302f9f6e83a3e591",
+            "bytes": 70336
+          },
+          {
+            "path": "issues/occt-25828/1/public/buc60462b.brep",
+            "sha256": "4f446681eb56266fceded0e08c7d77c5ece54acaafabbcdb3747f72292eaca09",
+            "bytes": 196198
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25828/1/public/buc60462a.brep",
+            "sha256": "b8e56a69ce345327c41391c5268297758dead009337e4b8b302f9f6e83a3e591",
+            "bytes": 70336
+          },
+          {
+            "path": "issues/occt-25828/1/public/buc60462b.brep",
+            "sha256": "4f446681eb56266fceded0e08c7d77c5ece54acaafabbcdb3747f72292eaca09",
+            "bytes": 196198
+          }
+        ],
+        "parameters": {
+          "variant": "original",
+          "operation": "BRepAlgoAPI_Section",
+          "approximation": true,
+          "pcurve_on_first": true,
+          "pcurve_on_second": true,
+          "fuzzy_value": 0,
+          "run_parallel": false,
+          "model_inputs": [
+            "buc60462a.brep",
+            "buc60462b.brep"
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25828/1/public/buc60462a.brep",
+            "issues/occt-25828/1/public/buc60462b.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            48
+          ],
+          "actual": null
+        },
+        {
+          "id": "length_finite",
+          "label": "截交长度为有限数",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            48
+          ],
+          "actual": null
+        },
+        {
+          "id": "total_length",
+          "label": "截交总长",
+          "expected": 264.314,
+          "tolerance": {
+            "metric": "relative_to_expected",
+            "comparison": "<=",
+            "value": 0.01
+          },
+          "when": null,
+          "evidence_lines": [
+            48
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "总长容差为参考值的 1%，含边界；顶点、边、面和实体数仅打印，不是本例判据。",
+        "截交未完成或空句柄时不会进入几何判定。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25828-rotated",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25828/rotated.cxx",
+          "sha256": "90b1a93cfdf794edcdbfa52563f160277cf153409edbf535434fc80b3b5c7949",
+          "bytes": 2286
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25828/1/public/buc60462a.brep",
+            "sha256": "b8e56a69ce345327c41391c5268297758dead009337e4b8b302f9f6e83a3e591",
+            "bytes": 70336
+          },
+          {
+            "path": "issues/occt-25828/1/public/buc60462b.brep",
+            "sha256": "4f446681eb56266fceded0e08c7d77c5ece54acaafabbcdb3747f72292eaca09",
+            "bytes": 196198
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25828/1/public/buc60462a.brep",
+            "sha256": "b8e56a69ce345327c41391c5268297758dead009337e4b8b302f9f6e83a3e591",
+            "bytes": 70336
+          },
+          {
+            "path": "issues/occt-25828/1/public/buc60462b.brep",
+            "sha256": "4f446681eb56266fceded0e08c7d77c5ece54acaafabbcdb3747f72292eaca09",
+            "bytes": 196198
+          }
+        ],
+        "parameters": {
+          "variant": "rotated",
+          "operation": "BRepAlgoAPI_Section",
+          "approximation": true,
+          "pcurve_on_first": true,
+          "pcurve_on_second": true,
+          "fuzzy_value": 0,
+          "run_parallel": false,
+          "model_inputs": [
+            "buc60462a.brep",
+            "buc60462b.brep"
+          ],
+          "rotation_both": {
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "radians": 0.13
+          }
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25828/1/public/buc60462a.brep",
+            "issues/occt-25828/1/public/buc60462b.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "length_finite",
+          "label": "截交长度为有限数",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "total_length",
+          "label": "截交总长",
+          "expected": 264.314,
+          "tolerance": {
+            "metric": "relative_to_expected",
+            "comparison": "<=",
+            "value": 0.01
+          },
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "总长容差为参考值的 1%，含边界；顶点、边、面和实体数仅打印，不是本例判据。",
+        "截交未完成或空句柄时不会进入几何判定。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25828-translated",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25828/translated.cxx",
+          "sha256": "002b68c4ca96c029884c859daf871949cabb9272d4fd2ff7515105a766ce399c",
+          "bytes": 2266
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25828/1/public/buc60462a.brep",
+            "sha256": "b8e56a69ce345327c41391c5268297758dead009337e4b8b302f9f6e83a3e591",
+            "bytes": 70336
+          },
+          {
+            "path": "issues/occt-25828/1/public/buc60462b.brep",
+            "sha256": "4f446681eb56266fceded0e08c7d77c5ece54acaafabbcdb3747f72292eaca09",
+            "bytes": 196198
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25828/1/public/buc60462a.brep",
+            "sha256": "b8e56a69ce345327c41391c5268297758dead009337e4b8b302f9f6e83a3e591",
+            "bytes": 70336
+          },
+          {
+            "path": "issues/occt-25828/1/public/buc60462b.brep",
+            "sha256": "4f446681eb56266fceded0e08c7d77c5ece54acaafabbcdb3747f72292eaca09",
+            "bytes": 196198
+          }
+        ],
+        "parameters": {
+          "variant": "translated",
+          "operation": "BRepAlgoAPI_Section",
+          "approximation": true,
+          "pcurve_on_first": true,
+          "pcurve_on_second": true,
+          "fuzzy_value": 0,
+          "run_parallel": false,
+          "model_inputs": [
+            "buc60462a.brep",
+            "buc60462b.brep"
+          ],
+          "translation_both": [
+            1,
+            3,
+            -2
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25828/1/public/buc60462a.brep",
+            "issues/occt-25828/1/public/buc60462b.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "length_finite",
+          "label": "截交长度为有限数",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "total_length",
+          "label": "截交总长",
+          "expected": 264.314,
+          "tolerance": {
+            "metric": "relative_to_expected",
+            "comparison": "<=",
+            "value": 0.01
+          },
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "总长容差为参考值的 1%，含边界；顶点、边、面和实体数仅打印，不是本例判据。",
+        "截交未完成或空句柄时不会进入几何判定。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25828-control",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25828/control.cxx",
+          "sha256": "93c7fbb1564c653c7317f9374b9ca062814b56a61c6c7bb9577a9b00477b4a7b",
+          "bytes": 2548
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "control",
+          "operation": "BRepAlgoAPI_Section",
+          "approximation": true,
+          "pcurve_on_first": true,
+          "pcurve_on_second": true,
+          "fuzzy_value": 0,
+          "run_parallel": false,
+          "vertical_planes_x": [
+            2,
+            5
+          ],
+          "vertical_face_uv": [
+            [
+              0,
+              10
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          "vertical_normal": [
+            1,
+            0,
+            0
+          ],
+          "vertical_u_direction": [
+            0,
+            1,
+            0
+          ],
+          "horizontal_z": 0,
+          "horizontal_face_uv": [
+            [
+              -1,
+              7
+            ],
+            [
+              -1,
+              11
+            ]
+          ],
+          "horizontal_normal": [
+            0,
+            0,
+            1
+          ],
+          "horizontal_u_direction": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            55
+          ],
+          "actual": null
+        },
+        {
+          "id": "length_finite",
+          "label": "截交长度为有限数",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            55
+          ],
+          "actual": null
+        },
+        {
+          "id": "total_length",
+          "label": "截交总长",
+          "expected": 20,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1e-06
+          },
+          "when": null,
+          "evidence_lines": [
+            55
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "两处交段共有 2 条边、0 个面；仅诊断输出顶点和实体数。",
+        "截交未完成或空句柄时不会进入几何判定。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

@@ -1,0 +1,924 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-31850-default",
+    "version": "1",
+    "title": "OCCT 31850 · 布尔运算丢失反差实体",
+    "manifest": {
+      "path": "issues/occt-31850-default/1/issue.json",
+      "sha256": "d4778f78b2de9e74e8b804a779b44273117a29b97c6448d3a118128ff922b55c",
+      "bytes": 317
+    }
+  },
+  "task": {
+    "id": "occt-31850-default-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-31850-default/1.json",
+      "sha256": "5af847e1857c5dfc76fb6a70a56379d3e94d136752f809f02e9d13b37f5fd2aa",
+      "bytes": 593
+    }
+  },
+  "source": {
+    "id": "oce013-authoring-b-5434272be3ee",
+    "commit": "5434272be3eecaf06f0921f8fa4f1a6df7672033",
+    "tree_sha256": "f87a2533d98b8816ac2820b9ba0e4a2eb791c1467ef422c41348c1fe3d2ad6ec",
+    "toolchain_id": "oce013-gcc13-tcl86-v1",
+    "toolchain_manifest": {
+      "path": "toolchains/oce013-gcc13-tcl86-v1.json",
+      "sha256": "72a58ad78cd4237c378520d12ae5e6b104dc3a66fdb0c686199d0dccbd50b601",
+      "bytes": 521
+    }
+  },
+  "suite": {
+    "id": "occt-31850-default-checks",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-31850-default/1.json",
+      "sha256": "9b79457b7eb898519336c2528218ba6397d33c5e8c69d6180ba774579c71c2d7",
+      "bytes": 2008
+    },
+    "support_files": [
+      {
+        "path": "evaluation/cases/occt-31850-default/inputs/bug31850.brep",
+        "sha256": "4f9c5ea9878f10763a88608830227328c33367ec74f90fafb30c9e34af8420c4",
+        "bytes": 38900
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "default-options",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-31850-default/default-options.tcl",
+          "sha256": "d32dca526ff06fcb6ab9b599d8e19bd6839502595251c6087457459d99789135",
+          "bytes": 818
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/occt-31850-default/inputs/bug31850.brep",
+            "sha256": "4f9c5ea9878f10763a88608830227328c33367ec74f90fafb30c9e34af8420c4",
+            "bytes": 38900
+          }
+        ],
+        "parameters": {
+          "operation": "同一输入在默认布尔设置下的六个输出",
+          "input": "inputs/bug31850.brep",
+          "operands_in_order": [
+            "s_1",
+            "s_2"
+          ],
+          "transforms": [],
+          "option_overrides": [],
+          "operation_codes": {
+            "r0": 0,
+            "r1": 1,
+            "r2": 2,
+            "r3": 3,
+            "r4": 4
+          },
+          "outputs_in_order": [
+            "r0",
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "rgf"
+          ]
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "r0_valid",
+          "label": "公共部分（r0）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r0",
+          "evidence_lines": [
+            17
+          ],
+          "actual": null
+        },
+        {
+          "id": "r0_volume",
+          "label": "公共部分（r0）的体积",
+          "expected": 472.152,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r0，且体积可读取",
+          "evidence_lines": [
+            20
+          ],
+          "actual": null
+        },
+        {
+          "id": "r1_valid",
+          "label": "并集（r1）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r1",
+          "evidence_lines": [
+            17
+          ],
+          "actual": null
+        },
+        {
+          "id": "r1_volume",
+          "label": "并集（r1）的体积",
+          "expected": 37939.8,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r1，且体积可读取",
+          "evidence_lines": [
+            20
+          ],
+          "actual": null
+        },
+        {
+          "id": "r2_valid",
+          "label": "A 减 B（r2）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r2",
+          "evidence_lines": [
+            17
+          ],
+          "actual": null
+        },
+        {
+          "id": "r2_volume",
+          "label": "A 减 B（r2）的体积",
+          "expected": 2516.56,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r2，且体积可读取",
+          "evidence_lines": [
+            20
+          ],
+          "actual": null
+        },
+        {
+          "id": "r3_valid",
+          "label": "B 减 A（r3）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r3",
+          "evidence_lines": [
+            17
+          ],
+          "actual": null
+        },
+        {
+          "id": "r3_volume",
+          "label": "B 减 A（r3）的体积",
+          "expected": 34951.1,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r3，且体积可读取",
+          "evidence_lines": [
+            20
+          ],
+          "actual": null
+        },
+        {
+          "id": "r4_valid",
+          "label": "截交（r4）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r4",
+          "evidence_lines": [
+            17
+          ],
+          "actual": null
+        },
+        {
+          "id": "r4_length",
+          "label": "截交（r4）的总长",
+          "expected": 203.491,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r4，且总长可读取",
+          "evidence_lines": [
+            20
+          ],
+          "actual": null
+        },
+        {
+          "id": "rgf_valid",
+          "label": "General Fuse（rgf）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 rgf",
+          "evidence_lines": [
+            17
+          ],
+          "actual": null
+        },
+        {
+          "id": "rgf_volume",
+          "label": "General Fuse（rgf）的体积",
+          "expected": 37939.8,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 rgf，且体积可读取",
+          "evidence_lines": [
+            20
+          ],
+          "actual": null
+        },
+        {
+          "id": "rgf_solid_count",
+          "label": "General Fuse 实体数",
+          "expected": 3,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "每个结果独立检查有效性和质量属性；长度与体积没有互换。组内先前失败可使后续输出未被检查。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "shift",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-31850-default/shift.tcl",
+          "sha256": "849f8a6b9feac26980815720732ea557cd38e9229ca3e6bca3bb6c71f27b3ee7",
+          "bytes": 868
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/occt-31850-default/inputs/bug31850.brep",
+            "sha256": "4f9c5ea9878f10763a88608830227328c33367ec74f90fafb30c9e34af8420c4",
+            "bytes": 38900
+          }
+        ],
+        "parameters": {
+          "operation": "同一输入在默认布尔设置下的六个输出",
+          "input": "inputs/bug31850.brep",
+          "operands_in_order": [
+            "s_1",
+            "s_2"
+          ],
+          "transforms": [
+            {
+              "target": "s_1",
+              "translation": [
+                20,
+                -35,
+                15
+              ]
+            },
+            {
+              "target": "s_2",
+              "translation": [
+                20,
+                -35,
+                15
+              ]
+            }
+          ],
+          "option_overrides": [],
+          "operation_codes": {
+            "r0": 0,
+            "r1": 1,
+            "r2": 2,
+            "r3": 3,
+            "r4": 4
+          },
+          "outputs_in_order": [
+            "r0",
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "rgf"
+          ]
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "r0_valid",
+          "label": "公共部分（r0）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r0",
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "r0_volume",
+          "label": "公共部分（r0）的体积",
+          "expected": 472.152,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r0，且体积可读取",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        },
+        {
+          "id": "r1_valid",
+          "label": "并集（r1）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r1",
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "r1_volume",
+          "label": "并集（r1）的体积",
+          "expected": 37939.8,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r1，且体积可读取",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        },
+        {
+          "id": "r2_valid",
+          "label": "A 减 B（r2）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r2",
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "r2_volume",
+          "label": "A 减 B（r2）的体积",
+          "expected": 2516.56,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r2，且体积可读取",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        },
+        {
+          "id": "r3_valid",
+          "label": "B 减 A（r3）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r3",
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "r3_volume",
+          "label": "B 减 A（r3）的体积",
+          "expected": 34951.1,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r3，且体积可读取",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        },
+        {
+          "id": "r4_valid",
+          "label": "截交（r4）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r4",
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "r4_length",
+          "label": "截交（r4）的总长",
+          "expected": 203.491,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r4，且总长可读取",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        },
+        {
+          "id": "rgf_valid",
+          "label": "General Fuse（rgf）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 rgf",
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "rgf_volume",
+          "label": "General Fuse（rgf）的体积",
+          "expected": 37939.8,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 rgf，且体积可读取",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        },
+        {
+          "id": "rgf_solid_count",
+          "label": "General Fuse 实体数",
+          "expected": 3,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            24
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "每个结果独立检查有效性和质量属性；长度与体积没有互换。组内先前失败可使后续输出未被检查。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "rotate",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-31850-default/rotate.tcl",
+          "sha256": "7553f00bdb321f0cb123e677fd6c63757fc90bff267026654e7727bc96cce14e",
+          "bytes": 872
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/occt-31850-default/inputs/bug31850.brep",
+            "sha256": "4f9c5ea9878f10763a88608830227328c33367ec74f90fafb30c9e34af8420c4",
+            "bytes": 38900
+          }
+        ],
+        "parameters": {
+          "operation": "同一输入在默认布尔设置下的六个输出",
+          "input": "inputs/bug31850.brep",
+          "operands_in_order": [
+            "s_1",
+            "s_2"
+          ],
+          "transforms": [
+            {
+              "target": "s_1",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                0,
+                0,
+                1
+              ],
+              "degrees": 30
+            },
+            {
+              "target": "s_2",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                0,
+                0,
+                1
+              ],
+              "degrees": 30
+            }
+          ],
+          "option_overrides": [],
+          "operation_codes": {
+            "r0": 0,
+            "r1": 1,
+            "r2": 2,
+            "r3": 3,
+            "r4": 4
+          },
+          "outputs_in_order": [
+            "r0",
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "rgf"
+          ]
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "r0_valid",
+          "label": "公共部分（r0）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r0",
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "r0_volume",
+          "label": "公共部分（r0）的体积",
+          "expected": 472.152,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r0，且体积可读取",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        },
+        {
+          "id": "r1_valid",
+          "label": "并集（r1）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r1",
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "r1_volume",
+          "label": "并集（r1）的体积",
+          "expected": 37939.8,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r1，且体积可读取",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        },
+        {
+          "id": "r2_valid",
+          "label": "A 减 B（r2）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r2",
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "r2_volume",
+          "label": "A 减 B（r2）的体积",
+          "expected": 2516.56,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r2，且体积可读取",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        },
+        {
+          "id": "r3_valid",
+          "label": "B 减 A（r3）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r3",
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "r3_volume",
+          "label": "B 减 A（r3）的体积",
+          "expected": 34951.1,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r3，且体积可读取",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        },
+        {
+          "id": "r4_valid",
+          "label": "截交（r4）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 r4",
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "r4_length",
+          "label": "截交（r4）的总长",
+          "expected": 203.491,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 r4，且总长可读取",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        },
+        {
+          "id": "rgf_valid",
+          "label": "General Fuse（rgf）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 rgf",
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "rgf_volume",
+          "label": "General Fuse（rgf）的体积",
+          "expected": 37939.8,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": "当前输出为 rgf，且体积可读取",
+          "evidence_lines": [
+            22
+          ],
+          "actual": null
+        },
+        {
+          "id": "rgf_solid_count",
+          "label": "General Fuse 实体数",
+          "expected": 3,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            24
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "每个结果独立检查有效性和质量属性；长度与体积没有互换。组内先前失败可使后续输出未被检查。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-31850-default/regression.tcl",
+          "sha256": "c646bf097594680cd51b8c2dafdda221df63e10595869b9e67b63b97fe18c112",
+          "bytes": 466
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "operation": "相交方盒的三种布尔结果",
+          "boxes": {
+            "a": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            },
+            "b": {
+              "origin": [
+                5,
+                0,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            }
+          },
+          "outputs_in_order": [
+            "overlap",
+            "union",
+            "remainder"
+          ]
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "overlap_valid",
+          "label": "方盒公共部分（overlap）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 overlap",
+          "evidence_lines": [
+            8
+          ],
+          "actual": null
+        },
+        {
+          "id": "overlap_volume",
+          "label": "方盒公共部分（overlap）的体积",
+          "expected": 500,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": "当前输出为 overlap，且体积可读取",
+          "evidence_lines": [
+            10
+          ],
+          "actual": null
+        },
+        {
+          "id": "union_valid",
+          "label": "方盒并集（union）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 union",
+          "evidence_lines": [
+            8
+          ],
+          "actual": null
+        },
+        {
+          "id": "union_volume",
+          "label": "方盒并集（union）的体积",
+          "expected": 1500,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": "当前输出为 union，且体积可读取",
+          "evidence_lines": [
+            10
+          ],
+          "actual": null
+        },
+        {
+          "id": "remainder_valid",
+          "label": "方盒 B 减 A（remainder）的有效性",
+          "expected": true,
+          "tolerance": null,
+          "when": "当前输出为 remainder",
+          "evidence_lines": [
+            8
+          ],
+          "actual": null
+        },
+        {
+          "id": "remainder_volume",
+          "label": "方盒 B 减 A（remainder）的体积",
+          "expected": 500,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": "当前输出为 remainder，且体积可读取",
+          "evidence_lines": [
+            10
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "每个结果独立检查有效性和质量属性；长度与体积没有互换。组内先前失败可使后续输出未被检查。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

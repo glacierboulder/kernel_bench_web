@@ -1,0 +1,617 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-github-1163",
+    "version": "1",
+    "title": "圆角端部构造中空边导致进程崩溃",
+    "manifest": {
+      "path": "issues/occt-github-1163/1/issue.json",
+      "sha256": "f4a5c9b3515f7fec04fa1cc423c5fc4024bab7d6167e5301335df287beb1e496",
+      "bytes": 314
+    }
+  },
+  "task": {
+    "id": "occt-single-github-1163",
+    "version": "1",
+    "manifest": {
+      "path": "groups/single/occt-github-1163/1.json",
+      "sha256": "7f2414590b84e2372bed7b574216636fd2c6553430a3f884d8a715322e7432f7",
+      "bytes": 605
+    }
+  },
+  "source": {
+    "id": "occt801-1163-b-6ba582362af7",
+    "commit": "6ba582362af730d90854235c2fd6b472618b6c0d",
+    "tree_sha256": "a52d6c9ec516040a98a4d3c53f41b24eabd0f59e976964c1058aa235162c73ea",
+    "toolchain_id": "occt8-gcc13-cpp-20261112",
+    "toolchain_manifest": {
+      "path": "toolchains/occt8-gcc13-cpp-20261112.json",
+      "sha256": "859802cd60dc1127b7f5951f0688ac27d953d653b4c915fa6b4231620d8d39a0",
+      "bytes": 501
+    }
+  },
+  "suite": {
+    "id": "occt-single-github-1163-checks",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/single/occt-github-1163/1.json",
+      "sha256": "5bbae20b3def1b7a7f06a9a826f57f16ce80d653c8e6c383ce4005ff64c9643a",
+      "bytes": 4882
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "1163-original",
+      "category": "original",
+      "visibility": "public",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/check.cpp",
+          "sha256": "0ed6f5743c2e646fb2a8f55b47f53d475eba8fdc7323af9e1f1584eb23f68c94",
+          "bytes": 2644
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "sha256": "50155294a82f24ddaf47de0f80a604f39c43c13626138220b415e9734d247e13",
+            "bytes": 100211
+          },
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/original.txt",
+            "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+            "bytes": 8
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "sha256": "50155294a82f24ddaf47de0f80a604f39c43c13626138220b415e9734d247e13",
+            "bytes": 100211
+          }
+        ],
+        "parameters": {
+          "输入": "沿用原封存样例",
+          "变体": "原例"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45,
+          "inputs": [
+            "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/original.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKTopAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKGeomBase"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "controlled_refusal",
+          "label": "是否允许正常受控拒绝",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            42
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_present",
+          "label": "结果非空",
+          "expected": true,
+          "tolerance": null,
+          "when": "产生结果时",
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "产生结果时",
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_faces",
+          "label": "结果的不同面数",
+          "expected": ">= 7",
+          "tolerance": null,
+          "when": "产生结果时",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "这是既有检查的验收分支，不是本次实测。输入无法读取或无效、异常退出均不算受控拒绝。",
+        "正常受控拒绝时无结果形体，面数和有效性不适用。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "1163-translate",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/check.cpp",
+          "sha256": "0ed6f5743c2e646fb2a8f55b47f53d475eba8fdc7323af9e1f1584eb23f68c94",
+          "bytes": 2644
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "sha256": "50155294a82f24ddaf47de0f80a604f39c43c13626138220b415e9734d247e13",
+            "bytes": 100211
+          },
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/translate.txt",
+            "sha256": "7fd690e20d081646429b8b6a37835c428a6406013aa2499209837334ae3f1456",
+            "bytes": 9
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "sha256": "50155294a82f24ddaf47de0f80a604f39c43c13626138220b415e9734d247e13",
+            "bytes": 100211
+          }
+        ],
+        "parameters": {
+          "输入": "沿用原封存样例",
+          "变体": "整体平移"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45,
+          "inputs": [
+            "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/translate.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKTopAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKGeomBase"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "controlled_refusal",
+          "label": "是否允许正常受控拒绝",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            42
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_present",
+          "label": "结果非空",
+          "expected": true,
+          "tolerance": null,
+          "when": "产生结果时",
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "产生结果时",
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_faces",
+          "label": "结果的不同面数",
+          "expected": ">= 7",
+          "tolerance": null,
+          "when": "产生结果时",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "这是既有检查的验收分支，不是本次实测。输入无法读取或无效、异常退出均不算受控拒绝。",
+        "正常受控拒绝时无结果形体，面数和有效性不适用。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "1163-rotate",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/check.cpp",
+          "sha256": "0ed6f5743c2e646fb2a8f55b47f53d475eba8fdc7323af9e1f1584eb23f68c94",
+          "bytes": 2644
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "sha256": "50155294a82f24ddaf47de0f80a604f39c43c13626138220b415e9734d247e13",
+            "bytes": 100211
+          },
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/rotate.txt",
+            "sha256": "299bcf54c044b1b5d49a18da354e16f240b695a1f3a55f1e5217595de59fbb3d",
+            "bytes": 6
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "sha256": "50155294a82f24ddaf47de0f80a604f39c43c13626138220b415e9734d247e13",
+            "bytes": 100211
+          }
+        ],
+        "parameters": {
+          "输入": "沿用原封存样例",
+          "变体": "整体旋转"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45,
+          "inputs": [
+            "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/rotate.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKTopAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKGeomBase"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "controlled_refusal",
+          "label": "是否允许正常受控拒绝",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            42
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_present",
+          "label": "结果非空",
+          "expected": true,
+          "tolerance": null,
+          "when": "产生结果时",
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "产生结果时",
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_faces",
+          "label": "结果的不同面数",
+          "expected": ">= 7",
+          "tolerance": null,
+          "when": "产生结果时",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "这是既有检查的验收分支，不是本次实测。输入无法读取或无效、异常退出均不算受控拒绝。",
+        "正常受控拒绝时无结果形体，面数和有效性不适用。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "1163-copy",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/check.cpp",
+          "sha256": "0ed6f5743c2e646fb2a8f55b47f53d475eba8fdc7323af9e1f1584eb23f68c94",
+          "bytes": 2644
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "sha256": "50155294a82f24ddaf47de0f80a604f39c43c13626138220b415e9734d247e13",
+            "bytes": 100211
+          },
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/copy.txt",
+            "sha256": "6f5a6034e770acbfb3f797e6a7eb7948d470d45f9928f92b7d72dc7c45e6d0cd",
+            "bytes": 4
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "sha256": "50155294a82f24ddaf47de0f80a604f39c43c13626138220b415e9734d247e13",
+            "bytes": 100211
+          }
+        ],
+        "parameters": {
+          "输入": "沿用原封存样例",
+          "变体": "拓扑副本"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45,
+          "inputs": [
+            "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/copy.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKTopAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKGeomBase"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "controlled_refusal",
+          "label": "是否允许正常受控拒绝",
+          "expected": false,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_present",
+          "label": "结果非空",
+          "expected": true,
+          "tolerance": null,
+          "when": "必须产生结果",
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "必须产生结果",
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_faces",
+          "label": "结果的不同面数",
+          "expected": ">= 7",
+          "tolerance": null,
+          "when": "必须产生结果",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "这是既有检查的验收分支，不是本次实测。输入无法读取或无效、异常退出均不算受控拒绝。",
+        "健康回归必须有有效结果；未完成不是通过分支。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "1163-box",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/check.cpp",
+          "sha256": "0ed6f5743c2e646fb2a8f55b47f53d475eba8fdc7323af9e1f1584eb23f68c94",
+          "bytes": 2644
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "sha256": "50155294a82f24ddaf47de0f80a604f39c43c13626138220b415e9734d247e13",
+            "bytes": 100211
+          },
+          {
+            "path": "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/box.txt",
+            "sha256": "26f8567f2569182294c3fa5b9f9cb2270b554eef628b4c149cf82a42888ff4ae",
+            "bytes": 3
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "sha256": "50155294a82f24ddaf47de0f80a604f39c43c13626138220b415e9734d247e13",
+            "bytes": 100211
+          }
+        ],
+        "parameters": {
+          "输入": "沿用原封存样例",
+          "变体": "普通盒体健康对照",
+          "实际被测形体": "先读入封存源文件，实际被测的是替换后的健康盒体。"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 60,
+        "options": {
+          "case_timeout_seconds": 45,
+          "inputs": [
+            "issues/occt-github-1163/1/public/inputs/chamfer007.brep",
+            "evaluation/cases/authoring-fillet-20261112/occt-github-1163/1/box.txt"
+          ],
+          "libraries": [
+            "TKFillet",
+            "TKPrim",
+            "TKBO",
+            "TKTopAlgo",
+            "TKBRep",
+            "TKMath",
+            "TKernel",
+            "TKG3d",
+            "TKGeomBase"
+          ],
+          "stdout_contains": [
+            "TEST_DONE"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "controlled_refusal",
+          "label": "是否允许正常受控拒绝",
+          "expected": false,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_present",
+          "label": "结果非空",
+          "expected": true,
+          "tolerance": null,
+          "when": "必须产生结果",
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_valid",
+          "label": "结果拓扑有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "必须产生结果",
+          "evidence_lines": [
+            45
+          ],
+          "actual": null
+        },
+        {
+          "id": "result_faces",
+          "label": "结果的不同面数",
+          "expected": ">= 7",
+          "tolerance": null,
+          "when": "必须产生结果",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "这是既有检查的验收分支，不是本次实测。输入无法读取或无效、异常退出均不算受控拒绝。",
+        "健康回归必须有有效结果；未完成不是通过分支。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

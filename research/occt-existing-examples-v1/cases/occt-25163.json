@@ -1,0 +1,613 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-25163",
+    "version": "1",
+    "title": "两个圆柱面片的布尔公共区域为空",
+    "manifest": {
+      "path": "issues/occt-25163/1/issue.json",
+      "sha256": "e65a49631a2f9717a7c45f6152943ec41b6d0273aa4ef92b94105d9d554de2e7",
+      "bytes": 421
+    }
+  },
+  "task": {
+    "id": "occt-25163-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-25163-single/1.json",
+      "sha256": "2ca5b2d91aa41e65752ae6afa1a3d1a864535f44014ef7d18409abdd03655e21",
+      "bytes": 555
+    }
+  },
+  "source": {
+    "id": "occt67-25163-b-1d33d22bd739",
+    "commit": "1d33d22bd73928f0c38a3b9f681f7b0ca598af7b",
+    "tree_sha256": "e688d1e95ff420257f934d2a921f796d571c0d8a513f3675bfbd534b15e4b8ef",
+    "toolchain_id": "occt67-wok25163-gcc13",
+    "toolchain_manifest": {
+      "path": "toolchains/occt67-wok25163-gcc13.json",
+      "sha256": "3d5006201494b56e610c94c32faa4d8f53387488717e8f164cef1326091d6cfd",
+      "bytes": 503
+    }
+  },
+  "suite": {
+    "id": "occt-25163-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-25163-suite/1.json",
+      "sha256": "4821b2921f1c35e27f294856e8416a59587cadc98b0ab5828b56700dfa60498b",
+      "bytes": 2571
+    },
+    "support_files": [
+      {
+        "path": "issues/occt-25163/1/public/cdl-toolchain.tar.xz",
+        "sha256": "b63c5efd66f54efd5c59223ba58df4127bd088f0a5ac37cee0563fb798d6ff37",
+        "bytes": 6423952
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "25163-original",
+      "category": "original",
+      "visibility": "public",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "issues/occt-25163/1/public/reproduce.cxx",
+          "sha256": "478864a7805b207e13d28634297a6508095cac3cfd0fed86f606452cea62a079",
+          "bytes": 1746
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25163/1/public/bug25163_qf_25_39.brep",
+            "sha256": "a4f53da3b465edb7389435cc8e466702f1389b02fd9bbc1c7bd6e240b3881691",
+            "bytes": 3768
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25163/1/public/bug25163_qf_25_39.brep",
+            "sha256": "a4f53da3b465edb7389435cc8e466702f1389b02fd9bbc1c7bd6e240b3881691",
+            "bytes": 3768
+          }
+        ],
+        "parameters": {
+          "variant": "original",
+          "operation": "BRepAlgoAPI_Common",
+          "model_inputs": [
+            "bug25163_qf_25_39.brep"
+          ],
+          "operand_order": [
+            "输入第 1 个唯一面",
+            "输入第 2 个唯一面"
+          ],
+          "required_input_face_count": 2
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25163/1/public/bug25163_qf_25_39.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "result_present",
+          "label": "公共部分结果句柄非空",
+          "expected": true,
+          "tolerance": null,
+          "when": "公共运算已完成",
+          "evidence_lines": [
+            36
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            43
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            43
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            43
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            43
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "公共区域面积",
+          "expected": 3417.71,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 0.1
+          },
+          "when": null,
+          "evidence_lines": [
+            43
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "原输出 empty=1 合并了未完成与空句柄，不能凭该文字断定几何失败；已完成的无面复合形体不满足面数。壳数仅打印。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25163-swapped",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25163/swapped.cxx",
+          "sha256": "e79e19751f3ebb1647474b4d2a714a9d0270ca1402109860f38b25a918cf8f9d",
+          "bytes": 1766
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25163/1/public/bug25163_qf_25_39.brep",
+            "sha256": "a4f53da3b465edb7389435cc8e466702f1389b02fd9bbc1c7bd6e240b3881691",
+            "bytes": 3768
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25163/1/public/bug25163_qf_25_39.brep",
+            "sha256": "a4f53da3b465edb7389435cc8e466702f1389b02fd9bbc1c7bd6e240b3881691",
+            "bytes": 3768
+          }
+        ],
+        "parameters": {
+          "variant": "swapped",
+          "operation": "BRepAlgoAPI_Common",
+          "model_inputs": [
+            "bug25163_qf_25_39.brep"
+          ],
+          "operand_order": [
+            "输入第 2 个唯一面",
+            "输入第 1 个唯一面"
+          ],
+          "required_input_face_count": 2
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25163/1/public/bug25163_qf_25_39.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "result_present",
+          "label": "公共部分结果句柄非空",
+          "expected": true,
+          "tolerance": null,
+          "when": "公共运算已完成",
+          "evidence_lines": [
+            37
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "公共区域面积",
+          "expected": 3417.71,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 0.1
+          },
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "原输出 empty=1 合并了未完成与空句柄，不能凭该文字断定几何失败；已完成的无面复合形体不满足面数。壳数仅打印。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25163-translated",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25163/translated.cxx",
+          "sha256": "102380334365cbf6a5d71e3bf67c9bc4c69696efb973abf49e92e9c5a8a42187",
+          "bytes": 1846
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25163/1/public/bug25163_qf_25_39.brep",
+            "sha256": "a4f53da3b465edb7389435cc8e466702f1389b02fd9bbc1c7bd6e240b3881691",
+            "bytes": 3768
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25163/1/public/bug25163_qf_25_39.brep",
+            "sha256": "a4f53da3b465edb7389435cc8e466702f1389b02fd9bbc1c7bd6e240b3881691",
+            "bytes": 3768
+          }
+        ],
+        "parameters": {
+          "variant": "translated",
+          "operation": "BRepAlgoAPI_Common",
+          "model_inputs": [
+            "bug25163_qf_25_39.brep"
+          ],
+          "operand_order": [
+            "输入第 1 个唯一面",
+            "输入第 2 个唯一面"
+          ],
+          "translation_both": [
+            2,
+            0,
+            0
+          ],
+          "required_input_face_count": 2
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25163/1/public/bug25163_qf_25_39.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "result_present",
+          "label": "公共部分结果句柄非空",
+          "expected": true,
+          "tolerance": null,
+          "when": "公共运算已完成",
+          "evidence_lines": [
+            37
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "公共区域面积",
+          "expected": 3417.71,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 0.1
+          },
+          "when": null,
+          "evidence_lines": [
+            44
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "原输出 empty=1 合并了未完成与空句柄，不能凭该文字断定几何失败；已完成的无面复合形体不满足面数。壳数仅打印。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25163-normal",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25163/normal.cxx",
+          "sha256": "2674d60b2a3006f168b554f3483f42f2cd0e1602341c9ab1b51fef70d9198fea",
+          "bytes": 1643
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25163/1/public/bug25163_qf_25_39.brep",
+            "sha256": "a4f53da3b465edb7389435cc8e466702f1389b02fd9bbc1c7bd6e240b3881691",
+            "bytes": 3768
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25163/1/public/bug25163_qf_25_39.brep",
+            "sha256": "a4f53da3b465edb7389435cc8e466702f1389b02fd9bbc1c7bd6e240b3881691",
+            "bytes": 3768
+          }
+        ],
+        "parameters": {
+          "variant": "normal",
+          "operation": "BRepAlgoAPI_Common",
+          "plane_origin": [
+            0,
+            0,
+            0
+          ],
+          "plane_normal": [
+            0,
+            0,
+            1
+          ],
+          "face_uv": [
+            [
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                4
+              ]
+            ],
+            [
+              [
+                2,
+                6
+              ],
+              [
+                0,
+                4
+              ]
+            ]
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25163/1/public/bug25163_qf_25_39.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "result_present",
+          "label": "公共部分结果句柄非空",
+          "expected": true,
+          "tolerance": null,
+          "when": "公共运算已完成",
+          "evidence_lines": [
+            32
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            39
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            39
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            39
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            39
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "公共区域面积",
+          "expected": 8,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-06
+          },
+          "when": null,
+          "evidence_lines": [
+            39
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "原输出 empty=1 合并了未完成与空句柄，不能凭该文字断定几何失败；已完成的无面复合形体不满足面数。壳数仅打印。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

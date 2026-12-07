@@ -1,0 +1,699 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-23214",
+    "version": "1",
+    "title": "面与壳求截时两段交边的总长错误",
+    "manifest": {
+      "path": "issues/occt-23214/1/issue.json",
+      "sha256": "f544c46cd30d0a0961715e0ef1fbcb70e4529bf534170dcc8f0b0a6052f88205",
+      "bytes": 470
+    }
+  },
+  "task": {
+    "id": "occt-23214-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-23214-single/1.json",
+      "sha256": "a766dc9e05e8649abec4d99c45517e805e51e6f1f457f86b2c283680a4cf40cd",
+      "bytes": 555
+    }
+  },
+  "source": {
+    "id": "occt65-23214-b-a2d5ab2e7f2c",
+    "commit": "a2d5ab2e7f2c58d793e039f87b18f2790708ab31",
+    "tree_sha256": "5e3496f976f753d8739b4b54b359165930d1fcfab260f269166622ca788480eb",
+    "toolchain_id": "occt65-wok23214-gcc13",
+    "toolchain_manifest": {
+      "path": "toolchains/occt65-wok23214-gcc13.json",
+      "sha256": "19ad416edca494ea6f778c4a5bfdc02f015847c53ad205c8e235bc6f0bc4ca46",
+      "bytes": 503
+    }
+  },
+  "suite": {
+    "id": "occt-23214-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-23214-suite/1.json",
+      "sha256": "47111333853fe8a234df674284328bd27cf717546203afa75b70a49506b1c6bd",
+      "bytes": 2871
+    },
+    "support_files": [
+      {
+        "path": "issues/occt-23214/1/public/cdl-toolchain.tar.xz",
+        "sha256": "b63c5efd66f54efd5c59223ba58df4127bd088f0a5ac37cee0563fb798d6ff37",
+        "bytes": 6423952
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "23214-original",
+      "category": "original",
+      "visibility": "public",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "issues/occt-23214/1/public/reproduce.cxx",
+          "sha256": "721ff15087a185590ad05d71933771e9c66d7db8e6920026253ee60b05a576a9",
+          "bytes": 1822
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-face_1188.brep",
+            "sha256": "a2cf2d611e57999758c3d9ff7a4777dd607552db423686ad6b5a06248100f98b",
+            "bytes": 1285
+          },
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-shell_for_line_1188.brep",
+            "sha256": "e78626ae33469b6d51bd620ad802b9be3151195ee5746c50cc47426bb44b345e",
+            "bytes": 51935
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-face_1188.brep",
+            "sha256": "a2cf2d611e57999758c3d9ff7a4777dd607552db423686ad6b5a06248100f98b",
+            "bytes": 1285
+          },
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-shell_for_line_1188.brep",
+            "sha256": "e78626ae33469b6d51bd620ad802b9be3151195ee5746c50cc47426bb44b345e",
+            "bytes": 51935
+          }
+        ],
+        "parameters": {
+          "variant": "original",
+          "operation": "BRepAlgoAPI_Section / BOPTools_DSFiller",
+          "model_inputs": [
+            "OCC23214-face_1188.brep",
+            "OCC23214-shell_for_line_1188.brep"
+          ],
+          "operand_order": [
+            "argv[1] 面",
+            "argv[2] 壳"
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-23214/1/public/OCC23214-face_1188.brep",
+            "issues/occt-23214/1/public/OCC23214-shell_for_line_1188.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            39
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            39
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            39
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "compound_count",
+          "label": "复合形体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            39
+          ],
+          "actual": null
+        },
+        {
+          "id": "total_length",
+          "label": "交边总长",
+          "expected": 2.94086,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 0.0001
+          },
+          "when": null,
+          "evidence_lines": [
+            40
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "拓扑按 IndexedMap 去重。filler 未就绪或截交未完成时，不产生正式几何判据值。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "23214-swapped",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt23214/swapped.cxx",
+          "sha256": "930d71d7a0b5ccd8d253f8bb694cb8d2c55f2d21250f8b0f9d459330a0ad7ab0",
+          "bytes": 2577
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-face_1188.brep",
+            "sha256": "a2cf2d611e57999758c3d9ff7a4777dd607552db423686ad6b5a06248100f98b",
+            "bytes": 1285
+          },
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-shell_for_line_1188.brep",
+            "sha256": "e78626ae33469b6d51bd620ad802b9be3151195ee5746c50cc47426bb44b345e",
+            "bytes": 51935
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-face_1188.brep",
+            "sha256": "a2cf2d611e57999758c3d9ff7a4777dd607552db423686ad6b5a06248100f98b",
+            "bytes": 1285
+          },
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-shell_for_line_1188.brep",
+            "sha256": "e78626ae33469b6d51bd620ad802b9be3151195ee5746c50cc47426bb44b345e",
+            "bytes": 51935
+          }
+        ],
+        "parameters": {
+          "variant": "swapped",
+          "operation": "BRepAlgoAPI_Section / BOPTools_DSFiller",
+          "model_inputs": [
+            "OCC23214-face_1188.brep",
+            "OCC23214-shell_for_line_1188.brep"
+          ],
+          "operand_order": [
+            "argv[2] 壳",
+            "argv[1] 面"
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-23214/1/public/OCC23214-face_1188.brep",
+            "issues/occt-23214/1/public/OCC23214-shell_for_line_1188.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "compound_count",
+          "label": "复合形体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            55
+          ],
+          "actual": null
+        },
+        {
+          "id": "total_length",
+          "label": "交边总长",
+          "expected": 2.94086,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.0001
+          },
+          "when": null,
+          "evidence_lines": [
+            55
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "拓扑按 IndexedMap 去重。filler 未就绪或截交未完成时，不产生正式几何判据值。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "23214-translated",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt23214/translated.cxx",
+          "sha256": "aca8a4e17848449f0f92e3b3a0cb3eee249ccd33441d281d06e4df54e78af04c",
+          "bytes": 2580
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-face_1188.brep",
+            "sha256": "a2cf2d611e57999758c3d9ff7a4777dd607552db423686ad6b5a06248100f98b",
+            "bytes": 1285
+          },
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-shell_for_line_1188.brep",
+            "sha256": "e78626ae33469b6d51bd620ad802b9be3151195ee5746c50cc47426bb44b345e",
+            "bytes": 51935
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-face_1188.brep",
+            "sha256": "a2cf2d611e57999758c3d9ff7a4777dd607552db423686ad6b5a06248100f98b",
+            "bytes": 1285
+          },
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-shell_for_line_1188.brep",
+            "sha256": "e78626ae33469b6d51bd620ad802b9be3151195ee5746c50cc47426bb44b345e",
+            "bytes": 51935
+          }
+        ],
+        "parameters": {
+          "variant": "translated",
+          "operation": "BRepAlgoAPI_Section / BOPTools_DSFiller",
+          "model_inputs": [
+            "OCC23214-face_1188.brep",
+            "OCC23214-shell_for_line_1188.brep"
+          ],
+          "operand_order": [
+            "argv[1] 面",
+            "argv[2] 壳"
+          ],
+          "translation_both": [
+            17,
+            -11,
+            3
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-23214/1/public/OCC23214-face_1188.brep",
+            "issues/occt-23214/1/public/OCC23214-shell_for_line_1188.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "compound_count",
+          "label": "复合形体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            55
+          ],
+          "actual": null
+        },
+        {
+          "id": "total_length",
+          "label": "交边总长",
+          "expected": 2.94086,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.0001
+          },
+          "when": null,
+          "evidence_lines": [
+            55
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "拓扑按 IndexedMap 去重。filler 未就绪或截交未完成时，不产生正式几何判据值。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "23214-normal",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt23214/normal.cxx",
+          "sha256": "e5116eef871a43e8f8b118723c51e0a708d771679b871d349a3f238176bc4f4d",
+          "bytes": 2576
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-face_1188.brep",
+            "sha256": "a2cf2d611e57999758c3d9ff7a4777dd607552db423686ad6b5a06248100f98b",
+            "bytes": 1285
+          },
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-shell_for_line_1188.brep",
+            "sha256": "e78626ae33469b6d51bd620ad802b9be3151195ee5746c50cc47426bb44b345e",
+            "bytes": 51935
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-face_1188.brep",
+            "sha256": "a2cf2d611e57999758c3d9ff7a4777dd607552db423686ad6b5a06248100f98b",
+            "bytes": 1285
+          },
+          {
+            "path": "issues/occt-23214/1/public/OCC23214-shell_for_line_1188.brep",
+            "sha256": "e78626ae33469b6d51bd620ad802b9be3151195ee5746c50cc47426bb44b345e",
+            "bytes": 51935
+          }
+        ],
+        "parameters": {
+          "variant": "normal",
+          "operation": "BRepAlgoAPI_Section / BOPTools_DSFiller",
+          "xy_face_uv": [
+            [
+              -2,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          "xz_face_uv": [
+            [
+              -5,
+              5
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          "common_origin": [
+            0,
+            0,
+            0
+          ],
+          "common_u_direction": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-23214/1/public/OCC23214-face_1188.brep",
+            "issues/occt-23214/1/public/OCC23214-shell_for_line_1188.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "compound_count",
+          "label": "复合形体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            62
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            55
+          ],
+          "actual": null
+        },
+        {
+          "id": "total_length",
+          "label": "交边总长",
+          "expected": 3,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.0001
+          },
+          "when": null,
+          "evidence_lines": [
+            55
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "拓扑按 IndexedMap 去重。filler 未就绪或截交未完成时，不产生正式几何判据值。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

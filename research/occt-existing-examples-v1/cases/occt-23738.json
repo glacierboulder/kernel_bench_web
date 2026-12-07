@@ -1,0 +1,743 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-23738",
+    "version": "1",
+    "title": "近轴二次曲面的布尔融合没有连接相交部分",
+    "manifest": {
+      "path": "issues/occt-23738/1/issue.json",
+      "sha256": "a22b44e6a97ae9abd42e73a3fb7072d6b273070435c04664b887dd122ca26d65",
+      "bytes": 458
+    }
+  },
+  "task": {
+    "id": "occt-23738-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-23738-single/1.json",
+      "sha256": "dbb80a5bea6b2a71f12dcfdbc74eb665f4abc92aa278aa6f50c77b62496257c3",
+      "bytes": 567
+    }
+  },
+  "source": {
+    "id": "occt65-23738-b-ab4a555430d4",
+    "commit": "ab4a555430d423ee8eb7223d5a40f9922d48f385",
+    "tree_sha256": "ca7356d824f79932b33776f02a427889d1fff82b7fb410adc1d395c920ede469",
+    "toolchain_id": "occt65-wok23738-gcc13",
+    "toolchain_manifest": {
+      "path": "toolchains/occt65-wok23738-gcc13.json",
+      "sha256": "ef725736b30a597288e2c3b94496003baee7c26b28497fa247b2d62322135222",
+      "bytes": 503
+    }
+  },
+  "suite": {
+    "id": "occt-23738-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-23738-suite/1.json",
+      "sha256": "7c7f4dffd97c394b28262fe61baef363260f71439c1d218e01a987b643e34f6d",
+      "bytes": 2787
+    },
+    "support_files": [
+      {
+        "path": "issues/occt-23738/1/public/cdl-toolchain.tar.xz",
+        "sha256": "b63c5efd66f54efd5c59223ba58df4127bd088f0a5ac37cee0563fb798d6ff37",
+        "bytes": 6423952
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "23738-original",
+      "category": "original",
+      "visibility": "public",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "issues/occt-23738/1/public/reproduce.cxx",
+          "sha256": "83d62bf947e296c52731a1a8777388f409a97d516d56cc6b9c94a6e916974942",
+          "bytes": 1631
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b1.brep",
+            "sha256": "8be8af26a4f1a780a982700915778ab5da625768cdbf7faffbf1f9963895a35e",
+            "bytes": 7970
+          },
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b2.brep",
+            "sha256": "0e233379025784efc94c1812b2faebc189bc7ee43ce9a7aa96e2679afe22218e",
+            "bytes": 17768
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b1.brep",
+            "sha256": "8be8af26a4f1a780a982700915778ab5da625768cdbf7faffbf1f9963895a35e",
+            "bytes": 7970
+          },
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b2.brep",
+            "sha256": "0e233379025784efc94c1812b2faebc189bc7ee43ce9a7aa96e2679afe22218e",
+            "bytes": 17768
+          }
+        ],
+        "parameters": {
+          "variant": "original",
+          "operation": "BRepAlgoAPI_Fuse / BOPTools_DSFiller",
+          "model_inputs": [
+            "bug23738_b1.brep",
+            "bug23738_b2.brep"
+          ],
+          "operand_order": [
+            "argv[1]",
+            "argv[2]"
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-23738/1/public/bug23738_b1.brep",
+            "issues/occt-23738/1/public/bug23738_b2.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            33
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 8,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            36
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 12,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            36
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 8,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            36
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 6,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            36
+          ],
+          "actual": null
+        },
+        {
+          "id": "shell_count",
+          "label": "壳数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            36
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "实体数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            36
+          ],
+          "actual": null
+        },
+        {
+          "id": "compound_count",
+          "label": "复合形体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            36
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "融合结果面积",
+          "expected": 225009,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1
+          },
+          "when": null,
+          "evidence_lines": [
+            39
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "filler 未就绪或融合未完成不是已完成结果的几何误差；含 done=0 的输出亦应单独归类。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "23738-swapped",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt23738/swapped.cxx",
+          "sha256": "10bddc28f8f83449bb4311c9a6dd71f00cbe8ced5ef30cdf18bc060fe8ee151f",
+          "bytes": 2872
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b1.brep",
+            "sha256": "8be8af26a4f1a780a982700915778ab5da625768cdbf7faffbf1f9963895a35e",
+            "bytes": 7970
+          },
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b2.brep",
+            "sha256": "0e233379025784efc94c1812b2faebc189bc7ee43ce9a7aa96e2679afe22218e",
+            "bytes": 17768
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b1.brep",
+            "sha256": "8be8af26a4f1a780a982700915778ab5da625768cdbf7faffbf1f9963895a35e",
+            "bytes": 7970
+          },
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b2.brep",
+            "sha256": "0e233379025784efc94c1812b2faebc189bc7ee43ce9a7aa96e2679afe22218e",
+            "bytes": 17768
+          }
+        ],
+        "parameters": {
+          "variant": "swapped",
+          "operation": "BRepAlgoAPI_Fuse / BOPTools_DSFiller",
+          "model_inputs": [
+            "bug23738_b1.brep",
+            "bug23738_b2.brep"
+          ],
+          "operand_order": [
+            "argv[2]",
+            "argv[1]"
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-23738/1/public/bug23738_b1.brep",
+            "issues/occt-23738/1/public/bug23738_b2.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 8,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 12,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 8,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 6,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "shell_count",
+          "label": "壳数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "实体数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "compound_count",
+          "label": "复合形体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "融合结果面积",
+          "expected": 225009,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1
+          },
+          "when": null,
+          "evidence_lines": [
+            61
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "filler 未就绪或融合未完成不是已完成结果的几何误差；含 done=0 的输出亦应单独归类。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "23738-translated",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt23738/translated.cxx",
+          "sha256": "38dda567c6cbf7a48bb5b6392027b52728ad1ebd46e981281f015680a645f6d2",
+          "bytes": 2875
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b1.brep",
+            "sha256": "8be8af26a4f1a780a982700915778ab5da625768cdbf7faffbf1f9963895a35e",
+            "bytes": 7970
+          },
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b2.brep",
+            "sha256": "0e233379025784efc94c1812b2faebc189bc7ee43ce9a7aa96e2679afe22218e",
+            "bytes": 17768
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b1.brep",
+            "sha256": "8be8af26a4f1a780a982700915778ab5da625768cdbf7faffbf1f9963895a35e",
+            "bytes": 7970
+          },
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b2.brep",
+            "sha256": "0e233379025784efc94c1812b2faebc189bc7ee43ce9a7aa96e2679afe22218e",
+            "bytes": 17768
+          }
+        ],
+        "parameters": {
+          "variant": "translated",
+          "operation": "BRepAlgoAPI_Fuse / BOPTools_DSFiller",
+          "model_inputs": [
+            "bug23738_b1.brep",
+            "bug23738_b2.brep"
+          ],
+          "operand_order": [
+            "argv[1]",
+            "argv[2]"
+          ],
+          "translation_both": [
+            17,
+            -11,
+            3
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-23738/1/public/bug23738_b1.brep",
+            "issues/occt-23738/1/public/bug23738_b2.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 8,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 12,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 8,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 6,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "shell_count",
+          "label": "壳数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "实体数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "compound_count",
+          "label": "复合形体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "surface_area",
+          "label": "融合结果面积",
+          "expected": 225009,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1
+          },
+          "when": null,
+          "evidence_lines": [
+            61
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "filler 未就绪或融合未完成不是已完成结果的几何误差；含 done=0 的输出亦应单独归类。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "23738-normal",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt23738/normal.cxx",
+          "sha256": "2b059a251a32330a0000097e1c4760175024fbd3889dd3c28357a65f70eee8ba",
+          "bytes": 2871
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b1.brep",
+            "sha256": "8be8af26a4f1a780a982700915778ab5da625768cdbf7faffbf1f9963895a35e",
+            "bytes": 7970
+          },
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b2.brep",
+            "sha256": "0e233379025784efc94c1812b2faebc189bc7ee43ce9a7aa96e2679afe22218e",
+            "bytes": 17768
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b1.brep",
+            "sha256": "8be8af26a4f1a780a982700915778ab5da625768cdbf7faffbf1f9963895a35e",
+            "bytes": 7970
+          },
+          {
+            "path": "issues/occt-23738/1/public/bug23738_b2.brep",
+            "sha256": "0e233379025784efc94c1812b2faebc189bc7ee43ce9a7aa96e2679afe22218e",
+            "bytes": 17768
+          }
+        ],
+        "parameters": {
+          "variant": "normal",
+          "operation": "BRepAlgoAPI_Fuse / BOPTools_DSFiller",
+          "cylinders": [
+            {
+              "origin": [
+                0,
+                0,
+                -2
+              ],
+              "axis": [
+                0,
+                0,
+                1
+              ],
+              "x_dir": [
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -2,
+                0,
+                0
+              ],
+              "axis": [
+                1,
+                0,
+                0
+              ],
+              "x_dir": [
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "radius_both": 1,
+          "height_both": 4,
+          "rotation_both": {
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "degrees": 13
+          }
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-23738/1/public/bug23738_b1.brep",
+            "issues/occt-23738/1/public/bug23738_b2.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "融合体积",
+          "expected": "8*pi - 16/3",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": null,
+          "evidence_lines": [
+            61
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "健康例仅约束实体数；其余六类拓扑虽然输出，但不参与此分支的验收。",
+        "filler 未就绪或融合未完成不是已完成结果的几何误差；含 done=0 的输出亦应单独归类。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

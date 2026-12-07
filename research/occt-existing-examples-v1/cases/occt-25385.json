@@ -1,0 +1,615 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-25385",
+    "version": "1",
+    "title": "OCCT 25385 截交时输入壳的容差异常增长",
+    "manifest": {
+      "path": "issues/occt-25385/1/issue.json",
+      "sha256": "8a3d649d3e25b47a10f2b09086a690dab61650a79945887d8c16e9b38bfcb254",
+      "bytes": 303
+    }
+  },
+  "task": {
+    "id": "occt-single-25385",
+    "version": "1",
+    "manifest": {
+      "path": "groups/single/occt-25385/1.json",
+      "sha256": "63852f038ab36f8e7d9b3f142387077a514d8e0943f7a28ee32df80e9cc1766e",
+      "bytes": 572
+    }
+  },
+  "source": {
+    "id": "oce013-authoring-b-5434272be3ee",
+    "commit": "5434272be3eecaf06f0921f8fa4f1a6df7672033",
+    "tree_sha256": "f87a2533d98b8816ac2820b9ba0e4a2eb791c1467ef422c41348c1fe3d2ad6ec",
+    "toolchain_id": "oce013-gcc13-tcl86-v1",
+    "toolchain_manifest": {
+      "path": "toolchains/oce013-gcc13-tcl86-v1.json",
+      "sha256": "72a58ad78cd4237c378520d12ae5e6b104dc3a66fdb0c686199d0dccbd50b601",
+      "bytes": 521
+    }
+  },
+  "suite": {
+    "id": "occt-single-25385-checks",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/single/occt-25385/1.json",
+      "sha256": "f44e522d4ebe907f984c536a6b5e485e6b2be3e50fbb3bd9256d62af634f7105",
+      "bytes": 1967
+    },
+    "support_files": [
+      {
+        "path": "evaluation/cases/authoring-20261114/occt-25385/bug25385_shell2.brep",
+        "sha256": "98083d616a5fed3d698788626aad9c4c13bd02d73a33f3aa69f4d2575ea49a56",
+        "bytes": 442886
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "original",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25385/original.tcl",
+          "sha256": "04f76141696f86e7afcdc4ab02d5dfcea91876ba1f2a2044b8e5ff4f6a73d6ea",
+          "bytes": 1914
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25385/bug25385_shell2.brep",
+            "sha256": "98083d616a5fed3d698788626aad9c4c13bd02d73a33f3aa69f4d2575ea49a56",
+            "bytes": 442886
+          }
+        ],
+        "parameters": {
+          "operation": "输入壳与平面截交",
+          "shell": "bug25385_shell2.brep",
+          "plane": {
+            "origin": [
+              28.5,
+              0,
+              0
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "x_direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          "transforms": [],
+          "samples_per_edge": 21,
+          "tolerance_statistic": "输入壳 s 的 dump 中所有 Tolerance 值的最大值，在 bop 前后各读一次"
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "结果边数",
+          "expected": 14,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            29
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 36.2401,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": null,
+          "evidence_lines": [
+            31
+          ],
+          "actual": null
+        },
+        {
+          "id": "max_support_distance",
+          "label": "采样点到两输入的最大支持距离",
+          "expected": "0 <= distance <= 0.000504",
+          "tolerance": null,
+          "when": "已取得各边样点到壳和平面两者的距离",
+          "evidence_lines": [
+            46,
+            52
+          ],
+          "actual": null
+        },
+        {
+          "id": "input_tolerance_before",
+          "label": "操作前输入壳最大容差",
+          "expected": "before > 0",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            64
+          ],
+          "actual": null
+        },
+        {
+          "id": "input_tolerance_after",
+          "label": "操作后输入壳最大容差",
+          "expected": "after > 0",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            64
+          ],
+          "actual": null
+        },
+        {
+          "id": "input_tolerance_growth",
+          "label": "输入壳最大容差增量",
+          "expected": "after - before <= 0.0001 + 0.0001 * before",
+          "tolerance": null,
+          "when": "before 和 after 均已读出且严格大于 0",
+          "evidence_lines": [
+            64
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "支持面距离是含两端点的离散采样最大值，不是整条曲线上的连续最大值。",
+        "容差限单向约束增长，容差下降不构成违反。未读到任何 Tolerance 时原脚本给 -1，不能据此计算增长。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25385/regression.tcl",
+          "sha256": "3f4719fdcbf39da1c8ad19d4f0143c13d99dbdab2d00c8a05ace6a20938bbb7b",
+          "bytes": 320
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "operation": "方盒与平面截交",
+          "boxes": {
+            "a": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            }
+          },
+          "plane": {
+            "origin": [
+              0,
+              0,
+              5
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "结果边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            6
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 40,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1e-06
+          },
+          "when": null,
+          "evidence_lines": [
+            7
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "该回归只比较边数及总长，没有形状有效性或支持距离断言。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "rotate",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25385/rotate.tcl",
+          "sha256": "44d7a629cbd0a1ea2a4fcc32931afed331b551a24755bc3fafdea9f0c5fa90fa",
+          "bytes": 1963
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25385/bug25385_shell2.brep",
+            "sha256": "98083d616a5fed3d698788626aad9c4c13bd02d73a33f3aa69f4d2575ea49a56",
+            "bytes": 442886
+          }
+        ],
+        "parameters": {
+          "operation": "输入壳与平面截交",
+          "shell": "bug25385_shell2.brep",
+          "plane": {
+            "origin": [
+              28.5,
+              0,
+              0
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "x_direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          "transforms": [
+            {
+              "target": "s",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                0,
+                0,
+                1
+              ],
+              "degrees": 17
+            },
+            {
+              "target": "f",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                0,
+                0,
+                1
+              ],
+              "degrees": 17
+            }
+          ],
+          "samples_per_edge": 21,
+          "tolerance_statistic": "输入壳 s 的 dump 中所有 Tolerance 值的最大值，在 bop 前后各读一次"
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "结果边数",
+          "expected": 14,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            31
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 36.2401,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": null,
+          "evidence_lines": [
+            32
+          ],
+          "actual": null
+        },
+        {
+          "id": "max_support_distance",
+          "label": "采样点到两输入的最大支持距离",
+          "expected": "0 <= distance <= 0.000504",
+          "tolerance": null,
+          "when": "已取得各边样点到壳和平面两者的距离",
+          "evidence_lines": [
+            47,
+            53
+          ],
+          "actual": null
+        },
+        {
+          "id": "input_tolerance_before",
+          "label": "操作前输入壳最大容差",
+          "expected": "before > 0",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            65
+          ],
+          "actual": null
+        },
+        {
+          "id": "input_tolerance_after",
+          "label": "操作后输入壳最大容差",
+          "expected": "after > 0",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            65
+          ],
+          "actual": null
+        },
+        {
+          "id": "input_tolerance_growth",
+          "label": "输入壳最大容差增量",
+          "expected": "after - before <= 0.0001 + 0.0001 * before",
+          "tolerance": null,
+          "when": "before 和 after 均已读出且严格大于 0",
+          "evidence_lines": [
+            65
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "支持面距离是含两端点的离散采样最大值，不是整条曲线上的连续最大值。",
+        "容差限单向约束增长，容差下降不构成违反。未读到任何 Tolerance 时原脚本给 -1，不能据此计算增长。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "shift",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25385/shift.tcl",
+          "sha256": "1f6a3083b5fcfe70c36aa2a9ea12687545179ca01d1be04af58d26880952a09b",
+          "bytes": 1951
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25385/bug25385_shell2.brep",
+            "sha256": "98083d616a5fed3d698788626aad9c4c13bd02d73a33f3aa69f4d2575ea49a56",
+            "bytes": 442886
+          }
+        ],
+        "parameters": {
+          "operation": "输入壳与平面截交",
+          "shell": "bug25385_shell2.brep",
+          "plane": {
+            "origin": [
+              28.5,
+              0,
+              0
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "x_direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          "transforms": [
+            {
+              "target": "s",
+              "translation": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "target": "f",
+              "translation": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "samples_per_edge": 21,
+          "tolerance_statistic": "输入壳 s 的 dump 中所有 Tolerance 值的最大值，在 bop 前后各读一次"
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "结果边数",
+          "expected": 14,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            31
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 36.2401,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": null,
+          "evidence_lines": [
+            32
+          ],
+          "actual": null
+        },
+        {
+          "id": "max_support_distance",
+          "label": "采样点到两输入的最大支持距离",
+          "expected": "0 <= distance <= 0.000504",
+          "tolerance": null,
+          "when": "已取得各边样点到壳和平面两者的距离",
+          "evidence_lines": [
+            47,
+            53
+          ],
+          "actual": null
+        },
+        {
+          "id": "input_tolerance_before",
+          "label": "操作前输入壳最大容差",
+          "expected": "before > 0",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            65
+          ],
+          "actual": null
+        },
+        {
+          "id": "input_tolerance_after",
+          "label": "操作后输入壳最大容差",
+          "expected": "after > 0",
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            65
+          ],
+          "actual": null
+        },
+        {
+          "id": "input_tolerance_growth",
+          "label": "输入壳最大容差增量",
+          "expected": "after - before <= 0.0001 + 0.0001 * before",
+          "tolerance": null,
+          "when": "before 和 after 均已读出且严格大于 0",
+          "evidence_lines": [
+            65
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "支持面距离是含两端点的离散采样最大值，不是整条曲线上的连续最大值。",
+        "容差限单向约束增长，容差下降不构成违反。未读到任何 Tolerance 时原脚本给 -1，不能据此计算增长。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

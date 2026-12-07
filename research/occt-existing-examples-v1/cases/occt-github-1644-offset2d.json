@@ -1,0 +1,426 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-github-1644-offset2d",
+    "version": "1",
+    "title": "Preserve trim parameters of periodic 2D offset curves",
+    "manifest": {
+      "path": "issues/occt-github-1644-offset2d/1/issue.json",
+      "sha256": "a454be1928a400b4b2dfa3fd86b3ce211ac681c14a2f96a03427ca763ad5f03f",
+      "bytes": 284
+    }
+  },
+  "task": {
+    "id": "occt-github-1644-offset2d-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-github-1644-offset2d-single/1.json",
+      "sha256": "b6975792fa91e65ce1b0e029c132b46c8aa97d02daa175f0d049e5e05cf15fcd",
+      "bytes": 610
+    }
+  },
+  "source": {
+    "id": "occt801-b8f597c67781-offset2d",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+    "toolchain_id": "occt1116-offset2d-gcc",
+    "toolchain_manifest": {
+      "path": "toolchains/occt1116-offset2d-gcc.json",
+      "sha256": "33e8e8b9dd936cdb993cb4dd1f1827cd0903b6a97ad81e176d6f7139705d170b",
+      "bytes": 507
+    }
+  },
+  "suite": {
+    "id": "occt-github-1644-offset2d-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-github-1644-offset2d-suite/1.json",
+      "sha256": "4bcf46d0a4e09722aac2599fc3120115f59bce03acece7a13e3fc9a79c55f541",
+      "bytes": 2464
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "original-0",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1644-offset2d/original-0.cpp",
+          "sha256": "894ed968cc9996d485920d279a32e25aff485f89f2c22fd964f6d9984f082066",
+          "bytes": 968
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "参数平移": 8.0,
+          "基圆半径": 5.0,
+          "偏置": 1.0,
+          "裁剪域": [
+            8.25,
+            9.75
+          ],
+          "参数采样": "在原裁剪域内等分为 12 段，含首尾共 13 点"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "domain_first",
+          "label": "偏置曲线起始参数",
+          "expected": 8.25,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        },
+        {
+          "id": "domain_last",
+          "label": "偏置曲线结束参数",
+          "expected": 9.75,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        },
+        {
+          "id": "offset_position",
+          "label": "十三个参数位置的二维点",
+          "expected": [
+            "6*cos(u)",
+            "6*sin(u)"
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<",
+            "value": 1e-11
+          },
+          "when": null,
+          "evidence_lines": [
+            18
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "比较的是原始数值参数域，不把首尾参数折回一个周期；点坐标另作欧氏距离判定。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-1",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1644-offset2d/neighborhood-1.cpp",
+          "sha256": "0d16852d6920271f9f95f82670868f0d5ac0fe20957f0cb72d0c172a81b88d3c",
+          "bytes": 969
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "参数平移": -8.0,
+          "基圆半径": 5.0,
+          "偏置": 1.0,
+          "裁剪域": [
+            -7.75,
+            -6.25
+          ],
+          "参数采样": "在原裁剪域内等分为 12 段，含首尾共 13 点"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "domain_first",
+          "label": "偏置曲线起始参数",
+          "expected": -7.75,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        },
+        {
+          "id": "domain_last",
+          "label": "偏置曲线结束参数",
+          "expected": -6.25,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        },
+        {
+          "id": "offset_position",
+          "label": "十三个参数位置的二维点",
+          "expected": [
+            "6*cos(u)",
+            "6*sin(u)"
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<",
+            "value": 1e-11
+          },
+          "when": null,
+          "evidence_lines": [
+            18
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "比较的是原始数值参数域，不把首尾参数折回一个周期；点坐标另作欧氏距离判定。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-2",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1644-offset2d/neighborhood-2.cpp",
+          "sha256": "6e737d8748044ee89b7019e887d5e20c077958c1d0611a796de398fb736f47c0",
+          "bytes": 968
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "参数平移": 8.0,
+          "基圆半径": 8.0,
+          "偏置": 1.0,
+          "裁剪域": [
+            8.25,
+            9.75
+          ],
+          "参数采样": "在原裁剪域内等分为 12 段，含首尾共 13 点"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "domain_first",
+          "label": "偏置曲线起始参数",
+          "expected": 8.25,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        },
+        {
+          "id": "domain_last",
+          "label": "偏置曲线结束参数",
+          "expected": 9.75,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        },
+        {
+          "id": "offset_position",
+          "label": "十三个参数位置的二维点",
+          "expected": [
+            "9*cos(u)",
+            "9*sin(u)"
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<",
+            "value": 1e-11
+          },
+          "when": null,
+          "evidence_lines": [
+            18
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "比较的是原始数值参数域，不把首尾参数折回一个周期；点坐标另作欧氏距离判定。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression-3",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1644-offset2d/regression-3.cpp",
+          "sha256": "2b8728919e3c3b35fab56522bb40fa4229809a0c6e2c609d2dbcc1e82e565ceb",
+          "bytes": 968
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "参数平移": 0.0,
+          "基圆半径": 5.0,
+          "偏置": 1.0,
+          "裁剪域": [
+            0.25,
+            1.75
+          ],
+          "参数采样": "在原裁剪域内等分为 12 段，含首尾共 13 点"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "domain_first",
+          "label": "偏置曲线起始参数",
+          "expected": 0.25,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        },
+        {
+          "id": "domain_last",
+          "label": "偏置曲线结束参数",
+          "expected": 1.75,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        },
+        {
+          "id": "offset_position",
+          "label": "十三个参数位置的二维点",
+          "expected": [
+            "6*cos(u)",
+            "6*sin(u)"
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<",
+            "value": 1e-11
+          },
+          "when": null,
+          "evidence_lines": [
+            18
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "比较的是原始数值参数域，不把首尾参数折回一个周期；点坐标另作欧氏距离判定。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

@@ -1,0 +1,843 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-25715",
+    "version": "1",
+    "title": "斜交圆柱做差后，孔口边界多出分割顶点",
+    "manifest": {
+      "path": "issues/occt-25715/1/issue.json",
+      "sha256": "cc2141131414e51150769768f0a1fbd7ebe0e1d446300ab025ffd50fb1f79744",
+      "bytes": 393
+    }
+  },
+  "task": {
+    "id": "occt-25715-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-25715-single/1.json",
+      "sha256": "f69d445df5a808777d7c95229878d1cb1e6da5598cb732564c99ad958e007030",
+      "bytes": 564
+    }
+  },
+  "source": {
+    "id": "occt68-25715-b-a70f58235a5c",
+    "commit": "a70f58235a5c7833a67276b1a8d78670daa43aa8",
+    "tree_sha256": "ffe97b5db04291d579b212b9680aa684c0b65b6357220abfac8c3fc5a277cbfd",
+    "toolchain_id": "occt68-wok25715-gcc13",
+    "toolchain_manifest": {
+      "path": "toolchains/occt68-wok25715-gcc13.json",
+      "sha256": "a2b6dd8f2a14e93ba5fc3aff588b3a16c1084419e5174f88f55c12bacc717682",
+      "bytes": 503
+    }
+  },
+  "suite": {
+    "id": "occt-25715-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-25715-suite/1.json",
+      "sha256": "e344d852534bda858d0b2c45a0a7f06430f97c80a9210860bbb2272c0b25507d",
+      "bytes": 2298
+    },
+    "support_files": [
+      {
+        "path": "issues/occt-25715/1/public/cdl-toolchain.tar.xz",
+        "sha256": "42c080c1fa48fbc144c2292b920eed81d30036054c0e3beccf136f0edbc93a74",
+        "bytes": 6423356
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "25715-original",
+      "category": "original",
+      "visibility": "public",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "issues/occt-25715/1/public/reproduce.cxx",
+          "sha256": "7441c36f9400892d83c8561e495e8ccc87bb72ba02a72b3bb4775c1cbb0ffa2d",
+          "bytes": 2663
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "original",
+          "operation": "BOPAlgo_CUT / PerformWithFiller",
+          "subtraction": "a - b",
+          "cylinder_a": {
+            "radius": 0.069,
+            "height": 0.6,
+            "rotation_degrees": [
+              [
+                "Z",
+                90
+              ]
+            ]
+          },
+          "cylinder_b": {
+            "radius": 0.024,
+            "height": 0.4,
+            "rotation_degrees": [
+              [
+                "Y",
+                90
+              ],
+              [
+                "X",
+                -45
+              ]
+            ],
+            "translation_after_rotation": [
+              -0.2,
+              0,
+              0.48
+            ]
+          },
+          "rotation_origin": [
+            0,
+            0,
+            0
+          ],
+          "filler_fuzzy_value": 0,
+          "filler_and_cut_parallel": false
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 6,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 6,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "shell_count",
+          "label": "壳数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "compsolid_count",
+          "label": "复合实体数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "compound_count",
+          "label": "复合形体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            51
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "差集体积",
+          "expected": 0.0087283,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 2e-06
+          },
+          "when": null,
+          "evidence_lines": [
+            56
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "每类拓扑用独立 IndexedMap 计数；各类总和只打印。filler 或差集出错不等于计数或体积不合格。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25715-rotated",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25715/rotated.cxx",
+          "sha256": "5177f1c7aa2302f9fbcb7f921d68dd705dfa9b0a2090c8197faedc0b26f22a99",
+          "bytes": 2928
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "rotated",
+          "operation": "BOPAlgo_CUT / PerformWithFiller",
+          "subtraction": "a - b",
+          "cylinder_a": {
+            "radius": 0.069,
+            "height": 0.6,
+            "rotation_degrees": [
+              [
+                "Z",
+                90
+              ]
+            ]
+          },
+          "cylinder_b": {
+            "radius": 0.024,
+            "height": 0.4,
+            "rotation_degrees": [
+              [
+                "Y",
+                90
+              ],
+              [
+                "X",
+                -45
+              ]
+            ],
+            "translation_after_rotation": [
+              -0.2,
+              0,
+              0.48
+            ]
+          },
+          "rotation_origin": [
+            0,
+            0,
+            0
+          ],
+          "filler_fuzzy_value": 0,
+          "filler_and_cut_parallel": false,
+          "rotation_both": {
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 20
+          }
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 6,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 6,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "shell_count",
+          "label": "壳数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "compsolid_count",
+          "label": "复合实体数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "compound_count",
+          "label": "复合形体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            59
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "差集体积",
+          "expected": 0.0087283,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 2e-06
+          },
+          "when": null,
+          "evidence_lines": [
+            59
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "每类拓扑用独立 IndexedMap 计数；各类总和只打印。filler 或差集出错不等于计数或体积不合格。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25715-translated",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25715/translated.cxx",
+          "sha256": "4801557d74a215d03de58981fc759dbbcbc4e3dac0dc6b9e95a611536c4ca628",
+          "bytes": 2931
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "translated",
+          "operation": "BOPAlgo_CUT / PerformWithFiller",
+          "subtraction": "a - b",
+          "cylinder_a": {
+            "radius": 0.069,
+            "height": 0.6,
+            "rotation_degrees": [
+              [
+                "Z",
+                90
+              ]
+            ]
+          },
+          "cylinder_b": {
+            "radius": 0.024,
+            "height": 0.4,
+            "rotation_degrees": [
+              [
+                "Y",
+                90
+              ],
+              [
+                "X",
+                -45
+              ]
+            ],
+            "translation_after_rotation": [
+              -0.2,
+              0,
+              0.48
+            ]
+          },
+          "rotation_origin": [
+            0,
+            0,
+            0
+          ],
+          "filler_fuzzy_value": 0,
+          "filler_and_cut_parallel": false,
+          "translation_both": [
+            2,
+            3,
+            1
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 6,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 6,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "shell_count",
+          "label": "壳数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "compsolid_count",
+          "label": "复合实体数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "compound_count",
+          "label": "复合形体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            59
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "差集体积",
+          "expected": 0.0087283,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 2e-06
+          },
+          "when": null,
+          "evidence_lines": [
+            59
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "每类拓扑用独立 IndexedMap 计数；各类总和只打印。filler 或差集出错不等于计数或体积不合格。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25715-control",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25715/control.cxx",
+          "sha256": "2be58e2c17226fc9bf65a9c63c85a39700dde8d5f34f4820547f6cc9dcad7aad",
+          "bytes": 2928
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "control",
+          "operation": "BOPAlgo_CUT / PerformWithFiller",
+          "subtraction": "a - b",
+          "cylinder_a": {
+            "radius": 0.069,
+            "height": 0.6,
+            "rotation_degrees": [
+              [
+                "Z",
+                90
+              ]
+            ]
+          },
+          "cylinder_b": {
+            "radius": 0.024,
+            "height": 0.4,
+            "rotation_degrees": [
+              [
+                "Y",
+                90
+              ],
+              [
+                "X",
+                -45
+              ]
+            ],
+            "translation_after_rotation": [
+              -0.2,
+              0,
+              0.48
+            ]
+          },
+          "rotation_origin": [
+            0,
+            0,
+            0
+          ],
+          "filler_fuzzy_value": 0,
+          "filler_and_cut_parallel": false,
+          "additional_tool_translation": [
+            0,
+            0,
+            2
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 3,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "wire_count",
+          "label": "线框数",
+          "expected": 3,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "face_count",
+          "label": "面数",
+          "expected": 3,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "shell_count",
+          "label": "壳数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "实体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "compsolid_count",
+          "label": "复合实体数",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "compound_count",
+          "label": "复合形体数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            54
+          ],
+          "actual": null
+        },
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            59
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "差集体积",
+          "expected": 0.0089742735742446,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 2e-06
+          },
+          "when": null,
+          "evidence_lines": [
+            59
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "每类拓扑用独立 IndexedMap 计数；各类总和只打印。filler 或差集出错不等于计数或体积不合格。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

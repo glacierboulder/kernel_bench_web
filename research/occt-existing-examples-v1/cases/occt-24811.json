@@ -1,0 +1,642 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-24811",
+    "version": "1",
+    "title": "OCCT 24811 求交不足导致曲线未正确分段",
+    "manifest": {
+      "path": "issues/occt-24811/1/issue.json",
+      "sha256": "ce0eb8a757e07beffc73a843e6ca7337cc6c1241f2133b5c51b6ab2a3e21053e",
+      "bytes": 330
+    }
+  },
+  "task": {
+    "id": "occt-single-24811",
+    "version": "1",
+    "manifest": {
+      "path": "groups/single/occt-24811/1.json",
+      "sha256": "56e8a82605c42e6fb92df440714b5d2fcf4d1d9911bc9eae9515054a12450e5f",
+      "bytes": 572
+    }
+  },
+  "source": {
+    "id": "oce013-authoring-b-5434272be3ee",
+    "commit": "5434272be3eecaf06f0921f8fa4f1a6df7672033",
+    "tree_sha256": "f87a2533d98b8816ac2820b9ba0e4a2eb791c1467ef422c41348c1fe3d2ad6ec",
+    "toolchain_id": "oce013-gcc13-tcl86-v1",
+    "toolchain_manifest": {
+      "path": "toolchains/oce013-gcc13-tcl86-v1.json",
+      "sha256": "72a58ad78cd4237c378520d12ae5e6b104dc3a66fdb0c686199d0dccbd50b601",
+      "bytes": 521
+    }
+  },
+  "suite": {
+    "id": "occt-single-24811-checks",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/single/occt-24811/1.json",
+      "sha256": "89fe2a1b6a064a2e9020e3e0910b14043e15c9018496c9f21bfd00f911443570",
+      "bytes": 2034
+    },
+    "support_files": [
+      {
+        "path": "evaluation/cases/authoring-20261114/occt-24811/bug24811_e1.brep",
+        "sha256": "7e2c53ba7228c41689519c5e745225b96ebf8298e3ef8ce84b84ff3e47be5f62",
+        "bytes": 403
+      },
+      {
+        "path": "evaluation/cases/authoring-20261114/occt-24811/bug24811_e2.brep",
+        "sha256": "d32e0662933125f7b5b52499c65cd70268c07e390c01ca1f6ea3a9370aa0a5bf",
+        "bytes": 305
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "original",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-24811/original.tcl",
+          "sha256": "673819f65b756393e54917e4e2c3ce7e6eb467b8235137d8fc71af9591ca6fb1",
+          "bytes": 1485
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-24811/bug24811_e1.brep",
+            "sha256": "7e2c53ba7228c41689519c5e745225b96ebf8298e3ef8ce84b84ff3e47be5f62",
+            "bytes": 403
+          },
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-24811/bug24811_e2.brep",
+            "sha256": "d32e0662933125f7b5b52499c65cd70268c07e390c01ca1f6ea3a9370aa0a5bf",
+            "bytes": 305
+          }
+        ],
+        "parameters": {
+          "operation": "两条曲线的有序差集",
+          "inputs": [
+            "bug24811_e1.brep",
+            "bug24811_e2.brep"
+          ],
+          "transforms": [],
+          "samples_per_edge": 11,
+          "expected_points_before_transform": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0.0202691578002498,
+              0.999794559518151,
+              0
+            ]
+          ]
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "结果边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            16
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            17
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 3.28963,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": null,
+          "evidence_lines": [
+            18
+          ],
+          "actual": null
+        },
+        {
+          "id": "part_count",
+          "label": "结果直接拆分的部件数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "curve_support_distance",
+          "label": "各结果边的采样点到第一输入曲线的距离",
+          "expected": "每个采样点：0 <= distance <= 1e-6",
+          "tolerance": null,
+          "when": "结果边存在并取得样点距离",
+          "evidence_lines": [
+            31
+          ],
+          "actual": null
+        },
+        {
+          "id": "intersection_point_1_gap",
+          "label": "第 1 个指定交点到结果的距离",
+          "expected": "0 <= distance <= 1e-6",
+          "tolerance": null,
+          "when": "检查第 1 个参考点；对它应用与输入相同的变换",
+          "evidence_lines": [
+            42
+          ],
+          "actual": null
+        },
+        {
+          "id": "intersection_point_2_gap",
+          "label": "第 2 个指定交点到结果的距离",
+          "expected": "0 <= distance <= 1e-6",
+          "tolerance": null,
+          "when": "检查第 2 个参考点；对它应用与输入相同的变换",
+          "evidence_lines": [
+            42
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "分开检查边数与直接部件数。曲线贴合取每条边的 11 个样点（含两端点）；交点覆盖另查两个指定点。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-24811/regression.tcl",
+          "sha256": "dc47f5d2f0922aea5e0261cbb7c05c879e24c322921eb5f433c73eac11bbe1de",
+          "bytes": 357
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "operation": "两条交叉线段的有序差集",
+          "segments": {
+            "a": [
+              [
+                -2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "b": [
+              [
+                0,
+                -2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "结果边数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            10
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 4,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1e-06
+          },
+          "when": null,
+          "evidence_lines": [
+            11
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "只比较分割后的边数及总长；无部件数、有效性或采样距离判据。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "rotate",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-24811/rotate.tcl",
+          "sha256": "cc7d54f49e43f69fdebdaf6e065d0ef194df60cb712273ad2c235bdd4b0a5cb2",
+          "bytes": 1571
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-24811/bug24811_e1.brep",
+            "sha256": "7e2c53ba7228c41689519c5e745225b96ebf8298e3ef8ce84b84ff3e47be5f62",
+            "bytes": 403
+          },
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-24811/bug24811_e2.brep",
+            "sha256": "d32e0662933125f7b5b52499c65cd70268c07e390c01ca1f6ea3a9370aa0a5bf",
+            "bytes": 305
+          }
+        ],
+        "parameters": {
+          "operation": "两条曲线的有序差集",
+          "inputs": [
+            "bug24811_e1.brep",
+            "bug24811_e2.brep"
+          ],
+          "transforms": [
+            {
+              "target": "a",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                0,
+                0,
+                1
+              ],
+              "degrees": 17
+            },
+            {
+              "target": "b",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                0,
+                0,
+                1
+              ],
+              "degrees": 17
+            },
+            {
+              "target": "expected_point",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                0,
+                0,
+                1
+              ],
+              "degrees": 17
+            }
+          ],
+          "samples_per_edge": 11,
+          "expected_points_before_transform": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0.0202691578002498,
+              0.999794559518151,
+              0
+            ]
+          ]
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "结果边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            17
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            18
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 3.28963,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": null,
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "part_count",
+          "label": "结果直接拆分的部件数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            20
+          ],
+          "actual": null
+        },
+        {
+          "id": "curve_support_distance",
+          "label": "各结果边的采样点到第一输入曲线的距离",
+          "expected": "每个采样点：0 <= distance <= 1e-6",
+          "tolerance": null,
+          "when": "结果边存在并取得样点距离",
+          "evidence_lines": [
+            32
+          ],
+          "actual": null
+        },
+        {
+          "id": "intersection_point_1_gap",
+          "label": "第 1 个指定交点到结果的距离",
+          "expected": "0 <= distance <= 1e-6",
+          "tolerance": null,
+          "when": "检查第 1 个参考点；对它应用与输入相同的变换",
+          "evidence_lines": [
+            43
+          ],
+          "actual": null
+        },
+        {
+          "id": "intersection_point_2_gap",
+          "label": "第 2 个指定交点到结果的距离",
+          "expected": "0 <= distance <= 1e-6",
+          "tolerance": null,
+          "when": "检查第 2 个参考点；对它应用与输入相同的变换",
+          "evidence_lines": [
+            43
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "分开检查边数与直接部件数。曲线贴合取每条边的 11 个样点（含两端点）；交点覆盖另查两个指定点。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "shift",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-24811/shift.tcl",
+          "sha256": "f0b0babc1217670b56ee1dc51c841e75e5f1373d1531f09377ecac29b3fad560",
+          "bytes": 1553
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-24811/bug24811_e1.brep",
+            "sha256": "7e2c53ba7228c41689519c5e745225b96ebf8298e3ef8ce84b84ff3e47be5f62",
+            "bytes": 403
+          },
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-24811/bug24811_e2.brep",
+            "sha256": "d32e0662933125f7b5b52499c65cd70268c07e390c01ca1f6ea3a9370aa0a5bf",
+            "bytes": 305
+          }
+        ],
+        "parameters": {
+          "operation": "两条曲线的有序差集",
+          "inputs": [
+            "bug24811_e1.brep",
+            "bug24811_e2.brep"
+          ],
+          "transforms": [
+            {
+              "target": "a",
+              "translation": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "target": "b",
+              "translation": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "target": "expected_point",
+              "translation": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "samples_per_edge": 11,
+          "expected_points_before_transform": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0.0202691578002498,
+              0.999794559518151,
+              0
+            ]
+          ]
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "结果边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            17
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            18
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 3.28963,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": null,
+          "evidence_lines": [
+            19
+          ],
+          "actual": null
+        },
+        {
+          "id": "part_count",
+          "label": "结果直接拆分的部件数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            20
+          ],
+          "actual": null
+        },
+        {
+          "id": "curve_support_distance",
+          "label": "各结果边的采样点到第一输入曲线的距离",
+          "expected": "每个采样点：0 <= distance <= 1e-6",
+          "tolerance": null,
+          "when": "结果边存在并取得样点距离",
+          "evidence_lines": [
+            32
+          ],
+          "actual": null
+        },
+        {
+          "id": "intersection_point_1_gap",
+          "label": "第 1 个指定交点到结果的距离",
+          "expected": "0 <= distance <= 1e-6",
+          "tolerance": null,
+          "when": "检查第 1 个参考点；对它应用与输入相同的变换",
+          "evidence_lines": [
+            43
+          ],
+          "actual": null
+        },
+        {
+          "id": "intersection_point_2_gap",
+          "label": "第 2 个指定交点到结果的距离",
+          "expected": "0 <= distance <= 1e-6",
+          "tolerance": null,
+          "when": "检查第 2 个参考点；对它应用与输入相同的变换",
+          "evidence_lines": [
+            43
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "分开检查边数与直接部件数。曲线贴合取每条边的 11 个样点（含两端点）；交点覆盖另查两个指定点。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

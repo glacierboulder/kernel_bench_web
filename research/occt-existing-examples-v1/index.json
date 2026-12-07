@@ -1,0 +1,504 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "run_status": "not_run",
+  "source_catalog": {
+    "path": "catalog.json",
+    "sha256": "c4463c5b69e807451bbf4db9bd16731da1f9b83c0a9c428e8ae5f243a8f22694",
+    "bytes": 49598
+  },
+  "source_lock": {
+    "path": "sources.lock.json",
+    "sha256": "6cac927a6c0201073ca36413925b5ecad811aed302787a82b459427975d459a5",
+    "bytes": 32027
+  },
+  "scope_sha256": "11f5a0eac744c2845a7a3510b77addd2f5f249904a017104a3feed1c501cf7f1",
+  "issue_count": 40,
+  "example_count": 159,
+  "by_category": {
+    "original": 40,
+    "neighborhood": 74,
+    "regression": 45
+  },
+  "issues_by_runner": {
+    "cpp_case_v1": 30,
+    "draw_case_v1": 10
+  },
+  "issues": [
+    {
+      "id": "occt-23214",
+      "title": "面与壳求截时两段交边的总长错误",
+      "file": "cases/occt-23214.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "1ce2af1943d2d9c0b187ccba013b7565ac22f1349e67eefbbe3045f53b406616"
+    },
+    {
+      "id": "occt-23612",
+      "title": "Build a partial torus with reversed endpoint heights",
+      "file": "cases/occt-23612.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "20c075a6de2ded208b9d5fb169c4853055540629a154c785f7665611e5db6e94"
+    },
+    {
+      "id": "occt-23738",
+      "title": "近轴二次曲面的布尔融合没有连接相交部分",
+      "file": "cases/occt-23738.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "be9e67679c58d89b28ada12b794cae599a5d28814f7e92960879e16a68be0ff7"
+    },
+    {
+      "id": "occt-24060",
+      "title": "General Fuse 在方形面的角点保留了重复顶点",
+      "file": "cases/occt-24060.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "d909ba32d2a185137893b7d67ecf3e4b9de776a224ce884cc6deb04855a6235b"
+    },
+    {
+      "id": "occt-24161",
+      "title": "OCCT 24161 镜像实体融合时长时间无法返回",
+      "file": "cases/occt-24161.json",
+      "counts": {
+        "original": 1,
+        "regression": 1,
+        "neighborhood": 2
+      },
+      "runner": "draw_case_v1",
+      "manifest_sha256": "0e3b68bf39eed7401fe616066c38ed387dbb745795c2fe2f40a8b4cf79525bca"
+    },
+    {
+      "id": "occt-24286",
+      "title": "布尔截交在裁剪面边界上保留多余曲线",
+      "file": "cases/occt-24286.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "261087b693aff16a2e081f90cfdb053411f81445d808bba2739532acee4b3110"
+    },
+    {
+      "id": "occt-24811",
+      "title": "OCCT 24811 求交不足导致曲线未正确分段",
+      "file": "cases/occt-24811.json",
+      "counts": {
+        "original": 1,
+        "regression": 1,
+        "neighborhood": 2
+      },
+      "runner": "draw_case_v1",
+      "manifest_sha256": "e4af9199a26ae3b5cea1ee4086d7461c84a0b9978468c34ccc306abcc165b027"
+    },
+    {
+      "id": "occt-25163",
+      "title": "两个圆柱面片的布尔公共区域为空",
+      "file": "cases/occt-25163.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "636b858c76ca1a6aac44208c38fc5bd09e6012fd9fe2b0c370838d77488f5780"
+    },
+    {
+      "id": "occt-25199",
+      "title": "圆角交线使用错误曲面边界，导致边容差膨胀",
+      "file": "cases/occt-25199.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "4b1d0148692af4bbe0fd40e1be9e9652007525fd57d5302855d75040c40a0094"
+    },
+    {
+      "id": "occt-25237",
+      "title": "Common edge must be invariant when operands are swapped",
+      "file": "cases/occt-25237.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "86cab69b12f6f2b9d6ebad4bfa2810eb2f9e4350e48dd278e504dea41c9aa5f0"
+    },
+    {
+      "id": "occt-25242",
+      "title": "OCCT 25242 对分离实体的并集做减法后错误保留被减实体",
+      "file": "cases/occt-25242.json",
+      "counts": {
+        "neighborhood": 2,
+        "original": 1,
+        "regression": 1
+      },
+      "runner": "draw_case_v1",
+      "manifest_sha256": "d07b9611c9334c9d95a3254d38a31ed8636d9d48954396e2f9475daf739d886d"
+    },
+    {
+      "id": "occt-25385",
+      "title": "OCCT 25385 截交时输入壳的容差异常增长",
+      "file": "cases/occt-25385.json",
+      "counts": {
+        "original": 1,
+        "regression": 1,
+        "neighborhood": 2
+      },
+      "runner": "draw_case_v1",
+      "manifest_sha256": "2c43e7b1b279f51c0b7ad303b17e0349b9d5aa7bb88b10d8cf0c2b08822e5d04"
+    },
+    {
+      "id": "occt-25450",
+      "title": "有效形体作布尔差后丢失边界面积",
+      "file": "cases/occt-25450.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "c54740d4493ee6871bebb913813043ac60be8e913ed4e4969f32363fdee2ed1b"
+    },
+    {
+      "id": "occt-25715",
+      "title": "斜交圆柱做差后，孔口边界多出分割顶点",
+      "file": "cases/occt-25715.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "e3b84a78d4e3b7fae23c96e5567dce98599758b41ac9bc8fdb9ae75a798cf232"
+    },
+    {
+      "id": "occt-25781",
+      "title": "OCCT 25781：相切圆柱和圆环的布尔并集产生无效实体",
+      "file": "cases/occt-25781.json",
+      "counts": {
+        "original": 1,
+        "regression": 1,
+        "neighborhood": 2
+      },
+      "runner": "draw_case_v1",
+      "manifest_sha256": "91c89c7dcdc8579f8a43c265aa5c8e02180dd6ef09faf6553d43d8a459e81bef"
+    },
+    {
+      "id": "occt-25820",
+      "title": "旋转面与平面的布尔截交只留下两个孤立顶点",
+      "file": "cases/occt-25820.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "70b3a9f01842ca5a0c05c9555082f119dd997a205f90ae0493b1e4d0e3a907ee"
+    },
+    {
+      "id": "occt-25828",
+      "title": "两个复杂形体的截交结果缺少一段曲线",
+      "file": "cases/occt-25828.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "7d19576c37931ec9df0a7d7bedffa992bb12a4c97152802c90ca45c15b385af5"
+    },
+    {
+      "id": "occt-25890-section",
+      "title": "基于 Mantis 25890 输入的 Section 挂起题",
+      "file": "cases/occt-25890-section.json",
+      "counts": {
+        "original": 1,
+        "regression": 1,
+        "neighborhood": 3
+      },
+      "runner": "draw_case_v1",
+      "manifest_sha256": "8505b75dc9def00036f8373fc2125f1be8fed13780d1acaeeea9658a973ed9fa"
+    },
+    {
+      "id": "occt-25952-bopcurves",
+      "title": "OCCT 25952 曲面求交返回多余交线",
+      "file": "cases/occt-25952-bopcurves.json",
+      "counts": {
+        "original": 1,
+        "regression": 1,
+        "neighborhood": 2
+      },
+      "runner": "draw_case_v1",
+      "manifest_sha256": "fac0413c2576115510cca2cf3c1385f3af9e27e709643f6e7f52a2b357eea77f"
+    },
+    {
+      "id": "occt-25982",
+      "title": "镜像自由曲面进行广义融合时丢失一侧分割面",
+      "file": "cases/occt-25982.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "eda017627a812786ab2dcf21c9cbb9ed68520c0bad56d990401259ec3f76db9b"
+    },
+    {
+      "id": "occt-28366",
+      "title": "Plane and fuselage Boolean common",
+      "file": "cases/occt-28366.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "1749c8825e864b285ef58d5f46e5c6eea877198f85c92dd0fc5c10c9372688e1"
+    },
+    {
+      "id": "occt-29028",
+      "title": "OCCT 29028 平面与环面的截交结果错误",
+      "file": "cases/occt-29028.json",
+      "counts": {
+        "original": 1,
+        "regression": 1,
+        "neighborhood": 2
+      },
+      "runner": "draw_case_v1",
+      "manifest_sha256": "6218bfb976b70b88b22b85dd4a31295036fc6f63c8beebe1a5a2a48a450dd667"
+    },
+    {
+      "id": "occt-31850-default",
+      "title": "OCCT 31850 · 布尔运算丢失反差实体",
+      "file": "cases/occt-31850-default.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "draw_case_v1",
+      "manifest_sha256": "bd2cd8ae017be74048dfe6732d48d8f500213144bf7a7ac2a540a0b7547601e1"
+    },
+    {
+      "id": "occt-33570",
+      "title": "Subtract partially overlapping spheres",
+      "file": "cases/occt-33570.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "f773d4badddfb55fe7f24d103a2b0b85a6157e90ea64eb47ee6d9db77941f563"
+    },
+    {
+      "id": "occt-544",
+      "title": "Infinite loop when Simplifying Fuse operation, CPU to 100%",
+      "file": "cases/occt-544.json",
+      "counts": {
+        "original": 1
+      },
+      "runner": "draw_case_v1",
+      "manifest_sha256": "cc526afbf16b78a605136b15038f9ed8e2050724f870b7fdb897d820cdc64cf7"
+    },
+    {
+      "id": "occt-github-1163",
+      "title": "圆角端部构造中空边导致进程崩溃",
+      "file": "cases/occt-github-1163.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 2
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "8199a18d628d4ca82a4ed7be84be9bc55546d54a70fb08306b9eae2c456abbf2"
+    },
+    {
+      "id": "occt-github-1177",
+      "title": "相对边的两个圆角恰好相接",
+      "file": "cases/occt-github-1177.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "ecd6d87b872a04a1a687a83e74799d45ddb48835039053ca7856536ef6067707"
+    },
+    {
+      "id": "occt-github-1371",
+      "title": "闭合 B 样条圆角返回无效自交形状却声称成功",
+      "file": "cases/occt-github-1371.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "2810e375b1bdd9cd711488463bfba2db7cffc68f544e83c167b8dcfa9aedeeb8"
+    },
+    {
+      "id": "occt-github-1501",
+      "title": "Continuity of fillets on periodic spines",
+      "file": "cases/occt-github-1501.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 3
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "7b710c361064687e7a2922f13050f8b2403141ab481b29231e4ce96f62e9acdd"
+    },
+    {
+      "id": "occt-github-1550",
+      "title": "Coons patch boundary interpolation",
+      "file": "cases/occt-github-1550.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "88cc09036f24b333dda5b2e44859b0dada23eff8da74739783efd1f903df89c8"
+    },
+    {
+      "id": "occt-github-1587",
+      "title": "Centroidal inertia from adaptive plane integration",
+      "file": "cases/occt-github-1587.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "f8f27eb91e2a49579d0a24a6d6b14014e0e1e91d26fa702083db93290eda4f3f"
+    },
+    {
+      "id": "occt-github-1601",
+      "title": "Inertia and mass above an offset reference plane",
+      "file": "cases/occt-github-1601.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "918503d7a2232f4e237cb7c4316f6a55594e4bd4c68d74a897658071d7f03754"
+    },
+    {
+      "id": "occt-github-1610",
+      "title": "Fuse two helical tubes across a shallow joint",
+      "file": "cases/occt-github-1610.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 2
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "94e2d19ac65f020232f9f8283beadcff63060ed763ed23b6356015079c943fba"
+    },
+    {
+      "id": "occt-github-1634-singularity",
+      "title": "Keep a converged parameter hint on a collapsed surface boundary",
+      "file": "cases/occt-github-1634-singularity.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "b4dd804a4fb26758cf5a45e68e84928beb735fd8649d6a2302dd0af3a313fefc"
+    },
+    {
+      "id": "occt-github-1644-offset-plane",
+      "title": "Offset plane along its directed UV normal",
+      "file": "cases/occt-github-1644-offset-plane.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "98f974976c7f075aa1cd5c1b98346f22a26126d4d8e927385099658dd91ac467"
+    },
+    {
+      "id": "occt-github-1644-offset2d",
+      "title": "Preserve trim parameters of periodic 2D offset curves",
+      "file": "cases/occt-github-1644-offset2d.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "2c4ce8a18037a932b13d69a52c7df6f75fc8ad4c35767c043d49bd0be112cad0"
+    },
+    {
+      "id": "occt-github-1644-offset3d",
+      "title": "Preserve second derivative in the third-order 3D offset evaluation",
+      "file": "cases/occt-github-1644-offset3d.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 2,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "9649384cd8a5c96e521280b8c275d8d456dcdb53f14d601922231b418613c7d3"
+    },
+    {
+      "id": "occt-github-1701",
+      "title": "等半径圆角产生异常顶点容差",
+      "file": "cases/occt-github-1701.json",
+      "counts": {
+        "original": 1,
+        "regression": 2
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "92de935c8bedf2a9347e59b2632bbc15d2bb6d4c37fc03cbf826fbd92eafc03b"
+    },
+    {
+      "id": "occt-github-1702",
+      "title": "双边圆角报告成功但产生无效线框",
+      "file": "cases/occt-github-1702.json",
+      "counts": {
+        "original": 1,
+        "regression": 3
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "40677f82d58ab529ec4c4fa9b4333cecddb92ddf60885a0d5b487481241b2477"
+    },
+    {
+      "id": "occt-github-1738",
+      "title": "圆角端部求交从错误面参数出发",
+      "file": "cases/occt-github-1738.json",
+      "counts": {
+        "original": 1,
+        "neighborhood": 1,
+        "regression": 1
+      },
+      "runner": "cpp_case_v1",
+      "manifest_sha256": "8610cecb0ed08a787bda34295c1e81b3bd67e3addd077c1b317958411bebcbd3"
+    }
+  ]
+}

@@ -1,0 +1,550 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-25820",
+    "version": "1",
+    "title": "旋转面与平面的布尔截交只留下两个孤立顶点",
+    "manifest": {
+      "path": "issues/occt-25820/1/issue.json",
+      "sha256": "dd7c185d80d8ac620d13d202da5d31992bc866f98ad3aa049e97f13c4d9f9417",
+      "bytes": 482
+    }
+  },
+  "task": {
+    "id": "occt-25820-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-25820-single/1.json",
+      "sha256": "32bbfe350708a73a8b56163e0216b9ec30194bab6e959be7f9a61213f148a05f",
+      "bytes": 570
+    }
+  },
+  "source": {
+    "id": "occt70-25820-b-b028f13535bf",
+    "commit": "b028f13535bfce86f015b5825c3ae4cef1b6783a",
+    "tree_sha256": "fd597bbf81278bd7e01885bfd9eb289d1fddec7f6da852a10bf67fa6b1209266",
+    "toolchain_id": "occt70-wok25820-gcc13",
+    "toolchain_manifest": {
+      "path": "toolchains/occt70-wok25820-gcc13.json",
+      "sha256": "d69d05ced2253a47d7eae5ad72416829d927c4f8e1e351a67be8be7cad295cf0",
+      "bytes": 503
+    }
+  },
+  "suite": {
+    "id": "occt-25820-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-25820-suite/1.json",
+      "sha256": "9404aa42958f1fdf575d10036215e7758508f43eefadc46e70407ce2542a4904",
+      "bytes": 2735
+    },
+    "support_files": [
+      {
+        "path": "issues/occt-25820/1/public/cdl-toolchain.tar.xz",
+        "sha256": "8ecf99f558fb1bfa0498aacd8aeca87cd0fb70be50d15515853f789ad6b224d5",
+        "bytes": 6424460
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "25820-original",
+      "category": "original",
+      "visibility": "public",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "issues/occt-25820/1/public/reproduce.cxx",
+          "sha256": "710683b5461672999f3a8c94352dd27720f5062355e4f37b9e4526a222d3f02b",
+          "bytes": 1727
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+            "sha256": "30825e7e3032956b3a4edc8794b487fbbe4a557792006e7b78ec0b22bf6b4d47",
+            "bytes": 84303
+          },
+          {
+            "path": "issues/occt-25820/1/public/OCC25820-Translation_1.brep",
+            "sha256": "2970c53919e2c0e2858bcd089e5bf4a97bbd1ddc77e706f540dcbf8f99f72d54",
+            "bytes": 4206
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+            "sha256": "30825e7e3032956b3a4edc8794b487fbbe4a557792006e7b78ec0b22bf6b4d47",
+            "bytes": 84303
+          },
+          {
+            "path": "issues/occt-25820/1/public/OCC25820-Translation_1.brep",
+            "sha256": "2970c53919e2c0e2858bcd089e5bf4a97bbd1ddc77e706f540dcbf8f99f72d54",
+            "bytes": 4206
+          }
+        ],
+        "parameters": {
+          "variant": "original",
+          "operation": "BRepAlgoAPI_Section",
+          "approximation": true,
+          "model_inputs": [
+            "OCC25820-Revolution_5.brep",
+            "OCC25820-Translation_1.brep"
+          ],
+          "face_indices": [
+            4,
+            2
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+            "issues/occt-25820/1/public/OCC25820-Translation_1.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        },
+        {
+          "id": "total_length",
+          "label": "截交总长",
+          "expected": 2.5e-05,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-08
+          },
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "done=0 同时覆盖未完成和空句柄，两者均未产生边数或长度读数；读模或选面异常也不是长度超差。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25820-plane2",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25820/plane2.cxx",
+          "sha256": "74e96ae1e61e2fb894c48548aa03248f0d1edcedc4aa0d22df9442105515b209",
+          "bytes": 1739
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+            "sha256": "30825e7e3032956b3a4edc8794b487fbbe4a557792006e7b78ec0b22bf6b4d47",
+            "bytes": 84303
+          },
+          {
+            "path": "evaluation/cases/occt25820/assets/OCC25820-Translation_2.brep",
+            "sha256": "576a6568aefccc334675705b89deff6b315989e0ffcc3daa703089cbcba3e625",
+            "bytes": 4206
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+            "sha256": "30825e7e3032956b3a4edc8794b487fbbe4a557792006e7b78ec0b22bf6b4d47",
+            "bytes": 84303
+          },
+          {
+            "path": "evaluation/cases/occt25820/assets/OCC25820-Translation_2.brep",
+            "sha256": "576a6568aefccc334675705b89deff6b315989e0ffcc3daa703089cbcba3e625",
+            "bytes": 4206
+          }
+        ],
+        "parameters": {
+          "variant": "plane2",
+          "operation": "BRepAlgoAPI_Section",
+          "approximation": true,
+          "model_inputs": [
+            "OCC25820-Revolution_5.brep",
+            "OCC25820-Translation_2.brep"
+          ],
+          "face_indices": [
+            4,
+            4
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+            "evaluation/cases/occt25820/assets/OCC25820-Translation_2.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        },
+        {
+          "id": "total_length",
+          "label": "截交总长",
+          "expected": 2.5348669440044e-05,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-08
+          },
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "done=0 同时覆盖未完成和空句柄，两者均未产生边数或长度读数；读模或选面异常也不是长度超差。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25820-plane3",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25820/plane3.cxx",
+          "sha256": "0089ca5f968216058eb575b0ec9d44dc5039d9f118120b3120a5d473eae0c47e",
+          "bytes": 1739
+        },
+        "argument_files": [
+          {
+            "path": "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+            "sha256": "30825e7e3032956b3a4edc8794b487fbbe4a557792006e7b78ec0b22bf6b4d47",
+            "bytes": 84303
+          },
+          {
+            "path": "evaluation/cases/occt25820/assets/OCC25820-Translation_3.brep",
+            "sha256": "42aa2b61c648d6dfbd7f7fb2807dc5272a3e61dbe531ad3d59d3fbc9c6111518",
+            "bytes": 4206
+          }
+        ],
+        "fixtures": [
+          {
+            "path": "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+            "sha256": "30825e7e3032956b3a4edc8794b487fbbe4a557792006e7b78ec0b22bf6b4d47",
+            "bytes": 84303
+          },
+          {
+            "path": "evaluation/cases/occt25820/assets/OCC25820-Translation_3.brep",
+            "sha256": "42aa2b61c648d6dfbd7f7fb2807dc5272a3e61dbe531ad3d59d3fbc9c6111518",
+            "bytes": 4206
+          }
+        ],
+        "parameters": {
+          "variant": "plane3",
+          "operation": "BRepAlgoAPI_Section",
+          "approximation": true,
+          "model_inputs": [
+            "OCC25820-Revolution_5.brep",
+            "OCC25820-Translation_3.brep"
+          ],
+          "face_indices": [
+            4,
+            3
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [
+            "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+            "evaluation/cases/occt25820/assets/OCC25820-Translation_3.brep"
+          ],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        },
+        {
+          "id": "total_length",
+          "label": "截交总长",
+          "expected": 2.5348669440044e-05,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-08
+          },
+          "when": null,
+          "evidence_lines": [
+            41
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "done=0 同时覆盖未完成和空句柄，两者均未产生边数或长度读数；读模或选面异常也不是长度超差。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "25820-normal",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt25820/normal.cxx",
+          "sha256": "a3f5919e62e70df5c7619d7a936fb429e0d13ab13d2b5fda79c7ef02a8344c3d",
+          "bytes": 1565
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "variant": "normal",
+          "operation": "BRepAlgoAPI_Section",
+          "approximation": true,
+          "common_origin": [
+            0,
+            0,
+            0
+          ],
+          "plane_normals": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "face_uv": [
+            [
+              [
+                -2,
+                2
+              ],
+              [
+                -2,
+                2
+              ]
+            ],
+            [
+              [
+                -3,
+                3
+              ],
+              [
+                -3,
+                3
+              ]
+            ]
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKBO"
+          ],
+          "inputs": [],
+          "stdout_contains": [
+            "verdict=PASS"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "shape_valid",
+          "label": "结果形体有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            36
+          ],
+          "actual": null
+        },
+        {
+          "id": "edge_count",
+          "label": "边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            36
+          ],
+          "actual": null
+        },
+        {
+          "id": "vertex_count",
+          "label": "顶点数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            36
+          ],
+          "actual": null
+        },
+        {
+          "id": "total_length",
+          "label": "截交总长",
+          "expected": 4,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-08
+          },
+          "when": null,
+          "evidence_lines": [
+            36
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "done=0 同时覆盖未完成和空句柄，两者均未产生边数或长度读数；读模或选面异常也不是长度超差。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

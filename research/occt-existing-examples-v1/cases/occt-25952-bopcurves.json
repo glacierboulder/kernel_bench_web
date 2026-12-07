@@ -1,0 +1,579 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-25952-bopcurves",
+    "version": "1",
+    "title": "OCCT 25952 曲面求交返回多余交线",
+    "manifest": {
+      "path": "issues/occt-25952-bopcurves/1/issue.json",
+      "sha256": "909113b7468db70070fdea5db06ca8b261457f204abe3440be17cac02b05d8d2",
+      "bytes": 303
+    }
+  },
+  "task": {
+    "id": "occt-single-25952-bopcurves",
+    "version": "1",
+    "manifest": {
+      "path": "groups/single/occt-25952-bopcurves/1.json",
+      "sha256": "3cadf5de191c5fd7bac096964ee722607536bc1550d3fb558d03195793c4aec3",
+      "bytes": 593
+    }
+  },
+  "source": {
+    "id": "oce013-authoring-b-5434272be3ee",
+    "commit": "5434272be3eecaf06f0921f8fa4f1a6df7672033",
+    "tree_sha256": "f87a2533d98b8816ac2820b9ba0e4a2eb791c1467ef422c41348c1fe3d2ad6ec",
+    "toolchain_id": "oce013-gcc13-tcl86-v1",
+    "toolchain_manifest": {
+      "path": "toolchains/oce013-gcc13-tcl86-v1.json",
+      "sha256": "72a58ad78cd4237c378520d12ae5e6b104dc3a66fdb0c686199d0dccbd50b601",
+      "bytes": 521
+    }
+  },
+  "suite": {
+    "id": "occt-single-25952-bopcurves-checks",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/single/occt-25952-bopcurves/1.json",
+      "sha256": "fd8bd768ff18209963cd155249770b3ff90258c189d022b921b2858394dcd9cf",
+      "bytes": 2067
+    },
+    "support_files": [
+      {
+        "path": "evaluation/cases/authoring-20261114/occt-25952-bopcurves/bug25952_shape.brep",
+        "sha256": "cb128df26035d7469878247471426688668d6dba6781d9599516d44a02efbce4",
+        "bytes": 52925
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "original",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25952-bopcurves/original.tcl",
+          "sha256": "d522cf312e57be2396c8b0fc1cfe6243c6b52b25e8761ffa01b1d859996eedca",
+          "bytes": 1122
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25952-bopcurves/bug25952_shape.brep",
+            "sha256": "cb128df26035d7469878247471426688668d6dba6781d9599516d44a02efbce4",
+            "bytes": 52925
+          }
+        ],
+        "parameters": {
+          "operation": "两子形体求交线",
+          "input": "bug25952_shape.brep",
+          "faces": [
+            "q_1",
+            "q_2"
+          ],
+          "curve_mode": "-2d",
+          "transforms": [],
+          "samples_per_curve": 21
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "curve_count",
+          "label": "去重的交线条数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            32
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "唯一交线的长度",
+          "expected": 0.000686635914,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1e-07
+          },
+          "when": "去重交线数恰为 1，且取得相应测量",
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "max_support_distance",
+          "label": "采样点到两输入的最大支持距离",
+          "expected": "0 <= distance <= 1e-6",
+          "tolerance": null,
+          "when": "去重交线数恰为 1，且取得相应测量",
+          "evidence_lines": [
+            26,
+            35
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "支持面距离是含两端点的离散采样最大值，不是整条曲线上的连续最大值。",
+        "冻结脚本先遍历实际交线采样，再检查去重条数；多条或零条时不采用最后一条或默认值代替唯一交线测量。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25952-bopcurves/regression.tcl",
+          "sha256": "414dc9be097ff79b25cfa9f9859ef919f0a0cccb876597c6601b290f101ebaa5",
+          "bytes": 537
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "operation": "相交方盒逐对求面交线",
+          "boxes": {
+            "a": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            },
+            "b": {
+              "origin": [
+                5,
+                2,
+                3
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            }
+          },
+          "face_pairs": [
+            [
+              "a_2",
+              "b_3"
+            ],
+            [
+              "a_2",
+              "b_5"
+            ],
+            [
+              "a_4",
+              "b_1"
+            ],
+            [
+              "a_4",
+              "b_5"
+            ],
+            [
+              "a_6",
+              "b_1"
+            ],
+            [
+              "a_6",
+              "b_3"
+            ]
+          ],
+          "curve_mode": "-2d"
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "a2_b3_curve_count",
+          "label": "a_2 与 b_3的交线条数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "轮到该面配对",
+          "evidence_lines": [
+            9
+          ],
+          "actual": null
+        },
+        {
+          "id": "a2_b3_length",
+          "label": "a_2 与 b_3的交线长度",
+          "expected": 7,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1e-07
+          },
+          "when": "该对面检出恰好一条交线，且长度可读取",
+          "evidence_lines": [
+            11
+          ],
+          "actual": null
+        },
+        {
+          "id": "a2_b5_curve_count",
+          "label": "a_2 与 b_5的交线条数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "轮到该面配对",
+          "evidence_lines": [
+            9
+          ],
+          "actual": null
+        },
+        {
+          "id": "a2_b5_length",
+          "label": "a_2 与 b_5的交线长度",
+          "expected": 8,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1e-07
+          },
+          "when": "该对面检出恰好一条交线，且长度可读取",
+          "evidence_lines": [
+            11
+          ],
+          "actual": null
+        },
+        {
+          "id": "a4_b1_curve_count",
+          "label": "a_4 与 b_1的交线条数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "轮到该面配对",
+          "evidence_lines": [
+            9
+          ],
+          "actual": null
+        },
+        {
+          "id": "a4_b1_length",
+          "label": "a_4 与 b_1的交线长度",
+          "expected": 7,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1e-07
+          },
+          "when": "该对面检出恰好一条交线，且长度可读取",
+          "evidence_lines": [
+            11
+          ],
+          "actual": null
+        },
+        {
+          "id": "a4_b5_curve_count",
+          "label": "a_4 与 b_5的交线条数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "轮到该面配对",
+          "evidence_lines": [
+            9
+          ],
+          "actual": null
+        },
+        {
+          "id": "a4_b5_length",
+          "label": "a_4 与 b_5的交线长度",
+          "expected": 5,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1e-07
+          },
+          "when": "该对面检出恰好一条交线，且长度可读取",
+          "evidence_lines": [
+            11
+          ],
+          "actual": null
+        },
+        {
+          "id": "a6_b1_curve_count",
+          "label": "a_6 与 b_1的交线条数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "轮到该面配对",
+          "evidence_lines": [
+            9
+          ],
+          "actual": null
+        },
+        {
+          "id": "a6_b1_length",
+          "label": "a_6 与 b_1的交线长度",
+          "expected": 8,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1e-07
+          },
+          "when": "该对面检出恰好一条交线，且长度可读取",
+          "evidence_lines": [
+            11
+          ],
+          "actual": null
+        },
+        {
+          "id": "a6_b3_curve_count",
+          "label": "a_6 与 b_3的交线条数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "轮到该面配对",
+          "evidence_lines": [
+            9
+          ],
+          "actual": null
+        },
+        {
+          "id": "a6_b3_length",
+          "label": "a_6 与 b_3的交线长度",
+          "expected": 5,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1e-07
+          },
+          "when": "该对面检出恰好一条交线，且长度可读取",
+          "evidence_lines": [
+            11
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "六个面配对分别检查去重后的交线数及长度，不设支持距离断言。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "rotate",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25952-bopcurves/rotate.tcl",
+          "sha256": "4af1d7e36f6e08a5a124ea46cfa2385f435662e36360f4b1f7920cbf6f8b7ed9",
+          "bytes": 1146
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25952-bopcurves/bug25952_shape.brep",
+            "sha256": "cb128df26035d7469878247471426688668d6dba6781d9599516d44a02efbce4",
+            "bytes": 52925
+          }
+        ],
+        "parameters": {
+          "operation": "两子形体求交线",
+          "input": "bug25952_shape.brep",
+          "faces": [
+            "q_1",
+            "q_2"
+          ],
+          "curve_mode": "-2d",
+          "transforms": [
+            {
+              "target": "q",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                0,
+                0,
+                1
+              ],
+              "degrees": 19
+            }
+          ],
+          "samples_per_curve": 21
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "curve_count",
+          "label": "去重的交线条数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            32
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "唯一交线的长度",
+          "expected": 0.000686635914,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1e-07
+          },
+          "when": "去重交线数恰为 1，且取得相应测量",
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "max_support_distance",
+          "label": "采样点到两输入的最大支持距离",
+          "expected": "0 <= distance <= 1e-6",
+          "tolerance": null,
+          "when": "去重交线数恰为 1，且取得相应测量",
+          "evidence_lines": [
+            26,
+            35
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "支持面距离是含两端点的离散采样最大值，不是整条曲线上的连续最大值。",
+        "冻结脚本先遍历实际交线采样，再检查去重条数；多条或零条时不采用最后一条或默认值代替唯一交线测量。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "shift",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25952-bopcurves/shift.tcl",
+          "sha256": "d6a1b160327474baa876924b9af8cad8a47976a6ee6c67adcdfa936e9c953145",
+          "bytes": 1152
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25952-bopcurves/bug25952_shape.brep",
+            "sha256": "cb128df26035d7469878247471426688668d6dba6781d9599516d44a02efbce4",
+            "bytes": 52925
+          }
+        ],
+        "parameters": {
+          "operation": "两子形体求交线",
+          "input": "bug25952_shape.brep",
+          "faces": [
+            "q_1",
+            "q_2"
+          ],
+          "curve_mode": "-2d",
+          "transforms": [
+            {
+              "target": "q",
+              "translation": [
+                0.001,
+                0.002,
+                0.003
+              ]
+            }
+          ],
+          "samples_per_curve": 21
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "curve_count",
+          "label": "去重的交线条数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            32
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "唯一交线的长度",
+          "expected": 0.000686635914,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1e-07
+          },
+          "when": "去重交线数恰为 1，且取得相应测量",
+          "evidence_lines": [
+            34
+          ],
+          "actual": null
+        },
+        {
+          "id": "max_support_distance",
+          "label": "采样点到两输入的最大支持距离",
+          "expected": "0 <= distance <= 1e-6",
+          "tolerance": null,
+          "when": "去重交线数恰为 1，且取得相应测量",
+          "evidence_lines": [
+            26,
+            35
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "支持面距离是含两端点的离散采样最大值，不是整条曲线上的连续最大值。",
+        "冻结脚本先遍历实际交线采样，再检查去重条数；多条或零条时不采用最后一条或默认值代替唯一交线测量。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

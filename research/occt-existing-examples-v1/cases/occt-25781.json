@@ -1,0 +1,534 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-25781",
+    "version": "1",
+    "title": "OCCT 25781：相切圆柱和圆环的布尔并集产生无效实体",
+    "manifest": {
+      "path": "issues/occt-25781/1/issue.json",
+      "sha256": "79ec9fe829cd0f2b94efc720c13de059fbe8dc4aece60295af88b03c888d028a",
+      "bytes": 285
+    }
+  },
+  "task": {
+    "id": "occt-single-25781",
+    "version": "1",
+    "manifest": {
+      "path": "groups/single/occt-25781/1.json",
+      "sha256": "87146b5fc25b0913d4b57e53dab1c8f6767c3a99ac033e80ed85e12a5ac8b52f",
+      "bytes": 589
+    }
+  },
+  "source": {
+    "id": "oce013-authoring-b-5434272be3ee",
+    "commit": "5434272be3eecaf06f0921f8fa4f1a6df7672033",
+    "tree_sha256": "f87a2533d98b8816ac2820b9ba0e4a2eb791c1467ef422c41348c1fe3d2ad6ec",
+    "toolchain_id": "oce013-gcc13-tcl86-v1",
+    "toolchain_manifest": {
+      "path": "toolchains/oce013-gcc13-tcl86-v1.json",
+      "sha256": "72a58ad78cd4237c378520d12ae5e6b104dc3a66fdb0c686199d0dccbd50b601",
+      "bytes": 521
+    }
+  },
+  "suite": {
+    "id": "occt-single-25781-checks",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/single/occt-25781/1.json",
+      "sha256": "13c36159e76d7d6824f177d3fd978bfb49b9624f479c767b9ba98a671b273cf6",
+      "bytes": 1907
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "original",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25781/original.tcl",
+          "sha256": "f38c5784b770bd58f69b801a2c6e3ecbbd7a5a24ca407f537b3f08c1fdb8d827",
+          "bytes": 602
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "operation": "圆柱与环面的融合",
+          "cylinder": {
+            "radius": 5,
+            "height": 50,
+            "sweep_deg": 360
+          },
+          "torus": {
+            "major_radius": 20,
+            "minor_radius": 5,
+            "angles_deg": [
+              -180,
+              180,
+              360
+            ]
+          },
+          "transforms_in_order": [
+            {
+              "target": "Torus",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                1,
+                0,
+                0
+              ],
+              "degrees": 90
+            },
+            {
+              "target": "Torus",
+              "translation": [
+                20,
+                0,
+                0
+              ]
+            }
+          ],
+          "input_relation": "相切"
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "结果实体数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            13
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "融合结果体积",
+          "expected": "1000*acos(-1)*acos(-1)+1250*acos(-1)",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "保留解析表达式，不用近似小数替换。健康回归额外移开环面，但仍要求融合结果有效且包含两个实体。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25781/regression.tcl",
+          "sha256": "a9fee5c10df6d79d94cd89c3b47b3efaff766cf940f95d80e42797bfed24ab1d",
+          "bytes": 626
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "operation": "圆柱与环面的融合",
+          "cylinder": {
+            "radius": 5,
+            "height": 50,
+            "sweep_deg": 360
+          },
+          "torus": {
+            "major_radius": 20,
+            "minor_radius": 5,
+            "angles_deg": [
+              -180,
+              180,
+              360
+            ]
+          },
+          "transforms_in_order": [
+            {
+              "target": "Torus",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                1,
+                0,
+                0
+              ],
+              "degrees": 90
+            },
+            {
+              "target": "Torus",
+              "translation": [
+                20,
+                0,
+                0
+              ]
+            },
+            {
+              "target": "Torus",
+              "translation": [
+                100,
+                0,
+                0
+              ]
+            }
+          ],
+          "input_relation": "分离"
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "结果实体数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            13
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "融合结果体积",
+          "expected": "1000*acos(-1)*acos(-1)+1250*acos(-1)",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "保留解析表达式，不用近似小数替换。健康回归额外移开环面，但仍要求融合结果有效且包含两个实体。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "rotate",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25781/rotate.tcl",
+          "sha256": "c2e970effde4a886094b11de846438586abdfedf08e57289511ddb350485afb3",
+          "bytes": 662
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "operation": "圆柱与环面的融合",
+          "cylinder": {
+            "radius": 5,
+            "height": 50,
+            "sweep_deg": 360
+          },
+          "torus": {
+            "major_radius": 20,
+            "minor_radius": 5,
+            "angles_deg": [
+              -180,
+              180,
+              360
+            ]
+          },
+          "transforms_in_order": [
+            {
+              "target": "Torus",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                1,
+                0,
+                0
+              ],
+              "degrees": 90
+            },
+            {
+              "target": "Torus",
+              "translation": [
+                20,
+                0,
+                0
+              ]
+            },
+            {
+              "target": "Cylinder",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                0,
+                0,
+                1
+              ],
+              "degrees": 17
+            },
+            {
+              "target": "Torus",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                0,
+                0,
+                1
+              ],
+              "degrees": 17
+            }
+          ],
+          "input_relation": "相切"
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            13
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "结果实体数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "融合结果体积",
+          "expected": "1000*acos(-1)*acos(-1)+1250*acos(-1)",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": null,
+          "evidence_lines": [
+            15
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "保留解析表达式，不用近似小数替换。健康回归额外移开环面，但仍要求融合结果有效且包含两个实体。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "shift",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25781/shift.tcl",
+          "sha256": "c04e4d71b03dc6ae8839218095cfa0569312005e109b4c15c019d06f5c1d3570",
+          "bytes": 652
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "operation": "圆柱与环面的融合",
+          "cylinder": {
+            "radius": 5,
+            "height": 50,
+            "sweep_deg": 360
+          },
+          "torus": {
+            "major_radius": 20,
+            "minor_radius": 5,
+            "angles_deg": [
+              -180,
+              180,
+              360
+            ]
+          },
+          "transforms_in_order": [
+            {
+              "target": "Torus",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                1,
+                0,
+                0
+              ],
+              "degrees": 90
+            },
+            {
+              "target": "Torus",
+              "translation": [
+                20,
+                0,
+                0
+              ]
+            },
+            {
+              "target": "Cylinder",
+              "translation": [
+                5,
+                7,
+                11
+              ]
+            },
+            {
+              "target": "Torus",
+              "translation": [
+                5,
+                7,
+                11
+              ]
+            }
+          ],
+          "input_relation": "相切"
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            13
+          ],
+          "actual": null
+        },
+        {
+          "id": "solid_count",
+          "label": "结果实体数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            14
+          ],
+          "actual": null
+        },
+        {
+          "id": "volume",
+          "label": "融合结果体积",
+          "expected": "1000*acos(-1)*acos(-1)+1250*acos(-1)",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.2
+          },
+          "when": null,
+          "evidence_lines": [
+            15
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "保留解析表达式，不用近似小数替换。健康回归额外移开环面，但仍要求融合结果有效且包含两个实体。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

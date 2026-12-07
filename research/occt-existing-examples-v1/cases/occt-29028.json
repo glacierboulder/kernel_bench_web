@@ -1,0 +1,518 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-29028",
+    "version": "1",
+    "title": "OCCT 29028 平面与环面的截交结果错误",
+    "manifest": {
+      "path": "issues/occt-29028/1/issue.json",
+      "sha256": "a267f070ff9a10a1a0ea897957816ccf3cc2a1d66bccd4d9fc3c8c80690c094b",
+      "bytes": 327
+    }
+  },
+  "task": {
+    "id": "occt-single-29028",
+    "version": "1",
+    "manifest": {
+      "path": "groups/single/occt-29028/1.json",
+      "sha256": "bdd7db39542ddddfc8f064104a49bac2b74661a22753501e29215d0b91add7cf",
+      "bytes": 569
+    }
+  },
+  "source": {
+    "id": "oce013-authoring-b-5434272be3ee",
+    "commit": "5434272be3eecaf06f0921f8fa4f1a6df7672033",
+    "tree_sha256": "f87a2533d98b8816ac2820b9ba0e4a2eb791c1467ef422c41348c1fe3d2ad6ec",
+    "toolchain_id": "oce013-gcc13-tcl86-v1",
+    "toolchain_manifest": {
+      "path": "toolchains/oce013-gcc13-tcl86-v1.json",
+      "sha256": "72a58ad78cd4237c378520d12ae5e6b104dc3a66fdb0c686199d0dccbd50b601",
+      "bytes": 521
+    }
+  },
+  "suite": {
+    "id": "occt-single-29028-checks",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/single/occt-29028/1.json",
+      "sha256": "ffb67c3617f56581c5ca7cfec1c899ffb3ebfcb2f8b475c768df54cc8ce415ab",
+      "bytes": 2031
+    },
+    "support_files": [
+      {
+        "path": "evaluation/cases/authoring-20261114/occt-29028/bug27079_s3.draw",
+        "sha256": "0c95739a7b5a53f9078480efb27b5dfcf4f10f5b280b4c88a4861a4e4d3039b2",
+        "bytes": 224
+      },
+      {
+        "path": "evaluation/cases/authoring-20261114/occt-29028/bug27079_s4.draw",
+        "sha256": "3349c3ad2e00dff3b5454fb75c25d8d5a138bd3eba9aab6f99be32a6f93c381a",
+        "bytes": 247
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "original",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-29028/original.tcl",
+          "sha256": "c30000f2df4fdcdd87761c5ab20a04770ad6a7bfdd86e37da8811e9c4709414d",
+          "bytes": 1514
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-29028/bug27079_s3.draw",
+            "sha256": "0c95739a7b5a53f9078480efb27b5dfcf4f10f5b280b4c88a4861a4e4d3039b2",
+            "bytes": 224
+          },
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-29028/bug27079_s4.draw",
+            "sha256": "3349c3ad2e00dff3b5454fb75c25d8d5a138bd3eba9aab6f99be32a6f93c381a",
+            "bytes": 247
+          }
+        ],
+        "parameters": {
+          "operation": "裁剪后的面与第二输入面截交",
+          "surfaces": [
+            "bug27079_s3.draw",
+            "bug27079_s4.draw"
+          ],
+          "first_surface_trim": {
+            "u": [
+              "pi-pi/30",
+              "pi"
+            ],
+            "v": [
+              -5,
+              -2
+            ]
+          },
+          "transforms": [],
+          "samples_per_edge": 21
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "结果边数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            27
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 8.5688,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": null,
+          "evidence_lines": [
+            29
+          ],
+          "actual": null
+        },
+        {
+          "id": "max_support_distance",
+          "label": "采样点到两输入的最大支持距离",
+          "expected": "0 <= distance <= 1e-5",
+          "tolerance": null,
+          "when": "已取得所有结果边的样点到两个输入面的距离",
+          "evidence_lines": [
+            44,
+            50
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "支持面距离是含两端点的离散采样最大值，不是整条曲线上的连续最大值。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-29028/regression.tcl",
+          "sha256": "3f4719fdcbf39da1c8ad19d4f0143c13d99dbdab2d00c8a05ace6a20938bbb7b",
+          "bytes": 320
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "operation": "方盒与平面截交",
+          "boxes": {
+            "a": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ]
+            }
+          },
+          "plane": {
+            "origin": [
+              0,
+              0,
+              5
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "结果边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            6
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 40,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 1e-06
+          },
+          "when": null,
+          "evidence_lines": [
+            7
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "该回归只比较边数及总长，没有形状有效性或支持距离断言。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "rotate",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-29028/rotate.tcl",
+          "sha256": "1201bf6c7671905aca10043853663afe0d121d247aa127251ca5e5dd4f699e8c",
+          "bytes": 1565
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-29028/bug27079_s3.draw",
+            "sha256": "0c95739a7b5a53f9078480efb27b5dfcf4f10f5b280b4c88a4861a4e4d3039b2",
+            "bytes": 224
+          },
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-29028/bug27079_s4.draw",
+            "sha256": "3349c3ad2e00dff3b5454fb75c25d8d5a138bd3eba9aab6f99be32a6f93c381a",
+            "bytes": 247
+          }
+        ],
+        "parameters": {
+          "operation": "裁剪后的面与第二输入面截交",
+          "surfaces": [
+            "bug27079_s3.draw",
+            "bug27079_s4.draw"
+          ],
+          "first_surface_trim": {
+            "u": [
+              "pi-pi/30",
+              "pi"
+            ],
+            "v": [
+              -5,
+              -2
+            ]
+          },
+          "transforms": [
+            {
+              "target": "f1",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                0,
+                0,
+                1
+              ],
+              "degrees": 17
+            },
+            {
+              "target": "f2",
+              "rotation_center": [
+                0,
+                0,
+                0
+              ],
+              "axis": [
+                0,
+                0,
+                1
+              ],
+              "degrees": 17
+            }
+          ],
+          "samples_per_edge": 21
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "结果边数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            29
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 8.5688,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": null,
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        },
+        {
+          "id": "max_support_distance",
+          "label": "采样点到两输入的最大支持距离",
+          "expected": "0 <= distance <= 1e-5",
+          "tolerance": null,
+          "when": "已取得所有结果边的样点到两个输入面的距离",
+          "evidence_lines": [
+            45,
+            51
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "支持面距离是含两端点的离散采样最大值，不是整条曲线上的连续最大值。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "shift",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-29028/shift.tcl",
+          "sha256": "3d99de7b11206eaa7756ec70b91d04b65a25015042f432c33b78ad982f1ae9b3",
+          "bytes": 1553
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-29028/bug27079_s3.draw",
+            "sha256": "0c95739a7b5a53f9078480efb27b5dfcf4f10f5b280b4c88a4861a4e4d3039b2",
+            "bytes": 224
+          },
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-29028/bug27079_s4.draw",
+            "sha256": "3349c3ad2e00dff3b5454fb75c25d8d5a138bd3eba9aab6f99be32a6f93c381a",
+            "bytes": 247
+          }
+        ],
+        "parameters": {
+          "operation": "裁剪后的面与第二输入面截交",
+          "surfaces": [
+            "bug27079_s3.draw",
+            "bug27079_s4.draw"
+          ],
+          "first_surface_trim": {
+            "u": [
+              "pi-pi/30",
+              "pi"
+            ],
+            "v": [
+              -5,
+              -2
+            ]
+          },
+          "transforms": [
+            {
+              "target": "f1",
+              "translation": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "target": "f2",
+              "translation": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "samples_per_edge": 21
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "结果边数",
+          "expected": 2,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            29
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 8.5688,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": null,
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        },
+        {
+          "id": "max_support_distance",
+          "label": "采样点到两输入的最大支持距离",
+          "expected": "0 <= distance <= 1e-5",
+          "tolerance": null,
+          "when": "已取得所有结果边的样点到两个输入面的距离",
+          "evidence_lines": [
+            45,
+            51
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "支持面距离是含两端点的离散采样最大值，不是整条曲线上的连续最大值。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

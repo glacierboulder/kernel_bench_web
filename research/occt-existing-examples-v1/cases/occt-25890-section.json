@@ -1,0 +1,516 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-25890-section",
+    "version": "1",
+    "title": "基于 Mantis 25890 输入的 Section 挂起题",
+    "manifest": {
+      "path": "issues/occt-25890-section/1/issue.json",
+      "sha256": "f21fb2a8986e24e5206cbd789a2b15bc0e0fdc2132818356dc8a8147292c3a66",
+      "bytes": 335
+    }
+  },
+  "task": {
+    "id": "occt-single-25890-section",
+    "version": "1",
+    "manifest": {
+      "path": "groups/single/occt-25890-section/1.json",
+      "sha256": "06f2a7f915265a939cf6e18323c228a90abf8bdfb2b73604ce7d3b3883199607",
+      "bytes": 593
+    }
+  },
+  "source": {
+    "id": "oce013-authoring-b-5434272be3ee",
+    "commit": "5434272be3eecaf06f0921f8fa4f1a6df7672033",
+    "tree_sha256": "f87a2533d98b8816ac2820b9ba0e4a2eb791c1467ef422c41348c1fe3d2ad6ec",
+    "toolchain_id": "oce013-gcc13-tcl86-v1",
+    "toolchain_manifest": {
+      "path": "toolchains/oce013-gcc13-tcl86-v1.json",
+      "sha256": "72a58ad78cd4237c378520d12ae5e6b104dc3a66fdb0c686199d0dccbd50b601",
+      "bytes": 521
+    }
+  },
+  "suite": {
+    "id": "occt-single-25890-section-checks",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/single/occt-25890-section/1.json",
+      "sha256": "67ebbc9c8866849e166d40f484527d833def114a39655358289c7051f6825ef5",
+      "bytes": 2536
+    },
+    "support_files": [
+      {
+        "path": "evaluation/cases/authoring-20261114/occt-25890-section/bug25890_f1.brep",
+        "sha256": "f83bb76d096ce9877b9555985bfdeead1237f2bc09acdaf20137b80e61abfa31",
+        "bytes": 1250
+      },
+      {
+        "path": "evaluation/cases/authoring-20261114/occt-25890-section/bug25890_f2.brep",
+        "sha256": "fb70432f03f922de1f84e85e8243a416cf128bb149bc1d3632f5d420847bb713",
+        "bytes": 1256
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "original",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25890-section/original.tcl",
+          "sha256": "3576c735c0defca32bd03539629aca554cecda010d2e2adf6bf51dc7c0c03376",
+          "bytes": 1041
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25890-section/bug25890_f1.brep",
+            "sha256": "f83bb76d096ce9877b9555985bfdeead1237f2bc09acdaf20137b80e61abfa31",
+            "bytes": 1250
+          },
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25890-section/bug25890_f2.brep",
+            "sha256": "fb70432f03f922de1f84e85e8243a416cf128bb149bc1d3632f5d420847bb713",
+            "bytes": 1256
+          }
+        ],
+        "parameters": {
+          "case_geometry": "原输入截交",
+          "input_reference": "输入使用本检查点的原始封存材料；此处不展开构造。",
+          "samples_per_edge": 21
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "截交结果拆出的边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            11
+          ],
+          "actual": null
+        },
+        {
+          "id": "max_support_distance",
+          "label": "采样点到两输入的最大支持距离",
+          "expected": "0 <= distance <= 1e-5",
+          "tolerance": null,
+          "when": "运算返回，且截交结果拆出恰好一条边，且已取得样点到两个输入面的距离",
+          "evidence_lines": [
+            23,
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 5.03636,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.0001
+          },
+          "when": "运算返回，且截交结果拆出恰好一条边",
+          "evidence_lines": [
+            29
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "运算返回，且截交结果拆出恰好一条边",
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "若运算挂起、超时或异常退出，记执行未完成；没有几何观测，不判作几何不符。",
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "支持面距离是含两端点的离散采样最大值，不是整条曲线上的连续最大值。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25890-section/regression.tcl",
+          "sha256": "1fcb45ccedd19965ee48a6a8f4aa76ce3eb8e98399de0c0b5237b30c870cb2e1",
+          "bytes": 442
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "case_geometry": "常规方盒与平面的截交",
+          "input_reference": "输入使用本检查点的原始封存材料；此处不展开构造。"
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "结果边数",
+          "expected": 4,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            10
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            11
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 40,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.001
+          },
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "若运算挂起、超时或异常退出，记执行未完成；没有几何观测，不判作几何不符。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "rotate",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25890-section/rotate.tcl",
+          "sha256": "fd9090e930c943a81bd4de9bf3ce8f586a2f21b92e8a947097a68d2e3e688d9a",
+          "bytes": 1093
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25890-section/bug25890_f1.brep",
+            "sha256": "f83bb76d096ce9877b9555985bfdeead1237f2bc09acdaf20137b80e61abfa31",
+            "bytes": 1250
+          },
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25890-section/bug25890_f2.brep",
+            "sha256": "fb70432f03f922de1f84e85e8243a416cf128bb149bc1d3632f5d420847bb713",
+            "bytes": 1256
+          }
+        ],
+        "parameters": {
+          "case_geometry": "整体旋转后的截交",
+          "input_reference": "输入使用本检查点的原始封存材料；此处不展开构造。",
+          "samples_per_edge": 21
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "截交结果拆出的边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            13
+          ],
+          "actual": null
+        },
+        {
+          "id": "max_support_distance",
+          "label": "采样点到两输入的最大支持距离",
+          "expected": "0 <= distance <= 1e-5",
+          "tolerance": null,
+          "when": "运算返回，且截交结果拆出恰好一条边，且已取得样点到两个输入面的距离",
+          "evidence_lines": [
+            25,
+            30
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 5.03636,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.0001
+          },
+          "when": "运算返回，且截交结果拆出恰好一条边",
+          "evidence_lines": [
+            31
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "运算返回，且截交结果拆出恰好一条边",
+          "evidence_lines": [
+            32
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "若运算挂起、超时或异常退出，记执行未完成；没有几何观测，不判作几何不符。",
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "支持面距离是含两端点的离散采样最大值，不是整条曲线上的连续最大值。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "shift",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25890-section/shift.tcl",
+          "sha256": "36c6b17675940e790710e3303b7f7f703d5e495201884e267e7a93947d5afe38",
+          "bytes": 1086
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25890-section/bug25890_f1.brep",
+            "sha256": "f83bb76d096ce9877b9555985bfdeead1237f2bc09acdaf20137b80e61abfa31",
+            "bytes": 1250
+          },
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25890-section/bug25890_f2.brep",
+            "sha256": "fb70432f03f922de1f84e85e8243a416cf128bb149bc1d3632f5d420847bb713",
+            "bytes": 1256
+          }
+        ],
+        "parameters": {
+          "case_geometry": "整体平移后的截交",
+          "input_reference": "输入使用本检查点的原始封存材料；此处不展开构造。",
+          "samples_per_edge": 21
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "截交结果拆出的边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        },
+        {
+          "id": "max_support_distance",
+          "label": "采样点到两输入的最大支持距离",
+          "expected": "0 <= distance <= 1e-5",
+          "tolerance": null,
+          "when": "运算返回，且截交结果拆出恰好一条边，且已取得样点到两个输入面的距离",
+          "evidence_lines": [
+            24,
+            29
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 5.03636,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.0001
+          },
+          "when": "运算返回，且截交结果拆出恰好一条边",
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "运算返回，且截交结果拆出恰好一条边",
+          "evidence_lines": [
+            31
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "若运算挂起、超时或异常退出，记执行未完成；没有几何观测，不判作几何不符。",
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "支持面距离是含两端点的离散采样最大值，不是整条曲线上的连续最大值。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "swap",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/authoring-20261114/occt-25890-section/swap.tcl",
+          "sha256": "8426234dc50a861807b3f9aa8519a5fa7bdee0caa03b2a11d627736a2e64a4ba",
+          "bytes": 1041
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25890-section/bug25890_f1.brep",
+            "sha256": "f83bb76d096ce9877b9555985bfdeead1237f2bc09acdaf20137b80e61abfa31",
+            "bytes": 1250
+          },
+          {
+            "path": "evaluation/cases/authoring-20261114/occt-25890-section/bug25890_f2.brep",
+            "sha256": "fb70432f03f922de1f84e85e8243a416cf128bb149bc1d3632f5d420847bb713",
+            "bytes": 1256
+          }
+        ],
+        "parameters": {
+          "case_geometry": "交换输入顺序后的截交",
+          "input_reference": "输入使用本检查点的原始封存材料；此处不展开构造。",
+          "samples_per_edge": 21
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 70,
+        "options": {
+          "case_timeout_seconds": 55
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "edge_count",
+          "label": "截交结果拆出的边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            11
+          ],
+          "actual": null
+        },
+        {
+          "id": "max_support_distance",
+          "label": "采样点到两输入的最大支持距离",
+          "expected": "0 <= distance <= 1e-5",
+          "tolerance": null,
+          "when": "运算返回，且截交结果拆出恰好一条边，且已取得样点到两个输入面的距离",
+          "evidence_lines": [
+            23,
+            28
+          ],
+          "actual": null
+        },
+        {
+          "id": "length",
+          "label": "结果边总长",
+          "expected": 5.03636,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<=",
+            "value": 0.0001
+          },
+          "when": "运算返回，且截交结果拆出恰好一条边",
+          "evidence_lines": [
+            29
+          ],
+          "actual": null
+        },
+        {
+          "id": "valid",
+          "label": "结果形状有效",
+          "expected": true,
+          "tolerance": null,
+          "when": "运算返回，且截交结果拆出恰好一条边",
+          "evidence_lines": [
+            30
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "若运算挂起、超时或异常退出，记执行未完成；没有几何观测，不判作几何不符。",
+        "距离初值为 -1。没有取得非负读数时缺少距离观测，不是测得了负的几何距离。",
+        "支持面距离是含两端点的离散采样最大值，不是整条曲线上的连续最大值。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

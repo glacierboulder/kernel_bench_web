@@ -1,0 +1,85 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-544",
+    "version": "1",
+    "title": "Infinite loop when Simplifying Fuse operation, CPU to 100%",
+    "manifest": {
+      "path": "issues/occt-544/1/issue.json",
+      "sha256": "23a1798b74ac0ee083a3554f8687039c46fd0b74ccefa231317aa3e193b6076e",
+      "bytes": 285
+    }
+  },
+  "task": {
+    "id": "occt_boolean_single_544",
+    "version": "1",
+    "manifest": {
+      "path": "groups/legacy/occt-single-544/1.json",
+      "sha256": "9da560b2b744a7916b497f514b4e32b1f7511844282c4e348039dfd963021cf5",
+      "bytes": 532
+    }
+  },
+  "source": {
+    "id": "occt-3e80fad1779e",
+    "commit": "3e80fad1779e4fab620d1ab1982bfd7722b6c92b",
+    "tree_sha256": "c53024a6a438c14a4bca3e3aae84bead8890cc7e82fdd9f018f235153e57507f",
+    "toolchain_id": "occt-clang10-tcl86-v1",
+    "toolchain_manifest": {
+      "path": "toolchains/occt-clang10-tcl86-v1.json",
+      "sha256": "769c081794400de38ae921646ad63e2db53f4e4e3b63d9e0ab4b0e2ae2fd560d",
+      "bytes": 475
+    }
+  },
+  "suite": {
+    "id": "occt-single-544",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/legacy/occt-single-544/1.json",
+      "sha256": "4840a1f3bf6a8df755a29ae85c6ce851cf590a5d49d20b5ff2acbd50aec1f7d7",
+      "bytes": 648
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "visible_issue_544",
+      "category": "original",
+      "visibility": "public",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "issues/occt-544/1/public/reproduce.tcl",
+          "sha256": "b014a7bafcdcfb3a177b0f179fb85248635711c6ae72eb39695ee224761c20db",
+          "bytes": 271
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "issues/occt-544/1/public/solid.brep",
+            "sha256": "8621acd11163fbc0575e131c62226c1ba0d24534832ef1537e79bc8a04bcc2a9",
+            "bytes": 116858
+          }
+        ],
+        "parameters": {
+          "input_reference": "输入使用本检查点的原始封存材料；此处不展开构造。"
+        }
+      },
+      "runner": {
+        "id": "draw_case_v1",
+        "oracle": "draw_test_done_v1",
+        "timeout_seconds": 30,
+        "options": {
+          "case_timeout_seconds": 18
+        }
+      },
+      "spec_status": "no_geometry_oracle",
+      "checks": [],
+      "notes": [
+        "公开脚本执行建模后只输出 TEST_DONE issue=544，没有显式几何比较。",
+        "完成标记不能证明几何正确；缺少已批准判据，不借用其他 M544 套件的契约。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

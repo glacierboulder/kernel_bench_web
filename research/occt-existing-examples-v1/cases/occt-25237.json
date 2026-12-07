@@ -1,0 +1,596 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-25237",
+    "version": "1",
+    "title": "Common edge must be invariant when operands are swapped",
+    "manifest": {
+      "path": "issues/occt-25237/1/issue.json",
+      "sha256": "5661a003be7c675c46e4569e69d7a4eb1c9c232f3d86be3e206eb987590e883b",
+      "bytes": 323
+    }
+  },
+  "task": {
+    "id": "occt-25237-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-25237-single/1.json",
+      "sha256": "184855262b3c6f5f876cedd96adbba4c472bfc2e7ee73fc432d7bb96a4e91ba3",
+      "bytes": 558
+    }
+  },
+  "source": {
+    "id": "occt801-b8f597c67781",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+    "toolchain_id": "occt1610-gcc",
+    "toolchain_manifest": {
+      "path": "toolchains/occt1610-gcc.json",
+      "sha256": "864c2f95ce420d8d400f661fddbe9b063978bdd9bd78abfd446cd6c97bb8a4f3",
+      "bytes": 480
+    }
+  },
+  "suite": {
+    "id": "occt-25237-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-25237-suite/1.json",
+      "sha256": "582f77bed26141db6de4affb9c589894ce1aa8a6a977f433be8b4eda4e17aaa6",
+      "bytes": 2807
+    },
+    "support_files": [
+      {
+        "path": "evaluation/cases/occt-25237/bug25237_b26.brep",
+        "sha256": "e27a4ef5a66a0c503204f2df20789e366e78719ca3a17d88e2d157ececa01f64",
+        "bytes": 909
+      },
+      {
+        "path": "evaluation/cases/occt-25237/bug25237_b5.brep",
+        "sha256": "a6770889decd14b273df6a023ef96a141aeced2d6a03275272411c97080fc458",
+        "bytes": 3229
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "original",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-25237/original.cpp",
+          "sha256": "8e696234877daa6f8dc1126e182ae9fce65d75217cfd40fae66a09a277c863c0",
+          "bytes": 1865
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/occt-25237/bug25237_b26.brep",
+            "sha256": "e27a4ef5a66a0c503204f2df20789e366e78719ca3a17d88e2d157ececa01f64",
+            "bytes": 909
+          },
+          {
+            "path": "evaluation/cases/occt-25237/bug25237_b5.brep",
+            "sha256": "a6770889decd14b273df6a023ef96a141aeced2d6a03275272411c97080fc458",
+            "bytes": 3229
+          }
+        ],
+        "parameters": {
+          "variant": "original",
+          "operation": "BRepAlgoAPI_Common",
+          "scenario": 0,
+          "model_inputs": [
+            "bug25237_b26.brep",
+            "bug25237_b5.brep"
+          ],
+          "operand_orders": [
+            [
+              "x",
+              "y"
+            ],
+            [
+              "y",
+              "x"
+            ]
+          ],
+          "transform": "恒等变换",
+          "reference_radius": 9.8729,
+          "reference_arc_parameters": [
+            4.52772714604059,
+            4.53785605518526
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 30,
+        "options": {
+          "libraries": [
+            "TKBO",
+            "TKGeomBase",
+            "TKBRep",
+            "TKTopAlgo",
+            "TKMath",
+            "TKernel"
+          ],
+          "stdout_contains": [
+            "swap=0",
+            "swap=1",
+            "pass=1"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "swap_0_edge_count",
+          "label": "顺序 0 的交叠边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "swap=0：Common(x, y) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "swap_0_length",
+          "label": "顺序 0 的交叠总长",
+          "expected": "9.8729 * (4.53785605518526 - 4.52772714604059)",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-06
+          },
+          "when": "swap=0：Common(x, y) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "swap_1_edge_count",
+          "label": "顺序 1 的交叠边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "swap=1：Common(y, x) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "swap_1_length",
+          "label": "顺序 1 的交叠总长",
+          "expected": "9.8729 * (4.53785605518526 - 4.52772714604059)",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-06
+          },
+          "when": "swap=1：Common(y, x) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "两个方向都须通过。分离时有效的空公共部分可为零边、零长；空句柄、未完成或 HasErrors 均在计量前退出。边数用 Explorer 逐项计数。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "translation",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-25237/translation.cpp",
+          "sha256": "96896ad8490554b80c6859fac8dee6a59c560016bad1dc018191c92f0aa77cbe",
+          "bytes": 1865
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/occt-25237/bug25237_b26.brep",
+            "sha256": "e27a4ef5a66a0c503204f2df20789e366e78719ca3a17d88e2d157ececa01f64",
+            "bytes": 909
+          },
+          {
+            "path": "evaluation/cases/occt-25237/bug25237_b5.brep",
+            "sha256": "a6770889decd14b273df6a023ef96a141aeced2d6a03275272411c97080fc458",
+            "bytes": 3229
+          }
+        ],
+        "parameters": {
+          "variant": "translation",
+          "operation": "BRepAlgoAPI_Common",
+          "scenario": 1,
+          "model_inputs": [
+            "bug25237_b26.brep",
+            "bug25237_b5.brep"
+          ],
+          "operand_orders": [
+            [
+              "x",
+              "y"
+            ],
+            [
+              "y",
+              "x"
+            ]
+          ],
+          "translation_both": [
+            17,
+            -13,
+            9
+          ],
+          "reference_radius": 9.8729,
+          "reference_arc_parameters": [
+            4.52772714604059,
+            4.53785605518526
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 30,
+        "options": {
+          "libraries": [
+            "TKBO",
+            "TKGeomBase",
+            "TKBRep",
+            "TKTopAlgo",
+            "TKMath",
+            "TKernel"
+          ],
+          "stdout_contains": [
+            "swap=0",
+            "swap=1",
+            "pass=1"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "swap_0_edge_count",
+          "label": "顺序 0 的交叠边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "swap=0：Common(x, y) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "swap_0_length",
+          "label": "顺序 0 的交叠总长",
+          "expected": "9.8729 * (4.53785605518526 - 4.52772714604059)",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-06
+          },
+          "when": "swap=0：Common(x, y) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "swap_1_edge_count",
+          "label": "顺序 1 的交叠边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "swap=1：Common(y, x) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "swap_1_length",
+          "label": "顺序 1 的交叠总长",
+          "expected": "9.8729 * (4.53785605518526 - 4.52772714604059)",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-06
+          },
+          "when": "swap=1：Common(y, x) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "两个方向都须通过。分离时有效的空公共部分可为零边、零长；空句柄、未完成或 HasErrors 均在计量前退出。边数用 Explorer 逐项计数。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "rotation",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-25237/rotation.cpp",
+          "sha256": "b22c34a301b98de2fcf5bd3d0e4e6ee589f8383cf9233fec2ad2561296a9ddd9",
+          "bytes": 1865
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/occt-25237/bug25237_b26.brep",
+            "sha256": "e27a4ef5a66a0c503204f2df20789e366e78719ca3a17d88e2d157ececa01f64",
+            "bytes": 909
+          },
+          {
+            "path": "evaluation/cases/occt-25237/bug25237_b5.brep",
+            "sha256": "a6770889decd14b273df6a023ef96a141aeced2d6a03275272411c97080fc458",
+            "bytes": 3229
+          }
+        ],
+        "parameters": {
+          "variant": "rotation",
+          "operation": "BRepAlgoAPI_Common",
+          "scenario": 2,
+          "model_inputs": [
+            "bug25237_b26.brep",
+            "bug25237_b5.brep"
+          ],
+          "operand_orders": [
+            [
+              "x",
+              "y"
+            ],
+            [
+              "y",
+              "x"
+            ]
+          ],
+          "rotation_both": {
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 37
+          },
+          "reference_radius": 9.8729,
+          "reference_arc_parameters": [
+            4.52772714604059,
+            4.53785605518526
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 30,
+        "options": {
+          "libraries": [
+            "TKBO",
+            "TKGeomBase",
+            "TKBRep",
+            "TKTopAlgo",
+            "TKMath",
+            "TKernel"
+          ],
+          "stdout_contains": [
+            "swap=0",
+            "swap=1",
+            "pass=1"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "swap_0_edge_count",
+          "label": "顺序 0 的交叠边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "swap=0：Common(x, y) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "swap_0_length",
+          "label": "顺序 0 的交叠总长",
+          "expected": "9.8729 * (4.53785605518526 - 4.52772714604059)",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-06
+          },
+          "when": "swap=0：Common(x, y) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "swap_1_edge_count",
+          "label": "顺序 1 的交叠边数",
+          "expected": 1,
+          "tolerance": null,
+          "when": "swap=1：Common(y, x) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "swap_1_length",
+          "label": "顺序 1 的交叠总长",
+          "expected": "9.8729 * (4.53785605518526 - 4.52772714604059)",
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-06
+          },
+          "when": "swap=1：Common(y, x) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "两个方向都须通过。分离时有效的空公共部分可为零边、零长；空句柄、未完成或 HasErrors 均在计量前退出。边数用 Explorer 逐项计数。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "disjoint",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-25237/disjoint.cpp",
+          "sha256": "a43e792a085c61c77e2feb16c27c6296a5f6b86fbef686a9805c83e61dd9967f",
+          "bytes": 1865
+        },
+        "argument_files": [],
+        "fixtures": [
+          {
+            "path": "evaluation/cases/occt-25237/bug25237_b26.brep",
+            "sha256": "e27a4ef5a66a0c503204f2df20789e366e78719ca3a17d88e2d157ececa01f64",
+            "bytes": 909
+          },
+          {
+            "path": "evaluation/cases/occt-25237/bug25237_b5.brep",
+            "sha256": "a6770889decd14b273df6a023ef96a141aeced2d6a03275272411c97080fc458",
+            "bytes": 3229
+          }
+        ],
+        "parameters": {
+          "variant": "disjoint",
+          "operation": "BRepAlgoAPI_Common",
+          "scenario": 3,
+          "model_inputs": [
+            "bug25237_b26.brep",
+            "bug25237_b5.brep"
+          ],
+          "operand_orders": [
+            [
+              "x",
+              "y"
+            ],
+            [
+              "y",
+              "x"
+            ]
+          ],
+          "translation_second_only": [
+            0,
+            10,
+            0
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 30,
+        "options": {
+          "libraries": [
+            "TKBO",
+            "TKGeomBase",
+            "TKBRep",
+            "TKTopAlgo",
+            "TKMath",
+            "TKernel"
+          ],
+          "stdout_contains": [
+            "swap=0",
+            "swap=1",
+            "pass=1"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "swap_0_edge_count",
+          "label": "顺序 0 的交叠边数",
+          "expected": 0,
+          "tolerance": null,
+          "when": "swap=0：Common(x, y) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "swap_0_length",
+          "label": "顺序 0 的交叠总长",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-06
+          },
+          "when": "swap=0：Common(x, y) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "swap_1_edge_count",
+          "label": "顺序 1 的交叠边数",
+          "expected": 0,
+          "tolerance": null,
+          "when": "swap=1：Common(y, x) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        },
+        {
+          "id": "swap_1_length",
+          "label": "顺序 1 的交叠总长",
+          "expected": 0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-06
+          },
+          "when": "swap=1：Common(y, x) 已完成、无错误且结果句柄非空",
+          "evidence_lines": [
+            47
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "两个方向都须通过。分离时有效的空公共部分可为零边、零长；空句柄、未完成或 HasErrors 均在计量前退出。边数用 Explorer 逐项计数。",
+        "编译、依赖、输入或构造错误不是已完成结果的几何失败；本记录仅描述源码断言，不是运行回执。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

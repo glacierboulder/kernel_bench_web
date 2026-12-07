@@ -1,0 +1,632 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-github-1550",
+    "version": "1",
+    "title": "Coons patch boundary interpolation",
+    "manifest": {
+      "path": "issues/occt-github-1550/1/issue.json",
+      "sha256": "08ad20d254d321dcdafafd73ff60b7626bf94fb0b08e526a2592d104113aaa02",
+      "bytes": 253
+    }
+  },
+  "task": {
+    "id": "occt-github-1550-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-github-1550-single/1.json",
+      "sha256": "d76f933f8efbac8c1bd991db8159e8f68e02bd5517f3fc752cd72ab5b00dc1e8",
+      "bytes": 561
+    }
+  },
+  "source": {
+    "id": "occt801-b8f597c67781-coons",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+    "toolchain_id": "occt1115-coons-gcc",
+    "toolchain_manifest": {
+      "path": "toolchains/occt1115-coons-gcc.json",
+      "sha256": "a400446c544ed5b89daca03ee501ad82ce69d4aff709cc38bea085ab8d636649",
+      "bytes": 498
+    }
+  },
+  "suite": {
+    "id": "occt-github-1550-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-github-1550-suite/1.json",
+      "sha256": "05e5c287d44fb294ea0aa016f9679f5863d55a6afdb5129d4c2760f013b5bbb5",
+      "bytes": 2620
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "original-0",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1550/original-0.cpp",
+          "sha256": "01bb71d7d6d0a67bc2807b19f486a1b2ff297266002c4b0afd20fbb1d7feba23",
+          "bytes": 9349
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "entrypoint": "ValueUsesUForTheUDirectionBoundaries",
+          "基面": "XY 平面，10 x 10 正方形",
+          "U域": [
+            0,
+            10
+          ],
+          "V域": [
+            0,
+            10
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKGeomAlgo"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "corner_min_min",
+          "label": "左下角位置",
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<=",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            93
+          ],
+          "actual": null
+        },
+        {
+          "id": "corner_max_min",
+          "label": "右下角位置",
+          "expected": [
+            10,
+            0,
+            0
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<=",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            94
+          ],
+          "actual": null
+        },
+        {
+          "id": "corner_max_max",
+          "label": "右上角位置",
+          "expected": [
+            10,
+            10,
+            0
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<=",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            95
+          ],
+          "actual": null
+        },
+        {
+          "id": "corner_min_max",
+          "label": "左上角位置",
+          "expected": [
+            0,
+            10,
+            0
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<=",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            96
+          ],
+          "actual": null
+        },
+        {
+          "id": "mid_right",
+          "label": "右边中点位置",
+          "expected": [
+            10,
+            5,
+            0
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<=",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            101
+          ],
+          "actual": null
+        },
+        {
+          "id": "mid_left",
+          "label": "左边中点位置",
+          "expected": [
+            0,
+            5,
+            0
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<=",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            102
+          ],
+          "actual": null
+        },
+        {
+          "id": "mid_bottom",
+          "label": "底边中点位置",
+          "expected": [
+            5,
+            0,
+            0
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<=",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            103
+          ],
+          "actual": null
+        },
+        {
+          "id": "mid_top",
+          "label": "顶边中点位置",
+          "expected": [
+            5,
+            10,
+            0
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<=",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            104
+          ],
+          "actual": null
+        },
+        {
+          "id": "interior_point",
+          "label": "非对角线内部点位置",
+          "expected": [
+            3,
+            7,
+            0
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<=",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            105
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "边界使用原生弧长参数域，比较的是空间距离。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-1",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1550/neighborhood-1.cpp",
+          "sha256": "32351ab18b41be2f5be7c476ff16ffb6e361ab5c57dc20adda9e0d91677a7b67",
+          "bytes": 9344
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "entrypoint": "ValueUsesIndependentUAndVRanges",
+          "U域": [
+            2,
+            5
+          ],
+          "V域": [
+            -3,
+            -1
+          ],
+          "U采样": [
+            2,
+            2.9,
+            5
+          ],
+          "V采样": [
+            -3,
+            -1.6,
+            -1
+          ],
+          "基面": "z=5，x 从 -3 到 7，y 从 2 到 6"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKGeomAlgo"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "domain_first",
+          "label": "各边界参数起点",
+          "expected": {
+            "U向边": 2,
+            "V向边": -3
+          },
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            127
+          ],
+          "actual": null
+        },
+        {
+          "id": "domain_last",
+          "label": "各边界参数终点",
+          "expected": {
+            "U向边": 5,
+            "V向边": -1
+          },
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            128
+          ],
+          "actual": null
+        },
+        {
+          "id": "sample_position",
+          "label": "九个参数组合的曲面点",
+          "expected": [
+            "-3+10*(u-2)/3",
+            "2+4*(v+3)/2",
+            5
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<=",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            137
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "前两项在四条边上作精确相等比较；位置比较是含等号的距离容差。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-2",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1550/neighborhood-2.cpp",
+          "sha256": "569023a333419eed69ffe57b513455982d3700ba0ce204c55a0acf8eccc2008f",
+          "bytes": 9346
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "entrypoint": "ValueAgreesWithPartialDerivatives",
+          "U域": [
+            0,
+            1
+          ],
+          "V域": [
+            0,
+            1
+          ],
+          "U采样": [
+            0.2,
+            0.3,
+            0.8
+          ],
+          "V采样": [
+            0.1,
+            0.7,
+            0.9
+          ],
+          "中心差分步长": 1e-05,
+          "角点高度（00,10,11,01）": [
+            0,
+            2,
+            0,
+            1
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKGeomAlgo"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "domain_first",
+          "label": "四条边的参数起点",
+          "expected": 0,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            155
+          ],
+          "actual": null
+        },
+        {
+          "id": "domain_last",
+          "label": "四条边的参数终点",
+          "expected": 1,
+          "tolerance": null,
+          "when": null,
+          "evidence_lines": [
+            156
+          ],
+          "actual": null
+        },
+        {
+          "id": "sample_position",
+          "label": "九个参数组合的曲面点",
+          "expected": [
+            "10*u",
+            "10*v",
+            "2*u+v-3*u*v"
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<=",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            169
+          ],
+          "actual": null
+        },
+        {
+          "id": "du_finite_difference",
+          "label": "U 向偏导与中心差分之差",
+          "expected": 0,
+          "tolerance": {
+            "metric": "vector_difference_norm",
+            "comparison": "<=",
+            "value": 1e-07
+          },
+          "when": null,
+          "evidence_lines": [
+            177
+          ],
+          "actual": null
+        },
+        {
+          "id": "dv_finite_difference",
+          "label": "V 向偏导与中心差分之差",
+          "expected": 0,
+          "tolerance": {
+            "metric": "vector_difference_norm",
+            "comparison": "<=",
+            "value": 1e-07
+          },
+          "when": null,
+          "evidence_lines": [
+            178
+          ],
+          "actual": null
+        },
+        {
+          "id": "du_analytic",
+          "label": "U 向偏导的解析目标",
+          "expected": [
+            10,
+            0,
+            "2-3*v"
+          ],
+          "tolerance": {
+            "metric": "vector_difference_norm",
+            "comparison": "<=",
+            "value": 1e-07
+          },
+          "when": null,
+          "evidence_lines": [
+            179
+          ],
+          "actual": null
+        },
+        {
+          "id": "dv_analytic",
+          "label": "V 向偏导的解析目标",
+          "expected": [
+            0,
+            10,
+            "1-3*u"
+          ],
+          "tolerance": {
+            "metric": "vector_difference_norm",
+            "comparison": "<=",
+            "value": 1e-07
+          },
+          "when": null,
+          "evidence_lines": [
+            180
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "边界端点作精确相等比较；曲面位置、数值差分和解析偏导各有自己的判据。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression-3",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1550/regression-3.cpp",
+          "sha256": "4238234dd72bc17cc7ca2d16fe8700bb61f32f6200956f187019d7ef2544d8d1",
+          "bytes": 9329
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "entrypoint": "DiagonalOnSquare",
+          "基面": "XY 平面，10 x 10 正方形",
+          "U域": [
+            0,
+            10
+          ],
+          "V域": [
+            0,
+            10
+          ],
+          "UV采样": [
+            [
+              3,
+              3
+            ]
+          ]
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG2d",
+            "TKG3d",
+            "TKGeomBase",
+            "TKGeomAlgo"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "diagonal_point",
+          "label": "对角线采样点位置",
+          "expected": [
+            3,
+            3,
+            0
+          ],
+          "tolerance": {
+            "metric": "euclidean_distance",
+            "comparison": "<=",
+            "value": "Precision::Confusion()"
+          },
+          "when": null,
+          "evidence_lines": [
+            206
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "边界使用原生弧长参数域，比较的是空间距离。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}

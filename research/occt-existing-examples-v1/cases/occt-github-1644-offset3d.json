@@ -1,0 +1,362 @@
+{
+  "format": "occt-existing-examples/v1",
+  "audience": "evaluator_only",
+  "issue": {
+    "id": "occt-github-1644-offset3d",
+    "version": "1",
+    "title": "Preserve second derivative in the third-order 3D offset evaluation",
+    "manifest": {
+      "path": "issues/occt-github-1644-offset3d/1/issue.json",
+      "sha256": "7f171d920375a8703d7a228bbc40f3b52b187f17acc76ec30a87b42e4d2ddda2",
+      "bytes": 297
+    }
+  },
+  "task": {
+    "id": "occt-github-1644-offset3d-single",
+    "version": "1",
+    "manifest": {
+      "path": "groups/occt-github-1644-offset3d-single/1.json",
+      "sha256": "3c988eb026ac4dee8870182ce35945d3b5365bdc39cccdbd436f659b6a25f0d8",
+      "bytes": 623
+    }
+  },
+  "source": {
+    "id": "occt801-b8f597c67781-offset3d",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+    "toolchain_id": "occt1116-offset3d-gcc",
+    "toolchain_manifest": {
+      "path": "toolchains/occt1116-offset3d-gcc.json",
+      "sha256": "4a25f586b333482af4160c3d510456f610beb236681d1734b1ba0baec5612b79",
+      "bytes": 507
+    }
+  },
+  "suite": {
+    "id": "occt-github-1644-offset3d-suite",
+    "version": "1",
+    "manifest": {
+      "path": "evaluation/suites/occt-github-1644-offset3d-suite/1.json",
+      "sha256": "d0a757f2ce78b34b6109d16e6a509d790b4f56cfc06d0f180f6a559d910acb6b",
+      "bytes": 2477
+    },
+    "support_files": []
+  },
+  "examples": [
+    {
+      "id": "original-0",
+      "category": "original",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1644-offset3d/original-0.cpp",
+          "sha256": "03ee3db660e6034ddd92dacbea37562ccff38e5b9bef41d7b62cc8236ef83535",
+          "bytes": 683
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "长半轴": 2.0,
+          "短半轴": 1.0,
+          "偏置": 0.25,
+          "法线": [
+            0,
+            0,
+            1
+          ],
+          "采样参数": 0,
+          "解析D2.X": "-major - offset*(major/minor)^2"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG3d"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "third_call_d_two_x",
+          "label": "三阶求值返回的二阶导数 X 分量",
+          "expected": -3.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        },
+        {
+          "id": "second_call_d_two_x",
+          "label": "二阶求值返回的二阶导数 X 分量",
+          "expected": -3.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "两次调用分别与解析目标比较；没有直接断言两次结果之差，也没有对 D3 或其他分量评分。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-1",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1644-offset3d/neighborhood-1.cpp",
+          "sha256": "e3ec64c16d6874ab64f392e73284888ceacfccbbc0868d508b7b57aad90b85f4",
+          "bytes": 683
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "长半轴": 4.0,
+          "短半轴": 1.0,
+          "偏置": 0.25,
+          "法线": [
+            0,
+            0,
+            1
+          ],
+          "采样参数": 0,
+          "解析D2.X": "-major - offset*(major/minor)^2"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG3d"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "third_call_d_two_x",
+          "label": "三阶求值返回的二阶导数 X 分量",
+          "expected": -8.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        },
+        {
+          "id": "second_call_d_two_x",
+          "label": "二阶求值返回的二阶导数 X 分量",
+          "expected": -8.0,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "两次调用分别与解析目标比较；没有直接断言两次结果之差，也没有对 D3 或其他分量评分。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "neighborhood-2",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1644-offset3d/neighborhood-2.cpp",
+          "sha256": "61b669a9b4584eaebdd03ab69f09c6ae150f2e0d8e3b1008a5010352a5dfb89f",
+          "bytes": 685
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "长半轴": 2.0,
+          "短半轴": 1.5,
+          "偏置": 0.25,
+          "法线": [
+            0,
+            0,
+            1
+          ],
+          "采样参数": 0,
+          "解析D2.X": "-major - offset*(major/minor)^2"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG3d"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "third_call_d_two_x",
+          "label": "三阶求值返回的二阶导数 X 分量",
+          "expected": -2.4444444444444446,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        },
+        {
+          "id": "second_call_d_two_x",
+          "label": "二阶求值返回的二阶导数 X 分量",
+          "expected": -2.4444444444444446,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "两次调用分别与解析目标比较；没有直接断言两次结果之差，也没有对 D3 或其他分量评分。"
+      ],
+      "run_status": "not_run"
+    },
+    {
+      "id": "regression-3",
+      "category": "regression",
+      "visibility": "hidden",
+      "required": true,
+      "input": {
+        "program": {
+          "path": "evaluation/cases/occt-github-1644-offset3d/regression-3.cpp",
+          "sha256": "ea60543ae638604910437bec496f501814472cc4cf379c4e49ff46aecc76ced9",
+          "bytes": 683
+        },
+        "argument_files": [],
+        "fixtures": [],
+        "parameters": {
+          "长半轴": 2.0,
+          "短半轴": 2.0,
+          "偏置": 0.25,
+          "法线": [
+            0,
+            0,
+            1
+          ],
+          "采样参数": 0,
+          "解析D2.X": "-major - offset*(major/minor)^2"
+        }
+      },
+      "runner": {
+        "id": "cpp_case_v1",
+        "oracle": "stdout_contains_v1",
+        "timeout_seconds": 90,
+        "options": {
+          "libraries": [
+            "TKernel",
+            "TKMath",
+            "TKG3d"
+          ],
+          "stdout_contains": [
+            "verdict=pass"
+          ]
+        }
+      },
+      "spec_status": "documented",
+      "checks": [
+        {
+          "id": "third_call_d_two_x",
+          "label": "三阶求值返回的二阶导数 X 分量",
+          "expected": -2.25,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        },
+        {
+          "id": "second_call_d_two_x",
+          "label": "二阶求值返回的二阶导数 X 分量",
+          "expected": -2.25,
+          "tolerance": {
+            "metric": "absolute_error",
+            "comparison": "<",
+            "value": 1e-12
+          },
+          "when": null,
+          "evidence_lines": [
+            12
+          ],
+          "actual": null
+        }
+      ],
+      "notes": [
+        "两次调用分别与解析目标比较；没有直接断言两次结果之差，也没有对 D3 或其他分量评分。"
+      ],
+      "run_status": "not_run"
+    }
+  ]
+}
