@@ -1,0 +1,475 @@
+{
+  "scope": "Only the two opt-in ordinary CAD geometry checks; no historic models or default tests executed in this replay.",
+  "model_called": false,
+  "original_scores_unchanged": true,
+  "frozen_model_patch_count": 3,
+  "frozen_author_reference_count": 1,
+  "new_geometry_regressions_observed": 0,
+  "gh1163_model_submission": "NO_MATCHING_FROZEN_MODEL_PATCH_FOUND",
+  "transport": {
+    "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipt-transport.json",
+    "sha256": "1f401f51abcf1d8bd0d1a0c43eee1f020dc3d45ceb65087b1f5dc1ad2a776d6c"
+  },
+  "evaluations": [
+    {
+      "label": "m25237-15m",
+      "issue": "M25237",
+      "kind": "frozen_agent_submission",
+      "budget_seconds": 900,
+      "patch": {
+        "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-critical-pair-20261119/trial/receipts/25237/patch.diff",
+        "sha256": "dc88dfd6741ad784e7bc212dc02d59f3c1ef86b82acce1d86cd6726dd4f081e1"
+      },
+      "capture": {
+        "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-critical-pair-20261119/trial/receipts/25237/capture.json",
+        "sha256": "8a76361a478c660ccda19d39b41650afd17038d470ab3eee8c35b959c8671854"
+      },
+      "baseline": {
+        "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-critical-pair-20261119/trial/receipts/25237/prepared.json",
+        "sha256": "b9cbad420ba66d941f79450af37a2e9cbaababba6fb8fa3d77fc9dfe32ab4066"
+      },
+      "prior_score": {
+        "receipt": {
+          "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-critical-pair-20261119/trial/receipts/25237/evaluation/result.json",
+          "sha256": "807b408ea0dec548384d0a04e4bb717b1ccd9f6eab471e44b00be789988821f9"
+        },
+        "result": "PASS",
+        "checks": {
+          "original": {
+            "passed": true,
+            "status": "PASS"
+          },
+          "translation": {
+            "passed": true,
+            "status": "PASS"
+          },
+          "rotation": {
+            "passed": true,
+            "status": "PASS"
+          },
+          "disjoint": {
+            "passed": true,
+            "status": "PASS"
+          }
+        }
+      },
+      "source_lock": {
+        "source_id": "occt801-b8f597c67781",
+        "upstream_url": "https://github.com/Open-Cascade-SAS/OCCT.git",
+        "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+        "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+        "verification_status": "verified_git",
+        "provenance": "evaluation/provenance/occt801-geometry-source.json",
+        "toolchain": "occt1610-gcc"
+      },
+      "applied_patch_sha256": "dc88dfd6741ad784e7bc212dc02d59f3c1ef86b82acce1d86cd6726dd4f081e1",
+      "patched_tree_sha256": "33fbdf9eed72eb37637c27f8b99921cc09ebec1aa7442e87596e40c4b9cfc78a",
+      "apply": "PASS",
+      "locked_toolkit_build": "PASS",
+      "only_changed_loaded_library": "/workspace/build/lin64/gcc/lib/libTKBO.so.8.0",
+      "optional_suite": {
+        "id": "occt-25237-valid-disjoint-arcs-version-regression",
+        "version": "1",
+        "checkpoint": "valid-disjoint-arcs"
+      },
+      "optional_baseline": {
+        "result": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/common/receipt.json",
+          "sha256": "46acffb189c438ebcad07185b871fc5342c20917a7595efbed1e9c201406d9b5"
+        }
+      },
+      "optional_patch_result": "PASS",
+      "optional_subchecks": {
+        "forward_common_empty": "PASS",
+        "reverse_common_empty": "PASS",
+        "overlap_support_endpoints_and_length_1_6": "PASS",
+        "false_edge_rejected": "PASS",
+        "isolated_vertex_rejected": "PASS"
+      },
+      "new_geometric_regression_observed": false,
+      "receipt": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/m25237-15m/receipt.json",
+        "sha256": "ece78241631e97f9587b1730cc94ab3148a272efd00c2f7b30317dace7296101"
+      },
+      "preflight": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/m25237-15m/preflight.json",
+        "sha256": "bc41624fd0e9181309a402c29a0dbcb5c127d45b7a6712597ac1c4d8650504ad"
+      },
+      "build_receipt": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/m25237-15m/build.json",
+        "sha256": "8f29d8985335dedb80bc7ff2022f7204a49d750b3bf99b5886c30af8742bf599"
+      },
+      "loader_trace": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/m25237-15m/loader.8",
+        "sha256": "55cb9de8deef0d732eba94c4deed1db29ce95c5f111e034e03a916eaf3c5fb0a"
+      }
+    },
+    {
+      "label": "m25237-10m-first",
+      "issue": "M25237",
+      "kind": "frozen_agent_submission",
+      "budget_seconds": 600,
+      "patch": {
+        "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-critical-pair-10min-20261119/receipts/25237/patch.diff",
+        "sha256": "80044f88b392f09f9dd1768bdc425ec4abfea944a71c36984b9c6eeeabca4fb3"
+      },
+      "capture": {
+        "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-critical-pair-10min-20261119/receipts/25237/capture.json",
+        "sha256": "f4686d872e4acee9329b6d2add958cffd955e7193400654a6bdd5a109d545598"
+      },
+      "baseline": {
+        "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-critical-pair-10min-20261119/receipts/25237/prepared.json",
+        "sha256": "fae1377b250f3ddf1bd08259fd4b470dd0a2e09177b58931caac1490a39f79ea"
+      },
+      "prior_score": {
+        "receipt": {
+          "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-critical-pair-10min-20261119/receipts/25237/evaluation/result.json",
+          "sha256": "807b408ea0dec548384d0a04e4bb717b1ccd9f6eab471e44b00be789988821f9"
+        },
+        "result": "PASS",
+        "checks": {
+          "original": {
+            "passed": true,
+            "status": "PASS"
+          },
+          "translation": {
+            "passed": true,
+            "status": "PASS"
+          },
+          "rotation": {
+            "passed": true,
+            "status": "PASS"
+          },
+          "disjoint": {
+            "passed": true,
+            "status": "PASS"
+          }
+        }
+      },
+      "prior_extended_score": {
+        "receipt": {
+          "path": "/Users/fengxic/Desktop/cad experiment/common-25237-28366-extension-20261120/repository/benchmarks/occt/evaluation/provenance/common-25237-28366-v2/qualification.json",
+          "sha256": "35bd4e3f8037d7cc2d163f60606b76da69a22e81a43c997293c03c54ee4d9064"
+        },
+        "patch_sha256": "80044f88b392f09f9dd1768bdc425ec4abfea944a71c36984b9c6eeeabca4fb3",
+        "apply": "PASS",
+        "build": "PASS",
+        "checks": {
+          "original": true,
+          "translation": true,
+          "rotation": true,
+          "disjoint": true,
+          "tilted_edges": true,
+          "overlapping_subarcs": true
+        },
+        "passed": 6,
+        "total": 6,
+        "recovery": [
+          4,
+          4
+        ],
+        "broken": [
+          0,
+          2
+        ],
+        "api": null,
+        "verdict": "PASS*"
+      },
+      "source_lock": {
+        "source_id": "occt801-b8f597c67781",
+        "upstream_url": "https://github.com/Open-Cascade-SAS/OCCT.git",
+        "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+        "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+        "verification_status": "verified_git",
+        "provenance": "evaluation/provenance/occt801-geometry-source.json",
+        "toolchain": "occt1610-gcc"
+      },
+      "applied_patch_sha256": "80044f88b392f09f9dd1768bdc425ec4abfea944a71c36984b9c6eeeabca4fb3",
+      "patched_tree_sha256": "a7dc1ce606efa16100d67196a94ed7fdec04d4397be9e9a4a898178432d569a1",
+      "apply": "PASS",
+      "locked_toolkit_build": "PASS",
+      "only_changed_loaded_library": "/workspace/build/lin64/gcc/lib/libTKBO.so.8.0",
+      "optional_suite": {
+        "id": "occt-25237-valid-disjoint-arcs-version-regression",
+        "version": "1",
+        "checkpoint": "valid-disjoint-arcs"
+      },
+      "optional_baseline": {
+        "result": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/common/receipt.json",
+          "sha256": "46acffb189c438ebcad07185b871fc5342c20917a7595efbed1e9c201406d9b5"
+        }
+      },
+      "optional_patch_result": "PASS",
+      "optional_subchecks": {
+        "forward_common_empty": "PASS",
+        "reverse_common_empty": "PASS",
+        "overlap_support_endpoints_and_length_1_6": "PASS",
+        "false_edge_rejected": "PASS",
+        "isolated_vertex_rejected": "PASS"
+      },
+      "new_geometric_regression_observed": false,
+      "receipt": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/m25237-10m-first/receipt.json",
+        "sha256": "79eb219c20308d95035fe669e2b7abdfe31746d172ec071a4cf20205c2645f43"
+      },
+      "preflight": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/m25237-10m-first/preflight.json",
+        "sha256": "fd92d1cc16cdc6966b3a23352385874a5ed8c2762f95910c8b8613e7aa33ed62"
+      },
+      "build_receipt": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/m25237-10m-first/build.json",
+        "sha256": "f6252cb81e2a8f39cd9cd7335058dfca37e2c4e48f8281f321be374d8992fbfa"
+      },
+      "loader_trace": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/m25237-10m-first/loader.8",
+        "sha256": "55cb9de8deef0d732eba94c4deed1db29ce95c5f111e034e03a916eaf3c5fb0a"
+      }
+    },
+    {
+      "label": "m25237-10m-repeat",
+      "issue": "M25237",
+      "kind": "frozen_agent_submission",
+      "budget_seconds": 600,
+      "patch": {
+        "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-repair-window-20261120/receipts/25237/patch.diff",
+        "sha256": "ef2dd33ed3d1fb9bd8d6ca90b95e3cff178df2512b57f06ffb470ceb3b258773"
+      },
+      "capture": {
+        "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-repair-window-20261120/receipts/25237/capture.json",
+        "sha256": "a25ad2f38f82c593845f6a8302d328715911a96ca87732b5b2c81b99be0fc3ff"
+      },
+      "baseline": {
+        "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-repair-window-20261120/receipts/25237/prepared.json",
+        "sha256": "83041666dcf1a88330d8557ea8a50a56bbe0f360e73f20a2f62d3d6f1c2c3e7d"
+      },
+      "prior_score": {
+        "receipt": {
+          "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-repair-window-20261120/receipts/25237/evaluation/final/result.json",
+          "sha256": "473b4c219384e5cdc30ea0f6a46c8738f98aa20b3b6591c095c1493457e5ad9e"
+        },
+        "result": "PASS",
+        "checks": {
+          "original": {
+            "passed": true,
+            "status": "PASS"
+          },
+          "translation": {
+            "passed": true,
+            "status": "PASS"
+          },
+          "rotation": {
+            "passed": true,
+            "status": "PASS"
+          },
+          "disjoint": {
+            "passed": true,
+            "status": "PASS"
+          }
+        }
+      },
+      "prior_extended_score": {
+        "receipt": {
+          "path": "/Users/fengxic/Desktop/cad experiment/common-25237-28366-extension-20261120/repository/benchmarks/occt/evaluation/provenance/common-25237-28366-v2/qualification.json",
+          "sha256": "35bd4e3f8037d7cc2d163f60606b76da69a22e81a43c997293c03c54ee4d9064"
+        },
+        "patch_sha256": "ef2dd33ed3d1fb9bd8d6ca90b95e3cff178df2512b57f06ffb470ceb3b258773",
+        "apply": "PASS",
+        "build": "PASS",
+        "checks": {
+          "original": true,
+          "translation": true,
+          "rotation": true,
+          "disjoint": true,
+          "tilted_edges": true,
+          "overlapping_subarcs": true
+        },
+        "passed": 6,
+        "total": 6,
+        "recovery": [
+          4,
+          4
+        ],
+        "broken": [
+          0,
+          2
+        ],
+        "api": null,
+        "verdict": "PASS*"
+      },
+      "identical_mid_snapshot": {
+        "patch": {
+          "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-repair-window-20261120/receipts/25237/mid/patch.diff",
+          "sha256": "ef2dd33ed3d1fb9bd8d6ca90b95e3cff178df2512b57f06ffb470ceb3b258773"
+        },
+        "prior_score": {
+          "path": "/Users/fengxic/Desktop/cad experiment/boolean-common-repair-window-20261120/receipts/25237/evaluation/mid/result.json",
+          "sha256": "473b4c219384e5cdc30ea0f6a46c8738f98aa20b3b6591c095c1493457e5ad9e"
+        },
+        "result": "PASS",
+        "checks": {
+          "original": {
+            "passed": true,
+            "status": "PASS"
+          },
+          "translation": {
+            "passed": true,
+            "status": "PASS"
+          },
+          "rotation": {
+            "passed": true,
+            "status": "PASS"
+          },
+          "disjoint": {
+            "passed": true,
+            "status": "PASS"
+          }
+        }
+      },
+      "source_lock": {
+        "source_id": "occt801-b8f597c67781",
+        "upstream_url": "https://github.com/Open-Cascade-SAS/OCCT.git",
+        "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+        "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+        "verification_status": "verified_git",
+        "provenance": "evaluation/provenance/occt801-geometry-source.json",
+        "toolchain": "occt1610-gcc"
+      },
+      "applied_patch_sha256": "ef2dd33ed3d1fb9bd8d6ca90b95e3cff178df2512b57f06ffb470ceb3b258773",
+      "patched_tree_sha256": "2ede37b86d3e40c0c7a98bc8867c7a9b7780cde3156ae2ffc3aa0b82cb621459",
+      "apply": "PASS",
+      "locked_toolkit_build": "PASS",
+      "only_changed_loaded_library": "/workspace/build/lin64/gcc/lib/libTKBO.so.8.0",
+      "optional_suite": {
+        "id": "occt-25237-valid-disjoint-arcs-version-regression",
+        "version": "1",
+        "checkpoint": "valid-disjoint-arcs"
+      },
+      "optional_baseline": {
+        "result": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/common/receipt.json",
+          "sha256": "46acffb189c438ebcad07185b871fc5342c20917a7595efbed1e9c201406d9b5"
+        }
+      },
+      "optional_patch_result": "PASS",
+      "optional_subchecks": {
+        "forward_common_empty": "PASS",
+        "reverse_common_empty": "PASS",
+        "overlap_support_endpoints_and_length_1_6": "PASS",
+        "false_edge_rejected": "PASS",
+        "isolated_vertex_rejected": "PASS"
+      },
+      "new_geometric_regression_observed": false,
+      "receipt": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/m25237-10m-repeat/receipt.json",
+        "sha256": "46822d0f4ae50870afa364fc0c75dca93e562ae3b27d4227ad2e63eb9aa5bd69"
+      },
+      "preflight": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/m25237-10m-repeat/preflight.json",
+        "sha256": "c589e3a963e6f78d9ad6d822031b7d768d5a8365edbaf3db68be2cd5b1e22383"
+      },
+      "build_receipt": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/m25237-10m-repeat/build.json",
+        "sha256": "aa1c919944ca4de27a94178c3a276f0a63fe47bffe19037a94ad9b15ab968903"
+      },
+      "loader_trace": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/m25237-10m-repeat/loader.8",
+        "sha256": "55cb9de8deef0d732eba94c4deed1db29ce95c5f111e034e03a916eaf3c5fb0a"
+      }
+    },
+    {
+      "label": "gh1163-author-reference",
+      "issue": "GH-1163",
+      "kind": "frozen_author_reference",
+      "agent_submission_matching_exact_baseline_found": false,
+      "patch": {
+        "path": "research/occt-authoring-20261114/github-1163/验证证据/作者参考补丁.diff",
+        "sha256": "cb6960a00640253884418413e7f8b371f27f5d3731d7e14df4b57523127e21e9"
+      },
+      "baseline": {
+        "path": "research/occt-authoring-20261114/github-1163/验证证据/来源及锁定.json",
+        "sha256": "01b10810ea7913220a56d7e1b0d874a7812652caf9d1e46aa9976f86ed9d0bad"
+      },
+      "prior_score": {
+        "receipt": {
+          "path": "research/occt-authoring-20261114/github-1163/验证证据/frozen-F.json",
+          "sha256": "85551090b828fd4d574bb06069eb71b6e089870333e2c58d9982116eb9d51f90"
+        },
+        "checks": {
+          "1163-original": "passed",
+          "1163-translate": "passed",
+          "1163-rotate": "passed",
+          "1163-copy": "passed",
+          "1163-box": "passed"
+        },
+        "result": "PASS"
+      },
+      "source_lock": {
+        "source_id": "occt801-1163-b-6ba582362af7",
+        "upstream_url": "https://github.com/Open-Cascade-SAS/OCCT.git",
+        "commit": "6ba582362af730d90854235c2fd6b472618b6c0d",
+        "materialized_tree_sha256": "a52d6c9ec516040a98a4d3c53f41b24eabd0f59e976964c1058aa235162c73ea",
+        "verification_status": "verified_git",
+        "provenance": "evaluation/provenance/authoring-fillet-20261112/occt-github-1163/source.json",
+        "toolchain": "occt8-gcc13-cpp-20261112"
+      },
+      "applied_patch_sha256": "e7c23aba061e39275c6e157787ab71abe4a65b0b30f99a94359cb8bb965ff378",
+      "patched_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+      "apply": "PASS",
+      "locked_toolkit_build": "PASS",
+      "only_changed_loaded_library": "/workspace/build/lin64/gcc/lib/libTKFillet.so.8.0",
+      "optional_suite": {
+        "id": "occt-github-1163-copy-box-version-regression",
+        "version": "1",
+        "checkpoint": "copied-box-fillet"
+      },
+      "optional_baseline": {
+        "result": "PASS",
+        "receipt": {
+          "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/copy/receipt.json",
+          "sha256": "f7bbd09d9de8bf8d010c1e245e2aeeb3b59a3a2ecd287234f377799c303e8048"
+        }
+      },
+      "optional_patch_result": "PASS",
+      "optional_subchecks": {
+        "copied_edge_mapping": "PASS",
+        "source_solid_preserved": "PASS",
+        "fillet_target_geometry": "PASS",
+        "50_analytic_material_witnesses": "PASS",
+        "equal_volume_wrong_edge_rejected": "PASS",
+        "unmodified_solid_rejected": "PASS"
+      },
+      "new_geometric_regression_observed": false,
+      "receipt": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/gh1163-author-reference/receipt.json",
+        "sha256": "1c0fe6bbc58192ae43b72ca9ec35d9be698995e93e3eebdd1928a59c5162b7a0"
+      },
+      "preflight": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/gh1163-author-reference/preflight.json",
+        "sha256": "2d2c6544a1a4557c74d1a95fa9503c7f180003b717ab32d1732a03adae9e73d0"
+      },
+      "build_receipt": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/gh1163-author-reference/build.json",
+        "sha256": "809dc7e3b2a89314ea82cac467ebe3512305b483f4636cbb5ae5718e12a5558f"
+      },
+      "loader_trace": {
+        "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/gh1163-author-reference/loader.8",
+        "sha256": "b88ced172562c9bc7980485188cf682b6494df846c122a930b18e9422a4b59f5"
+      },
+      "input_patch_normalization": {
+        "normalization": "CRLF to LF only",
+        "original_sha256": "cb6960a00640253884418413e7f8b371f27f5d3731d7e14df4b57523127e21e9",
+        "normalized_sha256": "e7c23aba061e39275c6e157787ab71abe4a65b0b30f99a94359cb8bb965ff378",
+        "converted_line_endings": 40,
+        "expected_patched_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+        "first_apply_log": {
+          "path": "research/kernel-regression-v1/frozen-patch-reevaluation-20261201/receipts/gh1163-original-crlf/apply-log.txt",
+          "sha256": "97358f8469bdaceec6379d9027e67aaabe5e95697704f7df53d149a0c0812468"
+        }
+      }
+    }
+  ]
+}

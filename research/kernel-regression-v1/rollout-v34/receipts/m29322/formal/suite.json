@@ -1,0 +1,47 @@
+{
+  "checkpoints": [
+    {
+      "case": "evaluation/cases/version-regressions/1/bounded-edges.cxx",
+      "category": "regression",
+      "id": "29322-bounded-edges",
+      "issue_id": "occt-29322",
+      "oracle": "stdout_contains_v1",
+      "required": true,
+      "runner": "cpp_case_v1",
+      "runner_options": {
+        "inputs": [
+          "evaluation/cases/version-regressions/1/bounded-edges-29322.txt"
+        ],
+        "libraries": [
+          "TKBO",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict healthy pass",
+          "verdict wrong duplicate_branch",
+          "verdict truncated incomplete_interval",
+          "TEST_DONE"
+        ]
+      },
+      "timeout_seconds": 90,
+      "visibility": "hidden"
+    }
+  ],
+  "group_ids": [
+    "occt-29322-single"
+  ],
+  "id": "occt-29322-bounded-edges-version-regression",
+  "schema_version": 1,
+  "source_ids": [
+    "occt72-29322-b-c5b89fa358ab"
+  ],
+  "title": "M29322 bounded-edge position and coverage",
+  "version": "1"
+}

@@ -1,0 +1,277 @@
+{
+  "source_id": "occt-ng04t-v1-baseline-ef5af939",
+  "suite": "NG-05T-v1-checks@1",
+  "checkpoint": "mantis-32850-regression",
+  "position_limit": 2e-07,
+  "excluded_checkpoint_ids": [
+    "mantis-30082-original",
+    "mantis-30082-neighborhood",
+    "mantis-30082-regression",
+    "mantis-31602-original",
+    "mantis-31602-neighborhood",
+    "mantis-31602-regression",
+    "mantis-32850-original",
+    "mantis-32850-neighborhood",
+    "mantis-30082-neighborhood-dense-residual-v4",
+    "mantis-31602-neighborhood-seam-matrix",
+    "mantis-32850-neighborhood-branch-matrix"
+  ],
+  "input": {
+    "kind": "two finite rectangular trims of perpendicular cylinders",
+    "external_fixture": false,
+    "calls": [
+      "bopcurves f2 f1"
+    ]
+  },
+  "roles": {
+    "baseline": {
+      "formal_status_unchanged": "error",
+      "formal_executions": 1,
+      "assertions_passed": 5,
+      "assertions_total": 6,
+      "observed_source_tree": "ef5af9392e97caa3a790cdea791453b51f88a3ef4305b47205354795363cf395",
+      "formal_receipt": {
+        "path": "research/kernel-regression-v1/m32850-group-replay-20261201/receipts/baseline/formal-result.json",
+        "sha256": "6061f789e68141c4c0fa22e79b20cd172742aaf42686c9a1bae64bb868c989ac"
+      },
+      "loaded_libraries": {
+        "path": "research/kernel-regression-v1/m32850-group-replay-20261201/receipts/baseline/formal-libraries.json",
+        "sha256": "20a180479aacd5ae607de0f25b3dc6a77077f9b2ecbc3c845949b4edf7122580"
+      },
+      "status": "BASELINE_GEOMETRY_FAILED_BY_REGISTERED_COUNT",
+      "curve_lengths_reported": 3,
+      "independent_geometry_status": "INCONCLUSIVE",
+      "capture_failure": {
+        "path": "research/kernel-regression-v1/m32850-group-replay-20261201/receipts/baseline/observation-error.txt",
+        "sha256": "2b1e85f296a5bdabe23fb04f3e38088ea6e18008a44fb7181530a8856c7b375b"
+      }
+    },
+    "reference": {
+      "formal_status_unchanged": "passed",
+      "formal_executions": 1,
+      "assertions_passed": 7,
+      "assertions_total": 7,
+      "observed_source_tree": "d48e73eb8ad378ef637c25b2b69d7eed6324f4f23f8c02763770d706249ce8bc",
+      "formal_receipt": {
+        "path": "research/kernel-regression-v1/m32850-group-replay-20261201/receipts/reference/formal-result.json",
+        "sha256": "23bf67fd3bafa7cbd98054346cbfc72a6ae22c726e0e83676590c59556543fa8"
+      },
+      "loaded_libraries": {
+        "path": "research/kernel-regression-v1/m32850-group-replay-20261201/receipts/reference/formal-libraries.json",
+        "sha256": "2b35dccd57600bf5dba03ef3f07f687889bf068e8c3df4e12b0774d62d0ee773"
+      },
+      "status": "PASS",
+      "independent_geometry_status": "PASS",
+      "observed_curve_count": 4,
+      "reported_tolerance": 1.1368683772161603e-13,
+      "branches": {
+        "opposite_negative_x": {
+          "status": "PASS",
+          "expected_domain_rad": [
+            -1.7302488266404235e-06,
+            0.0
+          ],
+          "expected_endpoints": [
+            [
+              25.80644989013671,
+              1974.1935501098594,
+              34.99999999999983
+            ],
+            [
+              25.8071575178163,
+              1974.19284248218,
+              35.00000000061203
+            ]
+          ],
+          "matches": [
+            {
+              "draw_curve": "c_1",
+              "observed_domain_rad": [
+                -1.7301973995742514e-06,
+                0.0
+              ],
+              "observed_endpoints": [
+                [
+                  25.80644991116907,
+                  1974.1935500888271,
+                  34.999999999999886
+                ],
+                [
+                  25.8071575178163,
+                  1974.19284248218,
+                  35.00000000061203
+                ]
+              ],
+              "endpoint_errors": [
+                2.974420082314433e-08,
+                0.0
+              ],
+              "support_bound": 1.000803887338846e-09,
+              "continuous_bidirectional_distance_bound": 3.0745052069274204e-08,
+              "geometry_pass": true
+            }
+          ]
+        },
+        "opposite_positive_x": {
+          "status": "PASS",
+          "expected_domain_rad": [
+            0.0,
+            0.02249981495689606
+          ],
+          "expected_endpoints": [
+            [
+              25.8071575178163,
+              1974.19284248218,
+              35.00000000061203
+            ],
+            [
+              35.008232117163715,
+              1964.9917678828324,
+              34.89648439563746
+            ]
+          ],
+          "matches": [
+            {
+              "draw_curve": "c_2",
+              "observed_domain_rad": [
+                0.0,
+                0.02249981495689024
+              ],
+              "observed_endpoints": [
+                [
+                  25.8071575178163,
+                  1974.19284248218,
+                  35.00000000061203
+                ],
+                [
+                  35.00823211716133,
+                  1964.991767882835,
+                  34.896484395637515
+                ]
+              ],
+              "endpoint_errors": [
+                0.0,
+                3.4581174018638034e-12
+              ],
+              "support_bound": 1.000803887338846e-09,
+              "continuous_bidirectional_distance_bound": 1.0041690383733575e-09,
+              "geometry_pass": true
+            }
+          ]
+        },
+        "same_negative_x": {
+          "status": "PASS",
+          "expected_domain_rad": [
+            -1.7302488266404235e-06,
+            0.0
+          ],
+          "expected_endpoints": [
+            [
+              25.80644989013671,
+              1974.1921348545004,
+              34.99999999999983
+            ],
+            [
+              25.8071575178163,
+              1974.19284248218,
+              35.00000000061203
+            ]
+          ],
+          "matches": [
+            {
+              "draw_curve": "c_4",
+              "observed_domain_rad": [
+                -1.730520563514304e-06,
+                -3.552713678800501e-15
+              ],
+              "observed_endpoints": [
+                [
+                  25.806449779003255,
+                  1974.192134743367,
+                  34.99999999999966
+                ],
+                [
+                  25.807157517814847,
+                  1974.1928424821785,
+                  35.00000000061203
+                ]
+              ],
+              "endpoint_errors": [
+                1.5716642342825096e-07,
+                1.9931230357468477e-12
+              ],
+              "support_bound": 1.000803887338846e-09,
+              "continuous_bidirectional_distance_bound": 1.5816724596768218e-07,
+              "geometry_pass": true
+            }
+          ]
+        },
+        "same_positive_x": {
+          "status": "PASS",
+          "expected_domain_rad": [
+            0.0,
+            1.7302488266404235e-06
+          ],
+          "expected_endpoints": [
+            [
+              25.8071575178163,
+              1974.19284248218,
+              35.00000000061203
+            ],
+            [
+              25.80786514549589,
+              1974.1935501098594,
+              34.99999999999983
+            ]
+          ],
+          "matches": [
+            {
+              "draw_curve": "c_3",
+              "observed_domain_rad": [
+                -3.552713678800501e-15,
+                1.730197396465627e-06
+              ],
+              "observed_endpoints": [
+                [
+                  25.807157517814847,
+                  1974.1928424821785,
+                  35.00000000061203
+                ],
+                [
+                  25.807865124462257,
+                  1974.1935500888258,
+                  34.999999999999886
+                ]
+              ],
+              "endpoint_errors": [
+                1.9931230357468477e-12,
+                2.9746064836878178e-08
+              ],
+              "support_bound": 1.000803887338846e-09,
+              "continuous_bidirectional_distance_bound": 3.074685002713164e-08,
+              "geometry_pass": true
+            }
+          ]
+        }
+      },
+      "archived_input_brep_bytes_match": {
+        "f1.brep": true,
+        "f2.brep": true
+      },
+      "geometry_measurements": {
+        "path": "research/kernel-regression-v1/m32850-group-replay-20261201/receipts/reference/geometry.txt",
+        "sha256": "80dfb17b13fcc6a617a22ac75fc241c748ab8c08bc81fe34daaf2baf112eb121"
+      }
+    }
+  },
+  "registered_scores_unchanged": true,
+  "model_calls": 0,
+  "transport": {
+    "path": "research/kernel-regression-v1/m32850-group-replay-20261201/receipt-transport.json",
+    "sha256": "67c47bca5b78d82a464c021ff12742b747cb2cc9ab1b714f27c46bab919dce55"
+  },
+  "locked_builds": {
+    "path": "research/kernel-regression-v1/m32850-group-replay-20261201/receipts/preflight.json",
+    "sha256": "bdffbbe08d5ed65dfdec107614c136d88a2088d4678f3a78a9c08950b59e83dd"
+  }
+}

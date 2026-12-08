@@ -1,0 +1,109 @@
+{
+  "protocol": "registered-draw-checkpoint-existing-build-v1",
+  "suite": "occt-single20-24418-checks@1",
+  "manifest_sha256": "c5c23043494630608d5e6ebafaa9bc9766a53f370832f0db099624471b06c190",
+  "source_id": "occt-single20-1511c7e90f1a",
+  "build_proof_sha256": "0409964f268d7e69a7e378b7a56a2454c1cd0ef7e1e49d62606dfa2ba5bf0bd9",
+  "runner_sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5",
+  "route_sha256": "303773d11dbf63877e6d25ad53b8f08da8f938102ce7106efa5d6e17a2b6f1b3",
+  "inputs_sha256": {
+    "evaluation/cases/single20/occt-24418/1/regression_separated.tcl": "76d5c7d8ac992bad11c76b1831fa0358f7b7dd4aba2f9de72a8d3083d823caa5",
+    "evaluation/cases/single20/assertions.tcl": "f456e1d2e107d2eb3673ff7c5edbf43578516958231578ea53d976a8b6adb2f0",
+    "evaluation/cases/single20/occt-24418/1/torus_cone.tcl": "f0ff3e9c4669b75eca14f55277e24d3cae7285751869f09c1f315c92e8cf6d66"
+  },
+  "checkpoint": {
+    "id": "24418-regression_separated",
+    "status": "passed",
+    "passed": true,
+    "result": {
+      "protocol": "occt-checkpoint-v1",
+      "checkpoint_id": "24418-regression_separated",
+      "category": "regression",
+      "passed": true,
+      "status": "geometry_pass",
+      "oracle_ran": true,
+      "return_code": 0,
+      "test_done_marker": true,
+      "timed_out": false,
+      "runner_process_return_code": 0,
+      "pending_requirements": [],
+      "elapsed_seconds": null,
+      "raw_result": {
+        "passed": true,
+        "status": "geometry_pass",
+        "checkpoint_id": "24418-regression_separated",
+        "category": "regression",
+        "expected_assertion_ids": [
+          "operation_completed",
+          "nonempty_result",
+          "support_residual",
+          "branch_closed",
+          "analytic_coverage"
+        ],
+        "observed_assertion_events": [
+          {
+            "status": "PASS",
+            "id": "operation_completed",
+            "kind": "expression"
+          },
+          {
+            "status": "PASS",
+            "id": "nonempty_result",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "support_residual",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "branch_closed",
+            "kind": "numeric"
+          },
+          {
+            "status": "PASS",
+            "id": "analytic_coverage",
+            "kind": "numeric"
+          }
+        ],
+        "missing_assertions": [],
+        "unexpected_assertions": [],
+        "duplicate_assertions": [],
+        "completion_sentinel_count": 1,
+        "summary_pair_valid": true,
+        "expected_geometry_failure_signature_seen": false,
+        "base_runner": {
+          "protocol": "draw_case_oracle_v1",
+          "oracle_scope": "public_script_only",
+          "passed": true,
+          "test_done_marker": true,
+          "tcl_standard_library": {
+            "init_script": "/home/lzy/cad-bench-experiment/runtime/py311/lib/tcl8.6/init.tcl",
+            "sha256": "1ac9b41bc830a1dea9dcc92db00c29db5aaf3cbb83766d6119be5ad48f8a5e89"
+          },
+          "return_code": 0,
+          "timed_out": false,
+          "assertions": 5,
+          "numeric_assertions": 4,
+          "failed_assertions": 0,
+          "tcl_error_detected": false,
+          "expected_oracle_error": false,
+          "infrastructure_tcl_error": false,
+          "occt_error_detected": false,
+          "oracle_summary_found": true,
+          "stdout_tail": "DRAW is running in batch mode\nBENCH_ASSERT_PASS operation_completed error=0 report= kind=expression\nBENCH_ASSERT_PASS nonempty_result curve_fragments=0 separated=1 kind=numeric\nBENCH_ASSERT_PASS support_residual max_distance=0.0 limit=2e-7 kind=numeric\nBENCH_ASSERT_PASS branch_closed endpoint_nodes=0 connected_nodes=0 join_limit=2e-7 kind=numeric\nBENCH_ASSERT_PASS analytic_coverage witnesses=0 max_distance=0.0 limit=2e-7 kind=numeric\n__BENCH_ORACLE_COMPLETE__\nBENCH_ORACLE_OK assertions=5 numeric_assertions=4\nTEST_DONE assertions=5 numeric_assertions=4\n",
+          "stderr_tail": "",
+          "diagnostic_lines": [],
+          "script": "/workspace/cases/evaluation/cases/single20/occt-24418/1/regression_separated.tcl",
+          "draw_executable": "/locked/build/lin64/clang/bin/DRAWEXE-7.0.0",
+          "elapsed_seconds": 0.065
+        },
+        "return_code": 0
+      },
+      "case_sha256": "76d5c7d8ac992bad11c76b1831fa0358f7b7dd4aba2f9de72a8d3083d823caa5",
+      "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+    }
+  },
+  "model_called": false
+}

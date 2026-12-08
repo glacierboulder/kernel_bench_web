@@ -1,0 +1,54 @@
+{
+  "checkpoints": [
+    {
+      "case": "evaluation/cases/version-regressions/5/m29843-box-overlap.cxx",
+      "category": "regression",
+      "id": "29843-box-overlap",
+      "issue_id": "occt-29843",
+      "oracle": "stdout_contains_v1",
+      "required": true,
+      "runner": "cpp_case_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native-common pass",
+          "verdict healthy-common pass",
+          "verdict shifted-common wrong_common_location",
+          "verdict wrong-common-bounds wrong_common_boundary",
+          "verdict native-section pass",
+          "verdict healthy-section pass",
+          "verdict shifted-section wrong_section_support",
+          "verdict truncated-section incomplete_section_coverage",
+          "verdict duplicate-branch duplicate_section_coverage",
+          "verdict unjoined-section open_section_topology",
+          "TEST_DONE"
+        ]
+      },
+      "timeout_seconds": 90,
+      "visibility": "hidden"
+    }
+  ],
+  "group_ids": [
+    "occt-29843-single"
+  ],
+  "id": "occt-29843-box-overlap-version-regression",
+  "schema_version": 1,
+  "source_ids": [
+    "occt74-29843-b-d7992a77f6fd"
+  ],
+  "support_files": [
+    "evaluation/cases/version-regressions/2/case-evidence.hxx"
+  ],
+  "title": "M29843 box-overlap geometry regression",
+  "version": "1"
+}

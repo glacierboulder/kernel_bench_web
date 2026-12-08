@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+args=("$@")
+printf '%q ' /usr/bin/cmake "${args[@]}" >> /workspace/locked-build-commands.txt
+printf '\n' >> /workspace/locked-build-commands.txt
+/usr/bin/cmake "${args[@]}"
+if [[ "${args[0]:-}" == "--build" ]]; then
+    build=${args[1]}
+    {
+        g++ -dumpfullversion
+        grep -E '^CMAKE_CXX_FLAGS_RELEASE:|^BUILD_ADDITIONAL_TOOLKITS:' "$build/CMakeCache.txt"
+        sha256sum "$build/CMakeCache.txt" "$build"/lin64/gcc/lib/libTK*.so
+    } > /workspace/locked-build-sha256.txt
+fi

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "operation": "Section",
+  "scope": "already-generated output from ordinary synthetic geometry",
+  "formal_position_limit": "1e-7",
+  "candidates": {
+    "28690": {
+      "source_id": "occt71-28690-b-f5b7241978a9",
+      "proposed_suite": "occt-28690-section-extra-edge-version-regression@1",
+      "registered_suite": "occt-28690-suite@1",
+      "registered_checkpoint": "28690-control",
+      "xy_rectangles": [
+        {"x": [-2, 3], "y": [-1, 1]}
+      ],
+      "xz_rectangles": [
+        {"x": [-1, 2], "z": [-1, 1]},
+        {"x": [-1, 2], "z": [2, 3]}
+      ],
+      "outputs": {
+        "whole": {"points": {"L": [-1, 0, 0], "R": [2, 0, 0]}, "edges": [["L", "R"]], "expected": "pass"},
+        "short-valid-division": {
+          "points": {"L": [-1, 0, 0], "V": ["-99/100", 0, 0], "R": [2, 0, 0]},
+          "edges": [["L", "V"], ["V", "R"]],
+          "expected": "pass"
+        },
+        "extra-off-support-edge": {
+          "points": {"L": [-1, 0, 0], "R": [2, 0, 0], "A": [-1, "1/8", 0], "B": ["-99/100", "1/8", 0]},
+          "edges": [["L", "R"], ["A", "B"]],
+          "expected": "wrong_support"
+        }
+      }
+    },
+    "30092": {
+      "source_id": "occt73-30092-b-798a95ed9b10",
+      "proposed_suite": "occt-30092-shared-vertex-section-version-regression@1",
+      "registered_suite": "occt-30092-suite@1",
+      "registered_checkpoint": "30092-control",
+      "xy_rectangles": [
+        {"x": [-2, 0], "y": [-2, 0], "shared_vertex": "V"},
+        {"x": [0, 3], "y": [0, 2], "shared_vertex": "V"}
+      ],
+      "xz_rectangles": [
+        {"x": [-1, 2], "z": [-1, 1]}
+      ],
+      "outputs": {
+        "whole": {"points": {"L": [-1, 0, 0], "R": [2, 0, 0]}, "edges": [["L", "R"]], "expected": "pass"},
+        "division-at-shared-vertex": {
+          "points": {"L": [-1, 0, 0], "V": [0, 0, 0], "R": [2, 0, 0]},
+          "edges": [["L", "V"], ["V", "R"]],
+          "expected": "pass"
+        },
+        "equal-length-shift": {
+          "points": {"L": [-1, "1/8", 0], "R": [2, "1/8", 0]},
+          "edges": [["L", "R"]],
+          "expected": "wrong_support"
+        },
+        "shortened-end": {
+          "points": {"L": [-1, 0, 0], "R": ["7/4", 0, 0]},
+          "edges": [["L", "R"]],
+          "expected": "incomplete_coverage"
+        }
+      }
+    }
+  }
+}

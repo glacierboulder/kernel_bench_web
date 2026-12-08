@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "occt-33615-box-location-version-regression",
+  "version": "1",
+  "title": "M33615 box Common material and location",
+  "source_ids": ["occt-v4-b84f42008b74"],
+  "group_ids": ["occt-boolean-intersection-v4-mantis-33615"],
+  "checkpoints": [
+    {
+      "id": "33615-synthetic-box-coverage",
+      "issue_id": "mantis-33615",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/version-regressions/12/synthetic-boxes.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": ["native", "single_box", "equivalent_partition", "different_topology", "equal_volume_translation", "internal_cavity"]
+      }
+    },
+    {
+      "id": "33615-registered-box-position",
+      "issue_id": "mantis-33615",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/version-regressions/12/registered-boxes.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": ["registered_native", "registered_equal_volume_translation"]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/single20/assertions.tcl",
+    "evaluation/cases/version-regressions/12/box-material.tcl"
+  ]
+}

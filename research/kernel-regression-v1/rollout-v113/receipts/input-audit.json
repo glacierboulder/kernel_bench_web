@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "source_lock": {
+    "source_id": "occt73-30760-b-9324aa2d0db7",
+    "upstream_url": "https://github.com/Open-Cascade-SAS/OCCT.git",
+    "commit": "9324aa2d0db76088d01531a879d0eb5633d9d0fd",
+    "materialized_tree_sha256": "37c18d561d3f97fae274b88d5e47049097f2360ed58c381bb0da22fb8335d275",
+    "verification_status": "verified_git",
+    "provenance": "evaluation/provenance/occt30760/source.json",
+    "toolchain": "occt73-30760-gcc13-o0-tcl86"
+  },
+  "fixture": {
+    "path": "benchmarks/occt/evaluation/cases/occt30760/assets/bug30760_shapes.brep",
+    "sha256": "a86678116d67959210a208f853d0abcf12b9e2c68b2c1e79e93b23041c2b38cb"
+  },
+  "observer": {
+    "path": "research/kernel-regression-v1/rollout-v113/audit_input_wrapped.cxx",
+    "sha256": "91e18a505a40aa2126cce80ad130f7cbdac2149ab369fb7a2f3e992eed0e0097"
+  },
+  "build_receipt_sha256": "7b66436d6f56aae7bc911054d617617f56c4ec2bced59671f5a5449eb017303b",
+  "toolchain": {
+    "gcc": "13.3.0",
+    "g++": "13.3.0",
+    "arch": "x86_64",
+    "libc": "glibc 2.39",
+    "cmake": "cmake version 3.28.3",
+    "tcl": "8.6.14"
+  },
+  "audit_binary_sha256": "0a3f82f911fc7513e2d418dcd5428c7f6b5664de6cef6502a0c29d0db95d3bbb",
+  "actual_libraries": {
+    "/build/lin64/gcc/lib/libTKernel.so.7": "68b6e6c2795d9b06c16412108c43ec97a0025479125f20224c90c2c8957769e4",
+    "/build/lin64/gcc/lib/libTKMath.so.7": "c4f727ee3df84c77620f0775f09c152dfdb6ff45424295c9c143951bc892dc1c",
+    "/build/lin64/gcc/lib/libTKG2d.so.7": "76eab95b05313820f85d27a6e87056141c6abc66290cf8e7b587072ecfb9050b",
+    "/build/lin64/gcc/lib/libTKG3d.so.7": "33ee865b646a5fcad7e93af1242c46903cef595b8be2a165e4ed76bbb31a545d",
+    "/build/lin64/gcc/lib/libTKGeomBase.so.7": "d1d425b258df2631a99cae4f1d2dd81d049b0a3e72ff1c14b074d5cff0cbefdd",
+    "/build/lin64/gcc/lib/libTKBRep.so.7": "a80bb2b223a3e1ebf5fdd78a4aad25dfcd21d86911a79711460718c370de3ec1",
+    "/build/lin64/gcc/lib/libTKGeomAlgo.so.7": "356a3fd371f90026c225f56a0de49ca71e920622e5daa5318b25dd85235e3aaf",
+    "/build/lin64/gcc/lib/libTKTopAlgo.so.7": "08695a4273ea146239e890806a70bc0eeb844624898cfbc46f46508708fce0cd"
+  },
+  "loader_trace_sha256": "eb20f6ff6b2937885154b2da4d15531999a22417441dd2591011f5f40894dfb8",
+  "measurements": {
+    "valid_solids": [
+      {
+        "bbox_min": [
+          0.08607133439601472,
+          -5.05e-06,
+          -0.009005049999999999
+        ],
+        "bbox_max": [
+          0.9139286656039852,
+          0.50000505,
+          0.10000505000000001
+        ],
+        "volume": 0.003767042146156586,
+        "compound_layers": 1
+      },
+      {
+        "bbox_min": [
+          0.01645325637608858,
+          -5.05e-06,
+          -0.059005049999999996
+        ],
+        "bbox_max": [
+          0.9835467436239114,
+          0.50000505,
+          0.15000505000000003
+        ],
+        "volume": 0.0013617247124255796,
+        "compound_layers": 1
+      }
+    ],
+    "translation_of_second": [
+      20,
+      10,
+      10
+    ],
+    "signed_axis_gaps": [
+      19.102524590772102,
+      9.4999899,
+      9.8409899
+    ],
+    "distance_lower_bound": 19.102524590772102
+  },
+  "boolean_operations_executed": false
+}

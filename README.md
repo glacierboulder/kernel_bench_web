@@ -20,6 +20,8 @@ python -m backend.doctor
 
 默认题库在 `benchmarks/occt/`，当前包含 42 道去重单 issue 题（`groups/single/`）、5 个三 issue 组合（`groups/multiple/`）及 7 个 legacy 任务，共 54 个注册任务、55 个评测 suite。42 道单题中有 12 道由原五组拆分而来，保留所选版本的 baseline 与检查点。新旧目录规则、issue/suite 路径映射及此次迁移的检查记录见题库中的 [命名映射](benchmarks/occt/NAMING_MAP.md) 和 [迁移验收记录](benchmarks/occt/evaluation/provenance/integration-validation.json)。外部兼容题库可用 `BENCHMARK_ROOT` 配置；历史别名 `BENCH_PROTO_ROOT` 仍受支持。题库通过文件维护，目前没有网页题目编辑器；复制示例和标识更新规则见 [手工维护题库](docs/benchmark-authoring.md)。公开题库校验只依赖 Python 标准库，可在 macOS 上读取清单；Linux 沙箱和编译依赖只用于实际实验。
 
+试跑后已合入的邻域检查点见 [题目增强清单](docs/benchmark-augmentations.md)。
+
 ## 配置与数据
 
 配置优先级为 CLI 参数 > 环境变量 > JSON 配置 > 默认值。配置文件默认位于 `~/.config/agent-bench-web/config.json`，参考 [config.example.json](config.example.json)。路径按配置文件目录解析。敏感认证只通过受控环境注入，不写入题库、运行快照或日志。
@@ -90,3 +92,5 @@ node --check frontend/studies.js
 ## 2026-11-10 作者候选材料全面复核
 
 新增的八道作者候选位于既有 issue/group/suite 目录结构中，但**未加入默认 catalog 或默认 source lock**，不自动上架、不默认排队。候选引用集中在 `benchmarks/occt/evaluation/provenance/authoring-20261110/candidate-registration.json`（相对项目根目录）。默认题库身份和计数保持不变。候选仍需构建适配、Linux 冻结重放、几何覆盖和资源标定。详见项目根目录下 `research/occt-authoring-20261110/audit-v2/全面核查报告.md`。
+
+离线生成和核对题目增强样例的操作流程见 [Benchmark Augmenter 使用指南](scripts/experiments/benchmark_augmenter/README.md)。

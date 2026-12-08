@@ -1497,13 +1497,16 @@
         "neighborhood-33244-1-v3-migrated": {
           "checkpoint_id": "neighborhood-33244-1-v3-migrated",
           "case": "issues/mantis-33244/1/neighborhood_1_migrated.tcl",
-          "case_sha256": "48f6d59675d7cebbd0277ded1654dad3c3d9b29103aab1c69263ce72dd8e0f47",
+          "case_sha256": "f8b334407a9675c1e92e89e14de16a21ed96913ea88fbabfdf76bffd851149bd",
           "category": "neighborhood",
           "expected_assertion_ids": [
             "order_s1_s2",
             "order_s2_s1"
           ],
-          "expected_failure_lines": [],
+          "expected_failure_lines": [
+            "ERROR: scaled cone intersection is not exactly two curves",
+            "ERROR: reversed scaled cone intersection is not exactly two curves"
+          ],
           "engine": {
             "kind": "assertions",
             "path": "occt_single_v4/draw_case_v1_base.py",
@@ -1513,13 +1516,16 @@
         "neighborhood-33244-2-v3-migrated": {
           "checkpoint_id": "neighborhood-33244-2-v3-migrated",
           "case": "issues/mantis-33244/1/neighborhood_2_migrated.tcl",
-          "case_sha256": "05bdd6f9cc97dafb8c8be1f5b7762f214f25425d65073290b110fde40dee7b25",
+          "case_sha256": "569b86ceff4b2944d33bbb5dbd3adc70463bd0c11b39744f22dcbc9a079e41f9",
           "category": "neighborhood",
           "expected_assertion_ids": [
             "order_s1_s2",
             "order_s2_s1"
           ],
-          "expected_failure_lines": [],
+          "expected_failure_lines": [
+            "ERROR: transformed cone intersection is not exactly two curves",
+            "ERROR: reversed transformed cone intersection is not exactly two curves"
+          ],
           "engine": {
             "kind": "assertions",
             "path": "occt_single_v4/draw_case_v1_base.py",

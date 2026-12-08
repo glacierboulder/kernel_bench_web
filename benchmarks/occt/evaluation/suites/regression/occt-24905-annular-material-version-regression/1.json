@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "occt-24905-annular-material-version-regression",
+  "version": "1",
+  "title": "M24905 annular-material geometry regression",
+  "source_ids": [
+    "occt73-24905-b-5ada54fb790c"
+  ],
+  "group_ids": [
+    "occt-24905-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "24905-annular-material",
+      "issue_id": "occt-24905",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/version-regressions/3/m24905-annular-material.cxx",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict healthy pass",
+          "verdict cutter pass",
+          "verdict section pass",
+          "verdict eccentric-bore wrong_wall_axis",
+          "verdict axial-shift wrong_wall_span",
+          "verdict filled-bore wrong_inventory",
+          "TEST_DONE"
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/version-regressions/2/case-evidence.hxx"
+  ]
+}

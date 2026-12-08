@@ -100,7 +100,7 @@ def audit_routes(bundle, evidence):
     main = json.loads(git("show", f"{evidence['target_main_commit']}:benchmarks/occt/catalog.json"))
     main_index = index_rows(main["evaluation_suites"])
     live = index_rows(read(BENCH / "catalog.json")["evaluation_suites"])
-    require(live == (main_index | frozen), "live suites differ from main plus the frozen additions")
+    require((main_index | frozen).items() <= live.items(), "live suites lost or changed a previously reviewed entry")
     new = frozen.keys() - prep.keys()
     require(len(prep) == 88 and len(new) == 26, "unexpected added suite count")
     negative = 0

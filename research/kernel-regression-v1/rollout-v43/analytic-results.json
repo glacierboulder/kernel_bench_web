@@ -1,0 +1,233 @@
+{
+  "scope": "ANALYTIC_ONLY",
+  "reference": {
+    "z": "3/4",
+    "corners": [
+      [
+        1,
+        -2
+      ],
+      [
+        5,
+        -2
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "spans": {
+      "y_min": [
+        0,
+        -2,
+        1,
+        5
+      ],
+      "x_max": [
+        1,
+        5,
+        -2,
+        1
+      ],
+      "y_max": [
+        0,
+        1,
+        1,
+        5
+      ],
+      "x_min": [
+        1,
+        1,
+        -2,
+        1
+      ]
+    },
+    "min_cap_clearance": "5/4",
+    "min_plane_margin": "1",
+    "perimeter": 14,
+    "enclosed_area": 12
+  },
+  "controls": {
+    "complete": {
+      "verdict": "pass",
+      "length": "14",
+      "edge_count": 4,
+      "support_intervals": {
+        "y_min": [
+          [
+            "1",
+            "5"
+          ]
+        ],
+        "x_max": [
+          [
+            "-2",
+            "1"
+          ]
+        ],
+        "y_max": [
+          [
+            "1",
+            "5"
+          ]
+        ],
+        "x_min": [
+          [
+            "-2",
+            "1"
+          ]
+        ]
+      }
+    },
+    "valid-subdivision": {
+      "verdict": "pass",
+      "length": "14",
+      "edge_count": 5,
+      "support_intervals": {
+        "y_min": [
+          [
+            "1",
+            "5/2"
+          ],
+          [
+            "5/2",
+            "5"
+          ]
+        ],
+        "x_max": [
+          [
+            "-2",
+            "1"
+          ]
+        ],
+        "y_max": [
+          [
+            "1",
+            "5"
+          ]
+        ],
+        "x_min": [
+          [
+            "-2",
+            "1"
+          ]
+        ]
+      }
+    },
+    "wrong-height": {
+      "verdict": "wrong_plane",
+      "length": "14",
+      "edge_count": 4,
+      "support_intervals": {
+        "y_min": [],
+        "x_max": [],
+        "y_max": [],
+        "x_min": []
+      }
+    },
+    "in-plane-shift": {
+      "verdict": "wrong_support",
+      "length": "14",
+      "edge_count": 4,
+      "support_intervals": {
+        "y_min": [
+          [
+            "5/4",
+            "21/4"
+          ]
+        ],
+        "x_max": [],
+        "y_max": [
+          [
+            "5/4",
+            "21/4"
+          ]
+        ],
+        "x_min": []
+      }
+    },
+    "missing-middle": {
+      "verdict": "incomplete_coverage",
+      "length": "13",
+      "edge_count": 5,
+      "support_intervals": {
+        "y_min": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "3",
+            "5"
+          ]
+        ],
+        "x_max": [
+          [
+            "-2",
+            "1"
+          ]
+        ],
+        "y_max": [
+          [
+            "1",
+            "5"
+          ]
+        ],
+        "x_min": [
+          [
+            "-2",
+            "1"
+          ]
+        ]
+      }
+    }
+  },
+  "old_v2": {
+    "status": "NOT_RUN",
+    "suite": {
+      "path": "benchmarks/occt/evaluation/suites/occt-28366-suite/2.json",
+      "sha256": "1290a2338ddf279dc640cf883071a0a9941361207951f5646833e717eb3cbbec"
+    }
+  },
+  "evidence": {
+    "draft": {
+      "path": "research/kernel-regression-v1/rollout-v43/offset-section-controls.json",
+      "sha256": "3c69c70eeda2cfbdad020d2df25c2c5ff0bed3492a7527b4d9ba1e36261b2473"
+    },
+    "preflight": {
+      "path": "research/kernel-regression-v1/rollout-v43/build-preflight.json",
+      "sha256": "a41d353219bbf80c0de2b7da8ce60447b56e70f72daaeddd76a91a63631c9584"
+    },
+    "versions": {
+      "path": "research/kernel-regression-v1/rollout-v42/ledger.json",
+      "sha256": "08e8524b154418010844db0fdfced9f4da4e7109a69f775f8cf7c906f9073790"
+    },
+    "registered_items": {
+      "path": "research/kernel-regression-v1/rollout-v42/registered-items.json",
+      "sha256": "9f4b77e328b167d615a55139c51a5104f05a0fa36099eb065bb5d4ffb7285c91"
+    }
+  },
+  "counts": {
+    "versions": {
+      "source_identities": 55,
+      "specialist_calibrated": 51,
+      "common_and_specialist": 51,
+      "specialist_states": {
+        "CALIBRATED": 51,
+        "NOT_RUN": 4
+      },
+      "new_identities_with_archived_reference": 18,
+      "blocked_not_run": 4
+    },
+    "registered": 161,
+    "items": {
+      "NOT_RUN": 83,
+      "CALIBRATION_FAILED": 27,
+      "CALIBRATED": 51
+    }
+  }
+}

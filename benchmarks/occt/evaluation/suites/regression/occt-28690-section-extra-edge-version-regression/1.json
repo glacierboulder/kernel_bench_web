@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "occt-28690-section-extra-edge-version-regression",
+  "version": "1",
+  "title": "M28690 regular planar Section geometry",
+  "source_ids": [
+    "occt71-28690-b-f5b7241978a9"
+  ],
+  "group_ids": [
+    "occt-28690-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "28690-regular-section",
+      "issue_id": "occt-28690",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/version-regressions/10/m28690-m30092-regular-section.cxx",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKShHealing",
+          "TKPrim",
+          "TKTopAlgo",
+          "TKGeomAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict whole pass",
+          "verdict short-valid-division pass",
+          "verdict extra-off-support-edge wrong_support",
+          "TEST_DONE"
+        ],
+        "inputs": [
+          "evaluation/cases/version-regressions/10/m28690.txt"
+        ]
+      }
+    }
+  ]
+}

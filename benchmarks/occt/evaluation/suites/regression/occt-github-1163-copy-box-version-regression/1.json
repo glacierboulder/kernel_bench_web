@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "occt-github-1163-copy-box-version-regression",
+  "version": "1",
+  "title": "GH-1163 copied-box fillet location and material",
+  "source_ids": [
+    "occt801-1163-b-6ba582362af7"
+  ],
+  "group_ids": [
+    "occt-single-github-1163"
+  ],
+  "checkpoints": [
+    {
+      "id": "copied-box-fillet",
+      "issue_id": "occt-github-1163",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/version-regressions/16/copied-box-fillet.cxx",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKFillet",
+          "TKPrim",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "COPY mapped_edge=pass source_preserved=pass",
+          "FILLET target=pass witness_points=50",
+          "NEGATIVE wrong_edge=rejected unmodified=rejected",
+          "TEST_DONE"
+        ]
+      }
+    }
+  ]
+}

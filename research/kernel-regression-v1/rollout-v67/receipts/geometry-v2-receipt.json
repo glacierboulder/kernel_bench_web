@@ -1,0 +1,145 @@
+{
+  "protocol": "registered-draw-checkpoint-existing-build-v1",
+  "source_id": "occt-b55bd0235351",
+  "suite": "occt-bf-suite-b55-27310-27773-27252-geometry-v2@1",
+  "manifest_sha256": "bec12761c9ff90c2273bcf077a9ba030836da886098666faaa41b2c18128f7e1",
+  "route_sha256": "db515a0a52451fa8da4aa0edd898b54cb125edcf5194e54235fce7a718e22475",
+  "runner_sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5",
+  "build_proof_sha256": "471be1a3add4c712d8889000742720d73d0e32bbf11fe29c54c627b061e32585",
+  "inputs_sha256": {
+    "evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2/M27773_regression_circle_line.tcl": "aa02e6f88fb03824066186c9038d9fd846b78c170664d76834718b976524f2e3",
+    "evaluation/cases/evaluator_assets/occt-bf-group-b55-27310-27773-27252-oracle-v2/draw_pure_display_noop.tcl": "6dfd5d87d695385a4c93ffa6c0b2ef9a9607bf43a39e28fa0cea135b11c09bd0",
+    "evaluation/cases/evaluator_assets/occt-bf-group-b55-27310-27773-27252-oracle-v2/tests/m27773_regression.tcl": "73d737e42afac547c472f486406eecd114f77c17fdeb07669bd60fe1fa31e951"
+  },
+  "runtime_assets_sha256": {
+    "occt-bf-group-b55-27310-27773-27252-oracle-v2/routed_run_eval.py": "d065b782f1fe5f843ab57f7a99d11d7c1b333536a1caaaf6abc3be14d633d25b",
+    "five_group_originals/g2/run_draw_case.py": "f50a54b69fc905953a0406bfdbc2cd9100450d18ddc6aa0a15c9bfc54b7623d1",
+    "occt-bf-group-b2613378-27780-27252-21494-v1/routed_run_eval.py": "fca679ca95d2a06adcb56f351002a3fa2c3c19d6716d0a28e89b4451bfa03b0b",
+    "five_group_originals/g2/run_eval.py": "2134072044ca7d8eaa890afba608adc64033899621d2a6ba1fa8f3aa97d04216"
+  },
+  "checkpoint": {
+    "id": "M27773_regression_circle_line",
+    "status": "passed",
+    "passed": true,
+    "result": {
+      "protocol": "occt-checkpoint-v1",
+      "checkpoint_id": "M27773_regression_circle_line",
+      "category": "regression",
+      "passed": true,
+      "status": "geometry_pass",
+      "oracle_ran": true,
+      "return_code": 0,
+      "test_done_marker": true,
+      "timed_out": false,
+      "runner_process_return_code": 0,
+      "pending_requirements": [],
+      "elapsed_seconds": 0.033,
+      "raw_result": {
+        "address_space_limit_gib": 4,
+        "build": {
+          "artifact_verification_path": null,
+          "artifact_verification_sha256": null,
+          "build_record_path": null,
+          "build_record_sha256": null,
+          "compiler": "GCC 9.4.0",
+          "drawexe_path": "/locked/build/lin64/gcc/bin/DRAWEXE",
+          "drawexe_sha256": "a19e1273fb68509d44b2b7b1a0a6349fa34d7572040624014d906acb0b66ea83",
+          "env_script_path": "/locked/build/env.sh",
+          "env_script_sha256": "511a5ce8a6f5fc5f3f01c41c85c917a88fb387a59918130e3eeb2f89bb41b40c",
+          "jobs": 2,
+          "optimization": "-O0 -DNDEBUG",
+          "return_code": 0,
+          "status": "passed",
+          "targets": [
+            "DRAWEXE",
+            "TKTopTest"
+          ]
+        },
+        "case_id": "M27773_regression_circle_line",
+        "case_input_files": [],
+        "command": [
+          "bash",
+          "-lc",
+          "export CSF_OCCTResourcePath=/locked/source/src && source /locked/build/env.sh && export CSF_OCCTResourcePath=/locked/source/src CSF_OCCTLibPath=/locked/build/lin64/gcc/lib CSF_OCCTBinPath=/locked/build/lin64/gcc/bin DRAWHOME=/locked/source/src/DrawResources CSF_DrawPluginDefaults=/locked/source/src/DrawResources && exec /locked/build/lin64/gcc/bin/DRAWEXE -b -f /workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2/M27773_regression_circle_line.tcl"
+        ],
+        "cpu_limit_seconds": 157,
+        "cwd": "/workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2",
+        "draw_process_return_code": 0,
+        "drawexe_path": "/locked/build/lin64/gcc/bin/DRAWEXE",
+        "drawexe_sha256": "a19e1273fb68509d44b2b7b1a0a6349fa34d7572040624014d906acb0b66ea83",
+        "duration_seconds": 0.033,
+        "environment_adaptations": {
+          "DISPLAY": "unset",
+          "LIBGL_ALWAYS_SOFTWARE": "1",
+          "env_script": "/locked/build/env.sh",
+          "required_conda_env": "py311",
+          "resource_root": "/locked/source/src"
+        },
+        "execution": {
+          "duration_seconds": 0.033,
+          "oracle": {
+            "checks": [
+              {
+                "id": "geometry_predicate",
+                "passed": true
+              }
+            ],
+            "detail": {
+              "analytic_root_error": 1.7399291836146522e-13,
+              "expected_vertices": 2,
+              "observed_vertices": 2
+            },
+            "status": "geometry_pass"
+          },
+          "oracle_ran": true,
+          "process_return_code": 0,
+          "signal": null,
+          "status": "completed",
+          "tcl_source_return_code": [
+            "0"
+          ],
+          "test_done_marker": true,
+          "timed_out": false
+        },
+        "expected_outcome": "pass",
+        "harness_path": "/workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2/M27773_regression_circle_line.tcl",
+        "harness_sha256": "aa02e6f88fb03824066186c9038d9fd846b78c170664d76834718b976524f2e3",
+        "log_path": "/workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2/run_draw_case.log",
+        "log_sha256": "58be907e7cdc6e1bd5219c9870e6fd111368c820da095e74974446b2d2befe9f",
+        "materialized_tree_sha256": null,
+        "official_test_or_hidden_oracle_files": [],
+        "oracle": {
+          "checks": [
+            {
+              "id": "geometry_predicate",
+              "passed": true
+            }
+          ],
+          "detail": {
+            "analytic_root_error": 1.7399291836146522e-13,
+            "expected_vertices": 2,
+            "observed_vertices": 2
+          },
+          "status": "geometry_pass"
+        },
+        "process_return_code": 0,
+        "role": "agent",
+        "runner_id": "bf-group2-gcc9-tcl-physical-oracle-v1",
+        "runner_process_exit_mapping": {
+          "0": "completed",
+          "1": "completed",
+          "2": "runtime_error",
+          "3": "timeout"
+        },
+        "runner_sha256": "f50a54b69fc905953a0406bfdbc2cd9100450d18ddc6aa0a15c9bfc54b7623d1",
+        "schema_version": "bf-group2-staged-run-v1",
+        "source_commit": null,
+        "timeout_seconds": 160
+      },
+      "case_sha256": "aa02e6f88fb03824066186c9038d9fd846b78c170664d76834718b976524f2e3",
+      "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+    }
+  },
+  "draw_log_sha256": "58be907e7cdc6e1bd5219c9870e6fd111368c820da095e74974446b2d2befe9f",
+  "model_called": false
+}

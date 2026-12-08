@@ -1,0 +1,187 @@
+{
+  "scope": "Two explicitly selected version regressions using fresh ordinary geometry",
+  "source_identities": {
+    "source_identities": 55,
+    "specialist_calibrated": 55,
+    "common_and_specialist": 55,
+    "specialist_states": {
+      "CALIBRATED": 55
+    },
+    "new_identities_with_archived_reference": 18,
+    "blocked_not_run": 0
+  },
+  "registered_items": {
+    "path": "research/kernel-regression-v1/remaining-controls-20261201/registered-items.json",
+    "sha256": "eea97fd65cd704aa3abe8086f6faa757242f1f3587a662f8cbe95517f13e814e",
+    "registered": 175,
+    "counts": {
+      "HEALTHY_REPLAYED": 70,
+      "BASELINE_GEOMETRY_FAILED": 6,
+      "CALIBRATION_FAILED": 32,
+      "CALIBRATED": 65,
+      "NOT_RUN": 2
+    }
+  },
+  "ledger": {
+    "path": "research/kernel-regression-v1/remaining-controls-20261201/ledger.json",
+    "sha256": "2a062849bbec052b2463f3b15f14aa389335e31a84e8a04444a042fe3bd9f60e"
+  },
+  "pending": {
+    "path": "research/kernel-regression-v1/remaining-controls-20261201/pending-by-reason.json",
+    "sha256": "4f1691c336164582f156aa0502f3897798e4ef0be31cecbd9b3e13615308afc9"
+  },
+  "calibrated": [
+    {
+      "source_id": "occt801-b8f597c67781",
+      "suite": "occt-25237-valid-disjoint-arcs-version-regression@1",
+      "checkpoint": "valid-disjoint-arcs",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/common/receipt.json",
+        "sha256": "46acffb189c438ebcad07185b871fc5342c20917a7595efbed1e9c201406d9b5"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "one run of the existing formal C++ driver on the exact locked clean build",
+        "receipt": {
+          "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/common/receipt.json",
+          "sha256": "46acffb189c438ebcad07185b871fc5342c20917a7595efbed1e9c201406d9b5"
+        },
+        "preflight": {
+          "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/common/preflight.json",
+          "sha256": "76e33caee44cbbb517331625887e7307ac21f1909c6a607e9433d79aa1e8e264"
+        },
+        "process": {
+          "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/common/process.json",
+          "sha256": "b17efe9163cf7a785a9ca8d113c7e1a86e3dc1fdbe1cf4c025ed5d4aa285d32f"
+        },
+        "loader_trace": {
+          "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/common/loader.8",
+          "sha256": "55cb9de8deef0d732eba94c4deed1db29ce95c5f111e034e03a916eaf3c5fb0a"
+        },
+        "actual_library_count": 16
+      },
+      "manifest": {
+        "path": "benchmarks/occt/evaluation/suites/regression/occt-25237-valid-disjoint-arcs-version-regression/1.json",
+        "sha256": "241b357fac045d92358f15a96117991b14b9b05126773fa6ef86d6cccb903946"
+      },
+      "case": {
+        "path": "benchmarks/occt/evaluation/cases/version-regressions/16/disjoint-arcs.cxx",
+        "sha256": "2afa50a5c9c0db6ca529b89bbf1d993b6428fcc778f0ccf412a39809bfa717ea"
+      },
+      "independent_geometry": {
+        "reference": "Independent separation by parallel planes; overlap of the analytic circle domains [0.2,1.0] and [0.6,1.3].",
+        "input": "Fresh valid trimmed circle and ellipse; same-circle trimmed arc for the nonempty control.",
+        "plane_gap": 10,
+        "common_in_both_orders": "empty",
+        "same_circle_overlap": {
+          "angular_interval": [
+            0.6,
+            1.0
+          ],
+          "length": 1.6,
+          "support_and_endpoints": "matched"
+        },
+        "rejected_outputs": [
+          "extra edge",
+          "isolated vertex"
+        ]
+      },
+      "source_lock": {
+        "source_id": "occt801-b8f597c67781",
+        "upstream_url": "https://github.com/Open-Cascade-SAS/OCCT.git",
+        "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+        "materialized_tree_sha256": "26ed3f36926bb569ab8921398fea620ea10c80a2c4489ed42e8fcfb2981df8c5",
+        "verification_status": "verified_git",
+        "provenance": "evaluation/provenance/occt801-geometry-source.json",
+        "toolchain": "occt1610-gcc"
+      },
+      "formal_output": "DISJOINT both_orders=empty analytic_plane_gap=10\nOVERLAP endpoints=pass length=1.6\nNEGATIVE extra_edge=rejected extra_vertex=rejected\nTEST_DONE\n",
+      "frozen_registration": {
+        "suite": "occt-25237-suite@2",
+        "checkpoint": "disjoint",
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "source_id": "occt801-1163-b-6ba582362af7",
+      "suite": "occt-github-1163-copy-box-version-regression@1",
+      "checkpoint": "copied-box-fillet",
+      "default_suite": false,
+      "status": "CALIBRATED",
+      "evidence": {
+        "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/copy/receipt.json",
+        "sha256": "f7bbd09d9de8bf8d010c1e245e2aeeb3b59a3a2ecd287234f377799c303e8048"
+      },
+      "native_replay": {
+        "status": "PASS",
+        "scope": "one run of the existing formal C++ driver on the exact locked clean build",
+        "receipt": {
+          "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/copy/receipt.json",
+          "sha256": "f7bbd09d9de8bf8d010c1e245e2aeeb3b59a3a2ecd287234f377799c303e8048"
+        },
+        "preflight": {
+          "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/copy/preflight.json",
+          "sha256": "d4f2258962036311f6f7d4b4347f0d0e5933e3ab9f8a95eb859e1f2747684fb9"
+        },
+        "process": {
+          "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/copy/process.json",
+          "sha256": "ce52bb754b08778f3877ce4af4d099766ce00b880292b46d92c76dd701add76a"
+        },
+        "loader_trace": {
+          "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/copy/loader.8",
+          "sha256": "b88ced172562c9bc7980485188cf682b6494df846c122a930b18e9422a4b59f5"
+        },
+        "actual_library_count": 18
+      },
+      "manifest": {
+        "path": "benchmarks/occt/evaluation/suites/regression/occt-github-1163-copy-box-version-regression/1.json",
+        "sha256": "934f97a5bc5b85980c2ec5c2339f96c308fcd01bc7680e179187788a0d50b937"
+      },
+      "case": {
+        "path": "benchmarks/occt/evaluation/cases/version-regressions/16/copied-box-fillet.cxx",
+        "sha256": "37e9c6fd625dfb923b1f881559891e9e0ea496bdd5f3fa37f620cf908ed23e85"
+      },
+      "independent_geometry": {
+        "reference": "Analytic 20×20×20 box with a radius-1 quarter-cylinder removed at the selected corner; volume 8000 - 20*(1 - pi/4).",
+        "input": "Fresh box and deep topological copy. Selected vertical edge identified by spatial endpoints.",
+        "copy_edge_correspondence": "matched",
+        "source_box_preserved": true,
+        "fillet_supports": "six expected planes and one quarter-cylinder at the selected edge, full axial span",
+        "material_witness_points": 50,
+        "rejected_outputs": [
+          "equal-volume wrong-edge fillet",
+          "unmodified box"
+        ]
+      },
+      "source_lock": {
+        "source_id": "occt801-1163-b-6ba582362af7",
+        "upstream_url": "https://github.com/Open-Cascade-SAS/OCCT.git",
+        "commit": "6ba582362af730d90854235c2fd6b472618b6c0d",
+        "materialized_tree_sha256": "a52d6c9ec516040a98a4d3c53f41b24eabd0f59e976964c1058aa235162c73ea",
+        "verification_status": "verified_git",
+        "provenance": "evaluation/provenance/authoring-fillet-20261112/occt-github-1163/source.json",
+        "toolchain": "occt8-gcc13-cpp-20261112"
+      },
+      "formal_output": "RESULT corner=0 root_type=0\nRESULT corner=20 root_type=0\nCOPY mapped_edge=pass source_preserved=pass\nFILLET target=pass witness_points=50\nNEGATIVE wrong_edge=rejected unmodified=rejected\nTEST_DONE\n",
+      "frozen_registration": {
+        "suite": "occt-single-github-1163-checks@1",
+        "checkpoint": "1163-copy",
+        "status": "NOT_RUN"
+      },
+      "initial_attempt": {
+        "receipt": {
+          "path": "research/kernel-regression-v1/remaining-controls-20261201/receipts/copy-initial/receipt.json",
+          "sha256": "65a9a26566d809fa979d335277544ded3f41f70b00ce6f5298f85dac247817b6"
+        },
+        "correction": "Accept a valid lone solid wrapped in compounds with exactly one child each. Reject extra children. The geometry thresholds stayed fixed."
+      }
+    }
+  ],
+  "frozen_case_executions": 0,
+  "submitted_patch_evaluations": 0,
+  "model_called": false,
+  "original_scores_unchanged": true,
+  "default_suites_unchanged": true
+}

@@ -1,0 +1,64 @@
+{
+  "protocol": "registered-cpp-checkpoint-existing-build-v1",
+  "source": {
+    "source_id": "occt71-28690-b-f5b7241978a9",
+    "commit": "f5b7241978a9c2b1033e5e837f5dd7b1db9d69c2",
+    "tree_sha256": "a1e0f4df1b29dc9fd3bc9264e8d041a86a20b7ead1be8406e50309cf35f4ecec",
+    "verification_status": "verified_git",
+    "source_origin_kind": "git_archive",
+    "cache_path": "/home/lzy/cad-bench-experiment/regular-final-section.h1NgN7bg/m28690/cache/sources/occt71-28690-b-f5b7241978a9/source",
+    "reused": false
+  },
+  "toolchain_id": "occt71-28690-gcc13-o0-tcl86",
+  "suite": {
+    "id": "occt-28690-section-extra-edge-version-regression",
+    "version": "1"
+  },
+  "suite_sha256": "d398348bb025ffaad0c3ba6061c8785dabffc66a380bbfcf76389b6019f667f9",
+  "checkpoint": {
+    "id": "28690-regular-section",
+    "case": "evaluation/cases/version-regressions/10/m28690-m30092-regular-section.cxx",
+    "status": "passed",
+    "passed": true,
+    "compile": {
+      "return_code": 0,
+      "elapsed_seconds": 0.538,
+      "output_tail": "In file included from /workspace/build/include/opencascade/NCollection_StlIterator.hxx:1,\n                 from /source/src/NCollection/NCollection_Array1.hxx:24,\n                 from /workspace/build/include/opencascade/NCollection_Array1.hxx:1,\n                 from /source/src/TColStd/TColStd_Array1OfReal.hxx:19,\n                 from /workspace/build/include/opencascade/TColStd_Array1OfReal.hxx:1,\n                 from /source/src/TColStd/TColStd_HArray1OfReal.hxx:19,\n                 from /workspace/build/include/opencascade/TColStd_HArray1OfReal.hxx:1,\n                 from /source/src/BSplCLib/BSplCLib_Cache.hxx:29,\n                 from /workspace/build/include/opencascade/BSplCLib_Cache.hxx:1,\n                 from /source/src/GeomAdaptor/GeomAdaptor_Curve.hxx:26,\n                 from /workspace/build/include/opencascade/GeomAdaptor_Curve.hxx:1,\n                 from /source/src/BRepAdaptor/BRepAdaptor_Curve.hxx:25,\n                 from /workspace/build/include/opencascade/BRepAdaptor_Curve.hxx:1,\n                 from /case-input/evaluation/cases/version-regressions/10/m28690-m30092-regular-section.cxx:1:\n/source/src/NCollection/NCollection_StlIterator.hxx:72:15: warning: 'template<class _Category, class _Tp, class _Distance, class _Pointer, class _Reference> struct std::iterator' is deprecated [-Wdeprecated-declarations]\n   72 |   public std::iterator<Category, ItemType, ptrdiff_t,\n      |               ^~~~~~~~\nIn file included from /usr/include/c++/13/bits/stl_algobase.h:65,\n                 from /usr/include/c++/13/bits/specfun.h:43,\n                 from /usr/include/c++/13/cmath:3699,\n                 from /source/src/Standard/Standard_Real.hxx:18,\n                 from /workspace/build/include/opencascade/Standard_Real.hxx:1,\n                 from /source/src/Standard/Standard_PrimitiveTypes.hxx:25,\n                 from /workspace/build/include/opencascade/Standard_PrimitiveTypes.hxx:1,\n                 from /source/src/Standard/Standard_Transient.hxx:20,\n                 from /workspace/build/include/opencascade/Standard_Transient.hxx:1,\n                 from /source/src/Standard/Standard.hxx:91,\n                 from /workspace/build/include/opencascade/Standard.hxx:1,\n                 from /source/src/BRepAdaptor/BRepAdaptor_Curve.hxx:20:\n/usr/include/c++/13/bits/stl_iterator_base_types.h:127:34: note: declared here\n  127 |     struct _GLIBCXX17_DEPRECATED iterator\n      |                                  ^~~~~~~~\n",
+      "timed_out": false
+    },
+    "result": {
+      "return_code": 0,
+      "elapsed_seconds": 0.007,
+      "output_tail": "input xy uv=-2,3,-1,1\ninput crossing uv=-1,2,-1,1\ninput separated uv=-1,2,2,3\nrole native\nsection faces=0 edges=1 vertices=2 length=3\nedge -1,0,0 2,0,0\nverdict native pass\nrole whole\nsection faces=0 edges=1 vertices=2 length=3\nedge -1,0,0 2,0,0\nverdict whole pass\nrole short-valid-division\nsection faces=0 edges=2 vertices=3 length=3\nedge -1,0,0 -0.98999999999999999,0,0\nedge -0.98999999999999999,0,0 2,0,0\nverdict short-valid-division pass\nrole extra-off-support-edge\nsection faces=0 edges=2 vertices=4 length=3.0099999999999998\nedge -1,0,0 2,0,0\nedge -1,0.125,0 -0.98999999999999999,0.125,0\nverdict extra-off-support-edge wrong_support\nTEST_DONE\n",
+      "timed_out": false
+    }
+  },
+  "case_sha256": "4ec4059bddf8648d8fc953fb97aada2fef4745b921a2a85aa47fd2287f742d66",
+  "runner_sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5",
+  "inputs_sha256": {
+    "evaluation/cases/version-regressions/10/m28690.txt": "1075249c7a474c164a8c786c7c1fa5203f7cac1737f286f3fc3e7845151620af"
+  },
+  "build_files_sha256": "bfd8beee4dac4b5ebf9e8a299150868fa8400bd4db0685e619222af819a44344",
+  "build_receipt_sha256": "f4da3a7ee43b6d53030bedfb0ffa32fb08798fcba2813f880828bda9a477d4d3",
+  "linked_libraries_sha256": {
+    "libTKBO.so.7": "911821510ec3bb5471acb33d623863f3442ac8fe75937cda974e99eb931ff04c",
+    "libTKTopAlgo.so.7": "525db39325955d086774bf64d1d59fd803f0844f1843bb4d549c541cc5ba6db2",
+    "libTKBRep.so.7": "69e3d0b4fc74fc7654e03ae28e229820f6b8160efa4c540f1ec7a1928dc796a9",
+    "libTKG3d.so.7": "1a34de8095f717240cc94f723b89fed3a844507a4340c71a831e7ae639b978ed",
+    "libTKG2d.so.7": "19c79e560c6afbba7f0086e3ece8094f68ed6baf5bbeac20af4083db0318ac73",
+    "libTKMath.so.7": "cf390a745477bb2b2f2e7db8da038de0828be5d070d63c97b6a0d3313dce723d",
+    "libTKernel.so.7": "441038e93ba38a5ef1e2376c1f0d1d9420bc1f9d389cbfb83a9e9a0d7cdcaf49",
+    "libTKPrim.so.7": "ec2598135d9a17b9063a0b1c4ac4839030b8af835fc29487ff3be69ac7b28201",
+    "libTKShHealing.so.7": "fe80d52b7f82aa74e63e7cc4d81d4d75cbf03bbb031b6e0d9916613cf34d05d1",
+    "libTKGeomAlgo.so.7": "f8974198589171f0bd354dfb4609ecdef70c860b8c7a43af07556f52f869b877",
+    "libTKGeomBase.so.7": "ecad15d7e6473246ae61fad710e90ba4d738c3d49c198dc4ada7b5f3cbd0208f"
+  },
+  "artifacts_sha256": {
+    "M28690-extra-off-support-edge.brep": "8c47c869aa6521099306ea1968baadd8ec0a3ca6ee8b6ecfa689108ba7a9a8f1",
+    "M28690-native.brep": "965bbd6bb71bb5c3b1a923576eae94379d1191ad56b29b66d284553bde608182",
+    "M28690-short-valid-division.brep": "549cd8bc27a54510fefcd6c3fa4d36d2a69c6d957e24f6eac5c3de6f9e4d5c81",
+    "M28690-whole.brep": "09e9d5c7b1fe3b2bd5d692fa30336b5fa7515deafff129ead8670e8eb07f682f"
+  },
+  "model_called": false,
+  "authored_inputs_only": true
+}

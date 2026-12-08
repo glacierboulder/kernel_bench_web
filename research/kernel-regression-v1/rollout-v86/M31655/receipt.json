@@ -1,0 +1,92 @@
+{
+  "source_id": "occt74-31655-b-210914d5626d",
+  "suite": "occt-31655-suite@1",
+  "checkpoint": {
+    "id": "31655-control",
+    "status": "passed",
+    "passed": true,
+    "result": {
+      "protocol": "occt-checkpoint-v1",
+      "checkpoint_id": "31655-control",
+      "category": "regression",
+      "passed": true,
+      "status": "geometry_pass",
+      "oracle_ran": true,
+      "return_code": 0,
+      "test_done_marker": true,
+      "timed_out": false,
+      "runner_process_return_code": 0,
+      "pending_requirements": [],
+      "elapsed_seconds": null,
+      "raw_result": {
+        "passed": true,
+        "status": "geometry_pass",
+        "checkpoint_id": "31655-control",
+        "category": "regression",
+        "expected_assertion_ids": [
+          "boolean_geometry"
+        ],
+        "observed_assertion_events": [
+          {
+            "status": "PASS",
+            "id": "boolean_geometry",
+            "kind": "numeric"
+          }
+        ],
+        "missing_assertions": [],
+        "unexpected_assertions": [],
+        "duplicate_assertions": [],
+        "completion_sentinel_count": 1,
+        "summary_pair_valid": true,
+        "expected_geometry_failure_signature_seen": false,
+        "base_runner": {
+          "protocol": "draw_case_oracle_v1",
+          "oracle_scope": "public_script_only",
+          "passed": true,
+          "test_done_marker": true,
+          "tcl_standard_library": {
+            "init_script": "/usr/share/tcltk/tcl8.6/init.tcl",
+            "sha256": "374e8e83d501dc0283d4b6cae60d96b46141048e5a57d1500dd379f966879f98"
+          },
+          "return_code": 0,
+          "timed_out": false,
+          "assertions": 1,
+          "numeric_assertions": 1,
+          "failed_assertions": 0,
+          "tcl_error_detected": false,
+          "expected_oracle_error": false,
+          "infrastructure_tcl_error": false,
+          "occt_error_detected": false,
+          "oracle_summary_found": true,
+          "stdout_tail": "DRAW is running in batch mode\ncontrol depth=0.05 interferencePoints=2 x=-2.2360679774997916 2.2360679774997916 inPlane=1\nBENCH_ASSERT_PASS boolean_geometry geometry kind=numeric\n__BENCH_ORACLE_COMPLETE__\nBENCH_ORACLE_OK assertions=1 numeric_assertions=1\nTEST_DONE assertions=1 numeric_assertions=1\n",
+          "stderr_tail": "",
+          "diagnostic_lines": [],
+          "script": "/workspace/cases/evaluation/cases/occt31655/control.tcl",
+          "draw_executable": "/workspace/build/lin64/gcc/bin/DRAWEXE-7.4.1",
+          "elapsed_seconds": 0.033
+        },
+        "return_code": 0
+      },
+      "case_sha256": "dbbdf6150abf759371e9f5ac9011a6bf4c808604bcf65507a5e202bd6d46b2b9",
+      "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+    }
+  },
+  "manifest_sha256": "81b44c4799cb938b67af00308e9f8c0a5970b635cb149096c437fec7b7356509",
+  "launcher_sha256": "d77188a4ac55e13b09451bd0296a8057591068bde72634d1427476e0fa6bcbff",
+  "rebuild_receipt_sha256": "3dedb1161e1ffd857b888ac463dba58b3d5b1a4afd6c55f1335860f2bd704c69",
+  "inputs_sha256": {
+    "benchmarks/occt/evaluation/cases/occt31655/control.tcl": "dbbdf6150abf759371e9f5ac9011a6bf4c808604bcf65507a5e202bd6d46b2b9",
+    "benchmarks/occt/evaluation/cases/occt31655/body.tcl": "fc137eb45119ea0e34b99247cf6f875d3262714d824fe7520f42123acaf99825",
+    "benchmarks/occt/evaluation/cases/single20/assertions.tcl": "f456e1d2e107d2eb3673ff7c5edbf43578516958231578ea53d976a8b6adb2f0"
+  },
+  "model_called": false,
+  "files_sha256": {
+    "route.json": "89bcb4be1fc4513d72bb7e13a42d86e98a7b0970232705aed92d316229d15abc",
+    "build.json": "02b40013297370ce4f79ce4092bf70bb177f09482c4444ed1088a3a8e947290e",
+    "loader-probe.json": "2f25b075e424fce27cfd92527a4a666256f48c43c428a7a9a8aedeeabd6808ca",
+    "preflight-loader.txt": "7ac9447a1260387d052db1ef5ed114687370b7a6a7f6fb5cb4a209868a7cd2df",
+    "draw-stdout.txt": "99adb5e9f4bd861f41733495c36b56e26824c3a2149dc596fa62e5b361e39e0f",
+    "draw-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual-libraries.json": "814d59a76c365c067faf3cb141720c39e20d98e7d26f0766a3f07e8bbaa68cef"
+  }
+}

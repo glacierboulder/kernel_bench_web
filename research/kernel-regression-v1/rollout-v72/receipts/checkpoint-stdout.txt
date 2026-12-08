@@ -1,0 +1,11 @@
+DRAW is running in batch mode
+BENCH_ASSERT_PASS operation_completed error=0 report= kind=expression
+BENCH_ASSERT_PASS shape_valid checkshape=This shape seems to be valid kind=expression
+BENCH_ASSERT_PASS solid_count observed=1 expected=1 kind=numeric
+BENCH_ASSERT_PASS analytic_volume observed=5839.0628328818302 ideal_tube=5839.062685224258 absolute_limit=0.1 adaptive_integration_epsilon=1e-10 kind=numeric
+BENCH_ASSERT_PASS kept_core point=(0.0,0.0,15.0) expected=IN observed=The point is IN shape| kind=expression
+BENCH_ASSERT_PASS removed_middle point=(7.7,-5.6578682120607714e-15,22.0) expected=OUT observed=The point is OUT of shape| kind=expression
+BENCH_ASSERT_PASS removed_top point=(4.525946442652,-6.229430856687127,29.7) expected=OUT observed=The point is OUT of shape| kind=expression
+__BENCH_ORACLE_COMPLETE__
+BENCH_ORACLE_OK assertions=7 numeric_assertions=2
+TEST_DONE assertions=7 numeric_assertions=2

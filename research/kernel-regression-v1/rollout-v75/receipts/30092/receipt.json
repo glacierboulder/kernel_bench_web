@@ -1,0 +1,91 @@
+{
+  "source_id": "occt73-30092-b-798a95ed9b10",
+  "suite": "occt-30092-suite@1",
+  "checkpoint": {
+    "id": "30092-control",
+    "status": "passed",
+    "passed": true,
+    "result": {
+      "protocol": "occt-checkpoint-v1",
+      "checkpoint_id": "30092-control",
+      "category": "regression",
+      "passed": true,
+      "status": "geometry_pass",
+      "oracle_ran": true,
+      "return_code": 0,
+      "test_done_marker": true,
+      "timed_out": false,
+      "runner_process_return_code": 0,
+      "pending_requirements": [],
+      "elapsed_seconds": null,
+      "raw_result": {
+        "passed": true,
+        "status": "geometry_pass",
+        "checkpoint_id": "30092-control",
+        "category": "regression",
+        "expected_assertion_ids": [
+          "boolean_geometry"
+        ],
+        "observed_assertion_events": [
+          {
+            "status": "PASS",
+            "id": "boolean_geometry",
+            "kind": "numeric"
+          }
+        ],
+        "missing_assertions": [],
+        "unexpected_assertions": [],
+        "duplicate_assertions": [],
+        "completion_sentinel_count": 1,
+        "summary_pair_valid": true,
+        "expected_geometry_failure_signature_seen": false,
+        "base_runner": {
+          "protocol": "draw_case_oracle_v1",
+          "oracle_scope": "public_script_only",
+          "passed": true,
+          "test_done_marker": true,
+          "tcl_standard_library": {
+            "init_script": "/usr/share/tcltk/tcl8.6/init.tcl",
+            "sha256": "374e8e83d501dc0283d4b6cae60d96b46141048e5a57d1500dd379f966879f98"
+          },
+          "return_code": 0,
+          "timed_out": false,
+          "assertions": 1,
+          "numeric_assertions": 1,
+          "failed_assertions": 0,
+          "tcl_error_detected": false,
+          "expected_oracle_error": false,
+          "infrastructure_tcl_error": false,
+          "occt_error_detected": false,
+          "oracle_summary_found": true,
+          "stdout_tail": "DRAW is running in batch mode\ncontrol vertices=2 edges=1 length=20 valid=1\nBENCH_ASSERT_PASS boolean_geometry geometry kind=numeric\n__BENCH_ORACLE_COMPLETE__\nBENCH_ORACLE_OK assertions=1 numeric_assertions=1\nTEST_DONE assertions=1 numeric_assertions=1\n",
+          "stderr_tail": "",
+          "diagnostic_lines": [],
+          "script": "/workspace/cases/evaluation/cases/occt30092/control.tcl",
+          "draw_executable": "/workspace/build/lin64/gcc/bin/DRAWEXE-7.3.1",
+          "elapsed_seconds": 0.065
+        },
+        "return_code": 0
+      },
+      "case_sha256": "dbbdf6150abf759371e9f5ac9011a6bf4c808604bcf65507a5e202bd6d46b2b9",
+      "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+    }
+  },
+  "manifest_sha256": "f744fdf2a50fdb9ec79c017701a8294fc528dd10d5313f628d4bf349c4f582a8",
+  "launcher_sha256": "5dd7c8dfe6ac52e2ad9c2d4384466c593c4d5f03778d80d44548cb9a5424f208",
+  "inputs_sha256": {
+    "benchmarks/occt/evaluation/cases/occt30092/control.tcl": "dbbdf6150abf759371e9f5ac9011a6bf4c808604bcf65507a5e202bd6d46b2b9",
+    "benchmarks/occt/evaluation/cases/occt30092/body.tcl": "9b5914773c30499cc819356002f48612d9b70f02c6af2998eb61472e8578f123",
+    "benchmarks/occt/evaluation/cases/single20/assertions.tcl": "f456e1d2e107d2eb3673ff7c5edbf43578516958231578ea53d976a8b6adb2f0"
+  },
+  "model_called": false,
+  "files_sha256": {
+    "route.json": "d038394c7fa582ef64585d0c9f4a357c9ac6884b46286f8ae0aae7d5fe0ccc42",
+    "build.json": "6f38d49a7ab5c4984d9e49460f6d9414b706ea15f27006ddb67121738bce88f4",
+    "loader-probe.json": "0a2264bb4fa277d89b5f07875ffc290f0d90757dafa161b0cfff325156ad1c36",
+    "preflight-loader.txt": "74603757304c036890aba2b30ad2b51e42bb63c25d291a2f268e1b14d0a00c53",
+    "draw-stdout.txt": "e56add3e793646d00be725ac91b90de05276e4a58361aaaa1891e0ee71beb368",
+    "draw-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual-libraries.json": "21324eaa6985871bae75a73904968809d76f0efba2db9f52b5c83218a9f9a079"
+  }
+}

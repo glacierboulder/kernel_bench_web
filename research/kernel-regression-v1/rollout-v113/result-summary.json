@@ -1,0 +1,121 @@
+{
+  "registration": {
+    "source_id": "occt73-30760-b-9324aa2d0db7",
+    "suite": "occt-30760-suite@1",
+    "checkpoint": "30760-control"
+  },
+  "state": "HEALTHY_REPLAYED",
+  "formal_executions": 1,
+  "input_geometry": {
+    "valid_solids": [
+      {
+        "bbox_min": [
+          0.08607133439601472,
+          -5.05e-06,
+          -0.009005049999999999
+        ],
+        "bbox_max": [
+          0.9139286656039852,
+          0.50000505,
+          0.10000505000000001
+        ],
+        "volume": 0.003767042146156586,
+        "compound_layers": 1
+      },
+      {
+        "bbox_min": [
+          0.01645325637608858,
+          -5.05e-06,
+          -0.059005049999999996
+        ],
+        "bbox_max": [
+          0.9835467436239114,
+          0.50000505,
+          0.15000505000000003
+        ],
+        "volume": 0.0013617247124255796,
+        "compound_layers": 1
+      }
+    ],
+    "translation_of_second": [
+      20,
+      10,
+      10
+    ],
+    "signed_axis_gaps": [
+      19.102524590772102,
+      9.4999899,
+      9.8409899
+    ],
+    "distance_lower_bound": 19.102524590772102
+  },
+  "per_order": {
+    "forward": {
+      "common": {
+        "solids": 0,
+        "faces": 0,
+        "reported_volume": "0",
+        "valid": true
+      },
+      "fuse": {
+        "solids": 2,
+        "reported_volume": "0.00512877",
+        "reported_sum_input_volume": "0.0051287600000000004",
+        "absolute_reported_delta": "9.9999999996E-9",
+        "original_absolute_limit": "1.e-7"
+      }
+    },
+    "reverse": {
+      "common": {
+        "solids": 0,
+        "faces": 0,
+        "reported_volume": "0",
+        "valid": true
+      },
+      "fuse": {
+        "solids": 2,
+        "reported_volume": "0.00512877",
+        "reported_sum_input_volume": "0.0051287600000000004",
+        "absolute_reported_delta": "9.9999999996E-9",
+        "original_absolute_limit": "1.e-7"
+      }
+    }
+  },
+  "checked_scope": "Conservative positive separation before Boolean, then the unchanged original Common/Fuse assertions.",
+  "not_measured": [
+    "Common isolated vertices or edges",
+    "Fuse per-piece position or material witnesses"
+  ],
+  "full_positive_negative_calibration": false,
+  "model_called": false,
+  "plan": {
+    "path": "research/kernel-regression-v1/rollout-v113/preflight-plan-v3.json",
+    "sha256": "ef62b5c4e844ee7f896839c756259c2b27705b0e3604e51ac68ecb37d2b75614"
+  },
+  "receipts": {
+    "build": {
+      "path": "research/kernel-regression-v1/rollout-v113/receipts/rebuild-receipt.json",
+      "sha256": "7b66436d6f56aae7bc911054d617617f56c4ec2bced59671f5a5449eb017303b"
+    },
+    "input": {
+      "path": "research/kernel-regression-v1/rollout-v113/receipts/input-audit.json",
+      "sha256": "2dea3f419ea66a1b4043623f388e5d77c6212ccea8c2c3299bc8b9df095446c9"
+    },
+    "formal": {
+      "path": "research/kernel-regression-v1/rollout-v113/receipts/formal/receipt.json",
+      "sha256": "8d31505197118ae3a0e7167d9bfd2ef0e928bd1dd183e32287287a1adf3c5775"
+    },
+    "actual_libraries": {
+      "path": "research/kernel-regression-v1/rollout-v113/receipts/formal/actual-libraries.json",
+      "sha256": "7aa6b59f0077780d97b0bc7290f0188258f2e375a79a440a31a12c7001eab2da"
+    },
+    "draw_stdout": {
+      "path": "research/kernel-regression-v1/rollout-v113/receipts/formal/draw-stdout.txt",
+      "sha256": "a1564ca83ba2af084f729fdcbc9cd50882ec144f3167a1f9d346e89369b8471e"
+    },
+    "single_checkpoint_route": {
+      "path": "research/kernel-regression-v1/rollout-v113/receipts/formal-plan.json",
+      "sha256": "48ada83191fc113bf166267c67dc6a8fefb780c131eaf8d0ee8108d16639ca85"
+    }
+  }
+}

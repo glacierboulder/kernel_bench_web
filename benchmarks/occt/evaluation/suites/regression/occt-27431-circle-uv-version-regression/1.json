@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "occt-27431-circle-uv-version-regression",
+  "version": "1",
+  "title": "M27431 regular sphere-cylinder circle and pcurve regression",
+  "source_ids": ["occt70-27431-b-416022a12ff2"],
+  "group_ids": ["occt-27431-single"],
+  "checkpoints": [
+    {
+      "id": "27431-circle-uv",
+      "issue_id": "occt-27431",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/version-regressions/8/m27431-circle-uv.cxx",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "libraries": ["TKBO", "TKShHealing", "TKPrim", "TKTopAlgo", "TKGeomAlgo", "TKBRep", "TKGeomBase", "TKG3d", "TKG2d", "TKMath", "TKernel"],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict complete pass",
+          "verdict periodic-uv-equivalent pass",
+          "verdict offset-circle wrong_circle_position",
+          "verdict wrong-sphere-latitude wrong_sphere_uv",
+          "verdict wrong-cylinder-phase wrong_cylinder_uv",
+          "verdict missing-quarter incomplete_circle",
+          "TEST_DONE"
+        ]
+      }
+    }
+  ]
+}

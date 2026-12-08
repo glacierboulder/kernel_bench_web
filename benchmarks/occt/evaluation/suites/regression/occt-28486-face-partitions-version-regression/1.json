@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "occt-28486-face-partitions-version-regression",
+  "version": "1",
+  "title": "M28486 face-partitions geometry regression",
+  "source_ids": [
+    "occt71-28486-b-e99816df7f28"
+  ],
+  "group_ids": [
+    "occt-28486-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "28486-face-partitions",
+      "issue_id": "occt-28486",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/version-regressions/6/m28486-face-partitions.cxx",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKGeomBase",
+          "TKG3d",
+          "TKG2d",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict healthy pass",
+          "verdict wrong-region wrong_face_partition",
+          "verdict moved-edge wrong_free_edge_location",
+          "verdict shortened-edge wrong_free_edge_span",
+          "verdict missing-edge wrong_free_edge_count",
+          "TEST_DONE"
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/version-regressions/2/case-evidence.hxx"
+  ]
+}

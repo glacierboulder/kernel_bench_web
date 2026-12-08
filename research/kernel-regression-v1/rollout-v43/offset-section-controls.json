@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "issue": "M28366",
+  "source_id": "occt801-b8f597c67781",
+  "purpose": "Independent analytic controls for the boundary of a regular offset planar section",
+  "box": {"x": [1, 5], "y": [-2, 1], "z": [-2, 2]},
+  "plane": {"base_z": 0, "offset": "3/4", "x": [0, 6], "y": [-3, 2]},
+  "base_output": {
+    "vertices": {"A": [1, -2, "3/4"], "B": [5, -2, "3/4"], "C": [5, 1, "3/4"], "D": [1, 1, "3/4"]},
+    "edges": [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"]]
+  },
+  "controls": {
+    "complete": {"expected": "pass", "length": 14},
+    "valid-subdivision": {
+      "add_vertices": {"S": ["5/2", -2, "3/4"]},
+      "edges": [["S", "A"], ["B", "S"], ["C", "B"], ["C", "D"], ["A", "D"]],
+      "expected": "pass",
+      "length": 14
+    },
+    "wrong-height": {
+      "translation": [0, 0, "1/4"],
+      "expected": "wrong_plane",
+      "length": 14
+    },
+    "in-plane-shift": {
+      "translation": ["1/4", 0, 0],
+      "expected": "wrong_support",
+      "length": 14
+    },
+    "missing-middle": {
+      "add_vertices": {"L": [2, -2, "3/4"], "R": [3, -2, "3/4"]},
+      "edges": [["A", "L"], ["R", "B"], ["B", "C"], ["C", "D"], ["D", "A"]],
+      "expected": "incomplete_coverage",
+      "length": 13
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "protocol": "registered-draw-checkpoint-existing-build-v1",
+  "source_id": "occt-b55bd0235351",
+  "suite": "occt-single-27310-checks@1",
+  "manifest_sha256": "99221ef298d6517173673e539f2c02d6241f1f30290a529822e7a5fa7c57c1ca",
+  "route_sha256": "e79768fd60a7cd9d988273f764b73657f88f25544cf2919e561a9ed7cedcaac1",
+  "runner_sha256": "144cbdc3bc0bef78180e0e8c107149aa8ffe9b86709af51f61f97d8225fedca5",
+  "build_proof_sha256": "81ecd5837be8b05531c01308266fc8bf2146adf47baac71a4828b9d8e2f880d6",
+  "inputs_sha256": {
+    "evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2/M27310_regression_two_loops.tcl": "27085018781829f4e76d9ccb65b2859871459581614c481810f634fd046254c9",
+    "evaluation/cases/evaluator_assets/occt-bf-group-b55-27310-27773-27252-oracle-v2/draw_pure_display_noop.tcl": "6dfd5d87d695385a4c93ffa6c0b2ef9a9607bf43a39e28fa0cea135b11c09bd0",
+    "evaluation/cases/evaluator_assets/occt-bf-group-b55-27310-27773-27252-oracle-v2/tests/m27310_regression.tcl": "def70223581d41ab8f56024ea576e46b6cc250f4f4e4a1802e11e9dcd6b7997e"
+  },
+  "runtime_assets_sha256": {
+    "occt-bf-group-b55-27310-27773-27252-oracle-v2/routed_run_eval.py": "d065b782f1fe5f843ab57f7a99d11d7c1b333536a1caaaf6abc3be14d633d25b",
+    "five_group_originals/g2/run_draw_case.py": "f50a54b69fc905953a0406bfdbc2cd9100450d18ddc6aa0a15c9bfc54b7623d1",
+    "occt-bf-group-b2613378-27780-27252-21494-v1/routed_run_eval.py": "fca679ca95d2a06adcb56f351002a3fa2c3c19d6716d0a28e89b4451bfa03b0b",
+    "five_group_originals/g2/run_eval.py": "2134072044ca7d8eaa890afba608adc64033899621d2a6ba1fa8f3aa97d04216",
+    "occt-bf-group-b55-27310-27773-27252-oracle-v2/verify_m27310_endpoint_graph.py": "6c49e71349b761aa765e0101357b0920dbdb6bedc657b686e954c26ca8a80bbc"
+  },
+  "checkpoint": {
+    "id": "M27310_regression_two_loops",
+    "status": "passed",
+    "passed": true,
+    "result": {
+      "protocol": "occt-checkpoint-v1",
+      "checkpoint_id": "M27310_regression_two_loops",
+      "category": "regression",
+      "passed": true,
+      "status": "geometry_pass",
+      "oracle_ran": true,
+      "return_code": 0,
+      "test_done_marker": true,
+      "timed_out": false,
+      "runner_process_return_code": 0,
+      "pending_requirements": [],
+      "elapsed_seconds": 0.164,
+      "raw_result": {
+        "address_space_limit_gib": 4,
+        "build": {
+          "artifact_verification_path": null,
+          "artifact_verification_sha256": null,
+          "build_record_path": null,
+          "build_record_sha256": null,
+          "compiler": "GCC 9.4.0",
+          "drawexe_path": "/locked/build/lin64/gcc/bin/DRAWEXE",
+          "drawexe_sha256": "a19e1273fb68509d44b2b7b1a0a6349fa34d7572040624014d906acb0b66ea83",
+          "env_script_path": "/locked/build/env.sh",
+          "env_script_sha256": "511a5ce8a6f5fc5f3f01c41c85c917a88fb387a59918130e3eeb2f89bb41b40c",
+          "jobs": 2,
+          "optimization": "-O0 -DNDEBUG",
+          "return_code": 0,
+          "status": "passed",
+          "targets": [
+            "DRAWEXE",
+            "TKTopTest"
+          ]
+        },
+        "case_id": "M27310_regression_two_loops",
+        "case_input_files": [],
+        "command": [
+          "bash",
+          "-lc",
+          "export CSF_OCCTResourcePath=/locked/source/src && source /locked/build/env.sh && export CSF_OCCTResourcePath=/locked/source/src CSF_OCCTLibPath=/locked/build/lin64/gcc/lib CSF_OCCTBinPath=/locked/build/lin64/gcc/bin DRAWHOME=/locked/source/src/DrawResources CSF_DrawPluginDefaults=/locked/source/src/DrawResources && exec /locked/build/lin64/gcc/bin/DRAWEXE -b -f /workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2/M27310_regression_two_loops.tcl"
+        ],
+        "cpu_limit_seconds": 157,
+        "cwd": "/workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2",
+        "draw_process_return_code": 0,
+        "drawexe_path": "/locked/build/lin64/gcc/bin/DRAWEXE",
+        "drawexe_sha256": "a19e1273fb68509d44b2b7b1a0a6349fa34d7572040624014d906acb0b66ea83",
+        "duration_seconds": 0.164,
+        "environment_adaptations": {
+          "DISPLAY": "unset",
+          "LIBGL_ALWAYS_SOFTWARE": "1",
+          "env_script": "/locked/build/env.sh",
+          "required_conda_env": "py311",
+          "resource_root": "/locked/source/src"
+        },
+        "execution": {
+          "duration_seconds": 0.164,
+          "oracle": {
+            "checks": [
+              {
+                "id": "geometry_predicate",
+                "passed": true
+              }
+            ],
+            "detail": {
+              "curve_piece_count_is_metadata_only": true,
+              "physical_oracle": {
+                "component_count": 2,
+                "components": [
+                  {
+                    "all_endpoint_degrees_two": true,
+                    "branch": "positive_x",
+                    "curve_ids_observed": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "endpoint_node_count": 3,
+                    "winding_turns_about_yz_origin": 1.0000000000000002
+                  },
+                  {
+                    "all_endpoint_degrees_two": true,
+                    "branch": "negative_x",
+                    "curve_ids_observed": [
+                      4
+                    ],
+                    "endpoint_node_count": 1,
+                    "winding_turns_about_yz_origin": -1.0
+                  }
+                ],
+                "curve_piece_count_observed_only": 4,
+                "endpoint_cluster_tolerance_model_units": 0.001,
+                "max_two_cylinder_radial_residual_model_units": 4.037487855157451e-08,
+                "radial_tolerance_model_units": 0.0001,
+                "status": "pass",
+                "x_branch_min_abs_bound": 2.9999
+              }
+            },
+            "status": "geometry_pass"
+          },
+          "oracle_ran": true,
+          "process_return_code": 0,
+          "signal": null,
+          "status": "completed",
+          "tcl_source_return_code": [
+            "0"
+          ],
+          "test_done_marker": true,
+          "timed_out": false
+        },
+        "expected_outcome": "pass",
+        "harness_path": "/workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2/M27310_regression_two_loops.tcl",
+        "harness_sha256": "27085018781829f4e76d9ccb65b2859871459581614c481810f634fd046254c9",
+        "log_path": "/workspace/cases/evaluation/cases/evaluator_tests/occt-bf-group-b55-27310-27773-27252-oracle-v2/run_draw_case.log",
+        "log_sha256": "2ca885d6d888bfaa50eedf3da9e7ee34c5bbf1a6a16511bf243183a3ced6ab22",
+        "materialized_tree_sha256": null,
+        "official_test_or_hidden_oracle_files": [],
+        "oracle": {
+          "checks": [
+            {
+              "id": "geometry_predicate",
+              "passed": true
+            }
+          ],
+          "detail": {
+            "curve_piece_count_is_metadata_only": true,
+            "physical_oracle": {
+              "component_count": 2,
+              "components": [
+                {
+                  "all_endpoint_degrees_two": true,
+                  "branch": "positive_x",
+                  "curve_ids_observed": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "endpoint_node_count": 3,
+                  "winding_turns_about_yz_origin": 1.0000000000000002
+                },
+                {
+                  "all_endpoint_degrees_two": true,
+                  "branch": "negative_x",
+                  "curve_ids_observed": [
+                    4
+                  ],
+                  "endpoint_node_count": 1,
+                  "winding_turns_about_yz_origin": -1.0
+                }
+              ],
+              "curve_piece_count_observed_only": 4,
+              "endpoint_cluster_tolerance_model_units": 0.001,
+              "max_two_cylinder_radial_residual_model_units": 4.037487855157451e-08,
+              "radial_tolerance_model_units": 0.0001,
+              "status": "pass",
+              "x_branch_min_abs_bound": 2.9999
+            }
+          },
+          "status": "geometry_pass"
+        },
+        "process_return_code": 0,
+        "role": "agent",
+        "runner_id": "bf-group2-gcc9-tcl-physical-oracle-v1",
+        "runner_process_exit_mapping": {
+          "0": "completed",
+          "1": "completed",
+          "2": "runtime_error",
+          "3": "timeout"
+        },
+        "runner_sha256": "f50a54b69fc905953a0406bfdbc2cd9100450d18ddc6aa0a15c9bfc54b7623d1",
+        "schema_version": "bf-group2-staged-run-v1",
+        "source_commit": null,
+        "timeout_seconds": 160
+      },
+      "case_sha256": "27085018781829f4e76d9ccb65b2859871459581614c481810f634fd046254c9",
+      "adapter_sha256": "d2a16988a53f9ec5ba840b5f89d2eead6a1d0d7f936f94cf141f3c0ae60638b7"
+    }
+  },
+  "draw_log_sha256": "2ca885d6d888bfaa50eedf3da9e7ee34c5bbf1a6a16511bf243183a3ced6ab22",
+  "model_called": false
+}

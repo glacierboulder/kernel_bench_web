@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "occt-28492-bounded-section-version-regression",
+  "version": "1",
+  "title": "M28492 regular bounded planar Section regression",
+  "source_ids": ["occt71-28492-b-176a7959209e"],
+  "group_ids": ["occt-28492-single"],
+  "checkpoints": [
+    {
+      "id": "28492-bounded-section",
+      "issue_id": "occt-28492",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/version-regressions/9/m28492-bounded-section.cxx",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "libraries": ["TKBO", "TKShHealing", "TKPrim", "TKTopAlgo", "TKGeomAlgo", "TKBRep", "TKGeomBase", "TKG3d", "TKG2d", "TKMath", "TKernel"],
+        "stdout_contains": [
+          "verdict native pass",
+          "verdict complete pass",
+          "verdict valid-subdivision pass",
+          "verdict extra-beyond-end outside_trim",
+          "verdict offset-support wrong_support",
+          "verdict duplicate-coverage overlapping_coverage",
+          "TEST_DONE"
+        ]
+      }
+    }
+  ]
+}
