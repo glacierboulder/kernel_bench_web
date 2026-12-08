@@ -15,6 +15,35 @@ from backend.settings import SETTINGS
 
 
 class FreezeTests(unittest.TestCase):
+    def test_oce_named_checks_keep_locked_builders(self):
+        bundle = validate_bundle(SETTINGS.benchmark_root)
+        group = bundle["groups"][("occt-single-29028", "1")]
+        cached = SETTINGS.cache_dir / "sources" / group["source_id"]
+        if not (cached / "source.json").is_file():
+            self.skipTest("verified OCE source cache has not been prepared")
+        tc = json.loads((bundle["root"] / "toolchains/oce013-gcc13-tcl86-v1.json").read_bytes())
+        shell = bundle["root"] / "tools" / tc["tools_directory"] / "build.sh"
+        builder = bundle["root"] / tc["evaluator_directory"] / "run_eval.py"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            freeze_catalog_task(public_task(bundle, group), root)
+            snapshot = root / "benchmark-snapshot"
+            verify_snapshot(snapshot)
+            self.assertEqual((snapshot / "tools/build.sh").read_bytes(), shell.read_bytes())
+            self.assertFalse((snapshot / "tools/public_build.py").exists())
+            frozen = json.loads((snapshot / "suite.json").read_bytes())
+            for version in (snapshot, None):
+                location = root / ("frozen" if version else "direct")
+                location.mkdir()
+                control, _ = _prepare_control(location, None, [frozen], "single", group["source_id"], version)
+                self.assertEqual((control / "private/evaluators/run_eval.py").read_bytes(), builder.read_bytes())
+                contract = json.loads((control / "private/evaluator_assets/unified_runtime/contract.json").read_bytes())
+                route = contract["checkpoints"]["original"]
+                self.assertIn("section_length", route["expected_assertion_ids"])
+                self.assertEqual(route["engine"]["kind"], "assertions")
+                self.assertEqual((control / "scripts/run_draw_case.py").read_bytes(),
+                                 (Path(__file__).parents[1] / "backend/runtime/occt_adapter.py").read_bytes())
+
     def test_catalog_task_freezes_public_and_supervisor_materials(self):
         bundle=validate_bundle(SETTINGS.benchmark_root)
         group=bundle["groups"][("occt_boolean_single_544","1")]

@@ -149,7 +149,7 @@ def validate_bundle(bundle_root: Path | str) -> dict[str, Any]:
         toolchain=_read_json(resolve_relative(root,f"toolchains/{toolchain_id}.json"))
         required_toolchain={"schema_version","id","title","platforms","executables","compiler_output_directory",
                             "tools_directory","compiler_jobs_max","tcl_version","tcl_paths"}
-        allowed_toolchain=required_toolchain|{"evaluator_directory","optimization_flags"}
+        allowed_toolchain=required_toolchain|{"evaluator_directory","optimization_flags","preserve_toolchain_build"}
         if (not required_toolchain.issubset(toolchain) or not set(toolchain).issubset(allowed_toolchain) or
                 toolchain.get("schema_version")!=1 or
                 toolchain.get("id")!=toolchain_id or not isinstance(toolchain.get("title"),str) or
@@ -171,6 +171,10 @@ def validate_bundle(bundle_root: Path | str) -> dict[str, Any]:
                 not isinstance(jobs,int) or not 1<=jobs<=2):
             raise CatalogError(f"source {identity} has an invalid toolchain profile")
         evaluator_directory=toolchain.get("evaluator_directory")
+        if "preserve_toolchain_build" in toolchain and (
+                not isinstance(toolchain["preserve_toolchain_build"],bool) or
+                (toolchain["preserve_toolchain_build"] and not evaluator_directory)):
+            raise CatalogError("preserving the toolchain build requires an explicit evaluator directory")
         if evaluator_directory is not None:
             if not isinstance(evaluator_directory,str):
                 raise CatalogError(f"source {identity} has an invalid evaluator directory")

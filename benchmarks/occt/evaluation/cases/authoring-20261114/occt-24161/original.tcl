@@ -10,8 +10,11 @@ set properties [vprops result]
 puts $validity
 puts $topology
 puts $properties
-if {![string match "*This shape seems to be valid*" $validity]} {error "Invalid result"}
-if {![regexp -line {^\s*SOLID\s*:\s*1\s*$} $topology]} {error "Expected one solid"}
-if {![regexp {Mass\s*:\s*([-+0-9.eE]+)} $properties match volume]} {error "Missing volume"}
-if {[expr {abs($volume - 2339180)}] > 20} {error "Unexpected volume $volume"}
-puts TEST_DONE
+source [file join [file dirname [info script]] .. .. single20 assertions.tcl]
+::single20::assert result_valid [string match "*This shape seems to be valid*" $validity] $validity
+::single20::assert solid_count [regexp -line {^\s*SOLID\s*:\s*1\s*$} $topology] $topology numeric
+set volume unavailable
+set volume_ok [expr {[regexp {Mass\s*:\s*([-+0-9.eE]+)} $properties match volume]
+                     && [string is double -strict $volume] && abs($volume - 2339180) <= 20}]
+::single20::assert result_volume $volume_ok "volume=$volume expected=2339180 tolerance=20" numeric
+::single20::finish

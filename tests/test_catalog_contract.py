@@ -91,7 +91,9 @@ class CatalogContractTests(unittest.TestCase):
             ("occt-30092-shared-vertex-section-version-regression","1"),
             ("occt-single20-28195-checks","2"),
             ("occt-single20-25542-checks","2"),
-            ("occt-25237-suite","2"), ("occt-28366-suite","2")})
+            ("occt-25237-suite","2"), ("occt-28366-suite","2"),
+            ("occt-25237-suite","3"), ("occt-28366-suite","3"),
+            ("occt-25237-suite","4"), ("occt-28366-suite","4")})
         self.assertIn(("occt-bf-suite-b55-27310-27773-27252-geometry-v2","1"),referenced)
         checkpoints=[checkpoint for suite in suites.values() for checkpoint in suite["checkpoints"]]
         self.assertEqual(len(checkpoints),638)

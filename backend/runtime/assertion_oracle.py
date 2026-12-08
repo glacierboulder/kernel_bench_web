@@ -56,7 +56,7 @@ _GEOMETRY_DIAGNOSTICS = [
 ]
 
 
-def completed_failure_status(result: dict) -> str:
+def completed_failure_status(result: dict, expected_failure_lines=()) -> str:
     """Normalize failure attribution without changing a pass/fail predicate."""
     base=result.get('base_runner',{})
     complete=(result.get('summary_pair_valid') and result.get('completion_sentinel_count')==1
@@ -65,14 +65,20 @@ def completed_failure_status(result: dict) -> str:
     if (not complete or base.get('return_code')!=0 or base.get('timed_out')
             or base.get('tcl_error_detected')):
         return result['status']
-    if any(event['status']=='FAIL' for event in result.get('observed_assertion_events',[])):
-        return 'geometry_fail'
     text=str(base.get('stdout_tail',''))+'\n'+str(base.get('stderr_tail',''))
     errors=base.get('diagnostic_lines')
     if errors is None:
         errors=[line.strip() for line in text.splitlines()
                 if re.match(r'^\s*(?:Error\b|An exception was caught\b|\*\* Exception\b)',line,re.I)]
-    if errors and all(any(p.fullmatch(line.strip()) for p in _GEOMETRY_DIAGNOSTICS) for line in errors):
+    # A missing input can cause downstream assertions to fail. All diagnostics
+    # must be attributable to this checkpoint's geometry before blaming it.
+    for line in errors:
+        if not (any(p.fullmatch(line.strip()) for p in _GEOMETRY_DIAGNOSTICS)
+                or any(signature and signature in line for signature in expected_failure_lines)):
+            return 'runtime_error'
+    if base.get('occt_error_detected') and not errors:
+        return 'runtime_error'
+    if errors or any(event['status']=='FAIL' for event in result.get('observed_assertion_events',[])):
         return 'geometry_fail'
     return result['status']
 
