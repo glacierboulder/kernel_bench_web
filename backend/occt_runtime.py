@@ -18,7 +18,10 @@ def configuration(root: Path, suite: dict, *, case_root: Path | None = None) -> 
         key=f"{suite['id']}@{suite['version']}"
         if key in value['suites']: return value['suites'][key]
     cps=suite.get('checkpoints',[])
-    if not cps or not all(cp['runner']=='draw_case_v1' and cp.get('runner_options',{}).get('expected_assertion_ids') for cp in cps):
+    if not cps or not all(cp['runner']=='cpp_case_v1' or
+                          (cp['runner']=='draw_case_v1' and (cp.get('runner_options',{}).get('expected_assertion_ids')
+                           or cp.get('oracle')=='draw_test_done_v1'))
+                          for cp in cps):
         return None
     if len(suite['source_ids'])!=1 or len(suite['group_ids'])!=1:
         raise ValueError('standard OCCT suites must select one source and group')
@@ -27,7 +30,13 @@ def configuration(root: Path, suite: dict, *, case_root: Path | None = None) -> 
     tc=json.loads(resolve_relative(root,f"toolchains/{source['toolchain']}.json").read_text())
     config={'schema_version':1,'suite':f"{suite['id']}@{suite['version']}",'group_id':suite['group_ids'][0],
             'source_id':source_id,'checkpoints':{}}
-    if tc.get('preserve_toolchain_build'):
+    if 'wok' in source['toolchain']:
+        flags=tc.get('optimization_flags','-O0 -DNDEBUG')
+        config.update(standard_build=True, public_build_profile={
+            'compiler_output_directory':tc['compiler_output_directory'],'optimization_flags':flags},
+            build_helper={'path':'unified_runtime/wok_build.py',
+                'sha256':hashlib.sha256((RUNTIME/'wok_build.py').read_bytes()).hexdigest()})
+    elif tc.get('preserve_toolchain_build'):
         builder=resolve_relative(root,f"{tc['evaluator_directory']}/run_eval.py")
         config['toolchain_build_sha256']=hashlib.sha256(builder.read_bytes()).hexdigest()
     else:
@@ -41,8 +50,9 @@ def configuration(root: Path, suite: dict, *, case_root: Path | None = None) -> 
         material=resolve_relative(case_root or root,cp['case'])
         config['checkpoints'][cp['id']]={'checkpoint_id':cp['id'],'case':cp['case'],'category':cp['category'],
             'case_sha256':hashlib.sha256(material.read_bytes()).hexdigest(),
-            'expected_assertion_ids':options['expected_assertion_ids'],'expected_failure_lines':options.get('expected_failure_lines',[]),'pending_requirements':options.get('pending_requirements',[]),
-            'engine':{'kind':'assertions','path':'unified_runtime/draw_base.py','sha256':hashlib.sha256((RUNTIME/'public_draw.py').read_bytes()).hexdigest()}}
+            'expected_assertion_ids':options.get('expected_assertion_ids',[]),'expected_failure_lines':options.get('expected_failure_lines',[]),'pending_requirements':options.get('pending_requirements',[]),
+            'engine':{'kind':'completion' if cp['runner']=='draw_case_v1' and not options.get('expected_assertion_ids') else 'assertions',
+                      'path':'unified_runtime/draw_base.py','sha256':hashlib.sha256((RUNTIME/'public_draw.py').read_bytes()).hexdigest()}}
     return config
 
 def enabled(root: Path, suite: dict) -> bool:
@@ -62,6 +72,8 @@ def install(root: Path, suite: dict, supervisor: Path, *, assets_root: Path | No
         dst=assets_root/'unified_runtime';dst.mkdir(parents=True,exist_ok=True)
         shutil.copy2(RUNTIME/'public_build.py',dst/'public_build.py')
         shutil.copy2(RUNTIME/'public_draw.py',dst/'draw_base.py')
+        if config['build_helper']['path'].endswith('/wok_build.py'):
+            shutil.copy2(RUNTIME/'wok_build.py',dst/'wok_build.py')
         (dst/'build-profile.json').write_text(json.dumps(config['public_build_profile']))
     # Every suite receives the same Tcl initialization/standard DRAW runtime.
     dst=assets_root/'unified_runtime';dst.mkdir(parents=True,exist_ok=True)

@@ -240,11 +240,12 @@ def analyze(root, issue):
         directory = case / 'candidates' / sample
         bundle = json.loads((directory / 'test-bundle.json').read_text())
         test = bundle['test']
-        source = directory / 'tests' / Path(test.get('script') or test['plan']).name
+        source = directory / 'tests' / Path(test.get('script') or test.get('cpp') or test['plan']).name
         script = source.read_text()
         identity = tuple(row.get(key) for key in ('input_sha256','script_sha256','oracle_sha256'))
         # This compares identical executable input and operation prefixes; other cases need review.
-        input_script = re.split(r'(?m)^\s*(?:kf_measure|kf_observe|set\s+\w+\s+\[kf_read_measure)\b', script, maxsplit=1)[0]
+        input_script = (script if test.get('cpp') else
+                        re.split(r'(?m)^\s*(?:kf_measure|kf_observe|set\s+\w+\s+\[kf_read_measure)\b', script, maxsplit=1)[0])
         input_signature = hashlib.sha256(input_script.strip().encode()).hexdigest()
         found = match_existing(issue, row.get('parameters', {}), script, old)
         different = distinct_input(issue, row.get('parameters', {}), script, old)

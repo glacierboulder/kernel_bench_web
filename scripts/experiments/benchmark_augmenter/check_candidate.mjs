@@ -19,11 +19,12 @@ for(const file of testBundle.files){
   await fs.mkdir(path.dirname(dst),{recursive:true});
   await fs.writeFile(dst,bytes);
 }
-const config={conda_prefix:'/home/wz/anaconda3/envs/consisqa',bwrap_binary:'/usr/bin/bwrap',
+const config={conda_prefix:process.env.CONDA_PREFIX??'/home/wz/anaconda3/envs/consisqa',bwrap_binary:'/usr/bin/bwrap',
   execution_readonly_build:true,generated_test_timeout_ms:120000};
 const [execution]=await runChecks(config,layout,[testBundle.test],'generated');
 const dependencies_sha256=digest(testBundle.files.map(({path,asset})=>({path,sha256:asset.sha256})));
-const assetsHash=testBundle.test.script?digest({public:digest(await inventory(path.join(publicDir,'assets'))),dependencies_sha256}):null;
+const assetsHash=testBundle.test.script||testBundle.test.cpp?
+  digest({public:digest(await inventory(path.join(publicDir,'assets'))),dependencies_sha256}):null;
 const validation=await drawTestValidation(execution,testBundle.test,layout,assetsHash);
 await writeJson(path.join(output,'candidate-check.json'),validation,true,{durable:true});
 console.log(JSON.stringify({execution_status:validation.execution_status,input_status:validation.input_status,

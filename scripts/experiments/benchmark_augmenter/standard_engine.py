@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,7 +38,7 @@ def main():
             raise ValueError('frozen test bundle hash mismatch')
         with tempfile.TemporaryDirectory(prefix='augmentation-check-') as temporary:
             output = Path(temporary) / 'check'
-            command = ['/usr/bin/node', str(material('checker')), str(material('candidate')),
+            command = [shutil.which('node') or 'node', str(material('checker')), str(material('candidate')),
                        os.environ['CASROOT'], str(args.build_dir), str(material('public')),
                        str(material('tools')), str(output)]
             child = subprocess.run(command, text=True, capture_output=True, timeout=args.timeout_seconds, check=False)

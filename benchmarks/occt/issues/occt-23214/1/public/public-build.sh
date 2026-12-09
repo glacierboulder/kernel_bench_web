@@ -14,4 +14,11 @@ fi
 mkdir -p "$build/sdk"
 tar -xJf "$public/cdl-toolchain.tar.xz" -C "$build/sdk"
 bash "$build/sdk/configure.sh" "$source_root" "$build"
-ninja -C "$build" -j"${BENCH_COMPILER_JOBS:-2}" lin64/gcc/lib/libTKBO.a
+for attempt in 1 2 3 4 5; do
+  if ninja -C "$build" -j"${BENCH_COMPILER_JOBS:-2}" lin64/gcc/lib/libTKBO.a 2>&1 | tee "$build/ninja-run.log"; then
+    exit 0
+  fi
+  if [[ "$attempt" == 5 ]] || ! grep -q 'internal compiler error:' "$build/ninja-run.log"; then
+    exit 1
+  fi
+done

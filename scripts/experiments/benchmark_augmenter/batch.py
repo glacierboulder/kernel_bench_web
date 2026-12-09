@@ -3,6 +3,7 @@
 import asyncio
 import json
 import os
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -31,7 +32,7 @@ async def run_case(root, issue, mode):
     logs.mkdir(parents=True, exist_ok=True)
     with (logs / (mode + '.log')).open('ab', buffering=0) as output:
         child = await asyncio.create_subprocess_exec(
-            '/usr/bin/node', str(RUNNER), str(root), issue, mode,
+            shutil.which('node'), str(RUNNER), str(root), issue, mode,
             cwd=ROOT, stdout=output, stderr=output, env=os.environ.copy())
         return await child.wait()
 
@@ -53,7 +54,7 @@ async def main(root, *, require_pilot=True):
     started = time.monotonic()
     active = []
     results = [{'issue': pilot, 'status': 'pilot_complete'}] if pilot else []
-    sem = asyncio.Semaphore(6)
+    sem = asyncio.Semaphore(4)
     running = set()
     peak_agents = 0
     peak_bytes = 0
@@ -101,9 +102,13 @@ async def main(root, *, require_pilot=True):
         if os.statvfs(root).f_bavail * os.statvfs(root).f_frsize < 30 * 1024**3:
             results.append({'issue': issue, 'stage': 'build', 'error': 'free disk below 30 GiB'})
             continue
-        code = await run_case(root, issue, 'build')
+        stage = 'build'
+        code = await run_case(root, issue, stage)
+        if not code and row.get('qualification_required'):
+            stage = 'qualify'
+            code = await run_case(root, issue, stage)
         if code:
-            results.append({'issue': issue, 'stage': 'build', 'exit_code': code})
+            results.append({'issue': issue, 'stage': stage, 'exit_code': code})
             print(json.dumps(results[-1]), flush=True)
             replacement = next(reserves, None)
             if replacement:

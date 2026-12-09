@@ -49,6 +49,24 @@ def export(root, issue):
         shutil.copytree(source, target, ignore=shutil.ignore_patterns('independent-*'))
         bundle = json.loads((target / 'test-bundle.json').read_text())
         test = bundle['test']
+        if test.get('cpp'):
+            source = target / 'tests' / Path(test['cpp']).name
+            cpp = source.read_text()
+            if '/workspace/' in cpp:
+                raise ValueError('C++ candidate contains a workspace-specific path: ' + sample)
+            original = json.loads((shared / 'public/assets/public-original/manifest.json').read_text())
+            records = [record for record in original['checkpoints'] if record.get('runner') == 'cpp_case_v1']
+            if len(records) != 1:
+                raise ValueError('expected one public C++ original: ' + issue)
+            record = records[0]
+            checkpoints.append({'id': 'augment-' + sample, 'issue_id': issue, 'category': 'neighborhood',
+                'visibility': 'hidden', 'runner': 'cpp_case_v1', 'oracle': 'stdout_contains_v1',
+                'case': source.relative_to(out).as_posix(), 'timeout_seconds': 180, 'required': True,
+                'runner_options': {'libraries': record['libraries'],
+                    'inputs': [(shared / 'public/assets/public-original/cases' / item).relative_to(out).as_posix()
+                               for item in record['inputs']],
+                    'stdout_contains': ['KF_CPP_COMPLETE'], 'observations': test['observations']}})
+            continue
         script = target / 'tests' / Path(test.get('script') or test['plan']).name
         if test.get('script'):
             tcl = script.read_text()

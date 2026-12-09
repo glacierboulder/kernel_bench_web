@@ -168,7 +168,7 @@ def write_wrapper(script: Path, wrapper: Path, tcl_init: Path | None = None) -> 
     )
 
 
-def evaluate_output(return_code, timed_out: bool, stdout: str, stderr: str) -> dict:
+def evaluate_output(return_code, timed_out: bool, stdout: str, stderr: str, completion_only: bool = False) -> dict:
     joined = stdout + "\n" + stderr
     summary_matches = list(SUMMARY_RE.finditer(joined))
     done_matches = list(DONE_RE.finditer(joined))
@@ -196,9 +196,11 @@ def evaluate_output(return_code, timed_out: bool, stdout: str, stderr: str) -> d
         and observed_numeric == numeric_assertions
         and failed_assertions == 0
     )
-    passed = bool(return_code == 0 and not timed_out and not tcl_error and not diagnostic_error and valid_oracle)
+    completed = bool(re.search(r'^TEST_DONE(?:\s|$)', stdout, re.M))
+    passed = bool(return_code == 0 and not timed_out and not tcl_error and not diagnostic_error
+                  and (completed if completion_only else valid_oracle))
     return {
-        "protocol": "draw_case_oracle_v1", "oracle_scope": "public_script_only",
+        "protocol": "draw_case_oracle_v1", "oracle_scope": "execution_completion" if completion_only else "public_script_only",
         "return_code": return_code,
         "timed_out": timed_out,
         "test_done_marker": passed,
@@ -225,6 +227,7 @@ def main() -> int:
     parser.add_argument("--timeout-seconds", type=int, default=30)
     parser.add_argument("--cpu-limit-seconds", type=int, default=25)
     parser.add_argument("--address-space-gib", type=int, default=4)
+    parser.add_argument("--completion-only", action="store_true")
     args = parser.parse_args()
 
     result: dict = {"protocol": "draw_case_oracle_v1", "oracle_scope": "public_script_only", "passed": False, "test_done_marker": False}
@@ -246,6 +249,9 @@ def main() -> int:
         resources, draw_resources = resolve_resource_dirs(args.resource_dir)
         toolchain_name = os.environ.get("BENCH_TOOLCHAIN_NAME", "clang")
         binary, library_dir = find_draw(build_dir, toolchain_name)
+        tcl_init = resolve_tcl_init()
+        prefix_lib = Path(sys.prefix).resolve() / 'lib'
+        tcl_library_path = str(prefix_lib) if tcl_init and tcl_init.is_relative_to(prefix_lib) else ''
 
         env = os.environ.copy()
         extra_library_path = env.get("BENCH_EXTRA_LIBRARY_PATH", "")
@@ -261,13 +267,12 @@ def main() -> int:
             "CSF_LANGUAGE": "us",
             "MMGT_CLEAR": "1",
             "LD_LIBRARY_PATH": os.pathsep.join(
-                path for path in (str(library_dir), extra_library_path, env.get("LD_LIBRARY_PATH", "")) if path
+                path for path in (str(library_dir), extra_library_path, tcl_library_path, env.get("LD_LIBRARY_PATH", "")) if path
             ),
         })
 
         with tempfile.TemporaryDirectory(prefix="occt-draw-case-") as temporary:
             wrapper = Path(temporary) / "run_case.tcl"
-            tcl_init = resolve_tcl_init()
             write_wrapper(script, wrapper, tcl_init)
             result["tcl_standard_library"] = {"init_script":str(tcl_init) if tcl_init else None,
                 "sha256":hashlib.sha256(tcl_init.read_bytes()).hexdigest() if tcl_init else None}
@@ -297,7 +302,7 @@ def main() -> int:
                 errors = diagnostic_lines(stdout_file, stderr_file)
                 stdout = tail(stdout_file)
                 stderr = tail(stderr_file)
-            result.update(evaluate_output(return_code, timed_out, stdout, stderr))
+            result.update(evaluate_output(return_code, timed_out, stdout, stderr, args.completion_only))
             result["diagnostic_lines"] = errors
             if full_log_failed:
                 result.update(passed=False, test_done_marker=False, full_log_failure_detected=True)

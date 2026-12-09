@@ -51,7 +51,12 @@ export async function invokeFullDsh({versionDir, config, layout, request, accoun
     launch.args.push('--unshare-net','--dir','/gateway','--ro-bind',gatewayPath,'/gateway/api.sock',
       '--ro-bind',socket.file,'/workspace/draw-generator-preview.sock',
       '--setenv','DSH_PERMISSION_MODE','danger-full-access');
-    const prompt = `Read /workspace/input/request.json and /workspace/agent-tools/draw-reference.md.\n` +
+    const original=await fs.readFile(path.join(layout.input,'assets/public-original/manifest.json'),'utf8')
+      .then(JSON.parse).catch(error=>{if(error.code==='ENOENT')return {checkpoints:[]};throw error;});
+    const cppOriginal=original.checkpoints.some(checkpoint=>checkpoint.runner==='cpp_case_v1');
+    const prompt = cppOriginal
+      ? `Read /workspace/input/request.json and /workspace/agent-tools/draw-reference.md. Generate C++ neighborhood cases, measure B and F with preview-cpp.py, and submit a cpp entry with fixed expected observations in /workspace/output/result.json. Preserve valid input and original geometry semantics. Do not edit kernel source.\n`
+      : `Read /workspace/input/request.json and /workspace/agent-tools/draw-reference.md.\n` +
       `Explore and submit diverse neighborhood cases for the original defect. Both B and F are available via ` +
       `python /workspace/agent-tools/preview-draw-strategy.py YOUR_GENERATOR.py --paired. ` +
       `B means baseline; patched means the benchmark's recorded F reference. You may use F readings as the basis for fixed expected values. ` +

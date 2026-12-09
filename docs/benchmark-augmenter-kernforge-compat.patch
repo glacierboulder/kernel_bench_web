@@ -1,0 +1,940 @@
+diff --git a/presets/test_augmenter-sdk-minimal/tools/draw-probe.py b/presets/test_augmenter-sdk-minimal/tools/draw-probe.py
+index 9ff50dc..772ef4a 100644
+--- a/presets/test_augmenter-sdk-minimal/tools/draw-probe.py
++++ b/presets/test_augmenter-sdk-minimal/tools/draw-probe.py
+@@ -100,7 +100,10 @@ def run_draw(script, build, source, output, *, draw=None, timeout=60, memory_mib
+     wrapper.write_text('if {[catch {\n  pload TOPTEST\n  source $::env(KERNFORGE_CHECKS)\n  source $::env(KERNFORGE_SCRIPT)\n} msg]} {\n'
+                        '  puts stderr "KERNFORGE_TCL_ERROR: $msg"\n  exit 3\n}\n'
+                        'puts $::env(KERNFORGE_DONE_MARKER)\nexit 0\n')
+-    lib = draw.parent.parent / 'lib'
++    libdirs = [p for p in (build / 'lin64').glob('*/lib') if p.is_dir()]
++    if len(libdirs) > 1:
++        raise ValueError('ambiguous OCCT library directory')
++    lib = libdirs[0] if libdirs else draw.parent.parent / 'lib'
+     env = dict(os.environ)
+     env.pop('DISPLAY', None)
+     env.update(CASROOT=str(source), DRAWHOME=str(resources/'DrawResources'),
+diff --git a/presets/test_augmenter-sdk-minimal/tools/draw-reference.md b/presets/test_augmenter-sdk-minimal/tools/draw-reference.md
+index d1ebca7..fee0d0b 100644
+--- a/presets/test_augmenter-sdk-minimal/tools/draw-reference.md
++++ b/presets/test_augmenter-sdk-minimal/tools/draw-reference.md
+@@ -122,3 +122,5 @@ argv (a list of arguments) and cwd (source, build or tests).
+ A standalone measured Tcl row uses script (an absolute /workspace/tests path)
+ and observations (name and expected). Emit formal measurements with `kf_observe`
+ or `kf_measure`. A single declarative row uses plan (an absolute /workspace/tests path).
++
++For a C++ original, write a C++ candidate under `/workspace/tests`. It is compiled against each locked build, linked using the original checkpoint's libraries and receives its inputs in the original order. After checking input validity print `KF_CPP_INPUT_VALID true`, emit each measured numeric or boolean property as `KF_CPP_OBSERVATION name value`, and print `KF_CPP_COMPLETE` only after all measurements execute. Exit zero on a completed measurement. Run `python /workspace/agent-tools/preview-cpp.py /workspace/tests/candidate.cpp` for paired B/F observations. Propose `cpp: "/workspace/tests/candidate.cpp"` with named observations, fixed expectations and tolerances in `/workspace/output/result.json`.
+diff --git a/scripts/benchmark/import-single-issues.py b/scripts/benchmark/import-single-issues.py
+index 074a707..46a777f 100644
+--- a/scripts/benchmark/import-single-issues.py
++++ b/scripts/benchmark/import-single-issues.py
+@@ -44,7 +44,10 @@ def main():
+             if not a.prepare_missing_sources or not a.source_cache:raise ValueError('missing locked source '+source_id+'; use --prepare-missing-sources --source-cache DIR for audited local reconstruction')
+             source_repo=a.source_cache.resolve()/source_id
+             if not source_repo.exists():
+-                result=subprocess.run([sys.executable,str(framework/'scripts/prepare_single20_source.py'),source_id,'--upstream-repo',str(repo),'--destination',str(source_repo),'--bundle',str(bundle['root'])],check=True,text=True,capture_output=True)
++                script = 'prepare_single20_source.py' if source_id.startswith('occt-single20-') else 'prepare_additional_source.py'
++                argv=[sys.executable,str(framework/'scripts'/script),source_id,'--upstream-repo',str(repo),'--destination',str(source_repo)]
++                if script == 'prepare_single20_source.py': argv += ['--bundle',str(bundle['root'])]
++                result=subprocess.run(argv,check=True,text=True,capture_output=True)
+                 receipt=json.loads(result.stdout);dataset._write_json(source_repo.parent/(source_id+'.receipt.json'),receipt)
+             subprocess.run(['git','--no-replace-objects','-C',str(source_repo),'cat-file','-e',commit+'^{commit}'],check=True,capture_output=True)
+         repositories[source_id]=source_repo
+diff --git a/scripts/benchmark/occt-development-verifier.py b/scripts/benchmark/occt-development-verifier.py
+index e8ddf47..833821c 100644
+--- a/scripts/benchmark/occt-development-verifier.py
++++ b/scripts/benchmark/occt-development-verifier.py
+@@ -254,10 +254,16 @@ def inside(task_id, build_only=False, flat_build=False):
+                       BENCH_CMAKE=tc['executables']['cmake'], BENCH_TCL_DIR=str(prefix),
+                       BENCH_TCL_INCLUDE_DIR=str(prefix / 'include'), BENCH_TCL_LIBRARY=str(prefix / 'lib/libtcl8.6.so'),
+                       BENCH_TCL_LIBRARY_DIR=str(prefix / 'lib'))
++    os.environ['BENCH_PUBLIC_BUILD'] = '/task-public/assets/members/' + task_id + '/public/public-build.sh'
+     contract = json.loads((supervisor / 'evaluator_assets/unified_runtime/contract.json').read_text())
+-    helper_file = supervisor / 'evaluator_assets' / contract['build_helper']['path']
++    if 'toolchain_build_sha256' in contract:
++        helper_file = supervisor / 'legacy/run_eval.py'
++        helper_hash = contract['toolchain_build_sha256']
++    else:
++        helper_file = supervisor / 'evaluator_assets' / contract['build_helper']['path']
++        helper_hash = contract['build_helper']['sha256']
+     import hashlib
+-    if hashlib.sha256(helper_file.read_bytes()).hexdigest() != contract['build_helper']['sha256']:
++    if hashlib.sha256(helper_file.read_bytes()).hexdigest() != helper_hash:
+         raise ValueError('build helper fingerprint mismatch')
+     helper = load_builder(helper_file)
+     build_root = work if flat_build else work / 'occt-build'
+diff --git a/scripts/benchmark/prepare-dataset.py b/scripts/benchmark/prepare-dataset.py
+index 84dc92c..06e0676 100644
+--- a/scripts/benchmark/prepare-dataset.py
++++ b/scripts/benchmark/prepare-dataset.py
+@@ -212,8 +212,11 @@ def _copy_suite_assets(evaluator_assets: Path, source_assets: Path, config: dict
+             _copy_selected_dir(source_assets / route_dir, evaluator_assets / route_dir)
+             copied_dirs.add(route_dir)
+ 
+-    build_route = PurePosixPath(config['build_helper']['path'])
+-    if build_route.as_posix() != PUBLIC_BUILD_RELATIVE:
++    build_helper = config.get('build_helper')
++    if not build_helper:
++        return
++    build_route = PurePosixPath(build_helper['path'])
++    if build_route.as_posix() not in (PUBLIC_BUILD_RELATIVE, 'unified_runtime/wok_build.py'):
+         # This exact registered file lets the read-only installer verify the
+         # old route before the exported contract is switched to public_build.py.
+         _copy_file(source_assets / build_route.as_posix(), evaluator_assets / build_route.as_posix())
+@@ -235,6 +238,10 @@ def _copy_tcl_asset_families(evaluator_assets: Path, source_assets: Path, cases:
+ 
+ 
+ def _install_standard_public_builder(framework: Path, evaluator_assets: Path, config: dict, toolchain: dict):
++    if config.get('build_helper', {}).get('path', '').endswith('/wok_build.py'):
++        return
++    if 'toolchain_build_sha256' in config:
++        return
+     runtime_assets = evaluator_assets / 'unified_runtime'
+     runtime_assets.mkdir(parents=True, exist_ok=True)
+     standard_helper = framework / 'backend/runtime/public_build.py'
+@@ -357,6 +364,22 @@ def _export_public_task(group: dict, bundle: dict, catalog: dict, issue_refs: di
+             'source': {'repository': str(repository), 'commit': source['commit'], 'source_id': group['source_id']},
+             'public_assets': public_assets,
+             'commands': {'build': [_build_command(toolchain, conda_prefix, compiler_jobs)], 'regression': public_checks['regression']}}
++    if 'wok' in source['toolchain']:
++        builder = 'members/' + issue_id + '/public/public-build.sh'
++        if not any(asset['destination'] == builder for asset in public_assets):
++            raise ValueError('locked WOK public builder is missing')
++        task['commands']['build'][0]['argv'] = [
++            'env', 'BENCH_COMPILER_JOBS=' + str(compiler_jobs), 'BENCH_CXX=g++',
++            'CPLUS_INCLUDE_PATH=' + str(conda_prefix / 'include'), 'bash',
++            '/workspace/input/assets/' + builder, '/workspace/source', '/workspace/build']
++    elif toolchain.get('preserve_toolchain_build'):
++        builder = bundle['root'] / 'tools' / toolchain['tools_directory'] / 'build.sh'
++        destination = public_root / 'toolchain-build.sh'
++        _copy_file(builder, destination)
++        public_assets.append({'source': str(destination), 'destination': 'toolchain-build.sh'})
++        task['commands']['build'][0]['argv'] = [
++            'env', 'BENCH_COMPILER_JOBS=' + str(compiler_jobs), 'bash',
++            '/workspace/input/assets/toolchain-build.sh', '/workspace/source', '/workspace/build']
+     task_path = output / 'tasks' / f'{task_id}.json'
+     _write_json(task_path, task)
+     return task_id, task_path, task, toolchain
+@@ -393,6 +416,9 @@ def _freeze_evaluator(label: str, split_groups: list[dict], *, framework: Path,
+         _copy_suite_assets(evaluator_assets, source_assets, config, set())
+         _copy_tcl_asset_families(evaluator_assets, source_assets, cases, frozen_suite)
+         (supervisor / 'legacy/scripts').mkdir(parents=True, exist_ok=True)
++        if 'toolchain_build_sha256' in config:
++            original_builder = catalog.resolve_relative(bundle['root'], toolchain['evaluator_directory'] + '/run_eval.py')
++            _copy_file(original_builder, supervisor / 'legacy/run_eval.py')
+         runtime.install(bundle['root'], frozen_suite, supervisor, assets_root=evaluator_assets, case_root=cases)
+         _install_standard_public_builder(framework, evaluator_assets, config, toolchain)
+         _write_json(supervisor / 'suite.json', frozen_suite)
+diff --git a/scripts/benchmark/public_original.py b/scripts/benchmark/public_original.py
+index 115124b..3e68e2b 100644
+--- a/scripts/benchmark/public_original.py
++++ b/scripts/benchmark/public_original.py
+@@ -93,7 +93,7 @@ def _references(text):
+                 raise ValueError('unsupported relative Tcl source: ' + command)
+             name = '/'.join(suffix.group(1).split())
+         sources.append(name)
+-    return sources, list(dict.fromkeys(_LOCATE_PATTERN.findall(text) + re.findall(r'\brestore\s+\[file join [^\n\]]+ ([A-Za-z0-9_.-]+\.(?:brep|rle|bin))\]', text)))
++    return sources, list(dict.fromkeys(_LOCATE_PATTERN.findall(text) + re.findall(r'\brestore\s+\[file join\b[^\n]*?\s+([A-Za-z0-9_.-]+\.(?:brep|rle|bin|draw))\s*\]', text)))
+ 
+ 
+ def _original_closure(*, bundle_root, issue_root, issue, suite, checkpoint):
+@@ -164,6 +164,47 @@ def export_public_original(*, bundle_root: Path, framework_root: Path, issue: di
+     case_records = []
+     all_assets: dict[str, Path] = {}
+     for checkpoint in original:
++        if checkpoint.get("runner") == "cpp_case_v1":
++            if not checkpoint.get("required", True):
++                raise ValueError("optional original checkpoint requires an explicit public policy")
++            registered = set(suite.get("support_files", [])) | {
++                issue_root.relative_to(bundle_root).as_posix() + '/' + value
++                for value in issue.get("public_materials", [])}
++            public_hashes = {_sha(_under(bundle_root, name)) for name in registered
++                             if name.startswith(issue_root.relative_to(bundle_root).as_posix() + '/')}
++            registered.add(checkpoint["case"])
++            forbidden = {cp["case"] for cp in suite.get("checkpoints", []) if cp.get("category") != "original"}
++            options = checkpoint.get("runner_options", {})
++            registered.update(options.get("inputs", []))
++            queue = [checkpoint["case"], *options.get("inputs", [])]
++            visited = set()
++            while queue:
++                name = queue.pop()
++                if name in visited:
++                    continue
++                if name not in registered:
++                    raise ValueError("C++ original dependency is not public: " + name)
++                source = _under(bundle_root, name)
++                if name in forbidden and _sha(source) not in public_hashes:
++                    wrapper = re.fullmatch(r'\s*#\s*include\s*"([^"]+)"\s*', source.read_text())
++                    included = os.path.normpath(str(PurePosixPath(name).parent / wrapper.group(1))) if wrapper else None
++                    if not included or included not in registered or _sha(_under(bundle_root, included)) not in public_hashes:
++                        raise ValueError("C++ original shares a non-public checkpoint dependency: " + name)
++                visited.add(name)
++                all_assets["public-original/cases/" + name] = source
++                if source.suffix.lower() in (".cxx", ".cpp", ".h", ".hxx", ".hpp"):
++                    for include in re.findall(r'^\s*#\s*include\s*"([^"]+)"', source.read_text(), re.M):
++                        relative = os.path.normpath(str(PurePosixPath(name).parent / include))
++                        _safe_rel(relative)
++                        queue.append(relative)
++            case_records.append({"checkpoint_id": checkpoint["id"], "category": "original",
++                "runner": "cpp_case_v1", "script": checkpoint["case"],
++                "inputs": options.get("inputs", []), "libraries": options.get("libraries", []),
++                "stdout_contains": options.get("stdout_contains", ["TEST_DONE"]),
++                "failure_exit_codes": options.get("failure_exit_codes", []),
++                "timeout_seconds": min(int(options.get("case_timeout_seconds", checkpoint.get("timeout_seconds", 180))), 3600),
++                "expected_assertion_ids": []})
++            continue
+         if checkpoint.get("runner") != "draw_case_v1":
+             raise ValueError(f"unsupported original checkpoint runner: {checkpoint.get('runner')}")
+         if not checkpoint.get("required", True):
+@@ -177,7 +218,7 @@ def export_public_original(*, bundle_root: Path, framework_root: Path, issue: di
+         options = checkpoint.get("runner_options", {})
+         expected = route.get("expected_assertion_ids", options.get("expected_assertion_ids"))
+         expected_failures = route.get("expected_failure_lines", options.get("expected_failure_lines", []))
+-        if expected is not None and (not isinstance(expected, list) or not expected or not all(isinstance(x, str) and x for x in expected)):
++        if expected is not None and (not isinstance(expected, list) or not all(isinstance(x, str) and x for x in expected)):
+             raise ValueError(f"invalid public original assertions: {checkpoint.get('id')}")
+         if not isinstance(expected_failures, list) or not all(isinstance(x, str) and x for x in expected_failures):
+             raise ValueError(f"invalid public original geometry signatures: {checkpoint.get('id')}")
+@@ -205,6 +246,7 @@ def export_public_original(*, bundle_root: Path, framework_root: Path, issue: di
+         case_records.append({"checkpoint_id": checkpoint["id"], "category": "original",
+             "script": case_rel, "native_kind": native_kind, "native_id": case_id_match.group(1) if case_id_match else None, "expected_assertion_ids": expected or [],
+             "expected_failure_lines": expected_failures, "result_level": result_level,
++            "expected_baseline_signals": options.get("expected_baseline_signals", []),
+             "timeout_seconds": min(int(options.get("case_timeout_seconds", checkpoint.get("timeout_seconds", 180))), 3600),
+             "assertion_ids_authorized": sorted(expected or [])})
+     # Copy only fixed, public runtime helpers; no evaluator bundle or dispatch lock.
+@@ -255,6 +297,12 @@ def _classification(base: dict, record: dict) -> dict:
+         return {"status": "timeout", "passed": False}
+     if base.get("tcl_error_detected") or base.get("infrastructure_tcl_error"):
+         return {"status": "runner_error", "passed": False}
++    if record.get('result_level') == 'completion_only':
++        completed = (base.get('return_code') == 0 and not base.get('occt_error_detected')
++                     and not base.get('full_log_failure_detected')
++                     and re.search(r'^TEST_DONE(?:\s|$)', stdout, re.M))
++        return {'status': 'execution_completed_unadjudicated' if completed else 'oracle_incomplete',
++                'passed': bool(completed), 'result_level': 'completion_only'}
+     expected = record["expected_assertion_ids"]
+     events = MARKER_RE.findall(joined)
+     actual = [item[1] for item in events]
+@@ -312,6 +360,48 @@ def _run_check(manifest_path: Path, checkpoint_id: str, source: Path, build: Pat
+         file = _under(manifest_root, rel)
+         if _sha(file) != digest:
+             raise ValueError(f"public original asset hash mismatch: {rel}")
++    if record.get("runner") == "cpp_case_v1":
++        case_root = manifest_root / "cases"
++        script = _under(case_root, record["script"])
++        inputs = [str(_under(case_root, item)) for item in record["inputs"]]
++        candidates = [build.resolve(strict=True) / "occt-build",
++                      build.resolve(strict=True) / "build" / "occt-build", build.resolve(strict=True)]
++        selected = next((p for p in candidates if (p / "include" / "opencascade").is_dir()), None)
++        if selected is None:
++            raise FileNotFoundError("OCCT build headers not found")
++        libdirs = [p for p in (selected / "lin64").glob("*/lib") if p.is_dir()]
++        if len(libdirs) != 1:
++            raise ValueError("expected exactly one OCCT library directory")
++        library_dir = libdirs[0]
++        with tempfile.TemporaryDirectory(prefix="kernforge-public-cpp-") as tmp:
++            executable = Path(tmp) / "check"
++            compiler = "g++" if library_dir.parent.name == "gcc" else "clang++-10"
++            argv = [os.environ.get("BENCH_CXX", compiler), "-std=c++17",
++                    "-I", str(selected / "include" / "opencascade"), "-L", str(library_dir),
++                    "-Wl,-rpath," + str(library_dir), "-Wl,-rpath-link," + str(library_dir), str(script),
++                    *("-l" + lib for lib in record["libraries"]), "-pthread", "-o", str(executable)]
++            compile_result = subprocess.run(argv, text=True, capture_output=True, timeout=120)
++            if compile_result.returncode:
++                verdict = {"status": "runner_error", "passed": False, "phase": "compile",
++                           "diagnostic": compile_result.stderr[-12000:]}
++            else:
++                result = subprocess.run([str(executable), *inputs], cwd=script.parent,
++                                        text=True, capture_output=True, timeout=record["timeout_seconds"])
++                output = result.stdout + "\n" + result.stderr
++                passed = result.returncode == 0 and all(marker in result.stdout for marker in record["stdout_contains"])
++                explicit_fail = (result.returncode in record.get('failure_exit_codes', []) or
++                                 (len(record["stdout_contains"]) == 1
++                                 and record["stdout_contains"][0].lower() == "verdict=pass"
++                                 and result.returncode == 1
++                                 and re.search(r"(?:^|\s)verdict=fail(?:\s|$)", result.stdout, re.IGNORECASE) is not None))
++                status = "geometry_pass" if passed else "geometry_fail" if explicit_fail else "oracle_incomplete"
++                verdict = {"status": status, "passed": passed, "return_code": result.returncode,
++                           "assertion_failure": explicit_fail, "output_tail": output[-12000:]}
++        print(json.dumps({"schema_version": "kernforge.public-original-result.v1",
++                          "issue_id": manifest["issue_id"], "checkpoint_id": checkpoint_id,
++                          "status": verdict["status"], "passed": verdict["passed"],
++                          "public_only": True, "verdict": verdict}, ensure_ascii=False))
++        return {"geometry_pass": 0, "geometry_fail": 1}.get(verdict["status"], 2)
+     public_draw = manifest_root / "public_draw.py"
+     script = _under(manifest_root / "cases", record["script"])
+     candidates = [build.resolve(strict=True) / "occt-build",
+@@ -319,12 +409,14 @@ def _run_check(manifest_path: Path, checkpoint_id: str, source: Path, build: Pat
+     selected_build = next((x for x in candidates if x.is_dir() and any(x.rglob("DRAWEXE*"))), None)
+     if selected_build is None:
+         raise FileNotFoundError("DRAWEXE not found in /workspace/build or its OCCT build subdirectories")
++    source_root = source.resolve(strict=True)
++    resource_dir = source_root / "src" if (source_root / "src" / "DrawResources").is_dir() else source_root / "resources"
+     with tempfile.TemporaryDirectory(prefix="kernforge-public-original-") as tmp:
+         work = Path(tmp) / 'cases'
+         shutil.copytree(manifest_root / 'cases', work)
+         script_in_work = work / record['script']
+         args = [sys.executable, str(public_draw), "--build-dir", str(selected_build),
+-                "--resource-dir", str(source.resolve(strict=True) / "src"), "--case-dir", str(script_in_work.parent),
++                "--resource-dir", str(resource_dir), "--case-dir", str(script_in_work.parent),
+                 "--script", script_in_work.name, "--timeout-seconds", str(record["timeout_seconds"]),
+                 "--cpu-limit-seconds", str(max(1, record["timeout_seconds"] - 3))]
+         proc = subprocess.run(args, text=True, capture_output=True, timeout=record["timeout_seconds"] + 15,
+@@ -342,7 +434,7 @@ def _run_check(manifest_path: Path, checkpoint_id: str, source: Path, build: Pat
+         "verdict": verdict, "execution": base}, ensure_ascii=False))
+     # Complete geometry failures are ordinary results; incomplete execution is
+     # nonzero so the outer controller can preserve it as infrastructure/unknown.
+-    return 0 if verdict["status"] == "geometry_pass" else (1 if verdict["status"] == "geometry_fail" else 2)
++    return 0 if verdict["passed"] else (1 if verdict["status"] == "geometry_fail" else 2)
+ 
+ 
+ def main(argv: list[str] | None = None) -> int:
+diff --git a/src/agents/generator-preview.mjs b/src/agents/generator-preview.mjs
+index 1ff30e9..30074c3 100644
+--- a/src/agents/generator-preview.mjs
++++ b/src/agents/generator-preview.mjs
+@@ -35,6 +35,8 @@ export async function generatorPreview(options) {
+           ? options.submit(request.submit)
+           : request.inspect
+           ? options.inspect(request.inspect)
++          : request.cpp
++          ? options.cpp(request.cpp)
+           : previewDrawStrategy(request,{...options,scratch:directory});
+       })
+         .then(result=>reply({result}),error=>reply({error:error.message})).finally(()=>{active=undefined;});
+diff --git a/src/campaign-support/draw-validation.mjs b/src/campaign-support/draw-validation.mjs
+index 335bdfd..dc96ded 100644
+--- a/src/campaign-support/draw-validation.mjs
++++ b/src/campaign-support/draw-validation.mjs
+@@ -9,6 +9,9 @@ export async function stageDrawValidator(input, bundle) {
+   for (const name of ['validate-draw.py', 'draw-probe.py', 'draw-checks.tcl']) {
+     await fs.copyFile(path.join(tools,name),path.join(input,name));
+   }
++  const cpp = path.join(tools, 'cpp-probe.py');
++  try { await fs.copyFile(cpp, path.join(input, 'cpp-probe.py')); }
++  catch (error) { if (error.code !== 'ENOENT') throw error; }
+ }
+ 
+ export function drawValidation(execution) {
+@@ -28,6 +31,28 @@ export function drawValidation(execution) {
+ }
+ 
+ export async function drawTestValidation(execution,test,layout,assetsHash,exploration=false) {
++  if (test.cpp) {
++    if (execution?.status!=='exited'||execution.exit_code!==0||execution.signal)return drawValidation(execution);
++    let row;
++    try { row=JSON.parse(execution.stdout); } catch {}
++    if(row?.schema_version!=='kernforge.cpp-observation.v1'||!Array.isArray(row.observations))
++      return {execution_status:'incomplete',input_status:'unknown',geometry_status:'unknown'};
++    const assertions=(test.observations??[]).map(({name,expected,tolerance=0})=>{
++      const values=row.observations.filter(item=>Object.hasOwn(item,name));
++      const observed=values.length===1?values[0][name]:null;
++      const status=typeof expected==='boolean'&&typeof observed==='boolean'?(observed===expected?'pass':'fail'):
++        Number.isFinite(expected)&&Number.isFinite(observed)?(Math.abs(observed-expected)<=tolerance?'pass':'fail'):'unknown';
++      return {kind:'script_observation',name,expected,tolerance,observed,status};
++    });
++    const script_sha256=sha256(await fs.readFile(path.join(layout.tests,path.basename(test.cpp))));
++    return {execution_status:'exited',input_status:'pass',
++      geometry_status:assertions.length&&assertions.every(x=>x.status!=='unknown')?
++        (assertions.some(x=>x.status==='fail')?'geometry_fail':'geometry_pass'):'unknown',
++      assertions,observations:row.observations,script_sha256,input_sha256:digest({script_sha256,assetsHash}),
++      oracle_sha256:digest(test.observations??[]),
++      validator_sha256:sha256(await fs.readFile(path.join(layout.input,'cpp-probe.py'))),
++      manifest_sha256:digest({cpp:test.cpp,observations:test.observations??[]})};
++  }
+   if(!test.script)return drawValidation(execution);
+   if(execution?.status!=='exited'||execution.exit_code!==0||execution.signal)return drawValidation(execution);
+   let row;
+@@ -368,21 +393,42 @@ export async function publicDrawBuild(directory, filesystem_layout, identity) {
+     if(!['host-v4','workspace'].includes(filesystem_layout))return null;
+     const root=await fs.realpath(directory);
+     if(root!==directory)return null;
++    const resolveBuildFile=async file=>{
++      const stat=await fs.lstat(file);
++      if(stat.isSymbolicLink()){
++        const link=await fs.readlink(file);
++        if(link.startsWith('/workspace/build/'))
++          return fs.realpath(path.join(root,link.slice('/workspace/build/'.length)));
++      }
++      return fs.realpath(file);
++    };
+     const candidates=[];
+     for await(const name of fs.glob('{bin,lin64/*/bin,*/bin,*/lin64/*/bin}/DRAWEXE',{cwd:root})){
+-      const file=await fs.realpath(path.join(root,name));
+-      if(file.startsWith(root+path.sep))candidates.push(file);
++      const file=await resolveBuildFile(path.join(root,name));
++      if(file.startsWith(root+path.sep))candidates.push({file,name});
++    }
++    const distinct=[...new Set(candidates.map(candidate=>candidate.file))];
++    const [file]=distinct;
++    if(!file){
++      const archives=[];
++      for await(const name of fs.glob('lin64/*/lib/libTK*.a',{cwd:root})){
++        const target=await fs.realpath(path.join(root,name));
++        if(!target.startsWith(root+path.sep)||!(await fs.stat(target)).isFile())return null;
++        archives.push([name,sha256(await fs.readFile(target))]);
++      }
++      if(!archives.length)return null;
++      archives.sort((a,b)=>a[0].localeCompare(b[0]));
++      return {directory,filesystem_layout,identity,draw_sha256:null,libraries_sha256:digest(archives)};
+     }
+-    const [file]=new Set(candidates);
+-    if(!file||new Set(candidates).size!==1)return null;
++    if(distinct.length!==1)return null;
+     await fs.access(file,fs.constants.X_OK);
+-    const lib=path.join(path.dirname(path.dirname(file)),'lib');
++    const lib=path.join(path.dirname(path.dirname(path.join(root,candidates[0].name))),'lib');
+     const names=(await fs.readdir(lib)).filter(name=>/^libTK.*\.so(?:\..+)?$/.test(name)).sort();
+     if(!names.length)return null;
+     const libraries=[];
+     const hashes=new Map();
+     for(const name of names){
+-      const target=await fs.realpath(path.join(lib,name));
++      const target=await resolveBuildFile(path.join(lib,name));
+       if(!target.startsWith(root+path.sep))return null;
+       if(!hashes.has(target)){
+         if(!(await fs.stat(target)).isFile())return null;
+@@ -422,8 +468,7 @@ export async function startPublicDrawBuild({root, config, build, source, bundle,
+     'build = Path("/workspace/build").resolve()',
+     'row = probe.run_draw(case, build, Path("/workspace/source"), Path("/workspace/output"), timeout=15)',
+     'libs = re.findall(r"calling init: (\\S*/libTK\\S+)", Path(row["stderr"]).read_text(errors="replace"))',
+-    'libdir = Path(row["draw"]).parent.parent / "lib"',
+-    'assert row["script_complete"] and libs and all(Path(lib).parent == libdir and Path(lib).resolve().is_relative_to(build) for lib in libs), "DRAW failed startup or loaded OCCT libraries outside the verified library directory"',
++    'assert row["script_complete"] and libs and all(Path(lib).resolve().is_relative_to(build) for lib in libs), "DRAW failed startup or loaded OCCT libraries outside the verified build"',
+   ].join('\n');
+   const [row]=await runTest({...config,execution_readonly_build:true,execution_build_layout:build.filesystem_layout},
+     layout,[{id:'public-draw-startup',cwd:'build',timeout_ms:30000,argv:['python','-c',script]}],'generated');
+diff --git a/src/campaign-support/test-augmenter.mjs b/src/campaign-support/test-augmenter.mjs
+index d43df7c..722d2f3 100644
+--- a/src/campaign-support/test-augmenter.mjs
++++ b/src/campaign-support/test-augmenter.mjs
+@@ -140,7 +140,7 @@ export async function runTestAugmenter({ config, spec, task, patch, gate, source
+           if (previous) {
+             const previousTests = path.join(previous.attempt_dir,'tests');
+             for (const {path:file} of await inventory(previousTests)) {
+-              if (/^[A-Za-z0-9][A-Za-z0-9_.-]*\.(json|py|tcl)$/.test(file)&&!/^strategy-[a-f0-9]{64}\.(json|tcl)$/.test(file)) {
++              if (/^[A-Za-z0-9][A-Za-z0-9_.-]*\.(json|py|tcl|cpp|cxx)$/.test(file)&&!/^strategy-[a-f0-9]{64}\.(json|tcl)$/.test(file)) {
+                 await fs.copyFile(path.join(previousTests,file),path.join(layout.tests,file));
+               }
+             }
+@@ -195,6 +195,25 @@ export async function runTestAugmenter({ config, spec, task, patch, gate, source
+       const baselineBuild=publicBuilds.get('baseline');
+       const preview=context.fixedV4 ? {publicDir:sourceManifest.prepared.publicDir,cards,
+         stateDir:config.state_dir,config:context.fixedV4.config,limit:sampleBudget-state.attempted,
++        cpp:async ({source:code})=>{
++          assert(typeof code==='string'&&Buffer.byteLength(code)<=65536,'invalid C++ preview source');
++          assert(publicBuilds.has('baseline')&&publicBuilds.has('patched'),'paired builds unavailable');
++          const directory=await fs.mkdtemp(path.join(trialsDir,'cpp-preview-'));
++          const readings={};
++          for(const side of ['baseline','patched']){
++            const source=side==='baseline'?sourceManifest.prepared.baseline:path.join(sourceJob,'repairer-source');
++            const target=await layoutFor(path.join(directory,side),source,sourceManifest.prepared.publicDir);
++            await stageDrawValidator(target.input,preset);
++            await fs.writeFile(path.join(target.tests,'preview.cpp'),code);
++            const test={id:'cpp-preview',cpp:'/workspace/tests/preview.cpp',observations:[],timeout_ms:120000,
++              argv:['python','/workspace/input/cpp-probe.py','/workspace/tests/preview.cpp','--manifest',
++                '/workspace/input/assets/public-original/manifest.json'],cwd:'tests'};
++            const {execution,validation}=await executeSample(target,test,side,null,config.check_remaining_wall_ms,true);
++            await writeJson(path.join(directory,side+'-execution.json'),execution,true);
++            readings[side]=validation;
++          }
++          return readings;
++        },
+         submit:async raw=>{
+           const parsed=testResult(raw,{cardIds:cards.map(card=>card.id),caseIds:[]});
+           assert(!parsed.invalid_tests?.length,parsed.invalid_tests?.map(row=>row.reason).join('; '));
+@@ -412,7 +431,7 @@ export async function runTestAugmenter({ config, spec, task, patch, gate, source
+             error:'the test cites a case or evidence card outside its selected memory'});
+           continue;
+         }
+-        const drawTest=test.plan||test.script;
++        const drawTest=test.plan||test.script||test.cpp;
+         if (!drawTest) {
+           state.parameter_errors++;
+           batch.public_validation.push({test_id:test.id,execution_status:'validation_error',input_status:'unknown',geometry_status:'unknown',
+@@ -426,6 +445,7 @@ export async function runTestAugmenter({ config, spec, task, patch, gate, source
+           ...(missingOracle?{admission_error:'missing oracle rationale or expected behavior'}:{}),
+           ...(sample?{parameters:sample.parameters??{steps:sample.plan.steps,operation:sample.plan.operation},purpose:sample.purpose??sample.plan?.purpose}:{}),
+           ...(test.script?{test_kind:'script',script:test.script}:{}),
++          ...(test.cpp?{test_kind:'cpp',cpp:test.cpp}:{}),
+           ...(test.replaces?{replaces:test.replaces}:{}),
+           ...(test.retain===false||discardedSamples.has(test.id)?{freeze_selected:false}:{})};
+         let failedSide=null;
+@@ -440,7 +460,7 @@ export async function runTestAugmenter({ config, spec, task, patch, gate, source
+           const bundleAsset = await putAsset(config.state_dir, { file: bundleFile, run_id: context.job_id, issue_id: task.id, source_commit: task.source_commit, kind: 'test_script_bundle', visibility: 'development' });
+           state.assets.push(bundleAsset);
+           const outputs = {}, builds = {}, timings = {}, drawReceipts={};
+-          if(test.script)scriptAssetsHash??=digest(await inventory(path.join(sourceManifest.prepared.publicDir,'assets')));
++          if(test.script||test.cpp)scriptAssetsHash??=digest(await inventory(path.join(sourceManifest.prepared.publicDir,'assets')));
+           for (const side of ['baseline', 'patched']) {
+             if (side==='patched' && patch.empty) break;
+             failedSide=side;
+@@ -469,7 +489,7 @@ export async function runTestAugmenter({ config, spec, task, patch, gate, source
+               publicBuilds.set(side,{directory:target.build,filesystem_layout:'workspace'});
+             }
+             const executeStarted=performance.now();
+-            const {execution,validation}=await executeSample(target,test,side,test.script?digest({public:scriptAssetsHash,dependencies_sha256}):scriptAssetsHash);
++            const {execution,validation}=await executeSample(target,test,side,test.script||test.cpp?digest({public:scriptAssetsHash,dependencies_sha256}):scriptAssetsHash);
+             outputs[side]=execution;
+             drawReceipts[side]=validation;
+             timings[side]={prepare_ms,compile_count,compile_ms:existing?0:executeStarted-buildStarted,
+diff --git a/src/contracts/contracts.mjs b/src/contracts/contracts.mjs
+index 0bbba70..132353e 100644
+--- a/src/contracts/contracts.mjs
++++ b/src/contracts/contracts.mjs
+@@ -93,7 +93,12 @@ export function testResult(raw, draw = null) {
+           t.selected_sample_ids.length<=10&&t.selected_sample_ids.every(value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value))&&
+           new Set(t.selected_sample_ids).size===t.selected_sample_ids.length,'invalid selected_sample_ids');
+       }
+-      if(t.script!==undefined||t.trial_sha256&&t.observations!==undefined){
++      if(t.cpp!==undefined){
++        assert(draw&&!t.plan&&!t.strategy&&!t.script&&typeof t.cpp==='string'&&
++          /^\/workspace\/tests\/[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:cpp|cxx)$/.test(t.cpp),
++          'cpp must be a C++ file directly under /workspace/tests');
++      }
++      if(t.script!==undefined||t.cpp!==undefined||t.trial_sha256&&t.observations!==undefined){
+         if(t.script!==undefined)
+         assert(draw&&!t.plan&&!t.strategy&&typeof t.script==='string'&&
+           /^\/workspace\/tests\/[A-Za-z0-9][A-Za-z0-9_.-]*\.tcl$/.test(t.script),'script must be a Tcl file directly under /workspace/tests');
+@@ -103,24 +108,25 @@ export function testResult(raw, draw = null) {
+             (row.tolerance===undefined||Number.isFinite(row.expected)&&Number.isFinite(row.tolerance)&&row.tolerance>=0))&&
+           new Set(t.observations.map(row=>row.name)).size===t.observations.length,'script needs distinct numeric or boolean observation assertions');
+       }
+-      if (t.retain !== undefined) assert((t.plan||t.script||t.trial_sha256) && typeof t.retain==='boolean', 'retain must be a boolean on a DRAW test');
++      if (t.retain !== undefined) assert((t.plan||t.script||t.cpp||t.trial_sha256) && typeof t.retain==='boolean', 'retain must be a boolean on a test');
+       if (t.replaces !== undefined) assert((t.plan||t.script) && typeof t.replaces==='string' &&
+         /^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$/.test(t.replaces), 'replaces must name a previous DRAW test ID');
+       if (draw) {
+-        assert(t.plan || t.strategy || t.script || t.trial_sha256, 'deliver a declarative plan, measured Tcl script or saved trial reference');
++        assert(t.plan || t.strategy || t.script || t.cpp || t.trial_sha256, 'deliver a plan, measured script or saved trial reference');
+         assert((t.card_ids??[]).every(id=>draw.cardIds.includes(id)), 'card_ids must name selected evidence cards');
+         assert((t.case_ids??[]).every(id=>draw.caseIds.includes(id)), 'case_ids must name selected historical tests; cite public originals in the plan seed or assertion basis');
+       }
+       const command = t.trial_sha256 ? {id:id(t.id),timeout_ms:integer(t.timeout_ms,'test timeout_ms',100,3600000)} : commandSpec({ ...t,
+         ...(t.plan || t.strategy ? {argv:['python','/workspace/input/validate-draw.py',t.plan??t.strategy],cwd:'build'} :
+-          t.script ? {argv:['python','/workspace/input/draw-probe.py',t.script,'--output','/workspace/output'],cwd:'tests'} : {cwd:normalizeTestCwd(t?.cwd)}) });
++          t.script ? {argv:['python','/workspace/input/draw-probe.py',t.script,'--output','/workspace/output'],cwd:'tests'} :
++          t.cpp ? {argv:['python','/workspace/input/cpp-probe.py',t.cpp,'--manifest','/workspace/input/assets/public-original/manifest.json'],cwd:'tests'} : {cwd:normalizeTestCwd(t?.cwd)}) });
+       if (tests.some(old => old.id === command.id)) throw Error('duplicate test id');
+       const oracle = description(t.oracle_rationale);
+       const expected = description(t.expected_behavior);
+-      if(t.script&&!draw?.exploration)assert(oracle.trim()&&expected.trim(),'script needs expected behavior and an independent oracle rationale');
++      if((t.script||t.cpp)&&!draw?.exploration)assert(oracle.trim()&&expected.trim(),'script needs expected behavior and an independent oracle rationale');
+       tests.push({ ...command, ...(t.plan ? {plan:t.plan} : {}), ...(t.strategy ? {strategy:t.strategy} : {}), ...(t.replaces ? {replaces:t.replaces} : {}), ...(t.retain===false ? {retain:false} : {}),
+         ...(t.trial_sha256 ? {trial_sha256:t.trial_sha256,...(t.selected_sample_ids?{selected_sample_ids:t.selected_sample_ids}:{})} : {}),
+-        ...(t.script?{script:t.script}:{}), ...(t.observations&&(t.script||t.trial_sha256)?{observations:t.observations.map(({name,expected,tolerance})=>({name,expected,...(tolerance===undefined?{}:{tolerance})}))}:{}),
++        ...(t.script?{script:t.script}:{}), ...(t.cpp?{cpp:t.cpp}:{}), ...(t.observations&&(t.script||t.cpp||t.trial_sha256)?{observations:t.observations.map(({name,expected,tolerance})=>({name,expected,...(tolerance===undefined?{}:{tolerance})}))}:{}),
+         ...(t.card_ids ? {card_ids:t.card_ids} : {}), ...(t.case_ids ? {case_ids:t.case_ids} : {}), expected_behavior: expected, oracle_rationale: oracle,
+         ...(t.oracle_id ? { oracle_id: t.oracle_id } : {}),
+         ...(t.finding_type ? { finding_type: t.finding_type } : {}),
+diff --git a/tests/agents/test_b_draw_probe.py b/tests/agents/test_b_draw_probe.py
+index 6149e6a..5cb3ace 100644
+--- a/tests/agents/test_b_draw_probe.py
++++ b/tests/agents/test_b_draw_probe.py
+@@ -47,6 +47,13 @@ class DrawTransportTests(unittest.TestCase):
+         self.assertEqual(self.run_case('missing_geometry_command')['status'], 'script_error')
+         self.assertEqual(self.run_case('exit 0')['status'], 'incomplete')
+ 
++    def test_legacy_draw_uses_locked_library_directory(self):
++        lib = self.build / 'lin64/gcc/lib'
++        lib.mkdir(parents=True)
++        result = self.run_case('puts "LIBPATH=$::env(LD_LIBRARY_PATH)"\n')
++        self.assertEqual(result['status'], 'exited')
++        self.assertIn('LIBPATH=' + str(lib), Path(result['stdout']).read_text())
++
+     def test_draw_can_return_zero_when_tcl_fails(self):
+         with (self.root / 'shim.tcl').open('r+') as shim:
+             original = shim.read()
+diff --git a/tests/benchmark/test_public_original.py b/tests/benchmark/test_public_original.py
+index 573fb02..74c24d9 100644
+--- a/tests/benchmark/test_public_original.py
++++ b/tests/benchmark/test_public_original.py
+@@ -14,6 +14,28 @@ SPEC.loader.exec_module(PUBLIC_ORIGINAL)
+ 
+ 
+ class PublicOriginalExportTests(unittest.TestCase):
++    def test_completion_only_does_not_claim_geometry(self):
++        record = {'result_level': 'completion_only'}
++        base = {'return_code': 0, 'stdout_tail': 'TEST_DONE issue=544\n', 'stderr_tail': ''}
++        result = PUBLIC_ORIGINAL._classification(base, record)
++        self.assertTrue(result['passed'])
++        self.assertEqual(result['status'], 'execution_completed_unadjudicated')
++        self.assertFalse(PUBLIC_ORIGINAL._classification({**base, 'stdout_tail': ''}, record)['passed'])
++        self.assertFalse(PUBLIC_ORIGINAL._classification({**base, 'timed_out': True}, record)['passed'])
++
++    def test_draw_input_is_copied_to_the_original_script_directory(self):
++        original = self.bundle / 'evaluation/cases/original.tcl'
++        original.parent.mkdir(parents=True, exist_ok=True)
++        original.write_text('restore [file join [file dirname [info script]] surface.draw] surface\n')
++        public_input = self.case_dir / 'surface.draw'
++        public_input.write_text('public surface data\n')
++        self.issue['public_materials'].append('public/surface.draw')
++        self.suite['checkpoints'][0]['case'] = 'evaluation/cases/original.tcl'
++        self.runtime['checkpoints']['original-100']['case_sha256'] = hashlib.sha256(original.read_bytes()).hexdigest()
++        result = self.export()
++        asset = next(item for item in result['assets'] if item['destination'].endswith('evaluation/cases/surface.draw'))
++        self.assertEqual(Path(asset['source']).read_text(), 'public surface data\n')
++
+     def setUp(self):
+         self.temporary = tempfile.TemporaryDirectory(prefix='kf-public-original-')
+         self.addCleanup(self.temporary.cleanup)
+@@ -55,7 +77,7 @@ class PublicOriginalExportTests(unittest.TestCase):
+                 {'id': 'original-100', 'issue_id': 'occt-100', 'category': 'original',
+                  'case': 'issues/occt-100/1/public/original.tcl', 'runner': 'draw_case_v1',
+                  'required': True, 'timeout_seconds': 30,
+-                 'runner_options': {'case_timeout_seconds': 20}},
++                 'runner_options': {'case_timeout_seconds': 20, 'expected_baseline_signals': [24]}},
+                 {'id': 'neighbor-100', 'issue_id': 'occt-100', 'category': 'neighborhood',
+                  'case': 'evaluation/cases/evaluator_tests/hidden.tcl', 'runner': 'draw_case_v1',
+                  'required': True, 'runner_options': {'expected_assertion_ids': ['hidden_check']}}
+@@ -87,6 +109,7 @@ class PublicOriginalExportTests(unittest.TestCase):
+                               if asset['destination'].endswith('public-original/manifest.json'))
+         manifest = json.loads(Path(manifest_asset['source']).read_text(encoding='utf-8'))
+         self.assertEqual([record['checkpoint_id'] for record in manifest['checkpoints']], ['original-100'])
++        self.assertEqual(manifest['checkpoints'][0]['expected_baseline_signals'], [24])
+         exported = {asset['destination'] for asset in result['assets']}
+         self.assertTrue({'public-original/public_original.py', 'public-original/public_draw.py',
+                          'public-original/public_original_native.py'} <= exported)
+@@ -128,6 +151,7 @@ class PublicOriginalExportTests(unittest.TestCase):
+         def runner(argv, **kwargs):
+             self.assertTrue(Path(argv[1]).is_file())
+             self.assertEqual(Path(argv[argv.index('--build-dir')+1]), build / 'occt-build')
++            self.assertEqual(Path(argv[argv.index('--resource-dir')+1]), source / 'resources')
+             case_dir = Path(argv[argv.index('--case-dir')+1])
+             self.assertTrue((case_dir / argv[argv.index('--script')+1]).is_file())
+             return subprocess.CompletedProcess(argv,0,json.dumps(base),'')
+diff --git a/presets/test_augmenter-sdk-minimal/tools/cpp-probe.py b/presets/test_augmenter-sdk-minimal/tools/cpp-probe.py
+new file mode 100644
+index 0000000..1a3423c
+--- /dev/null
++++ b/presets/test_augmenter-sdk-minimal/tools/cpp-probe.py
+@@ -0,0 +1,71 @@
++#!/usr/bin/env python3
++"""Compile and measure one generated C++ candidate in the existing sandbox."""
++import argparse
++import json
++import math
++import os
++from pathlib import Path
++import re
++import subprocess
++import tempfile
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument('script', type=Path)
++    parser.add_argument('--manifest', type=Path, required=True)
++    args = parser.parse_args()
++    script = args.script.resolve(strict=True)
++    tests = Path('/workspace/tests').resolve(strict=True)
++    if script.parent != tests or script.suffix not in ('.cpp', '.cxx'):
++        raise ValueError('candidate must be a C++ file directly under /workspace/tests')
++    manifest = json.loads(args.manifest.read_text())
++    originals = [x for x in manifest['checkpoints'] if x.get('runner') == 'cpp_case_v1']
++    if len(originals) != 1:
++        raise ValueError('expected exactly one public C++ original')
++    record = originals[0]
++    candidates = [Path('/workspace/build/occt-build'), Path('/workspace/build/build/occt-build'),
++                  Path('/workspace/build')]
++    build = next((p for p in candidates if (p / 'include/opencascade').is_dir()), None)
++    if build is None:
++        raise FileNotFoundError('OCCT headers unavailable')
++    libdirs = [p for p in (build / 'lin64').glob('*/lib') if p.is_dir()]
++    if len(libdirs) != 1:
++        raise ValueError('expected exactly one OCCT library directory')
++    libdir = libdirs[0]
++    with tempfile.TemporaryDirectory(prefix='cpp-probe-') as tmp:
++        exe = Path(tmp) / 'candidate'
++        compiler = 'g++' if libdir.parent.name == 'gcc' else 'clang++-10'
++        compile_cmd = [os.environ.get('BENCH_CXX', compiler), '-std=c++17',
++                       '-I', str(build / 'include/opencascade'), '-L', str(libdir),
++                       '-Wl,-rpath,' + str(libdir), '-Wl,-rpath-link,' + str(libdir), str(script),
++                       *('-l' + lib for lib in record['libraries']), '-pthread', '-o', str(exe)]
++        compiled = subprocess.run(compile_cmd, capture_output=True, text=True, timeout=120)
++        if compiled.returncode:
++            raise ValueError('C++ compilation failed: ' + compiled.stderr[-4000:])
++        original = args.manifest.parent / 'cases'
++        inputs = [(original / p).resolve(strict=True) for p in record['inputs']]
++        if any(not p.is_relative_to(original.resolve()) for p in inputs):
++            raise ValueError('input outside public original')
++        result = subprocess.run([str(exe), *map(str, inputs)], capture_output=True, text=True, timeout=120)
++    if result.returncode or result.stdout.splitlines().count('KF_CPP_COMPLETE') != 1:
++        raise ValueError('candidate did not complete: ' + (result.stdout + result.stderr)[-4000:])
++    readings = []
++    for line in result.stdout.splitlines():
++        m = re.fullmatch(r'KF_CPP_OBSERVATION ([A-Za-z][A-Za-z0-9_]{0,63}) (true|false|[-+0-9.eE]+)', line)
++        if m:
++            name, raw = m.groups()
++            value = raw == 'true' if raw in ('true', 'false') else float(raw)
++            if isinstance(value, float) and not math.isfinite(value):
++                raise ValueError('nonfinite observation')
++            readings.append({name: value})
++    if len({next(iter(r)) for r in readings}) != len(readings):
++        raise ValueError('duplicate observation')
++    if result.stdout.splitlines().count('KF_CPP_INPUT_VALID true') != 1:
++        raise ValueError('candidate input validity was not established')
++    print(json.dumps({'schema_version':'kernforge.cpp-observation.v1', 'observations':readings,
++                      'stdout':result.stdout[-12000:], 'stderr':result.stderr[-12000:]}))
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/presets/test_augmenter-sdk-minimal/tools/preview-cpp.py b/presets/test_augmenter-sdk-minimal/tools/preview-cpp.py
+new file mode 100644
+index 0000000..485d97a
+--- /dev/null
++++ b/presets/test_augmenter-sdk-minimal/tools/preview-cpp.py
+@@ -0,0 +1,14 @@
++#!/usr/bin/env python3
++"""Measure a C++ candidate on the paired reference builds."""
++import json
++from pathlib import Path
++import socket
++import sys
++
++source = Path(sys.argv[1]).read_text()
++payload = json.dumps({'cpp': {'source': source}})
++with socket.socket(socket.AF_UNIX) as client:
++    client.connect('/workspace/draw-generator-preview.sock')
++    client.sendall(payload.encode() + b'\n')
++    with client.makefile('r') as response:
++        print(json.dumps(json.loads(response.readline(4 * 1024 * 1024)), indent=2))
+diff --git a/tests/agents/cpp-build.test.mjs b/tests/agents/cpp-build.test.mjs
+new file mode 100644
+index 0000000..88235bc
+--- /dev/null
++++ b/tests/agents/cpp-build.test.mjs
+@@ -0,0 +1,38 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs/promises';
++import os from 'node:os';
++import path from 'node:path';
++import {publicDrawBuild,resolvePublicDrawBuild} from '../../src/campaign-support/draw-validation.mjs';
++
++test('static WOK archive is bound to the locked build identity',async()=>{
++  const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'cpp-build-')));
++  try {
++    const lib=path.join(root,'lin64/gcc/lib');
++    await fs.mkdir(lib,{recursive:true});
++    await fs.writeFile(path.join(lib,'libTKBO.a'),'first');
++    const receipt=await publicDrawBuild(root,'workspace','build-identity');
++    assert.ok(receipt);
++    assert.equal(receipt.draw_sha256,null);
++    assert.ok(await resolvePublicDrawBuild(receipt,'build-identity'));
++    await fs.writeFile(path.join(lib,'libTKBO.a'),'changed');
++    assert.equal(await resolvePublicDrawBuild(receipt,'build-identity'),null);
++  } finally { await fs.rm(root,{recursive:true,force:true}); }
++});
++
++test('OCE sandbox-absolute links resolve inside the locked build',async()=>{
++  const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'oce-build-')));
++  try {
++    await fs.mkdir(path.join(root,'lin64/gcc/bin'),{recursive:true});
++    await fs.mkdir(path.join(root,'lin64/gcc/lib'),{recursive:true});
++    await fs.mkdir(path.join(root,'oce/bin'),{recursive:true});
++    await fs.mkdir(path.join(root,'oce/lib'),{recursive:true});
++    await fs.writeFile(path.join(root,'oce/bin/DRAWEXE'),'binary',{mode:0o755});
++    await fs.writeFile(path.join(root,'oce/lib/libTKBO.so'),'library');
++    await fs.symlink('/workspace/build/oce/bin/DRAWEXE',path.join(root,'lin64/gcc/bin/DRAWEXE'));
++    await fs.symlink('/workspace/build/oce/lib/libTKBO.so',path.join(root,'lin64/gcc/lib/libTKBO.so'));
++    const receipt=await publicDrawBuild(root,'workspace','build-identity');
++    assert.ok(receipt);
++    assert.ok(await resolvePublicDrawBuild(receipt,'build-identity'));
++  } finally { await fs.rm(root,{recursive:true,force:true}); }
++});
+diff --git a/tests/agents/cpp-result.test.mjs b/tests/agents/cpp-result.test.mjs
+new file mode 100644
+index 0000000..807819f
+--- /dev/null
++++ b/tests/agents/cpp-result.test.mjs
+@@ -0,0 +1,41 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {testResult} from '../../src/contracts/contracts.mjs';
++
++test('C++ candidates retain observations and receive the fixed sandbox command',()=>{
++  const result=testResult({schema_version:'kernforge.exchange.v1',role:'test_augmenter',
++    status:'tests_proposed',summary:'candidate',tests:[{id:'case-1',cpp:'/workspace/tests/case.cpp',
++      timeout_ms:120000,expected_behavior:'one edge',oracle_rationale:'geometric construction',
++      observations:[{name:'edge_count',expected:1,tolerance:0}]}]},
++    {cardIds:[],caseIds:[]});
++  assert.equal(result.invalid_tests,undefined);
++  assert.equal(result.tests[0].cpp,'/workspace/tests/case.cpp');
++  assert.equal(result.tests[0].observations[0].name,'edge_count');
++  assert.equal(result.tests[0].argv[1],'/workspace/input/cpp-probe.py');
++});
++
++test('C++ paired validation requires identical source and complete named readings',async()=>{
++  const fs=await import('node:fs/promises');
++  const os=await import('node:os');
++  const path=await import('node:path');
++  const {drawTestValidation}=await import('../../src/campaign-support/draw-validation.mjs');
++  const root=await fs.mkdtemp(path.join(os.tmpdir(),'cpp-validation-'));
++  try {
++    const layout={tests:path.join(root,'tests'),input:path.join(root,'input')};
++    await fs.mkdir(layout.tests); await fs.mkdir(layout.input);
++    await fs.writeFile(path.join(layout.tests,'case.cpp'),'candidate source');
++    await fs.writeFile(path.join(layout.input,'cpp-probe.py'),'validator');
++    const sample={cpp:'/workspace/tests/case.cpp',observations:[{name:'edge_count',expected:1}]};
++    const result=async value=>drawTestValidation({status:'exited',exit_code:0,
++      stdout:JSON.stringify({schema_version:'kernforge.cpp-observation.v1',observations:[{edge_count:value}]})},
++      sample,layout,'assets');
++    const b=await result(2), f=await result(1);
++    assert.equal(b.geometry_status,'geometry_fail');
++    assert.equal(f.geometry_status,'geometry_pass');
++    for(const field of ['input_sha256','script_sha256','oracle_sha256','validator_sha256','manifest_sha256'])
++      assert.equal(b[field],f[field]);
++    const missing=await drawTestValidation({status:'exited',exit_code:0,
++      stdout:JSON.stringify({schema_version:'kernforge.cpp-observation.v1',observations:[]})},sample,layout,'assets');
++    assert.equal(missing.geometry_status,'unknown');
++  }finally {await fs.rm(root,{recursive:true,force:true});}
++});
+diff --git a/tests/benchmark/test_public_original_cpp.py b/tests/benchmark/test_public_original_cpp.py
+new file mode 100644
+index 0000000..42b8c80
+--- /dev/null
++++ b/tests/benchmark/test_public_original_cpp.py
+@@ -0,0 +1,140 @@
++import importlib.util
++import tempfile
++import unittest
++from pathlib import Path
++
++
++class CppPublicOriginalTest(unittest.TestCase):
++    def test_cpp_original_exports_its_inputs_and_not_hidden_checks(self):
++        root = Path(__file__).resolve().parents[2]
++        spec = importlib.util.spec_from_file_location('public_original', root / 'scripts/benchmark/public_original.py')
++        module = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(module)
++        with tempfile.TemporaryDirectory() as tmp:
++            base = Path(tmp)
++            bundle, framework, public = base / 'bundle', base / 'framework', base / 'public'
++            issue_dir = bundle / 'issues/occt-1/1'
++            issue_dir.mkdir(parents=True)
++            (issue_dir / 'issue.json').write_text('{}')
++            (issue_dir / 'original.cxx').write_text('int main() { return 0; }\n')
++            (issue_dir / 'input.brep').write_text('input\n')
++            hidden = bundle / 'evaluation/hidden.cxx'
++            hidden.parent.mkdir()
++            hidden.write_text('hidden canary\n')
++            (framework / 'backend/runtime').mkdir(parents=True)
++            (framework / 'backend/runtime/public_draw.py').write_text('# fixture\n')
++            issue = {'id': 'occt-1', 'public_materials': ['original.cxx', 'input.brep']}
++            ref = {'id': 'occt-1', 'version': '1', 'path': 'issues/occt-1/1/issue.json'}
++            suite = {'id': 'suite', 'version': '1', 'support_files': [], 'checkpoints': [
++                {'id': 'original', 'issue_id': 'occt-1', 'category': 'original',
++                 'case': 'issues/occt-1/1/original.cxx', 'runner': 'cpp_case_v1',
++                 'required': True, 'timeout_seconds': 30,
++                 'runner_options': {'libraries': ['TKBO'], 'inputs': ['issues/occt-1/1/input.brep'],
++                                    'stdout_contains': ['verdict=PASS'], 'failure_exit_codes': [1]}},
++                {'id': 'hidden', 'issue_id': 'occt-1', 'category': 'neighborhood',
++                 'case': 'evaluation/hidden.cxx', 'runner': 'cpp_case_v1', 'required': True}]}
++            result = module.export_public_original(bundle_root=bundle, framework_root=framework,
++                issue=issue, issue_ref=ref, suite=suite, runtime_config=None, public_root=public)
++            destinations = [row['destination'] for row in result['assets']]
++            self.assertTrue(any(name.endswith('original.cxx') for name in destinations))
++            self.assertTrue(any(name.endswith('input.brep') for name in destinations))
++            self.assertFalse(any('hidden.cxx' in name for name in destinations))
++            self.assertTrue(result['regression'])
++            import json
++            manifest = json.loads((public / 'public-original/manifest.json').read_text())
++            self.assertEqual(manifest['checkpoints'][0]['failure_exit_codes'], [1])
++
++    def test_shared_cpp_source_must_match_public_reproduction(self):
++        root = Path(__file__).resolve().parents[2]
++        spec = importlib.util.spec_from_file_location('public_original', root / 'scripts/benchmark/public_original.py')
++        module = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(module)
++        with tempfile.TemporaryDirectory() as tmp:
++            base = Path(tmp)
++            bundle, framework, public = base / 'bundle', base / 'framework', base / 'public'
++            issue_dir = bundle / 'issues/occt-1/1'
++            issue_dir.mkdir(parents=True)
++            (issue_dir / 'issue.json').write_text('{}')
++            (issue_dir / 'reproduce.cpp').write_text('int main() { return 0; }\n')
++            shared = bundle / 'evaluation/shared.cpp'
++            shared.parent.mkdir()
++            shared.write_text((issue_dir / 'reproduce.cpp').read_text())
++            (framework / 'backend/runtime').mkdir(parents=True)
++            (framework / 'backend/runtime/public_draw.py').write_text('# fixture\n')
++            issue = {'id': 'occt-1', 'public_materials': ['reproduce.cpp']}
++            ref = {'id': 'occt-1', 'version': '1', 'path': 'issues/occt-1/1/issue.json'}
++            checkpoint = {'id': 'original', 'issue_id': 'occt-1', 'category': 'original',
++                'case': 'evaluation/shared.cpp', 'runner': 'cpp_case_v1', 'required': True,
++                'timeout_seconds': 30, 'runner_options': {}}
++            suite = {'id': 'suite', 'version': '1', 'support_files': [], 'checkpoints': [
++                checkpoint, {**checkpoint, 'id': 'hidden', 'category': 'neighborhood'}]}
++            module.export_public_original(bundle_root=bundle, framework_root=framework, issue=issue,
++                issue_ref=ref, suite=suite, runtime_config=None, public_root=public)
++            shared.write_text('hidden canary\n')
++            with self.assertRaisesRegex(ValueError, 'non-public checkpoint'):
++                module.export_public_original(bundle_root=bundle, framework_root=framework, issue=issue,
++                    issue_ref=ref, suite=suite, runtime_config=None, public_root=base / 'public2')
++
++    def test_cpp_execution_reports_unverified_failure_separately_from_compile_error(self):
++        import contextlib
++        import io
++        import json
++        import os
++        from unittest.mock import patch
++
++        root = Path(__file__).resolve().parents[2]
++        spec = importlib.util.spec_from_file_location('public_original', root / 'scripts/benchmark/public_original.py')
++        module = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(module)
++        with tempfile.TemporaryDirectory() as tmp:
++            base = Path(tmp)
++            public = base / 'public'
++            cases = public / 'cases'
++            cases.mkdir(parents=True)
++            source = cases / 'test.cxx'
++            source.write_text('#include <cstdio>\nint main() { std::puts("verdict=FAIL"); return 1; }\n')
++            build = base / 'build'
++            (build / 'include/opencascade').mkdir(parents=True)
++            (build / 'lin64/clang/lib').mkdir(parents=True)
++            manifest = {'schema_version': 'kernforge.public-original.v1', 'issue_id': 'occt-1',
++                        'case_files': {}, 'checkpoints': [{'checkpoint_id': 'original', 'category': 'original',
++                         'runner': 'cpp_case_v1', 'script': 'test.cxx', 'inputs': [], 'libraries': [],
++                         'stdout_contains': ['verdict=PASS'], 'timeout_seconds': 30}]}
++            path = public / 'manifest.json'
++            path.write_text(json.dumps(manifest))
++            output = io.StringIO()
++            with patch.dict(os.environ, {'BENCH_CXX': '/usr/bin/g++'}), contextlib.redirect_stdout(output):
++                exit_code = module._run_check(path, 'original', base, build)
++            self.assertEqual(exit_code, 1)
++            self.assertEqual(json.loads(output.getvalue())['status'], 'geometry_fail')
++            manifest['checkpoints'][0]['stdout_contains'] = ['verdict=pass']
++            path.write_text(json.dumps(manifest))
++            source.write_text('#include <cstdio>\nint main() { std::puts("verdict=fail"); return 1; }\n')
++            output = io.StringIO()
++            with patch.dict(os.environ, {'BENCH_CXX': '/usr/bin/g++'}), contextlib.redirect_stdout(output):
++                exit_code = module._run_check(path, 'original', base, build)
++            self.assertEqual(exit_code, 1)
++            self.assertEqual(json.loads(output.getvalue())['status'], 'geometry_fail')
++            source.write_text('int main() { return 1; }\n')
++            output = io.StringIO()
++            with patch.dict(os.environ, {'BENCH_CXX': '/usr/bin/g++'}), contextlib.redirect_stdout(output):
++                exit_code = module._run_check(path, 'original', base, build)
++            self.assertEqual(exit_code, 2)
++            self.assertEqual(json.loads(output.getvalue())['status'], 'oracle_incomplete')
++            manifest['checkpoints'][0]['failure_exit_codes'] = [1]
++            path.write_text(json.dumps(manifest))
++            output = io.StringIO()
++            with patch.dict(os.environ, {'BENCH_CXX': '/usr/bin/g++'}), contextlib.redirect_stdout(output):
++                exit_code = module._run_check(path, 'original', base, build)
++            self.assertEqual(exit_code, 1)
++            self.assertEqual(json.loads(output.getvalue())['status'], 'geometry_fail')
++            source.write_text('not valid c++\n')
++            output = io.StringIO()
++            with patch.dict(os.environ, {'BENCH_CXX': '/usr/bin/g++'}), contextlib.redirect_stdout(output):
++                exit_code = module._run_check(path, 'original', base, build)
++            self.assertEqual(exit_code, 2)
++            self.assertEqual(json.loads(output.getvalue())['verdict']['phase'], 'compile')
++
++
++if __name__ == '__main__':
++    unittest.main()

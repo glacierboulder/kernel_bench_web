@@ -112,6 +112,9 @@ class CleanupHookTest(unittest.TestCase):
     @patch('verify_integrated.normalize_suite_case_material')
     @patch('verify_integrated.validate_bundle')
     def test_cleanup_runs_only_after_sample_and_control_pass(self, bundle, normalize, install, execute, clean):
+        bundle.return_value = {'groups': {'single': {
+            'kind': 'single', 'members': [{'issue_id': 'occt-32578'}],
+            'evaluation_suite': {'id': 'occt-32578-suite', 'version': '1'}}}}
         normalize.side_effect = lambda _bundle, _catalog, suite, _frozen: (suite, [])
         clean.return_value = {'status': 'completed'}
         def verdict(checkpoint, **kwargs):

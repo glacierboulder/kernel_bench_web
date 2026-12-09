@@ -203,7 +203,8 @@ def freeze_catalog_task(task: dict, run_root: Path | str, *, suite_override: dic
 
     from .occt_runtime import configuration, RUNTIME
     runtime_config = configuration(bundle["root"], suite_value)
-    common_build = runtime_config is not None and "toolchain_build_sha256" not in runtime_config
+    common_build = (runtime_config is not None and "toolchain_build_sha256" not in runtime_config
+                    and not runtime_config.get('build_helper', {}).get('path', '').endswith('/wok_build.py'))
     for item in ("build.sh", "run_draw_case.py"):
         src = bundle["root"] / "tools" / toolchain_value.get("tools_directory",source["toolchain"]) / item
         if src.is_symlink() or not src.is_file():

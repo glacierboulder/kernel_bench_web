@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "issue_id": "occt-544",
+  "baseline": {
+    "commit": "3e80fad1779e4fab620d1ab1982bfd7722b6c92b",
+    "git_tree": "68280064c3c376b5ff59f5e8d7f14295d4ab5050",
+    "changed_source_sha256": "71d279f326bbec2507b08b715c85b1fe5232578e158d2848657dd19afbe772c8"
+  },
+  "reference": {
+    "commit": "7ed396b0ebb33a12cc15714b2c83ae7e29825950",
+    "parent": "2398b87d3682697177b04585c1bab83c115b928f",
+    "git_tree": "402b23785798bc994bd3359dd9736ee68a784950",
+    "pull_request": "https://github.com/Open-Cascade-SAS/OCCT/pull/557",
+    "patch": "reference.patch",
+    "patch_sha256": "a85d211c1e04ab02291e5e6f8907cac7304a1b143501f45eb0eb978e572cc0b4",
+    "changed_source_sha256": "d78ecec485633d2f898f8af534906737f0fa99d36f51c9eab9a7c8e93f50f4f8"
+  },
+  "qualification": {
+    "toolchain": "clang-10",
+    "optimization_flags": "-O1 -DNDEBUG",
+    "compiler_jobs": 1,
+    "replay_contract": "original draw_test_done_v1 completes on F and reaches the recorded CPU-limit signal on B",
+    "reference_result": {
+      "status": "execution_completed_unadjudicated",
+      "return_code": 0,
+      "test_done_marker": true,
+      "elapsed_seconds": 0.115
+    },
+    "baseline_result": {
+      "status": "cpu_limit",
+      "signal": 24,
+      "elapsed_seconds": 57.132
+    },
+    "runtime_artifact": "data/cpp-compat-validation/issue-544-official/replay-results-long.json"
+  }
+}

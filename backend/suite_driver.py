@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 from pathlib import Path, PurePosixPath
 import resource
+import re
 import shutil
 import subprocess
 import sys
@@ -21,6 +23,67 @@ def _resolve(root: Path, value: str) -> Path:
     if not target.is_relative_to(root.resolve()) or not target.is_file():
         raise ValueError("case material is missing or escapes the frozen case root")
     return target
+
+
+def _resolve_build_path(path: Path, build: Path, source: Path, *, system_headers: bool = False) -> Path:
+    """Resolve sandbox-created links against the corresponding local roots."""
+    roots = {build.resolve(), source.resolve()}
+    if system_headers:
+        roots.update((Path('/usr/include').resolve(), (Path(sys.prefix) / 'include').resolve()))
+    roots = sorted(roots, key=lambda p: len(p.parts), reverse=True)
+    current = Path(os.path.abspath(path))
+    for _ in range(41):
+        root = next((r for r in roots if current.is_relative_to(r)), None)
+        if root is None:
+            raise ValueError('build link escapes locked build and source')
+        parts = current.relative_to(root).parts
+        cursor = root
+        for index, part in enumerate(parts):
+            cursor /= part
+            if not cursor.is_symlink():
+                continue
+            target = Path(os.readlink(cursor))
+            for mount, actual in (('/workspace/build', build), ('/workspace/source', source)):
+                if target.is_absolute() and target.is_relative_to(mount):
+                    target = actual.resolve() / target.relative_to(mount)
+                    break
+            current = Path(os.path.abspath((target if target.is_absolute() else cursor.parent / target).joinpath(*parts[index + 1:])))
+            break
+        else:
+            if not current.is_file():
+                raise FileNotFoundError(current)
+            return current
+    raise ValueError('too many build symlinks')
+
+
+def _host_build_directory(directory: Path, build: Path, source: Path, work: Path, *, headers: bool) -> Path:
+    if not directory.is_dir():
+        return directory
+    entries = list(directory.iterdir())
+    virtual_links = any(p.is_symlink() and (os.readlink(p).startswith(('/workspace/build/', '/workspace/source/'))
+                                           or not p.exists()) for p in entries)
+    header = directory / 'Standard.hxx'
+    include_pattern = re.compile(rb'(^\s*#\s*include\s*")/workspace/(source|build)/', re.M)
+    virtual_include = headers and header.is_file() and bool(include_pattern.search(header.read_bytes()))
+    if not virtual_links and not virtual_include:
+        return directory
+    mapped = Path(tempfile.mkdtemp(prefix='occt-includes-' if headers else 'occt-libraries-', dir=work))
+    for entry in entries:
+        try:
+            target = _resolve_build_path(entry, build, source, system_headers=headers) if entry.is_symlink() else entry
+        except FileNotFoundError:
+            continue
+        if not target.is_file():
+            continue
+        destination = mapped / entry.name
+        if headers:
+            contents = target.read_bytes()
+            mounts = {b'source': str(source.resolve()).encode(), b'build': str(build.resolve()).encode()}
+            contents = include_pattern.sub(lambda match: match.group(1) + mounts[match.group(2)] + b'/', contents)
+            destination.write_bytes(contents)
+        else:
+            destination.symlink_to(target)
+    return mapped
 
 
 def _limits(cpu: int, memory_gib: int):
@@ -59,6 +122,8 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
                  "--resource-dir",str(resources),"--case-dir",str(case.parent),
                  "--script",case.name,
                  "--timeout-seconds",str(timeout),"--cpu-limit-seconds",str(max(1,timeout-3))]
+        if checkpoint.get('oracle') == 'draw_test_done_v1':
+            command.append('--completion-only')
         env = os.environ.copy()
         env["CASROOT"] = str(source)
         # Trusted writable copy of the frozen suite; never supplied by the agent.
@@ -89,22 +154,26 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
         raise ValueError("C++ case exceeds 10 MiB")
     libraries=options.get("libraries",[])
     inputs=[_resolve(case_root,item) for item in options.get("inputs",[])]
-    compiler=os.environ.get("BENCH_CXX","clang++-10")
     legacy_layout=options.get("legacy_clang_layout",False)
-    flavor="clang" if legacy_layout else os.environ.get("BENCH_TOOLCHAIN_NAME","clang")
+    available=[p for p in (build/"lin64").glob("*/lib") if p.is_dir()]
+    detected=available[0].parent.name if len(available)==1 else "clang"
+    flavor="clang" if legacy_layout else os.environ.get("BENCH_TOOLCHAIN_NAME",detected)
+    compiler=os.environ.get("BENCH_CXX","g++" if flavor=="gcc" else "clang++-10")
     library_dir=build/"lin64"/flavor/"lib"
     include_dir=build/"include"/"opencascade"
-    if legacy_layout and not include_dir.is_dir():
+    if legacy_layout and not include_dir.is_dir() and (build/"inc").is_dir():
         include_dir=build/"inc"
+    include_dir=_host_build_directory(include_dir,build,source,work,headers=True)
+    library_dir=_host_build_directory(library_dir,build,source,work,headers=False)
     executable=work/(str(checkpoint["id"])+".exe")
     compile_argv=[compiler,"-std=c++17","-I",str(include_dir),"-L",str(library_dir),
-                  f"-Wl,-rpath,{library_dir}",str(case),*("-l"+name for name in libraries),
-                  "-o",str(executable)]
+                  f"-Wl,-rpath,{library_dir}",f"-Wl,-rpath-link,{library_dir}",str(case),*("-l"+name for name in libraries),
+                  "-pthread","-o",str(executable)]
     compiled=_run(compile_argv,cwd=work,timeout=120,cpu=110,memory_gib=4)
     if compiled["return_code"]!=0:
         return {"passed":False,"phase":"compile","result":compiled}
     runtime_env=None
-    if legacy_layout:
+    if legacy_layout or library_dir.is_dir():
         runtime_env=os.environ.copy()
         runtime_env["LD_LIBRARY_PATH"]=os.pathsep.join(part for part in (
             str(library_dir), runtime_env.get("BENCH_EXTRA_LIBRARY_PATH"), runtime_env.get("LD_LIBRARY_PATH")
@@ -114,6 +183,32 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
     markers=options.get("stdout_contains",["TEST_DONE"])
     passed=(tested["return_code"]==0 and not tested["timed_out"]
             and all(marker in tested["output_tail"] for marker in markers))
+    if "observations" in options:
+        output=tested["output_tail"]
+        matches=re.findall(r'^KF_CPP_OBSERVATION ([A-Za-z][A-Za-z0-9_]{0,63}) (true|false|[-+0-9.eE]+)$',output,re.M)
+        values={}
+        for name,raw in matches:
+            try:
+                value=(raw=="true") if raw in ("true","false") else float(raw)
+            except ValueError:
+                continue
+            if name in values or (type(value)==float and not math.isfinite(value)):
+                values[name]=None
+            else:
+                values[name]=value
+        assertions=[]
+        for item in options["observations"]:
+            value=values.get(item["name"])
+            expected=item["expected"]
+            valid=(type(value)==bool if type(expected)==bool else type(value)==float)
+            matched=(value==expected if type(expected)==bool else abs(value-expected)<=item.get("tolerance",0)) if valid else False
+            assertions.append({"name":item["name"],"status":"pass" if matched else "fail" if valid else "unknown","observed":value})
+        completed=(passed and output.splitlines().count("KF_CPP_INPUT_VALID true")==1 and
+                   output.splitlines().count("KF_CPP_COMPLETE")==1 and
+                   all(item["status"]!="unknown" for item in assertions))
+        status=("geometry_pass" if all(item["status"]=="pass" for item in assertions) else "geometry_fail") if completed else "oracle_incomplete"
+        tested.update(protocol="occt-checkpoint-v1",status=status,oracle_ran=completed,assertions=assertions)
+        return {"passed":status=="geometry_pass","compile":compiled,"result":tested}
     return {"passed":passed,"compile":compiled,"result":tested}
 
 

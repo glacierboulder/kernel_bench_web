@@ -70,6 +70,29 @@ class BatchTest(unittest.TestCase):
                 batch.run_case, batch.os.statvfs = old_run, old_statvfs
             self.assertEqual(set(calls), {('first', 'build'), ('first', 'run'), ('second', 'build'), ('second', 'run')})
 
+    def test_required_qualification_runs_before_agent_and_failure_blocks_it(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / 'preflight.json').write_text(json.dumps({'selected': [
+                {'issue': 'good', 'qualification_required': True},
+                {'issue': 'bad', 'qualification_required': True}]}))
+            calls = []
+            async def fake_run(_root, issue, mode):
+                calls.append((issue, mode))
+                return int((issue, mode) == ('bad', 'qualify'))
+            old_run, old_statvfs = batch.run_case, batch.os.statvfs
+            batch.run_case = fake_run
+            batch.os.statvfs = lambda _: types.SimpleNamespace(f_bavail=100 * 1024**3, f_frsize=1)
+            try:
+                asyncio.run(asyncio.wait_for(batch.main(root, require_pilot=False), 5))
+            finally:
+                batch.run_case, batch.os.statvfs = old_run, old_statvfs
+            self.assertLess(calls.index(('good', 'qualify')), calls.index(('good', 'run')))
+            self.assertIn(('bad', 'qualify'), calls)
+            self.assertNotIn(('bad', 'run'), calls)
+            results = json.loads((root / 'batch-summary.json').read_text())['results']
+            self.assertTrue(any(r['issue'] == 'bad' and r['stage'] == 'qualify' for r in results))
+
 
 if __name__ == '__main__':
     unittest.main()

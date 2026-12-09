@@ -16,7 +16,17 @@ def verify(root, issue, checkpoint_ids):
     project = Path(__file__).resolve().parents[3]
     bench = project / 'benchmarks/occt'
     case = root / 'cases' / issue
-    suite_path = bench / (f'evaluation/suites/new/{issue}/1.json' if issue == 'occt-25111' else f'evaluation/suites/{issue}-suite/1.json')
+    bundle = validate_bundle(bench)
+    groups = [group for group in bundle['groups'].values()
+              if group['kind'] == 'single' and len(group['members']) == 1
+              and group['members'][0]['issue_id'] == issue]
+    if len(groups) != 1:
+        raise ValueError('issue does not identify exactly one single-issue group')
+    reference = groups[0]['evaluation_suite']
+    catalog = json.loads((bench / 'catalog.json').read_text())
+    entry = next(row for row in catalog['evaluation_suites']
+                 if row['id'] == reference['id'] and row['version'] == reference['version'])
+    suite_path = bench / entry['path']
     suite = json.loads(suite_path.read_text())
     selected = [row for row in suite['checkpoints'] if row['id'] in checkpoint_ids]
     if len(selected) != len(checkpoint_ids):
@@ -27,8 +37,7 @@ def verify(root, issue, checkpoint_ids):
         work = Path(temp)
         (work / 'legacy/scripts').mkdir(parents=True)
         frozen = work / 'bundle'
-        catalog = json.loads((bench / 'catalog.json').read_text())
-        suite, _ = normalize_suite_case_material(validate_bundle(bench), catalog, suite, frozen)
+        suite, _ = normalize_suite_case_material(bundle, catalog, suite, frozen)
         selected = [row for row in suite['checkpoints'] if row['id'] in checkpoint_ids]
         control_checkpoints = [row for row in suite['checkpoints'] if row['category'] == 'regression']
         install(bench, suite, work, case_root=frozen)
@@ -44,10 +53,17 @@ def verify(root, issue, checkpoint_ids):
                 base = detail.get('raw_result', {}).get('base_runner', detail)
                 row[side + '_evidence'] = {key: base.get(key) for key in
                     ('failed_assertions', 'assertions', 'timed_out', 'infrastructure_tcl_error', 'occt_error_detected')}
+                if checkpoint['runner'] == 'cpp_case_v1' and base.get('protocol') == 'occt-checkpoint-v1':
+                    assertions = base.get('assertions', [])
+                    row[side + '_evidence']['failed_assertions'] = sum(item.get('status') == 'fail' for item in assertions)
             failure = row['baseline_evidence']
             row['matches'] = ((row['baseline'], row['patched']) == ('failed', 'passed') and
                               (failure['failed_assertions'] or 0) > 0 and not failure['timed_out'] and
                               not failure['infrastructure_tcl_error'])
+            if checkpoint['runner'] == 'cpp_case_v1':
+                b_assertions = row['baseline_evidence']['assertions'] or []
+                f_assertions = row['patched_evidence']['assertions'] or []
+                row['matches'] = row['matches'] and [a['name'] for a in b_assertions] == [a['name'] for a in f_assertions]
             results.append(row)
             print(json.dumps(row), flush=True)
         for checkpoint in control_checkpoints:

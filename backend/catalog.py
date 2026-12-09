@@ -287,7 +287,7 @@ def validate_bundle(bundle_root: Path | str) -> dict[str, Any]:
                         f"checkpoint {identity} cannot set runner_options.script; "
                         "case is the only DRAW script path"
                     )
-                _fields(options,set(),{"case_timeout_seconds","expected_assertion_ids","expected_failure_lines","pending_requirements"},"DRAW runner options")
+                _fields(options,set(),{"case_timeout_seconds","expected_assertion_ids","expected_failure_lines","expected_baseline_signals","pending_requirements"},"DRAW runner options")
                 assertion_ids=options.get('expected_assertion_ids')
                 if assertion_ids is not None and (not isinstance(assertion_ids,list) or not assertion_ids or
                         any(not isinstance(x,str) or not re.fullmatch(r'[A-Za-z0-9_.:-]+',x) for x in assertion_ids) or
@@ -303,10 +303,22 @@ def validate_bundle(bundle_root: Path | str) -> dict[str, Any]:
                     raise CatalogError('expected_failure_lines must contain nonempty single-line signatures')
                 if failure_lines and not assertion_ids:
                     raise CatalogError('failure signatures require an assertion contract')
+                expected_signals=options.get('expected_baseline_signals',[])
+                if (not isinstance(expected_signals,list) or
+                        any(type(signal) is not int or not 1 <= signal <= 64 for signal in expected_signals) or
+                        len(set(expected_signals)) != len(expected_signals)):
+                    raise CatalogError('expected_baseline_signals must be unique POSIX signal numbers')
+                if expected_signals and checkpoint.get('oracle') != 'draw_test_done_v1':
+                    raise CatalogError('expected baseline signals require a DRAW completion oracle')
                 if case_path.suffix.lower() not in {".tcl"}:
                     raise CatalogError(f"checkpoint {identity} DRAW case must be a Tcl script")
             else:
-                _fields(options,set(),{"libraries","inputs","stdout_contains","case_timeout_seconds","legacy_clang_layout"},"C++ runner options")
+                _fields(options,set(),{"libraries","inputs","stdout_contains","case_timeout_seconds","legacy_clang_layout","observations","failure_exit_codes"},"C++ runner options")
+                failure_codes = options.get('failure_exit_codes', [])
+                if (not isinstance(failure_codes, list) or
+                        any(type(code) is not int or not 1 <= code <= 125 for code in failure_codes) or
+                        len(set(failure_codes)) != len(failure_codes)):
+                    raise CatalogError(f"checkpoint {identity} has invalid failure exit codes")
                 if not isinstance(options.get("legacy_clang_layout",False),bool):
                     raise CatalogError(f"checkpoint {identity} has invalid legacy Clang layout option")
                 libraries=options.get("libraries",[])
@@ -319,6 +331,20 @@ def validate_bundle(bundle_root: Path | str) -> dict[str, Any]:
                 markers=options.get("stdout_contains",["TEST_DONE"])
                 if not isinstance(markers,list) or not markers or any(not isinstance(x,str) or not x or len(x)>500 for x in markers):
                     raise CatalogError(f"checkpoint {identity} has invalid output oracle markers")
+                observations=options.get("observations")
+                if observations is not None:
+                    import math
+                    if (not isinstance(observations,list) or not observations or
+                        any(not isinstance(item,dict) or set(item)-{'name','expected','tolerance'} or
+                            not isinstance(item.get('name'),str) or
+                            not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,63}',item['name']) or
+                            not isinstance(item.get('expected'),(int,float,bool)) or
+                            not math.isfinite(item['expected']) or
+                            type(item.get('tolerance',0)) not in (int,float) or
+                            not math.isfinite(item.get('tolerance',0)) or item.get('tolerance',0)<0
+                            for item in observations) or
+                        len({item['name'] for item in observations})!=len(observations)):
+                        raise CatalogError(f"checkpoint {identity} has invalid observation assertions")
                 if case_path.suffix.lower() not in {".cpp",".cc",".cxx"}:
                     raise CatalogError(f"checkpoint {identity} C++ case must reference a source file")
                 for input_path in inputs:

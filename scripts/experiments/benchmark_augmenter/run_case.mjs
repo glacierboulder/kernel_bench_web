@@ -12,6 +12,7 @@ import {startModelGateway} from '../../../../kernforge/src/model/model-gateway.m
 import {invokeFullDsh} from './full_dsh.mjs';
 import {comparable,eligible as admitted} from './admission.mjs';
 import {applyReference} from './apply_reference.mjs';
+import {qualificationPairMatches,qualificationPairHasFailure} from './qualification.mjs';
 
 const root=path.resolve(process.argv[2]), issue=process.argv[3], mode=process.argv[4]??'run';
 const augmentationName=process.argv[5]??'augmentation';
@@ -27,6 +28,9 @@ assert(chosen,'issue not selected');
 const caseDir=path.join(root,'cases',issue), sourceJob=path.join(caseDir,'source-job');
 await fs.mkdir(sourceJob,{recursive:true});
 const rawTask=await json(chosen.task_file);
+const originalManifest=rawTask.public_assets.find(asset=>asset.destination==='public-original/manifest.json');
+const original=originalManifest?await json(originalManifest.source):{checkpoints:[]};
+const cppOriginal=original.checkpoints.some(checkpoint=>checkpoint.runner==='cpp_case_v1');
 assert(sha256(await fs.readFile(chosen.task_file))===chosen.task_sha256,'frozen task changed');
 for(const asset of rawTask.public_assets)
   assert(sha256(await fs.readFile(asset.source))===chosen.public_assets[asset.destination],'frozen task asset changed');
@@ -41,7 +45,7 @@ if(mode==='run'&&chosen.qualification_required){
     qualification.reference_sha256===patch.sha256,'upstream candidate lacks matching B/F qualification');
 }
 const spec={public_exploration:true,compiler_jobs:1,budgets:{max_model_requests_per_test_augmentation_challenge:150}};
-const config={conda_prefix:'/home/wz/anaconda3/envs/consisqa',node_binary:'/usr/bin/node',bwrap_binary:'/usr/bin/bwrap',
+const config={conda_prefix:process.env.CONDA_PREFIX??'/home/wz/anaconda3/envs/consisqa',node_binary:process.execPath,bwrap_binary:'/usr/bin/bwrap',
   dsh_runtime_root:path.resolve('runtime/dsh'),state_dir:path.join(root,'asset-store'),
   model:{provider:'deepseek-official',name:'deepseek-flash'},forward_env:[],finalization_steps:8,
   budget:{max_output_tokens:65536,max_event_bytes:67108864},generated_test_timeout_ms:120000};
@@ -138,18 +142,17 @@ if(mode==='qualify'){
   const qualified=pair.baseline.length>0&&pair.baseline.length===pair.patched.length&&
     pair.baseline.every((b,i)=>{
       const f=pair.patched[i];
-      return b.checkpoint_id===f.checkpoint_id&&b.process_status==='exited'&&f.process_status==='exited'&&
-        f.exit_code===0&&f.status==='geometry_pass'&&
-        ((b.exit_code===0&&b.status==='geometry_pass')||
-         (b.exit_code===1&&b.status==='geometry_fail'&&b.verdict?.assertion_failure===true));
-    })&&pair.baseline.some(b=>b.status==='geometry_fail');
+      const contract=original.checkpoints.find(checkpoint=>checkpoint.checkpoint_id===b.checkpoint_id);
+      return qualificationPairMatches(b,f,contract??{});
+    })&&pair.baseline.some(b=>qualificationPairHasFailure(b,
+      original.checkpoints.find(checkpoint=>checkpoint.checkpoint_id===b.checkpoint_id)??{}));
   await writeJson(qualificationFile,{issue,qualified,task_sha256:task.sha256,reference_sha256:patch.sha256,...pair},true,{durable:true});
   console.log(JSON.stringify({issue,qualified}));
   process.exit(qualified?0:1);
 }
 const startupRoot=path.join(caseDir,'startup');
 await fs.mkdir(startupRoot,{recursive:true});
-for(const side of ['baseline','patched']){
+for(const side of cppOriginal?[]:['baseline','patched']){
   const source=side==='baseline'?manifest.prepared.baseline:path.join(sourceJob,'repairer-source');
   assert(await startPublicDrawBuild({root:startupRoot,config:compilerConfig(config,spec),build:builds[side],source,bundle,runTest:runChecks}),
     `${side} DRAW startup or library identity check failed`);
@@ -182,7 +185,9 @@ try{
     await fs.mkdir(shared,{recursive:true});
     await fs.cp(manifest.prepared.publicDir,path.join(shared,'public'),{recursive:true});
     await fs.mkdir(path.join(shared,'tools'),{recursive:true});
-    for(const name of ['validate-draw.py','draw-probe.py','draw-checks.tcl'])
+    const helpers=['validate-draw.py','draw-probe.py','draw-checks.tcl'];
+    if(eligible.some(row=>row.test_kind==='cpp'))helpers.push('cpp-probe.py');
+    for(const name of helpers)
       await fs.copyFile(path.join(bundle,'tools',name),path.join(shared,'tools',name));
   }
   for(const row of eligible){

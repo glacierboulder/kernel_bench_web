@@ -105,6 +105,7 @@ def _normalize(raw,process_code,route):
         status='geometry_pass' if passed else 'geometry_fail' if ran else 'oracle_incomplete'
     return {'protocol':PROTOCOL,'checkpoint_id':route['checkpoint_id'],'category':route['category'],
             'passed':passed,'status':status,'oracle_ran':ran,'return_code':0 if passed else 1,
+            'oracle_scope':raw.get('oracle_scope'),
             'test_done_marker':passed,'timed_out':timeout,'runner_process_return_code':process_code,
             'pending_requirements':raw.get('pending_requirements',[]),
             'elapsed_seconds':raw.get('elapsed_seconds',raw.get('duration_seconds')),'raw_result':raw}
@@ -122,6 +123,7 @@ def main():
         c=_contract();r=_route(Path(a.case_dir)/a.script,c);engine=r['engine'];runner=_asset(engine)
         argv=[sys.executable,str(runner),*sys.argv[1:]]
         if engine.get('role'):argv+=['--role',engine['role']]
+        if engine['kind']=='completion':argv+=['--completion-only']
         # Original g3 oracle locates a compatible run_eval.py near its assets;
         # preserve that helper in the engine subtree (never this dispatcher).
         env=os.environ.copy()

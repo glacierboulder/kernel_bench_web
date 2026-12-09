@@ -114,6 +114,22 @@ class UnifiedOcctRuntimeTests(unittest.TestCase):
 
 
 class DataOnlyAuthoringTests(unittest.TestCase):
+    def test_completion_only_runtime_preserves_original_contract(self):
+        from backend.occt_runtime import configuration
+        from backend.catalog import validate_bundle
+        from backend.runtime.public_draw import evaluate_output
+        root = ROOT / 'benchmarks/occt'
+        bundle = validate_bundle(root)
+        group = next(g for g in bundle['groups'].values() if g['id'] == 'occt_boolean_single_544')
+        suite = bundle['suites'][(group['evaluation_suite']['id'], group['evaluation_suite']['version'])]
+        self.assertEqual(configuration(root, suite)['checkpoints']['visible_issue_544']['engine']['kind'], 'completion')
+        complete = evaluate_output(0, False, 'TEST_DONE issue=544\n', '', completion_only=True)
+        self.assertTrue(complete['passed'])
+        self.assertEqual(complete['oracle_scope'], 'execution_completion')
+        self.assertFalse(evaluate_output(0, False, '', '', completion_only=True)['passed'])
+        self.assertFalse(evaluate_output(0, True, 'TEST_DONE issue=544\n', '', completion_only=True)['passed'])
+        self.assertFalse(evaluate_output(0, False, 'Error: failure\nTEST_DONE issue=544\n', '', completion_only=True)['passed'])
+
     def test_oce_keeps_supervisor_builder_when_installing_named_checks(self):
         import shutil
         root = ROOT / "benchmarks/occt"

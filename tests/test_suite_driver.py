@@ -8,6 +8,20 @@ from backend.suite_driver import _execute
 
 
 class SuiteDriverTests(unittest.TestCase):
+    def test_draw_completion_oracle_is_passed_to_runner(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'case.tcl').write_text('puts TEST_DONE\n')
+            spec = {'id': 'completion', 'runner': 'draw_case_v1', 'case': 'case.tcl',
+                    'timeout_seconds': 20, 'oracle': 'draw_test_done_v1'}
+            record = {'return_code': 0, 'timed_out': False, 'test_done_marker': True}
+            import json
+            with patch('backend.suite_driver._run', return_value={'output_tail': json.dumps(record)}) as runner:
+                result = _execute(spec, case_root=root, build=root, source=root,
+                                  work=root, draw_runner=root / 'runner.py')
+            self.assertTrue(result['passed'])
+            self.assertIn('--completion-only', runner.call_args.args[0])
+
     def test_legacy_clang_layout_only_changes_opted_in_checkpoints(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -26,6 +40,7 @@ class SuiteDriverTests(unittest.TestCase):
                     lib = root / "lin64" / ("clang" if legacy else "clang-o0") / "lib"
                     include = root / "inc" if legacy else root / "include/opencascade"
                     self.assertIn(str(lib), compile_call.args[0])
+                    self.assertIn(f'-Wl,-rpath-link,{lib}', compile_call.args[0])
                     self.assertIn(str(include), compile_call.args[0])
                     env = test_call.kwargs["env"]
                     if legacy:
@@ -48,6 +63,7 @@ class SuiteDriverTests(unittest.TestCase):
                 "p=argparse.ArgumentParser()\n"
                 "p.add_argument('--build-dir');p.add_argument('--resource-dir');p.add_argument('--case-dir')\n"
                 "p.add_argument('--script');p.add_argument('--timeout-seconds');p.add_argument('--cpu-limit-seconds')\n"
+                "p.add_argument('--completion-only',action='store_true')\n"
                 "a=p.parse_args();script=Path(a.case_dir)/a.script;text=script.read_text()\n"
                 "assert Path(a.resource_dir)/'DrawResources'; assert (Path(a.resource_dir)/'DrawResources').is_dir()\n"
                 "assert Path(os.environ['CASROOT'])/'src' == Path(a.resource_dir)\n"
