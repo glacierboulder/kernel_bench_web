@@ -22,7 +22,7 @@ Each new group is runnable independently from its group manifest and compatible 
 
 The single authoring source is the [OCCT benchmark construction and acceptance guide](../../docs/benchmark-authoring.md). It includes the end-to-end author workflow, Agent patch acceptance criteria, manifest structure, current suite counts, and portable validation commands. The [catalog format section of the main authoring guide](../../docs/benchmark-authoring.md#清单格式与目录结构) is the authoring reference; the schemas remain the exact field contract.
 
-The [30-issue augmentation example set](evaluation/examples/random30-20261210/README.md) records the verified examples, cases, and replay evidence by issue.
+The [augmentation index](evaluation/augmentations.json) lists the registered checkpoints and verified examples by issue. Augmented material sits in `augmented/` alongside the corresponding case files.
 
 ## Single-issue expansion of 2026-11-03
 

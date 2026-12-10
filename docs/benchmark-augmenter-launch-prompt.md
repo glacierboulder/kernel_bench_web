@@ -7,7 +7,7 @@
 对 benchmark 中尚未完成增强的其他单 Issue 题目开展全面邻域样例增强。
 
 先阅读 scripts/experiments/benchmark_augmenter/README.md、
-docs/benchmark-augmenter-pilot-plan.md 和 docs/benchmark-augmentations.md。
+docs/benchmark-augmenter-pilot-plan.md 和 benchmarks/occt/evaluation/augmentations.json。
 以使用指南和本提示词为当前要求；历史方案中的八题抽样和首题门控
 属于当时的试跑要求。复用完整 DSH、控制器和题库标准评测入口，
 在继承当前改动的新 dev 分支上工作。实验新增代码集中放在本项目中，

@@ -1,6 +1,6 @@
 # Benchmark Augmenter 使用指南
 
-本目录是 OCCT 题目邻域样例的离线生成、B/F 评测和独立重放流程。历史试跑方案见 [试跑方案](../../../docs/benchmark-augmenter-pilot-plan.md)，已增强题目及实际断言见 [增强清单](../../../docs/benchmark-augmentations.md)。试跑方案中“先不修改正式套件”是当时的阶段要求；后续已根据用户要求，将核对通过的样例接入正式套件。
+本目录是 OCCT 题目邻域样例的离线生成、B/F 评测和独立重放流程。历史试跑方案见 [试跑方案](../../../docs/benchmark-augmenter-pilot-plan.md)。已登记检查点、验证样例和去重状态统一见 [增强清单](../../../benchmarks/occt/evaluation/augmentations.json)。
 
 新会话可直接使用[全面增强启动提示词](../../../docs/benchmark-augmenter-launch-prompt.md)。
 
@@ -63,7 +63,9 @@ conda run -n consisqa python scripts/experiments/benchmark_augmenter/summarize.p
 
 正式合入前，确保输入和操作合法、必要断言实际执行、B 的目标断言确实失败、F 全通过，并独立重放；按实际几何测量输出精度设置容差。输入重复但断言有增量时合并到原检查点，否则不重复计分。`integrate_candidates.py` 和 `integrate_32578.py` 是本次试跑的导入工具，不是任意题的通用自动合入器；对新题先适配、检查资源引用、断言和 suite 的 `support_files`。新增正式检查点须能在没有历史实验目录的情况下运行。
 
-合入后用项目的材料冻结和真实 suite-driver 在 B/F 上验证；`verify_integrated.py RUN ISSUE CHECKPOINT...` 现按本次试跑的 suite 路径约定工作，新题若布局不同须适配。还要验证受影响的原检查点和 control，在 `docs/benchmark-augmentations.md` 列出每题新增场景及真实断言。不要将探索阶段测得但最终未断言的性质写成得分点。最终报告区分不兼容、无有效样例、重复、增强原断言、新增检查点和失败原因，并汇总可核对的请求数、费用、时间及磁盘用量；缺失用量不得按零计算。
+合入后用项目的材料冻结和真实 suite-driver 在 B/F 上验证；`verify_integrated.py RUN ISSUE CHECKPOINT...` 现按本次试跑的 suite 路径约定工作，新题若布局不同须适配。还要验证受影响的原检查点和 control，在增强清单里登记每题新增场景及实际断言。不要将探索阶段测得但最终未断言的性质写成得分点。最终报告区分不兼容、无有效样例、重复、增强原断言、新增检查点和失败原因，并汇总可核对的请求数、费用、时间及磁盘用量；缺失用量不得按零计算。
+
+已验证样例按题存放在现有样例目录的 `augmented/`。清单的 `archive` 路径相对清单文件。用 `tar -xJf 归档路径 -C 回放目录` 解包后，将匹配的 B/F 构建回执和 `source-job` 放在解出的 `cases/题目ID/` 下，再用本节的 `verify_standard.py` 复跑。
 
 ## 单题完成后的自动清理
 

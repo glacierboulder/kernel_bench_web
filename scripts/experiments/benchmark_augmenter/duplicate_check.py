@@ -65,10 +65,12 @@ def compare_workloads(records, replays):
 
 
 def audit_examples(index_path):
-    """Refresh the index using the immutable B/F and audit receipts in each archive."""
+    """Refresh the archive entries using their immutable B/F and audit receipts."""
     index = json.loads(index_path.read_text())
     duplicates, workloads = Counter(), Counter()
     for issue in index['issues']:
+        if 'archive' not in issue:
+            continue
         path = index_path.parent / issue['archive']
         if hashlib.sha256(path.read_bytes()).hexdigest() != issue['archive_sha256']:
             raise ValueError(f'example archive hash changed: {path}')

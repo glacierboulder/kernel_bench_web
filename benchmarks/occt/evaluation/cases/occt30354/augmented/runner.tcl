@@ -1,7 +1,7 @@
 pload TOPTEST
 source [file join [file dirname [info script]] .. .. single20 assertions.tcl]
 set ::env(KERNFORGE_DRAW_OUTPUT) [pwd]
-source [file join [file dirname [info script]] draw-checks.tcl]
+source [file join $::env(BENCH_FROZEN_CASE_ROOT) evaluation cases draw-checks.tcl]
 rename kf_record kf_record_original
 proc kf_record {event value} {
     if {$event eq "brep_valid" && ![string match {*This shape seems to be valid*} $value]} {error "invalid input: $value"}
