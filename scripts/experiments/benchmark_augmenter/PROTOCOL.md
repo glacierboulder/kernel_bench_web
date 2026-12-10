@@ -36,6 +36,7 @@ python /workspace/agent-tools/preview-draw-strategy.py --submit TRIAL_ID SAMPLE_
 - DRAW 预览逐样例返回 B/F 状态。提交复用已保存的 trial，可用 `--expect '{"count": 1}' --basis '依据'` 补充断言，核对结果为「一致」「不一致」或「无法核对」。用 `--inspect TRIAL_ID SAMPLE_ID --side patched` 查看 F 侧详情。
 - C++ 候选用 `python /workspace/agent-tools/preview-cpp.py /workspace/tests/candidate.cpp` 做双侧预览，再按 DSH 提示将 `cpp` 条目和固定断言写入 `/workspace/output/result.json`。候选以准入、独立重放和标准套件结果为准。
 - C++ 每条候选最多提交 12 项断言。用 `preview-cpp.py --check /workspace/output/result.json` 检查条目和固定工作区路径，输入文件路径从 `argv` 读取。DRAW 要独立比较多个操作时，每次从相同材料重新加载或构造操作数。
+- DRAW 若在两侧独立构造时得到不同的操作数，可先构造一次，用 `bsave` 保存到 `/workspace/tests`。在生成器样例的 `input_files` 声明文件名，再用 `restore` 从该位置加载。双侧试跑和正式回放复用同一份锁定文件，仍核对实际操作数和原断言。
 
 ## 接入新题
 

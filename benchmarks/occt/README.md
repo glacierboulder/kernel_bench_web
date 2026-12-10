@@ -22,6 +22,8 @@ Each new group is runnable independently from its group manifest and compatible 
 
 The single authoring source is the [OCCT benchmark construction and acceptance guide](../../docs/benchmark-authoring.md). It includes the end-to-end author workflow, Agent patch acceptance criteria, manifest structure, current suite counts, and portable validation commands. The [catalog format section of the main authoring guide](../../docs/benchmark-authoring.md#清单格式与目录结构) is the authoring reference; the schemas remain the exact field contract.
 
+The [30-issue augmentation example set](evaluation/examples/random30-20261210/README.md) records the verified examples, cases, and replay evidence by issue.
+
 ## Single-issue expansion of 2026-11-03
 
 The twenty `occt-single20-*` tasks add 80 required checkpoints. All 160 frozen B/F executions completed. The defective original case fails on each B baseline, and every required F checkpoint passes. Calibration also rejects 61 reference-side negative controls.

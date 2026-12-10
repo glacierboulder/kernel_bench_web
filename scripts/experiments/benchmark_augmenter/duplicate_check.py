@@ -6,9 +6,95 @@ import math
 import re
 from pathlib import Path
 import sys
+import tarfile
+from collections import Counter
 
 PROJECT = Path(__file__).resolve().parents[3]
 BENCH = PROJECT / 'benchmarks/occt'
+
+
+def recorded_workload(pair):
+    """Fingerprint what was recorded, preserving operand order and operation boundaries."""
+    baseline, fixed = pair.get('baseline', {}), pair.get('patched', {})
+    identities = ('input_sha256', 'script_sha256', 'validator_sha256')
+    if baseline.get('input_status') != 'pass' or fixed.get('input_status') != 'pass' or fixed.get('execution_status') != 'exited':
+        return None
+    if not all(re.fullmatch(r'[a-f0-9]{64}', fixed.get(key) or '') and baseline.get(key) == fixed[key]
+               for key in identities):
+        return None
+    trace = fixed.get('operations', [])
+    operations = [item['detail'].strip() for item in trace if item['event'] == 'operation']
+    starts = [item['detail'] for item in trace if item['event'] == 'started']
+    ends = [item['detail'] for item in trace if item['event'] == 'completed']
+    operands = [(item.get('operation_index') or (1 if len(operations) == 1 else None),
+                 item['name'], item.get('comparison_sha256') or item['sha256'])
+                for item in fixed.get('operands', [])]
+    # A Tcl block can launch work that is absent from the trace. Use its full execution identity.
+    if (operations and len(operations) == len(starts) and starts == ends and 'script' not in starts
+            and operands and all(index and re.fullmatch(r'[a-f0-9]{64}', digest) for index, _, digest in operands)):
+        return 'draw_trace', operations, operands, fixed['validator_sha256'], fixed.get('performance_policy')
+    return ('frozen_execution', *(fixed[key] for key in identities))
+
+
+def compare_workloads(records, replays):
+    """Compare candidates within one issue. A match is a review lead, never proof of redundancy."""
+    seen = {}
+    for row in records:
+        sample = row['sample_id']
+        if row['status'] == 'same_candidate_input_review_assertions':
+            row['status'] = 'needs_comparison'
+            row['reason'] = 'no proven relation to a registered input or assertions'
+        workload = None if row['status'] == 'replay_incomplete' else recorded_workload(replays.get(sample, {}))
+        if workload is None:
+            row['recorded_workload'] = {'status': 'unavailable'}
+            continue
+        digest = hashlib.sha256(json.dumps(workload, sort_keys=True).encode()).hexdigest()
+        other = seen.setdefault(digest, sample)
+        row['recorded_workload'] = {'status': 'first_in_group' if sample == other else 'matches_candidate',
+                                    'basis': workload[0], 'sha256': digest, 'representative': other}
+        if sample != other and row['status'] == 'needs_comparison':
+            row['status'] = 'same_candidate_input_review_assertions'
+            row['reason'] = f'same recorded workload as {other}; compare assertions and any unrecorded setup'
+    groups = Counter(row['recorded_workload'].get('sha256') for row in records)
+    for row in records:
+        evidence = row['recorded_workload']
+        if evidence['status'] != 'unavailable':
+            evidence['group_size'] = groups[evidence['sha256']]
+            if evidence['group_size'] == 1:
+                evidence['status'] = 'no_candidate_match'
+
+
+def audit_examples(index_path):
+    """Refresh the index using the immutable B/F and audit receipts in each archive."""
+    index = json.loads(index_path.read_text())
+    duplicates, workloads = Counter(), Counter()
+    for issue in index['issues']:
+        path = index_path.parent / issue['archive']
+        if hashlib.sha256(path.read_bytes()).hexdigest() != issue['archive_sha256']:
+            raise ValueError(f'example archive hash changed: {path}')
+        prefix = f"cases/{issue['issue_id']}/"
+        audit, replays = None, {}
+        with tarfile.open(path, 'r|xz') as archive:
+            for member in archive:
+                if member.name == prefix + 'duplicate-audit.json':
+                    audit = json.load(archive.extractfile(member))
+                elif member.name.startswith(prefix + 'evidence/independent/'):
+                    replays[Path(member.name).stem] = json.load(archive.extractfile(member))
+        candidates = {row['id']: row for row in issue['candidates']}
+        if audit is None or set(candidates) != set(replays) or set(candidates) != {row['sample_id'] for row in audit['records']}:
+            raise ValueError(f'example evidence does not match its index: {path}')
+        compare_workloads(audit['records'], replays)
+        for row in audit['records']:
+            candidate = candidates[row['sample_id']]
+            candidate['duplicate_review'] = row['status']
+            candidate['duplicate_reason'] = row['reason']
+            candidate['recorded_workload'] = row['recorded_workload']
+            duplicates[row['status']] += 1
+            workloads[row['recorded_workload']['status']] += 1
+    index['duplicate_review_counts'] = dict(duplicates)
+    index['recorded_workload_counts'] = dict(workloads)
+    index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False) + '\n')
+    return {'duplicates': dict(duplicates), 'recorded_workloads': dict(workloads)}
 
 
 def match_existing(issue, params, script, old):
@@ -234,7 +320,7 @@ def analyze(root, issue):
     old_path = (BENCH / 'evaluation/cases/single20/occt-25111/1/cone_torus_section.tcl' if issue == 'occt-25111' else
                 BENCH / 'evaluation/cases' / issue.replace('occt-', 'occt') / ('geometry.tcl' if issue == 'occt-26841' else 'body.tcl'))
     old = old_path.read_text() if old_path.exists() else ''
-    records, seen, seen_inputs = [], {}, {}
+    records, seen, replays = [], {}, {}
     for row in summary['candidates']:
         sample = row['test_id']
         directory = case / 'candidates' / sample
@@ -243,10 +329,6 @@ def analyze(root, issue):
         source = directory / 'tests' / Path(test.get('script') or test.get('cpp') or test['plan']).name
         script = source.read_text()
         identity = tuple(row.get(key) for key in ('input_sha256','script_sha256','oracle_sha256'))
-        # This compares identical executable input and operation prefixes; other cases need review.
-        input_script = (script if test.get('cpp') else
-                        re.split(r'(?m)^\s*(?:kf_measure|kf_observe|set\s+\w+\s+\[kf_read_measure)\b', script, maxsplit=1)[0])
-        input_signature = hashlib.sha256(input_script.strip().encode()).hexdigest()
         found = match_existing(issue, row.get('parameters', {}), script, old)
         different = distinct_input(issue, row.get('parameters', {}), script, old)
         assets = re.findall(r'/workspace/input/assets/members/' + re.escape(issue) + r'/public/([\w.\-]+)', script)
@@ -262,8 +344,6 @@ def analyze(root, issue):
             status, reason = 'replay_incomplete', 'standard B/F replay did not pass'
         elif all(identity) and identity in seen:
             status, reason = 'duplicate_candidate', 'identical input, script and oracle: ' + seen[identity]
-        elif input_signature in seen_inputs:
-            status, reason = 'same_candidate_input_review_assertions', 'same input and operation script: ' + seen_inputs[input_signature]
         elif found:
             if assertions_covered(issue, row.get('assertions', []), script, old):
                 status, reason = 'duplicate', found[1]
@@ -275,13 +355,17 @@ def analyze(root, issue):
             status, reason = 'different_input', different
         else:
             status, reason = 'needs_comparison', 'no proven identical registered input; inspect parameters and assertions'
-        seen.setdefault(identity, sample)
-        seen_inputs.setdefault(input_signature, sample)
+        if sample in passed:
+            seen.setdefault(identity, sample)
+            replay = directory / 'independent-replay.json'
+            if replay.is_file():
+                replays[sample] = json.loads(replay.read_text())
         records.append({'sample_id': sample, 'status': status, 'reason': reason,
                         'existing_checkpoint': found[0] if found else None,
                         'parameters': row.get('parameters', {}),
                         'assertions': row.get('assertions', []),
                         'script_sha256': hashlib.sha256(source.read_bytes()).hexdigest()})
+    compare_workloads(records, replays)
     result = {'issue': issue, 'existing_source': str(old_path.relative_to(PROJECT)) if old else None,
               'existing_source_sha256': hashlib.sha256(old.encode()).hexdigest() if old else None,
               'records': records}
@@ -290,8 +374,9 @@ def analyze(root, issue):
 
 
 if __name__ == '__main__':
-    result = analyze(Path(sys.argv[1]).resolve(), sys.argv[2])
-    counts = {}
-    for row in result['records']:
-        counts[row['status']] = counts.get(row['status'], 0) + 1
-    print(json.dumps({'issue': result['issue'], 'counts': counts}, ensure_ascii=False))
+    if sys.argv[1] == '--examples':
+        print(json.dumps(audit_examples(Path(sys.argv[2]).resolve()), ensure_ascii=False))
+    else:
+        result = analyze(Path(sys.argv[1]).resolve(), sys.argv[2])
+        counts = Counter(row['status'] for row in result['records'])
+        print(json.dumps({'issue': result['issue'], 'counts': counts}, ensure_ascii=False))

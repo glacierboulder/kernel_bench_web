@@ -59,6 +59,8 @@ conda run -n consisqa python scripts/experiments/benchmark_augmenter/summarize.p
 
 去重程序结合输入资产哈希、实际构造和操作脚本、断言及已登记题目进行保守比较。`duplicate` 不新增分数点；`assertions_merged` 表示增强已并入已有检查点；`same_input_review_assertions`、`same_candidate_input_review_assertions` 和 `needs_comparison` 必须继续比较，不能自动当作新输入。`different_input` 也需要核实对应原题的场景和候选间重复。当前识别规则针对试跑题目，并非任意新题的通用几何等价证明；应为新题补充可复查的程序比较，不能仅靠样例名称或参数标签。
 
+候选间比较优先使用独立 B/F 回执。直接 DRAW 操作按完整命令、操作边界和有序操作数比较。C++、声明式计划和包含不透明 Tcl 块的试跑按冻结执行身份比较。索引的 `recorded_workload` 字段给出比较依据、代表候选及组大小。它只覆盖本题已记录的候选；与原题的语义去重仍需有可比较的原题证据。用 `duplicate_check.py --examples INDEX_JSON` 可从已归档的回执重算索引。
+
 正式合入前，确保输入和操作合法、必要断言实际执行、B 的目标断言确实失败、F 全通过，并独立重放；按实际几何测量输出精度设置容差。输入重复但断言有增量时合并到原检查点，否则不重复计分。`integrate_candidates.py` 和 `integrate_32578.py` 是本次试跑的导入工具，不是任意题的通用自动合入器；对新题先适配、检查资源引用、断言和 suite 的 `support_files`。新增正式检查点须能在没有历史实验目录的情况下运行。
 
 合入后用项目的材料冻结和真实 suite-driver 在 B/F 上验证；`verify_integrated.py RUN ISSUE CHECKPOINT...` 现按本次试跑的 suite 路径约定工作，新题若布局不同须适配。还要验证受影响的原检查点和 control，在 `docs/benchmark-augmentations.md` 列出每题新增场景及真实断言。不要将探索阶段测得但最终未断言的性质写成得分点。最终报告区分不兼容、无有效样例、重复、增强原断言、新增检查点和失败原因，并汇总可核对的请求数、费用、时间及磁盘用量；缺失用量不得按零计算。
