@@ -46,6 +46,8 @@ for(const runner of ['draw_case_v1','cpp_case_v1']) test(`headless DSH delivers 
     assert.ok(requests.some(body=>body.includes('public-original.py original --side B')));
     assert.ok(requests.some(body=>body.includes('public-original.py original --side both')));
     assert.ok(requests.some(body=>body.includes(runner==='cpp_case_v1'?'preview-cpp.py':'preview-draw-strategy.py')));
+    if(runner==='cpp_case_v1')assert.ok(requests.some(body=>body.includes('at most 12 observations')&&
+      body.includes('preview-cpp.py --check /workspace/output/result.json')));
   }finally{
     await new Promise(resolve=>server.close(resolve));
     await fs.rm(dir,{recursive:true,force:true});

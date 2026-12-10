@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {sandbox} from '../../../../kernforge/src/execution/sandbox.mjs';
 import {generatorPreview} from '../../../../kernforge/src/agents/generator-preview.mjs';
-import {testResult} from '../../../../kernforge/src/contracts/contracts.mjs';
+import {MAX_TEST_OBSERVATIONS,testResult} from '../../../../kernforge/src/contracts/contracts.mjs';
 import {publicRequest} from '../../../../kernforge/src/execution/workspace.mjs';
 
 async function quarantineLinks(layout) {
@@ -62,12 +62,13 @@ export async function invokeFullDsh({versionDir, config, layout, request, accoun
       `python /workspace/agent-tools/public-original.py ${example} --side both. ` +
       `Use --side F for the reference alone. The tool returns each side's evidence, comparison and logs.\n`;
     const prompt = publicInstructions + (cppOriginal
-      ? `Read /workspace/input/request.json and /workspace/agent-tools/draw-reference.md. Generate C++ neighborhood cases, measure B and F with preview-cpp.py, and submit a cpp entry with fixed expected observations in /workspace/output/result.json. Preserve valid input and original geometry semantics. Do not edit kernel source.\n`
+      ? `Read /workspace/input/request.json and /workspace/agent-tools/draw-reference.md. Generate C++ neighborhood cases, measure B and F with preview-cpp.py, and submit cpp entries with fixed expected observations in /workspace/output/result.json. Each entry can declare at most ${MAX_TEST_OBSERVATIONS} observations. Select essential assertions or split by scenario. Check the draft with python /workspace/agent-tools/preview-cpp.py --check /workspace/output/result.json. Use argv for supplied inputs. Preserve valid input and original geometry semantics. Do not edit kernel source.\n`
       : `Read /workspace/input/request.json and /workspace/agent-tools/draw-reference.md.\n` +
       `Explore and submit diverse neighborhood cases for the original defect. Both B and F are available via ` +
       `python /workspace/agent-tools/preview-draw-strategy.py YOUR_GENERATOR.py --paired. ` +
       `B means baseline; patched means the benchmark's recorded F reference. You may use F readings as the basis for fixed expected values. ` +
       `For multi-step operations use kf_run_script as described in the reference; keep operation setup inside its script. ` +
+      `For independent comparisons such as swapped operands, rebuild or reload the inputs for each operation. Boolean operations can modify their input shapes. ` +
       `Boolean observations must be literal JSON true or false. ` +
       `Never substitute invented numbers or booleans for properties that could not be measured. ` +
       `If a result is absent on B, use a directly observed result-existence assertion on both builds; ` +

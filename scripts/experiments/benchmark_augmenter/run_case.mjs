@@ -186,9 +186,10 @@ try{
     context:{job_id:'augment-'+issue,round:1,fixedV4,ledger,gateway,recovery_authorized:recovery,remainingWall:()=>Math.max(0,28800-(Date.now()-started)/1000),
       publicDrawBuilds:builds,test_augmenter_bundle_dir:bundle,test_augmenter_bundle_sha256:hash},
     services:{invoke:invokeFullDsh,build:()=>{throw Error('B/F builds must already exist');}}});
-  const eligible=[];
+  const eligible=[], inputDifferences=[];
   for(const batch of result.batches)for(const row of batch.public_validation??[]){
     if(comparable(row))eligible.push(row);
+    else if(row.input_difference)inputDifferences.push({test_id:row.test_id,...row.input_difference});
   }
   const independentlyReplayed=[];
   let replayedPairs=0;
@@ -243,6 +244,7 @@ try{
   }
   await writeJson(path.join(caseDir,'summary.json'),{issue,status:result.status,requests:result.model_requests,
     candidate_count:independentlyReplayed.length,paired_replay_count:replayedPairs,
+    ...(inputDifferences.length?{input_differences:inputDifferences}:{}),
     candidates:independentlyReplayed,elapsed_ms:Date.now()-started},true,{durable:true});
   console.log(JSON.stringify({issue,status:result.status,requests:result.model_requests,candidates:independentlyReplayed.length}));
 }finally{await gateway.close();}
