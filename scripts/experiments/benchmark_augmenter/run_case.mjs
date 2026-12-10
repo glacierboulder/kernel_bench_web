@@ -12,7 +12,7 @@ import {startModelGateway} from '../../../../kernforge/src/model/model-gateway.m
 import {invokeFullDsh} from './full_dsh.mjs';
 import {comparable,eligible as admitted} from './admission.mjs';
 import {applyReference} from './apply_reference.mjs';
-import {qualificationPairMatches,qualificationPairHasFailure} from './qualification.mjs';
+import {qualificationPairMatches,qualificationPairHasFailure,qualificationAttemptLogs,archiveQualificationResult} from './qualification.mjs';
 
 const root=path.resolve(process.argv[2]), issue=process.argv[3], mode=process.argv[4]??'run';
 const augmentationName=process.argv[5]??'augmentation';
@@ -130,6 +130,7 @@ if(mode==='qualify'){
     const source=side==='baseline'?manifest.prepared.baseline:path.join(sourceJob,'repairer-source');
     const dir=path.join(caseDir,'build-'+side);
     const layout={source,...Object.fromEntries(['input','build','tests','output','state','logs'].map(n=>[n,path.join(dir,n)]))};
+    layout.logs=await qualificationAttemptLogs(layout.logs);
     const checks=await runChecks(compilerConfig(config,spec),layout,rawTask.commands.regression,'qualification');
     pair[side]=checks.map(check=>{
       try{
@@ -146,7 +147,8 @@ if(mode==='qualify'){
       return qualificationPairMatches(b,f,contract??{});
     })&&pair.baseline.some(b=>qualificationPairHasFailure(b,
       original.checkpoints.find(checkpoint=>checkpoint.checkpoint_id===b.checkpoint_id)??{}));
-  await writeJson(qualificationFile,{issue,qualified,task_sha256:task.sha256,reference_sha256:patch.sha256,...pair},true,{durable:true});
+  await archiveQualificationResult(qualificationFile);
+  await writeJson(qualificationFile,{issue,qualified,task_sha256:task.sha256,reference_sha256:patch.sha256,...pair},false,{durable:true});
   console.log(JSON.stringify({issue,qualified}));
   process.exit(qualified?0:1);
 }
