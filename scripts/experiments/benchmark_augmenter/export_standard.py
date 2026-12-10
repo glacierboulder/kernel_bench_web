@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[3]
-KF = PROJECT.parent / 'kernforge'
+KF = (PROJECT.parent / 'kernforge').resolve()
 HELPERS = ['io.mjs', 'execution/workspace.mjs', 'execution/checks.mjs', 'execution/sandbox.mjs',
            'campaign-support/evidence.mjs', 'campaign-support/draw-validation.mjs',
            'evaluation/test-augmentation-verification.mjs']

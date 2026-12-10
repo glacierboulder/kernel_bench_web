@@ -12,3 +12,13 @@ root = Path(sys.argv[1]).resolve()
 with (root / 'implementation.json').open('x') as output:
     json.dump(value, output, indent=2)
     output.write('\n')
+
+bundle_record = root / 'bundle-sha256.json'
+if bundle_record.exists():
+    identity = {'implementation_sha256': hashlib.sha256((root / 'implementation.json').read_bytes()).hexdigest(),
+                'dependencies_sha256': hashlib.sha256((root / 'dependencies.json').read_bytes()).hexdigest(),
+                'bundle_sha256': json.loads(bundle_record.read_text())['sha256']}
+    identity['identity_sha256'] = hashlib.sha256(json.dumps(identity, separators=(',', ':')).encode()).hexdigest()
+    with (root / 'implementation-identity.json').open('x') as output:
+        json.dump(identity, output, indent=2)
+        output.write('\n')

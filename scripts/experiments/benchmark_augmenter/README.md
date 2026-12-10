@@ -4,12 +4,14 @@
 
 新会话可直接使用[全面增强启动提示词](../../../docs/benchmark-augmenter-launch-prompt.md)。
 
+单题运行、agent 的 B/F 工具和新题接入见 [OCCT 增强流程与协议扩展](PROTOCOL.md)。
+
 ## 前提与边界
 
 - 从项目根目录运行，使用已有 Conda 环境 `consisqa`。`run_case.mjs` 从当前 Node 进程和 `CONDA_PREFIX` 取运行时路径；`bwrap` 当前要求位于 `/usr/bin/bwrap`。迁移前检查目标机的这三项路径以及相邻的 Kernforge 项目。
 - 项目目录旁需要 `kernforge/`；运行时直接调用其源码及 Test-Augmenter 工具。项目内 `runtime/dsh/node_modules` 须已有可用的 DSH。不得假定旧实验目录长期存在，新实验必须使用独立的运行目录、冻结输入和构建。
 - 使用完整 DSH headless profile 及 DeepSeek 官方接口，环境中需已有 `DEEPSEEK_API_KEY`。不要打印、记录或提交密钥。当前模型名为 `deepseek-flash`，每题上限 150 次模型请求；实际费用、数量及可用模型需在新实验前确认。学校网络可能需要已有代理配置。若需安装依赖，先征得用户同意。
-- `prepare.py` 只选单 Issue、现有 DRAW 运行时兼容、能找到锁定 B 和参考 F 的题目。优先使用哈希匹配的补丁；若题库已登记 F 提交，也可核对本地提交及已登记的 Git 树，冻结 B/F 差异，并直接从该 F 提交展开源码。历史可用版本、候选修复和正式上游修复按题库来源区分。运行适配、B 和 F 的阻塞原因分别写入 `preflight.json`。脚本不会自动排除增强清单中已完成的题目。`--count` 是最多选中的兼容题数；候选耗尽时可能少于该数。
+- `prepare.py` 只选现有 runner 或历史路由可运行、能找到锁定 B 和参考 F 的单 Issue 题目。优先使用哈希匹配的补丁；若题库已登记 F 提交，也可核对本地提交及已登记的 Git 树，冻结 B/F 差异，并直接从该 F 提交展开源码。历史可用版本、候选修复和正式上游修复按题库来源区分。运行适配、B 和 F 的阻塞原因分别写入 `preflight.json`。脚本不会自动排除增强清单中已完成的题目。`--count` 是最多选中的兼容题数；候选耗尽时可能少于该数。
 - 要只预检指定题目，传入 `--issues-file`，文件每行一个 issue ID，支持 `#` 注释；脚本保留种子顺序，只准备清单中的题目。仓库内 `benchmarks/occt/evaluation/handoff/augmenter-40-issues.txt` 是 40 题清单。
 - 批处理当前一次编译一题，DSH 最多并发 4 个，每次构建最多 1 个编译任务，剩余磁盘低于 30 GiB 时跳过新构建；这些值在脚本中固定。全面运行可能产生大量 API 消耗和构建文件，启动前按选题数与服务器资源评估。实验数据留在独立 `data/` 运行目录，不提交账本、日志、构建或密钥。
 

@@ -42,5 +42,47 @@ class StandardCandidateTest(unittest.TestCase):
             self.assertTrue(result['result']['oracle_ran'])
 
 
+
+import importlib.util
+from pathlib import Path
+import unittest
+
+file = Path(__file__).resolve().parents[1] / 'scripts/experiments/benchmark_augmenter/verify_standard.py'
+spec = importlib.util.spec_from_file_location('verify_augmentation_standard', file)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+class StandardPerformanceTests(unittest.TestCase):
+    def test_runtime_failures_timeouts_and_unknowns_stay_distinct(self):
+        engine_file = file.with_name('standard_engine.py')
+        engine_spec = importlib.util.spec_from_file_location('augmentation_engine', engine_file)
+        engine = importlib.util.module_from_spec(engine_spec)
+        engine_spec.loader.exec_module(engine)
+        self.assertEqual(engine.standard_result({'execution_status': 'runtime_error', 'reason': 'missing_library'})['status'], 'runner_error')
+        self.assertEqual(engine.standard_result({'execution_status': 'timeout'})['reason'], 'wall_timeout')
+        self.assertEqual(engine.standard_result({'execution_status': 'future_state'})['status'], 'oracle_incomplete')
+
+    def test_only_declared_cpu_evidence_matches(self):
+        policy = {'kind': 'cpu_limit_regression_v1', 'cpu_seconds': 52, 'wall_seconds': 55}
+        keys = ('input_sha256', 'script_sha256', 'oracle_sha256', 'validator_sha256', 'manifest_sha256')
+        identity = {key: 'a' * 64 for key in keys}
+        before = {**identity, 'input_status': 'pass', 'execution_status': 'resource_limit', 'reason': 'cpu_limit', 'exit_code': -24, 'performance_policy': policy,
+                  'limits': {'cpu_seconds': 52, 'wall_seconds': 55}}
+        after = {**identity, 'performance_policy': policy, 'input_status': 'pass', 'execution_status': 'exited',
+                 'geometry_status': 'geometry_pass', 'assertions': [{'status': 'pass'}]}
+        b = {'status': 'timeout', 'result': {'result': {'reason': 'cpu_limit', 'validation': before}}}
+        f = {'status': 'passed', 'result': {'result': {'validation': after}}}
+        pair = {'baseline': b, 'patched': f}
+        self.assertTrue(module.pair_matches(pair))
+        for reason in ('wall_timeout', 'missing_dependency', 'unknown'):
+            detail = {**b['result']['result'], 'reason': reason}
+            self.assertFalse(module.pair_matches({**pair, 'baseline': {**b, 'result': {'result': detail}}}))
+        unknown = {**before, 'execution_status': 'unrecognized'}
+        self.assertFalse(module.pair_matches({**pair, 'baseline': {**b, 'result': {'result': {'reason': 'cpu_limit', 'validation': unknown}}}}))
+        self.assertFalse(module.pair_matches({**pair, 'patched': {**f, 'status': 'error'}}))
+        self.assertFalse(module.pair_matches({**pair, 'baseline': {**b, 'status': 'error'}}))
+        self.assertFalse(module.pair_matches({**pair, 'patched': {**f, 'result': {'result': {'validation': {**after, 'oracle_sha256': 'b' * 64}}}}}))
+
+
 if __name__ == '__main__':
     unittest.main()

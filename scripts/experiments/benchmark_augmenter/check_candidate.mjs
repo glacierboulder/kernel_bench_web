@@ -4,7 +4,7 @@ import {assert,inventory,json,sha256,writeJson} from '../../../../kernforge/src/
 import {digest} from '../../../../kernforge/src/campaign-support/evidence.mjs';
 import {layoutFor} from '../../../../kernforge/src/execution/workspace.mjs';
 import {runChecks} from '../../../../kernforge/src/execution/checks.mjs';
-import {stageDrawValidator,drawTestValidation} from '../../../../kernforge/src/campaign-support/draw-validation.mjs';
+import {stageDrawValidator,drawTestValidation,performanceDrawTest} from '../../../../kernforge/src/campaign-support/draw-validation.mjs';
 
 const [candidate,source,build,publicDir,bundle,output]=process.argv.slice(2).map(x=>path.resolve(x));
 const testBundle=await json(path.join(candidate,'test-bundle.json'));
@@ -21,11 +21,13 @@ for(const file of testBundle.files){
 }
 const config={conda_prefix:process.env.CONDA_PREFIX??'/home/wz/anaconda3/envs/consisqa',bwrap_binary:'/usr/bin/bwrap',
   execution_readonly_build:true,generated_test_timeout_ms:120000};
-const [execution]=await runChecks(config,layout,[testBundle.test],'generated');
+const manifest=await json(path.join(publicDir,'assets/public-original/manifest.json'));
+const test=performanceDrawTest(testBundle.test,manifest);
+const [execution]=await runChecks(config,layout,[test],'generated');
 const dependencies_sha256=digest(testBundle.files.map(({path,asset})=>({path,sha256:asset.sha256})));
 const assetsHash=testBundle.test.script||testBundle.test.cpp?
   digest({public:digest(await inventory(path.join(publicDir,'assets'))),dependencies_sha256}):null;
-const validation=await drawTestValidation(execution,testBundle.test,layout,assetsHash);
+const validation=await drawTestValidation(execution,test,layout,assetsHash);
 await writeJson(path.join(output,'candidate-check.json'),validation,true,{durable:true});
 console.log(JSON.stringify({execution_status:validation.execution_status,input_status:validation.input_status,
   geometry_status:validation.geometry_status,assertions:validation.assertions}));

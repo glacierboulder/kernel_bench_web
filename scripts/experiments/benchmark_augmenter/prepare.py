@@ -159,20 +159,9 @@ def recorded_issue_reference(issue, repository, baseline):
     return patch.read_bytes(), {'kind': 'recorded_issue_patch', 'path': str(patch)}
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--root', required=True, type=Path)
-    parser.add_argument('--seed', required=True, type=int)
-    parser.add_argument('--count', type=int, default=8)
-    parser.add_argument('--issues-file', type=Path, help='limit preflight to one issue ID per line; # starts a comment')
-    parser.add_argument('--upstream-candidates', type=Path, help='stage audited upstream deltas for B/F qualification')
-    args = parser.parse_args()
-    candidates_to_qualify = (json.loads(args.upstream_candidates.read_text())['candidates']
-                             if args.upstream_candidates else {})
-    root = args.root.resolve()
-    root.mkdir(parents=True, exist_ok=False)
-    tools = root / 'augmenter-bundle'
+def prepare_tools(tools):
     shutil.copytree(KF / 'presets/test_augmenter-sdk-minimal', tools)
+    shutil.copy2(KF / 'scripts/benchmark/public_original.py', tools / 'tools/public_original.py')
     with (tools / 'tools/draw-checks.tcl').open('a') as out:
         out.write('\n' + (Path(__file__).with_name('extra_draw_checks.tcl')).read_text())
     reference = tools / 'tools/draw-reference.md'
@@ -188,6 +177,29 @@ def main():
              'kf_run_script checks and records each input B-Rep before the operation. '
              'Boolean observations must be JSON true or false, not Tcl numeric 0 or 1.\n')
     reference.write_text(text)
+    return subprocess.check_output([
+        'node', '--input-type=module', '-e',
+        'import {pathToFileURL} from "node:url";'
+        'const {inventory,sha256}=await import(pathToFileURL(process.argv[1]));'
+        'console.log(sha256(JSON.stringify(await inventory(process.argv[2]))));',
+        str(KF / 'src/io.mjs'), str(tools),
+    ], text=True).strip()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--root', required=True, type=Path)
+    parser.add_argument('--seed', required=True, type=int)
+    parser.add_argument('--count', type=int, default=8)
+    parser.add_argument('--issues-file', type=Path, help='limit preflight to one issue ID per line; # starts a comment')
+    parser.add_argument('--upstream-candidates', type=Path, help='stage audited upstream deltas for B/F qualification')
+    args = parser.parse_args()
+    candidates_to_qualify = (json.loads(args.upstream_candidates.read_text())['candidates']
+                             if args.upstream_candidates else {})
+    root = args.root.resolve()
+    root.mkdir(parents=True, exist_ok=False)
+    bundle_sha256 = prepare_tools(root / 'augmenter-bundle')
+    (root / 'bundle-sha256.json').write_text(json.dumps({'sha256': bundle_sha256}, indent=2) + '\n')
     files = [*sorted((KF / 'src').rglob('*.mjs')), *sorted((KF / 'src').rglob('*.py')),
              ROOT / 'runtime/dsh/package-lock.json', ROOT / 'backend/sandbox_entry.py']
     versions = {str(file): hashlib.sha256(file.read_bytes()).hexdigest() for file in files}

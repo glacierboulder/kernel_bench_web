@@ -54,7 +54,14 @@ export async function invokeFullDsh({versionDir, config, layout, request, accoun
     const original=await fs.readFile(path.join(layout.input,'assets/public-original/manifest.json'),'utf8')
       .then(JSON.parse).catch(error=>{if(error.code==='ENOENT')return {checkpoints:[]};throw error;});
     const cppOriginal=original.checkpoints.some(checkpoint=>checkpoint.runner==='cpp_case_v1');
-    const prompt = cppOriginal
+    const id=original.checkpoints[0]?.checkpoint_id;
+    const example=/^[A-Za-z0-9_.-]+$/.test(id??'')?id:'TEST_ID';
+    const performance=original.checkpoints.some(checkpoint=>checkpoint.qualification_policy==='cpu_limit_regression_v1');
+    const publicInstructions = `Public original tests and inputs are listed in request.json public_tests. ` +
+      `For example: python /workspace/agent-tools/public-original.py ${example} --side B ; ` +
+      `python /workspace/agent-tools/public-original.py ${example} --side both. ` +
+      `Use --side F for the reference alone. The tool returns each side's evidence, comparison and logs.\n`;
+    const prompt = publicInstructions + (cppOriginal
       ? `Read /workspace/input/request.json and /workspace/agent-tools/draw-reference.md. Generate C++ neighborhood cases, measure B and F with preview-cpp.py, and submit a cpp entry with fixed expected observations in /workspace/output/result.json. Preserve valid input and original geometry semantics. Do not edit kernel source.\n`
       : `Read /workspace/input/request.json and /workspace/agent-tools/draw-reference.md.\n` +
       `Explore and submit diverse neighborhood cases for the original defect. Both B and F are available via ` +
@@ -65,10 +72,11 @@ export async function invokeFullDsh({versionDir, config, layout, request, accoun
       `Never substitute invented numbers or booleans for properties that could not be measured. ` +
       `If a result is absent on B, use a directly observed result-existence assertion on both builds; ` +
       `do not require topology or mass measurements on a nonexistent result. ` +
-      `All necessary assertions must execute on both B and F. Select cases where B fails a target geometry assertion and F passes all. ` +
+      (performance?`For a Tcl sample testing a public CPU regression, set performance_checkpoint_id to its ID in request.json public_tests. The contract accepts B reaching its CPU limit when F completes all geometry assertions; a wall timeout or missing input does not qualify. `:
+      `All necessary assertions must execute on both B and F. Select cases where B fails a target geometry assertion and F passes all. `) +
       `Save the generator and parameters, then use --submit with a measured trial and selected sample IDs. ` +
       `Do not edit kernel source. Finish by writing /workspace/output/result.json.\n` +
-      `Return schema_version kernforge.exchange.v1, role test_augmenter, status tests_proposed/no_counterexample/unable_to_assess, summary and tests.\n`;
+      `Return schema_version kernforge.exchange.v1, role test_augmenter, status tests_proposed/no_counterexample/unable_to_assess, summary and tests.\n`);
     const result = await new Promise((resolve,reject)=>{
       const child=spawn(launch.binary,[...launch.args,'/usr/bin/python3','/workspace/input/sandbox-entry.py',config.node_binary,'/runtime/node_modules/@deepseek-ai/dsh/lib/bin.js',
         '--profile','headless','--patch','/workspace/input/overlay.yml','--json','-'],

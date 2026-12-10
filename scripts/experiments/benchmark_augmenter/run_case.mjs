@@ -54,6 +54,16 @@ const fixedV4={config:{python_binary:'/usr/bin/python3',bwrap_binary:'/usr/bin/b
   toolchain:{profile:rawTask.source.source_id}};
 const bundle=path.join(root,'augmenter-bundle');
 const hash=digest(await inventory(bundle));
+const bundleRecord=await json(path.join(root,'bundle-sha256.json')).catch(error=>{if(error.code==='ENOENT')return null;throw error;});
+if(bundleRecord)assert(bundleRecord.sha256===hash,'experiment tool bundle changed');
+const implementationIdentity=await json(path.join(root,'implementation-identity.json')).catch(error=>{if(error.code==='ENOENT')return null;throw error;});
+if(implementationIdentity){
+  const current={implementation_sha256:sha256(await fs.readFile(path.join(root,'implementation.json'))),
+    dependencies_sha256:sha256(await fs.readFile(path.join(root,'dependencies.json'))),bundle_sha256:hash};
+  assert(digest(current)===implementationIdentity.identity_sha256&&Object.entries(current).every(([key,value])=>implementationIdentity[key]===value),
+    'experiment implementation identity changed');
+}
+
 const manifestFile=path.join(sourceJob,'manifest.json');
 let manifest;
 try{manifest=await json(manifestFile);}catch(e){
