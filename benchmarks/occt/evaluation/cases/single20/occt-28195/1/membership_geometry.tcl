@@ -43,6 +43,13 @@ set solids [explode result so]
 set upper [expr {min([::single20::mass vprops first],[::single20::mass vprops second])}]
 set volume [::single20::mass vprops result]
 ::single20::assert volume_bounds [expr {$volume>1e-7 && $volume<=$upper+1e-4*$upper}] "volume=$volume max=$upper relative_limit=1e-4" numeric
+# Point membership requires a valid result solid. Invalid topology
+# or an invalid result already fails the geometry contract.
+if {[llength $solids] != 1 || ![string match "*This shape seems to be valid*" $validity]} {
+    ::single20::assert volume_membership 0 "membership requires one valid result solid" numeric
+    ::single20::finish
+    return
+}
 set first_box [::single20::bounds first]
 set second_box [::single20::bounds second]
 set tested 0

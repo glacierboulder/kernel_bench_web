@@ -116,12 +116,13 @@ def main():
     p.add_argument('--script',default='reproduce.tcl')
     p.add_argument('--timeout-seconds',type=int,required=True);p.add_argument('--cpu-limit-seconds',type=int,required=True)
     p.add_argument('--address-space-gib',type=int,default=4)
+    p.add_argument('--completion-only', action='store_true')
     a=p.parse_args()
     try:
         if not 1<=a.timeout_seconds<=3600 or not 1<=a.cpu_limit_seconds<=3600 or not 1<=a.address_space_gib<=32:
             raise ValueError('runtime limits out of range')
         c=_contract();r=_route(Path(a.case_dir)/a.script,c);engine=r['engine'];runner=_asset(engine)
-        argv=[sys.executable,str(runner),*sys.argv[1:]]
+        argv=[sys.executable,str(runner),*(arg for arg in sys.argv[1:] if arg!='--completion-only')]
         if engine.get('role'):argv+=['--role',engine['role']]
         if engine['kind']=='completion':argv+=['--completion-only']
         # Original g3 oracle locates a compatible run_eval.py near its assets;

@@ -111,20 +111,23 @@ def _run(argv: list[str], *, cwd: Path, timeout: int, cpu: int, memory_gib: int,
 
 
 def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
-             work: Path, draw_runner: Path) -> dict:
+             work: Path, draw_runner: Path, environment: dict | None = None) -> dict:
     runner=checkpoint["runner"]
     options=checkpoint.get("runner_options",{})
     case=_resolve(case_root,checkpoint["case"])
     timeout=int(options.get("case_timeout_seconds",checkpoint["timeout_seconds"]))
     if runner=="draw_case_v1":
+        # DRAW startup and OCCT operations can exceed short legacy per-case
+        # defaults under the shared CPU limit. Apply one runner-wide floor.
+        timeout=max(timeout,360)
         resources = source / "src" if (source / "src" / "DrawResources").is_dir() else source / "resources"
         command=[sys.executable,str(draw_runner),"--build-dir",str(build),
                  "--resource-dir",str(resources),"--case-dir",str(case.parent),
                  "--script",case.name,
                  "--timeout-seconds",str(timeout),"--cpu-limit-seconds",str(max(1,timeout-3))]
-        if checkpoint.get('oracle') == 'draw_test_done_v1':
+        if checkpoint.get('oracle') == 'draw_test_done_v1' and not options.get('expected_assertion_ids'):
             command.append('--completion-only')
-        env = os.environ.copy()
+        env = os.environ.copy() if environment is None else environment.copy()
         env["CASROOT"] = str(source)
         # Trusted writable copy of the frozen suite; never supplied by the agent.
         env["BENCH_FROZEN_CASE_ROOT"] = str(case_root.resolve())
@@ -209,6 +212,19 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
         status=("geometry_pass" if all(item["status"]=="pass" for item in assertions) else "geometry_fail") if completed else "oracle_incomplete"
         tested.update(protocol="occt-checkpoint-v1",status=status,oracle_ran=completed,assertions=assertions)
         return {"passed":status=="geometry_pass","compile":compiled,"result":tested}
+    explicit_failure = (
+        tested["return_code"] in options.get("failure_exit_codes", [])
+        or (tested["return_code"] == 1 and "pass=1" in markers
+            and all(marker in tested["output_tail"] for marker in markers if marker != "pass=1")
+            and re.search(r"(?:^|\s)pass=0(?:\s|$)", tested["output_tail"]))
+        or (len(markers) == 1 and markers[0].lower() == "verdict=pass"
+            and tested["return_code"] == 1
+            and re.search(r"(?:^|\s)verdict=(?:geometry_)?fail(?:\s|$)", tested["output_tail"], re.I))
+    )
+    status = ("timeout" if tested["timed_out"] else "geometry_pass" if passed
+              else "geometry_fail" if explicit_failure else "oracle_incomplete")
+    tested.update(protocol="occt-checkpoint-v1", status=status, passed=passed,
+                  oracle_ran=status in {"geometry_pass", "geometry_fail"})
     return {"passed":passed,"compile":compiled,"result":tested}
 
 

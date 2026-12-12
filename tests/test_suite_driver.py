@@ -22,6 +22,30 @@ class SuiteDriverTests(unittest.TestCase):
             self.assertTrue(result['passed'])
             self.assertIn('--completion-only', runner.call_args.args[0])
 
+            spec['runner_options'] = {'expected_assertion_ids': ['geometry']}
+            with patch('backend.suite_driver._run', return_value={'output_tail': json.dumps(record)}) as runner:
+                _execute(spec, case_root=root, build=root, source=root,
+                         work=root, draw_runner=root / 'runner.py')
+            self.assertNotIn('--completion-only', runner.call_args.args[0])
+
+    def test_native_cpp_oracle_requires_a_recognizable_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "case.cxx").touch()
+            spec = {"id":"cpp","runner":"cpp_case_v1","case":"case.cxx","timeout_seconds":20,
+                    "runner_options":{"stdout_contains":["verdict=pass"]}}
+            compiled = {"return_code": 0}
+            for code, output, expected in (
+                (0, "verdict=pass", "geometry_pass"),
+                (1, "verdict=geometry_fail", "geometry_fail"),
+                (1, "failed unexpectedly", "oracle_incomplete"),
+            ):
+                with self.subTest(output=output), patch('backend.suite_driver._run', side_effect=[
+                    compiled, {"return_code":code, "output_tail":output, "timed_out":False}
+                ]):
+                    result = _execute(spec, case_root=root, build=root, source=root, work=root, draw_runner=None)
+                    self.assertEqual(result['result']['status'], expected)
+
     def test_legacy_clang_layout_only_changes_opted_in_checkpoints(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
