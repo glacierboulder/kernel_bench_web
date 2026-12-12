@@ -13,21 +13,26 @@ BUNDLE = ROOT / 'benchmarks/occt'
 
 class CandidateContractTests(unittest.TestCase):
     def test_candidates_do_not_change_active_catalog_or_sources(self):
-        registration = json.loads((BUNDLE / 'evaluation/provenance/authoring-20261110/candidate-registration.json').read_text(encoding='utf-8'))
+        registration = json.loads((BUNDLE / 'candidates/candidate-registration.json').read_text(encoding='utf-8'))
         catalog = json.loads((BUNDLE / 'catalog.json').read_text(encoding='utf-8'))
         locks = json.loads((BUNDLE / 'sources.lock.json').read_text(encoding='utf-8'))
         self.assertEqual(registration['status'], 'candidate_only_not_registered')
         for key in ('issues', 'groups', 'evaluation_suites'):
             self.assertFalse({x['id'] for x in registration[key]} & {x['id'] for x in catalog[key]})
-        self.assertFalse({x['source_id'] for x in registration['sources']} & {x['source_id'] for x in locks['sources']})
+        active = {x['source_id']: x for x in locks['sources']}
+        for source in registration['sources']:
+            self.assertTrue((BUNDLE / source['provenance']).is_file())
+            if source['source_id'] in active:
+                for field in ('commit', 'materialized_tree_sha256'):
+                    self.assertEqual(source[field], active[source['source_id']][field])
 
     def test_public_manifest_has_no_missing_or_unlisted_material(self):
         for number in (23933, 23981, 23985, 23998, 25337, 24220, 29038, 30198):
-            root = BUNDLE / f'issues/occt-{number}/1'
+            root = BUNDLE / f'candidates/occt-{number}/1'
             issue = json.loads((root / 'issue.json').read_text(encoding='utf-8'))
             actual = {p.relative_to(root).as_posix() for p in (root / 'public').rglob('*') if p.is_file()}
             self.assertEqual(set(issue['public_materials']), actual, number)
-            suite = json.loads((BUNDLE / f'evaluation/suites/single/occt-{number}/1.json').read_text(encoding='utf-8'))
+            suite = json.loads((root / 'suite.json').read_text(encoding='utf-8'))
             for checkpoint in suite['checkpoints']:
                 blocked = apply_pending_requirements({'passed': True, 'status': 'geometry_pass'}, checkpoint['runner_options'])
                 self.assertFalse(blocked['passed'], number)

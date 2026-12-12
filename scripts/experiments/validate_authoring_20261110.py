@@ -1,6 +1,6 @@
 """Read-only authoring contract audit; no model, database, source build or Linux sandbox."""
 from pathlib import Path
-import argparse,importlib.util,json,os,shutil,sys,tempfile
+import argparse,importlib.util,json,os,re,shutil,sys,tempfile
 
 REPO=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(REPO))
@@ -16,7 +16,7 @@ def main():
  parser.add_argument('--root',type=Path,default=REPO/'benchmarks/occt')
  args=parser.parse_args();root=args.root
  active_counts=validate_bundle(root)['counts']
- registration=json.loads((root/'evaluation/provenance/authoring-20261110/candidate-registration.json').read_text(encoding='utf-8'))
+ registration=json.loads((root/'candidates/candidate-registration.json').read_text(encoding='utf-8'))
  assert registration['status']=='candidate_only_not_registered'
  review_temp=tempfile.TemporaryDirectory(prefix='occt-candidate-review-')
  review_root=Path(review_temp.name)/'bundle'
@@ -24,9 +24,9 @@ def main():
  catalog_file=review_root/'catalog.json';candidate_catalog=json.loads(catalog_file.read_text(encoding='utf-8'))
  for key in ['issues','groups','evaluation_suites']:
   assert not set(x['id'] for x in registration[key]) & set(x['id'] for x in candidate_catalog[key])
-  candidate_catalog[key].extend(registration[key])
+  candidate_catalog[key] = registration[key]
  catalog_file.write_text(json.dumps(candidate_catalog,ensure_ascii=False),encoding='utf-8')
- locks=review_root/'sources.lock.json';value=json.loads(locks.read_text(encoding='utf-8'));value['sources'].extend(registration['sources']);locks.write_text(json.dumps(value,ensure_ascii=False),encoding='utf-8')
+ locks=review_root/'sources.lock.json';value=json.loads(locks.read_text(encoding='utf-8'));value['sources'] = registration['sources'];locks.write_text(json.dumps(value,ensure_ascii=False),encoding='utf-8')
  root=review_root
  bundle=validate_bundle(root);catalog=json.loads((root/'catalog.json').read_text(encoding='utf-8'))
  rows=[]
@@ -53,7 +53,14 @@ def main():
    os.environ['BENCH_FROZEN_CASE_ROOT']=str(cases)
    try:
     for cp in frozen['checkpoints']:
-     route=adapter._route(cases/cp['case'],frozen_contract)
+     script=cases/cp['case']
+     text=script.read_text(encoding='utf-8')
+     for relative in re.findall(r'source \[file join \$here ([^\]]+)\]',text):
+      assert script.parent.joinpath(*relative.split()).is_file(), (script,relative)
+     for filename in re.findall(r'file join \$inputs ([^\]]+)\]',text):
+      relative=re.search(r'set inputs .*?file join \$here ([^\]]+)\]',text).group(1)
+      assert script.parent.joinpath(*relative.split(),filename).is_file(), (script,filename)
+     route=adapter._route(script,frozen_contract)
      assert route['expected_assertion_ids']==cp['runner_options']['expected_assertion_ids']
      adapter._asset(route['engine'])
      blocked=apply_pending_requirements({'passed':True,'status':'geometry_pass'},route)
@@ -69,11 +76,11 @@ def main():
     else:os.environ['BENCH_FROZEN_CASE_ROOT']=previous
    # Emulate the actual public-workspace flattening, not the source-tree layout.
    issue=bundle['issues'][(f'occt-{number}','1')]
-   issue_root=root/f'issues/occt-{number}/1';visible=work/'visible';visible.mkdir()
+   issue_root=root/f'candidates/occt-{number}/1';visible=work/'visible';visible.mkdir()
    for relative in issue['public_materials']:
     asset=issue_root/relative
     shutil.copyfile(asset,visible/asset.name)
-    if relative!='public/reproduce.tcl':assert (cases/f'issues/occt-{number}/1'/relative).is_file()
+    if relative!='public/reproduce.tcl':assert (cases/f'candidates/occt-{number}/1'/relative).is_file()
    repro=(visible/'reproduce.tcl').read_text(encoding='utf-8')
    assert 'file isdirectory $inputs' in repro
    assert 'evaluation/cases' not in repro
