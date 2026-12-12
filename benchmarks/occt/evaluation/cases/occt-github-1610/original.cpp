@@ -26,6 +26,7 @@
 #include <TopoDS_Edge.hxx>
 #include <TopoDS_Shape.hxx>
 #include <TopoDS_Wire.hxx>
+#include <gp_Ax1.hxx>
 #include <gp_Ax2.hxx>
 #include <gp_Ax3.hxx>
 #include <gp_Circ.hxx>
@@ -88,7 +89,7 @@ int countSolids(const TopoDS_Shape& shape) {
 
 }  // namespace
 
-int main(int argc, char** argv) {
+int runHelixFuse(const gp_Trsf* placement) {
   const double pitch1 = 2 * kPi * kRadius * std::tan(kAngle1 * kDeg);
   const double pitch2 = 2 * kPi * kRadius * std::tan((kAngle1 + kTheta) * kDeg);
   const TopoDS_Shape a = helixTube(gp_Pnt(0, 0, 0), pitch1, 1);
@@ -110,6 +111,10 @@ int main(int argc, char** argv) {
       first = first.Moved(TopLoc_Location(transform));
     }
   }
+  if (placement) {
+    first = first.Moved(TopLoc_Location(*placement));
+    second = second.Moved(TopLoc_Location(*placement));
+  }
   BRepAlgoAPI_Fuse fuse(first, second);
   if (!fuse.IsDone() || fuse.HasErrors()) {
     std::printf("fuse failed\n");
@@ -126,3 +131,9 @@ int main(int argc, char** argv) {
               scenario, valid, expectedSolids, expectedOverlap, ok ? "pass" : "geometry_fail");
   return ok ? 0 : 1;
 }
+
+#ifndef OCCT_HELIX_FUSE_NO_MAIN
+int main() {
+  return runHelixFuse(nullptr);
+}
+#endif

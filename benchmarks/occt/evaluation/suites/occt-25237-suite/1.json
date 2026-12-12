@@ -33,7 +33,9 @@
           "TKMath",
           "TKernel"
         ],
-        "failure_exit_codes": [1],
+        "failure_exit_codes": [
+          1
+        ],
         "stdout_contains": [
           "swap=0",
           "swap=1",
@@ -118,10 +120,44 @@
           "pass=1"
         ]
       }
+    },
+    {
+      "id": "scaled-arcs",
+      "issue_id": "occt-25237",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/occt-25237/scaled-arcs.cpp",
+      "timeout_seconds": 30,
+      "required": true,
+      "runner_options": {
+        "inputs": [
+          "evaluation/cases/occt-25237/bug25237_b26.brep",
+          "evaluation/cases/occt-25237/bug25237_b5.brep"
+        ],
+        "libraries": [
+          "TKBO",
+          "TKGeomBase",
+          "TKBRep",
+          "TKTopAlgo",
+          "TKMath",
+          "TKernel",
+          "TKG3d",
+          "TKGeomAlgo"
+        ],
+        "failure_exit_codes": [
+          1
+        ],
+        "stdout_contains": [
+          "TEST_DONE"
+        ]
+      }
     }
   ],
   "support_files": [
     "evaluation/cases/occt-25237/bug25237_b26.brep",
-    "evaluation/cases/occt-25237/bug25237_b5.brep"
+    "evaluation/cases/occt-25237/bug25237_b5.brep",
+    "evaluation/cases/occt-25237/arc_v2.hxx"
   ]
 }

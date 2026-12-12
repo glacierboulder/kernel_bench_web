@@ -1,12 +1,12 @@
 {
   "set_id": "occt-augmentations",
-  "issue_count": 64,
+  "issue_count": 67,
   "candidate_count": 437,
   "newly_validated_issues_by_phase": {
     "pilot": 7,
     "first": 42,
     "retry": 2,
-    "rerun": 11,
+    "rerun": 14,
     "shared_inputs": 2
   },
   "runner_counts": {
@@ -8731,6 +8731,72 @@
           }
         }
       ]
+    },
+    {
+      "issue_id": "occt-25237",
+      "phase": "rerun",
+      "suite": "evaluation/suites/occt-25237-suite/1.json",
+      "checkpoint_count": 1,
+      "registered_checkpoints": [
+        {
+          "id": "scaled-arcs",
+          "case": "evaluation/cases/occt-25237/scaled-arcs.cpp"
+        }
+      ],
+      "description": "两条近重合圆弧等比放大两倍，交换 Common 操作数并检查交弧长度、端点、支撑圆和有效性。",
+      "notes": "标准 B/F 验证中，B 目标断言失败，F 通过。"
+    },
+    {
+      "issue_id": "occt-github-1610",
+      "phase": "rerun",
+      "suite": "evaluation/suites/occt-github-1610-suite/1.json",
+      "checkpoint_count": 1,
+      "registered_checkpoints": [
+        {
+          "id": "rotated",
+          "case": "evaluation/cases/occt-github-1610/rotated.cpp"
+        }
+      ],
+      "description": "两支螺旋管绕斜轴共同旋转 37°，检查融合后的实体数、有效性和移除体积。",
+      "notes": "标准 B/F 验证中，B 目标断言失败，F 通过。"
+    },
+    {
+      "issue_id": "occt-25242",
+      "phase": "rerun",
+      "suite": "evaluation/suites/single/occt-25242/1.json",
+      "checkpoint_count": 7,
+      "registered_checkpoints": [
+        {
+          "id": "larger-second-box",
+          "case": "evaluation/cases/authoring-20261114/occt-25242/larger-second-box.tcl"
+        },
+        {
+          "id": "offset-yz",
+          "case": "evaluation/cases/authoring-20261114/occt-25242/offset-yz.tcl"
+        },
+        {
+          "id": "unequal-non-cubic",
+          "case": "evaluation/cases/authoring-20261114/occt-25242/unequal-non-cubic.tcl"
+        },
+        {
+          "id": "subtract-second",
+          "case": "evaluation/cases/authoring-20261114/occt-25242/subtract-second.tcl"
+        },
+        {
+          "id": "diagonal-gap",
+          "case": "evaluation/cases/authoring-20261114/occt-25242/diagonal-gap.tcl"
+        },
+        {
+          "id": "half-unit-gap",
+          "case": "evaluation/cases/authoring-20261114/occt-25242/half-unit-gap.tcl"
+        },
+        {
+          "id": "subtract-middle-of-three",
+          "case": "evaluation/cases/authoring-20261114/occt-25242/subtract-middle-of-three.tcl"
+        }
+      ],
+      "description": "使用同一份冻结 BRep，验证间距、偏移、尺寸差异及不同被减部件共七个场景。",
+      "notes": "标准 B/F 验证中，B 目标断言失败，F 通过。"
     }
   ],
   "recorded_workload_counts": {
@@ -8738,7 +8804,7 @@
     "first_in_group": 2,
     "matches_candidate": 12
   },
-  "checkpoint_count": 51,
+  "checkpoint_count": 60,
   "pilot_evidence": "Historical B/F and duplicate audit: data/benchmark-augmenter-20261204/cases/",
   "pilot_exclusions": {
     "occt-29322": "候选未通过精度要求。"
