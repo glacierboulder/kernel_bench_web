@@ -57,9 +57,9 @@ conda run -n consisqa python scripts/experiments/benchmark_augmenter/duplicate_c
 conda run -n consisqa python scripts/experiments/benchmark_augmenter/summarize.py "$RUN"
 ```
 
-去重程序结合输入资产哈希、实际构造和操作脚本、断言及已登记题目进行保守比较。`duplicate` 不新增分数点；`assertions_merged` 表示增强已并入已有检查点；`same_input_review_assertions`、`same_candidate_input_review_assertions` 和 `needs_comparison` 必须继续比较，不能自动当作新输入。`different_input` 也需要核实对应原题的场景和候选间重复。当前识别规则针对试跑题目，并非任意新题的通用几何等价证明；应为新题补充可复查的程序比较，不能仅靠样例名称或参数标签。
+去重按题筛选通过标准 B/F 回放的候选。输入、脚本和验证器哈希完全相同的候选标记为 `duplicate_candidate`。其余候选使用独立 B/F 回执比较。直接 DRAW 操作按完整命令、操作边界和有序操作数比较。C++、声明式计划和包含不透明 Tcl 块的样例按冻结执行身份比较。
 
-候选间比较优先使用独立 B/F 回执。直接 DRAW 操作按完整命令、操作边界和有序操作数比较。C++、声明式计划和包含不透明 Tcl 块的试跑按冻结执行身份比较。索引的 `recorded_workload` 字段给出比较依据、代表候选及组大小。它只覆盖本题已记录的候选；与原题的语义去重仍需有可比较的原题证据。用 `duplicate_check.py --examples INDEX_JSON` 可从已归档的回执重算索引。
+工作负载和断言都匹配时保留首个候选，其余标记为 `similar_candidate`。断言的预期值、容差和其他配置参与比较，实际观测值和通过状态不参与。有不同断言或证据不足的样例继续保留，标记为 `candidate_retained`。`recorded_workload` 字段给出比较依据、代表候选及组大小。用 `duplicate_check.py --examples INDEX_JSON` 可从已归档的回执重算索引。正式计分仍需要候选与原题的独立对照证据。
 
 正式合入前，确保输入和操作合法、必要断言实际执行、B 的目标断言确实失败、F 全通过，并独立重放；按实际几何测量输出精度设置容差。输入重复但断言有增量时合并到原检查点，否则不重复计分。`integrate_candidates.py` 和 `integrate_32578.py` 是本次试跑的导入工具，不是任意题的通用自动合入器；对新题先适配、检查资源引用、断言和 suite 的 `support_files`。新增正式检查点须能在没有历史实验目录的情况下运行。
 
@@ -69,7 +69,7 @@ conda run -n consisqa python scripts/experiments/benchmark_augmenter/summarize.p
 
 ## 单题完成后的自动清理
 
-先完成该题去重、正式套件合入以及受影响检查点的 B/F 验证。更新原断言后，重新运行 `duplicate_check.py`，使审计记录体现 `assertions_merged`。`verify_integrated.py` 除所选检查点外，还会验证套件中 `regression` 检查点在 B 和 F 上均通过；全部成功后自动调用 `cleanup_case.py`。清理前要求标准验证和去重记录齐全，所有 `different_input` 和 `assertions_merged` 对应的正式检查点均已在同一份 `integrated-validation.json` 中验证通过，且锁定源码提交和参考补丁可重建。若有未决去重项、只验证了部分检查点、回归检查未通过或缺少重建材料，则跳过清理并输出原因；失败题保留现场。对基线本应失败的其他回归题，须先按该题真实契约适配验证方式。
+先完成该题去重、正式套件合入以及受影响检查点的 B/F 验证。正式合入与清理使用已有的正式对照审计结论。`verify_integrated.py` 除所选检查点外，还会验证套件中 `regression` 检查点在 B 和 F 上均通过；全部成功后自动调用 `cleanup_case.py`。清理前要求标准验证和去重记录齐全，所有 `different_input` 和 `assertions_merged` 对应的正式检查点均已在同一份 `integrated-validation.json` 中验证通过，且锁定源码提交和参考补丁可重建。若有未决去重项、只验证了部分检查点、回归检查未通过或缺少重建材料，则跳过清理并输出原因；失败题保留现场。对基线本应失败的其他回归题，须先按该题真实契约适配验证方式。
 
 已完成验证但清理被中断时，可在确认没有其他进程使用该题构建和源码后重试：
 

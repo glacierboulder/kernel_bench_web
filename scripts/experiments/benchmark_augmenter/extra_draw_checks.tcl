@@ -8,7 +8,7 @@ proc kf_run_script {result operands script} {
         }
         set filename "operand-[incr ::kf_operand_number].draw"
         set target [file join $::env(KERNFORGE_DRAW_OUTPUT) $filename]
-        if {[catch {uplevel #0 [list bsave $operand $target]} message] || ![file isfile $target]} {
+        if {[catch {kf_save_operand $operand $target} message] || ![file isfile $target]} {
             kf_record snapshot_error "$operand\n$message"
         } else {
             kf_record operand "$operand\n$filename"
