@@ -1,5 +1,7 @@
 # OCCT 单 issue 优先的题目构造与验收指南
 
+当前发行版的目录、准入与冻结步骤见[单题数据集指南](../benchmarks/occt/README.md)。新增默认单题使用同一版本目录下的 issue.json、group.json 和 suite.json。下文涉及旧目录及计数的内容保留为历史示例。
+
 本文件是 OCCT 题库作者的唯一主指导，涵盖公开问题整理、候选筛选、测试构造、清单格式、可信评测、版本维护和正式准入。默认构造和准入单位是一个独立 issue version；合格单题可直接作为独立 catalog task。多 issue 组合只是有明确联合评测理由时的可选扩展，当前五组三成员题组只是既有实例，不是新题的模板或配额。网页目前没有题目编辑器；题目通过版本化文件维护。可复制的最小 bundle 示例见 [benchmark-example](benchmark-example/)。
 
 单 issue 不需要与其他问题相似、不要求加入组合题，也不受组间重合率或成员相似度门槛限制。测试规模按问题复杂度扩展，但邻域覆盖遵循现有通过集的设计基线：每个 issue version 至少有多个独立 neighborhood test/checkpoint，参照现有每个 issue version 的 2–3 条设计；不把这个范围改成“恰好 3 条”。一个 test 可覆盖多个 scenario，但不能把一个 checkpoint 中的多个 scenario 记成多个 test。多 issue 的额外约束仅在作者选择组合题时适用。

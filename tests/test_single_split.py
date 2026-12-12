@@ -21,36 +21,39 @@ class SingleSplitTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.bundle=validate_bundle(BUNDLE)
+        cls.archive=validate_bundle(BUNDLE,archive=True)
         cls.catalog=json.loads((BUNDLE/'catalog.json').read_text())
         cls.provenance=json.loads((BUNDLE/'evaluation/provenance/single-split-20261105.json').read_text())
         cls.rows=[row for row in cls.provenance['selections'] if 'task_id' in row]
 
     def test_layout_and_unique_issue_selection(self):
         self.assertFalse((BUNDLE/'groups/new').exists())
-        singles=[e for e in self.catalog['groups'] if e['path'].startswith('groups/single/')]
-        multiples=[e for e in self.catalog['groups'] if e['path'].startswith('groups/multiple/')]
-        self.assertEqual(len(singles),42)
+        singles=self.catalog['groups']
+        multiples=[e for e in json.loads((BUNDLE/'archive/catalog.json').read_text())['groups'] if '/multiple/' in e['path']]
+        self.assertEqual(len(singles),110)
         self.assertEqual(len(multiples),5)
         members=[self.bundle['groups'][(e['id'],e['version'])]['members'] for e in singles]
         self.assertTrue(all(len(m)==1 for m in members))
-        self.assertEqual(len({m[0]['issue_id'] for m in members}),42)
+        self.assertEqual(len({m[0]['issue_id'] for m in members}),110)
         expected={'30082':'2','30202':'2','33541':'2','31602':'2','32850':'1',
                   '21494':'1','29807':'1','31835':'1','27310':'1','27773':'1','27252':'1','27780':'1'}
         self.assertEqual({r['issue_id'].split('-')[-1]:r['issue_version'] for r in self.rows},expected)
         for e in multiples:
-            self.assertEqual(len(self.bundle['groups'][(e['id'],e['version'])]['members']),3)
+            self.assertEqual(len(self.archive['groups'][(e['id'],e['version'])]['members']),3)
 
     def test_single_suites_preserve_exact_parent_issue_contract(self):
         total=0
         for row in self.rows:
             with self.subTest(issue=row['issue_id']):
                 group=self.bundle['groups'][(row['task_id'],'1')]
-                parent=self.bundle['groups'][(row['parent_group_id'],'1')]
+                parent=self.archive['groups'][(row['parent_group_id'],'1')]
                 suite=self.bundle['suites'][(row['suite_id'],'1')]
-                original=self.bundle['suites'][(row['parent_suite']['id'],row['parent_suite']['version'])]
+                original=self.archive['suites'][(row['parent_suite']['id'],row['parent_suite']['version'])]
                 self.assertEqual(group['source_id'],parent['source_id'])
+                suite=deepcopy(suite)
+                suite['checkpoints']=[cp for cp in suite['checkpoints'] if not cp['id'].startswith('augment-')]
                 self.assertEqual(suite['checkpoints'],[cp for cp in original['checkpoints'] if cp['issue_id']==row['issue_id']])
-                self.assertEqual(suite.get('support_files'),original.get('support_files'))
+                self.assertTrue(set(original.get('support_files',[])) <= set(suite.get('support_files',[])))
                 categories=[cp['category'] for cp in suite['checkpoints']]
                 self.assertIn('original',categories)
                 self.assertGreaterEqual(categories.count('neighborhood'),2)

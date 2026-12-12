@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "id": "occt-25715-suite",
+  "version": "1",
+  "title": "斜交圆柱做差后，孔口边界多出分割顶点",
+  "source_ids": [
+    "occt68-25715-b-a70f58235a5c"
+  ],
+  "group_ids": [
+    "occt-25715-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "25715-original",
+      "issue_id": "occt-25715",
+      "category": "original",
+      "required": true,
+      "visibility": "public",
+      "timeout_seconds": 90,
+      "case": "issues/occt-25715/1/public/reproduce.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "25715-rotated",
+      "issue_id": "occt-25715",
+      "category": "neighborhood",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt25715/rotated.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "25715-translated",
+      "issue_id": "occt-25715",
+      "category": "neighborhood",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt25715/translated.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "25715-control",
+      "issue_id": "occt-25715",
+      "category": "regression",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt25715/control.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "augment-neighbor_axial_offset",
+      "issue_id": "occt-25715",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25715/bb28eb58d9f530d9df9f624e.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 4
+          },
+          {
+            "name": "edges",
+            "expected": 6
+          },
+          {
+            "name": "wires",
+            "expected": 6
+          },
+          {
+            "name": "faces",
+            "expected": 4
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 1
+          },
+          {
+            "name": "compsolids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "valid",
+            "expected": true
+          },
+          {
+            "name": "volume",
+            "expected": 0.00872818555294217,
+            "tolerance": 2e-06
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighbor_axis_tilt",
+      "issue_id": "occt-25715",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25715/d5f41fe955fb0fe6283464c4.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 4
+          },
+          {
+            "name": "edges",
+            "expected": 6
+          },
+          {
+            "name": "wires",
+            "expected": 6
+          },
+          {
+            "name": "faces",
+            "expected": 4
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 1
+          },
+          {
+            "name": "compsolids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "valid",
+            "expected": true
+          },
+          {
+            "name": "volume",
+            "expected": 0.00872770130465412,
+            "tolerance": 2e-06
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighbor_combined",
+      "issue_id": "occt-25715",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25715/e8dce395785579b2f5e7959a.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 4
+          },
+          {
+            "name": "edges",
+            "expected": 6
+          },
+          {
+            "name": "wires",
+            "expected": 6
+          },
+          {
+            "name": "faces",
+            "expected": 4
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 1
+          },
+          {
+            "name": "compsolids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "valid",
+            "expected": true
+          },
+          {
+            "name": "volume",
+            "expected": 0.00872837727717081,
+            "tolerance": 2e-06
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighbor_cross_offset",
+      "issue_id": "occt-25715",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25715/3dc251ce05812054fbf2fa51.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 4
+          },
+          {
+            "name": "edges",
+            "expected": 6
+          },
+          {
+            "name": "wires",
+            "expected": 6
+          },
+          {
+            "name": "faces",
+            "expected": 4
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 1
+          },
+          {
+            "name": "compsolids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "valid",
+            "expected": true
+          },
+          {
+            "name": "volume",
+            "expected": 0.0087548604072187,
+            "tolerance": 2e-06
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighbor_radius_scale",
+      "issue_id": "occt-25715",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25715/ffdb550cb3e54786a10ab4fc.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 4
+          },
+          {
+            "name": "edges",
+            "expected": 6
+          },
+          {
+            "name": "wires",
+            "expected": 6
+          },
+          {
+            "name": "faces",
+            "expected": 4
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 1
+          },
+          {
+            "name": "compsolids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "valid",
+            "expected": true
+          },
+          {
+            "name": "volume",
+            "expected": 0.00880275462886032,
+            "tolerance": 2e-06
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighbor_rigid_rotation",
+      "issue_id": "occt-25715",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25715/65d98c22e1dab4244ab128cd.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 4
+          },
+          {
+            "name": "edges",
+            "expected": 6
+          },
+          {
+            "name": "wires",
+            "expected": 6
+          },
+          {
+            "name": "faces",
+            "expected": 4
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 1
+          },
+          {
+            "name": "compsolids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "valid",
+            "expected": true
+          },
+          {
+            "name": "volume",
+            "expected": 0.00872835823341783,
+            "tolerance": 2e-06
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighbor_rigid_translation",
+      "issue_id": "occt-25715",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25715/ff9db62f353805792dc37539.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 4
+          },
+          {
+            "name": "edges",
+            "expected": 6
+          },
+          {
+            "name": "wires",
+            "expected": 6
+          },
+          {
+            "name": "faces",
+            "expected": 4
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 1
+          },
+          {
+            "name": "compsolids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "valid",
+            "expected": true
+          },
+          {
+            "name": "volume",
+            "expected": 0.00872818817204759,
+            "tolerance": 2e-06
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighbor_seam30",
+      "issue_id": "occt-25715",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25715/49a162caced35ec725512d89.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 4
+          },
+          {
+            "name": "edges",
+            "expected": 6
+          },
+          {
+            "name": "wires",
+            "expected": 6
+          },
+          {
+            "name": "faces",
+            "expected": 4
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 1
+          },
+          {
+            "name": "compsolids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "valid",
+            "expected": true
+          },
+          {
+            "name": "volume",
+            "expected": 0.0087280767692157,
+            "tolerance": 2e-06
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighbor_seam75",
+      "issue_id": "occt-25715",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25715/6cd3a0f2034d2f8d6699d3d4.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 4
+          },
+          {
+            "name": "edges",
+            "expected": 6
+          },
+          {
+            "name": "wires",
+            "expected": 6
+          },
+          {
+            "name": "faces",
+            "expected": 4
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 1
+          },
+          {
+            "name": "compsolids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "valid",
+            "expected": true
+          },
+          {
+            "name": "volume",
+            "expected": 0.00872817501515602,
+            "tolerance": 2e-06
+          }
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "issues/occt-25715/1/public/cdl-toolchain.tar.xz"
+  ]
+}

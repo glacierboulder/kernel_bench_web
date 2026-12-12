@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "id": "occt-24286-suite",
+  "version": "1",
+  "title": "布尔截交在裁剪面边界上保留多余曲线",
+  "source_ids": [
+    "occt67-24286-b-a6eb515f9d64"
+  ],
+  "group_ids": [
+    "occt-24286-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "24286-original",
+      "issue_id": "occt-24286",
+      "category": "original",
+      "required": true,
+      "visibility": "public",
+      "timeout_seconds": 90,
+      "case": "issues/occt-24286/1/public/reproduce.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-24286/1/public/GEN747_nofog.rle"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "24286-swapped",
+      "issue_id": "occt-24286",
+      "category": "neighborhood",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt24286/swapped.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-24286/1/public/GEN747_nofog.rle"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "24286-translated",
+      "issue_id": "occt-24286",
+      "category": "neighborhood",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt24286/translated.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-24286/1/public/GEN747_nofog.rle"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "24286-normal",
+      "issue_id": "occt-24286",
+      "category": "regression",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt24286/normal.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-24286/1/public/GEN747_nofog.rle"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "augment-section_origin_shift_far",
+      "issue_id": "occt-24286",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-24286/e555f0c9421ce28e8e805521.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-24286/1/public/GEN747_nofog.rle"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "edges",
+            "expected": 2
+          },
+          {
+            "name": "vertices",
+            "expected": 3
+          },
+          {
+            "name": "length",
+            "expected": 72.422217828695,
+            "tolerance": 0.01
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-section_operand_swap",
+      "issue_id": "occt-24286",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-24286/03d974236e1b23feea4b9286.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-24286/1/public/GEN747_nofog.rle"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "edges",
+            "expected": 2
+          },
+          {
+            "name": "vertices",
+            "expected": 3
+          },
+          {
+            "name": "length",
+            "expected": 72.42221782862,
+            "tolerance": 0.01
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-section_rigid_rotation",
+      "issue_id": "occt-24286",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-24286/0b5f2bc46c0352c8acea2963.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-24286/1/public/GEN747_nofog.rle"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "edges",
+            "expected": 2
+          },
+          {
+            "name": "vertices",
+            "expected": 3
+          },
+          {
+            "name": "length",
+            "expected": 72.422217828717,
+            "tolerance": 0.01
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-section_uniform_scale_1p5",
+      "issue_id": "occt-24286",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-24286/f3ca3e8a593524c918c8c7a3.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-24286/1/public/GEN747_nofog.rle"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "edges",
+            "expected": 2
+          },
+          {
+            "name": "vertices",
+            "expected": 3
+          },
+          {
+            "name": "length",
+            "expected": 108.63182729831,
+            "tolerance": 0.02
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "issues/occt-24286/1/public/cdl-toolchain.tar.xz"
+  ]
+}

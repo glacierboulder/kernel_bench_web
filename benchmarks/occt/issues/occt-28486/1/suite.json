@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "id": "occt-28486-suite",
+  "version": "1",
+  "title": "General Fuse 遗漏相交平面上的内部线段",
+  "source_ids": [
+    "occt71-28486-b-e99816df7f28"
+  ],
+  "group_ids": [
+    "occt-28486-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "28486-original",
+      "issue_id": "occt-28486",
+      "category": "original",
+      "visibility": "public",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/occt28486/original.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": [
+          "boolean_geometry"
+        ],
+        "case_timeout_seconds": 60
+      }
+    },
+    {
+      "id": "28486-translated",
+      "issue_id": "occt-28486",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/occt28486/translated.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": [
+          "boolean_geometry"
+        ],
+        "case_timeout_seconds": 60
+      }
+    },
+    {
+      "id": "28486-alternate",
+      "issue_id": "occt-28486",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/occt28486/alternate.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": [
+          "boolean_geometry"
+        ],
+        "case_timeout_seconds": 60
+      }
+    },
+    {
+      "id": "28486-control",
+      "issue_id": "occt-28486",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/occt28486/control.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": [
+          "boolean_geometry"
+        ],
+        "case_timeout_seconds": 60
+      }
+    },
+    {
+      "id": "augment-0be170c813eca9243b30f067242b0b7737ae651128eb8bc78709a7eb8b799316",
+      "issue_id": "occt-28486",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-28486/30a536612700104c1badb424.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "face_count",
+          "area_ok_count",
+          "two_wire_count",
+          "total_wires",
+          "boundary_count",
+          "internal_count",
+          "other_wire_count"
+        ]
+      }
+    },
+    {
+      "id": "augment-513c961741e58ac11449c0f0305b4a87610bc10c8e9473e74f92551f7615ddc4",
+      "issue_id": "occt-28486",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-28486/040644101ce4114c33e97231.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "face_count",
+          "area_ok_count",
+          "two_wire_count",
+          "total_wires",
+          "boundary_count",
+          "internal_count",
+          "other_wire_count"
+        ]
+      }
+    },
+    {
+      "id": "augment-61b36e0b90807d8723250c23737d1f2d6d4f8d208331bd1a4ed37471e225dc56",
+      "issue_id": "occt-28486",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-28486/40bd7c7e57c9773ed74691ff.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "face_count",
+          "area_ok_count",
+          "two_wire_count",
+          "total_wires",
+          "boundary_count",
+          "internal_count",
+          "other_wire_count"
+        ]
+      }
+    },
+    {
+      "id": "augment-6df9a43f8c82ed77c383dc59cbbf8c1f38f4bd0e5fb906208dfe96da0314ec0e",
+      "issue_id": "occt-28486",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-28486/821a525d4568453d8fc67c8d.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "face_count",
+          "area_ok_count",
+          "two_wire_count",
+          "total_wires",
+          "boundary_count",
+          "internal_count",
+          "other_wire_count"
+        ]
+      }
+    },
+    {
+      "id": "augment-7c39659d5063327f7032563fa0c8f5f1c3230952276a2e3a602dcc14e827d05b",
+      "issue_id": "occt-28486",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-28486/11cac6b6b9f930832e372f37.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "face_count",
+          "area_ok_count",
+          "two_wire_count",
+          "total_wires",
+          "boundary_count",
+          "internal_count",
+          "other_wire_count"
+        ]
+      }
+    },
+    {
+      "id": "augment-808b24b652e4bfeb8a2e6124c69fb95abaa116e745e538b2ac6dc659a70db189",
+      "issue_id": "occt-28486",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-28486/42d5cf0add4291eb994edf0a.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "face_count",
+          "area_ok_count",
+          "two_wire_count",
+          "total_wires",
+          "boundary_count",
+          "internal_count",
+          "other_wire_count"
+        ]
+      }
+    },
+    {
+      "id": "augment-a56c3021beadd783721f60e38175172ac85e3ff1ae59713a5bce68e5932ac181",
+      "issue_id": "occt-28486",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-28486/2f57e5e01ee4966277110155.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "face_count",
+          "area_ok_count",
+          "two_wire_count",
+          "total_wires",
+          "boundary_count",
+          "internal_count",
+          "other_wire_count"
+        ]
+      }
+    },
+    {
+      "id": "augment-b1217248d12963fb9f6d49a13631e3f122913f47d4f50431f23698d6ea7bfadf",
+      "issue_id": "occt-28486",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-28486/71f6c29a435f5f369bd59484.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "face_count",
+          "area_ok_count",
+          "two_wire_count",
+          "total_wires",
+          "boundary_count",
+          "internal_count",
+          "other_wire_count"
+        ]
+      }
+    },
+    {
+      "id": "augment-b74d939cef30bccaaa90504bb1f32f11a0ba0d92bdb4852748c01529501f6cff",
+      "issue_id": "occt-28486",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-28486/9a72fa9cf52917198a2d69c1.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "face_count",
+          "area_ok_count",
+          "two_wire_count",
+          "total_wires",
+          "boundary_count",
+          "internal_count",
+          "other_wire_count"
+        ]
+      }
+    },
+    {
+      "id": "augment-bb7cf066a8ba05e8138842327d6f3709ed8c44ba44b5d88fc4a9f612359b0a28",
+      "issue_id": "occt-28486",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-28486/6e3d687c59b8a07fa99b8b88.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "face_count",
+          "area_ok_count",
+          "two_wire_count",
+          "total_wires",
+          "boundary_count",
+          "internal_count",
+          "other_wire_count"
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/occt28486/body.tcl",
+    "evaluation/cases/single20/assertions.tcl",
+    "evaluation/cases/augmented/occt-28486/runner.tcl",
+    "evaluation/cases/augmented/occt-28486/draw-checks.tcl"
+  ]
+}

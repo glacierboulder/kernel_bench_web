@@ -26,7 +26,7 @@ if [[ -x "$work/build/lin64/gcc/bin/DRAWEXE" ]]; then
  draw="$work/build/lin64/gcc/bin/DRAWEXE"
 fi
 test -x "$draw"
-ln -sfn "$draw" "$build_dir/lin64/gcc/bin/DRAWEXE"
+ln -srfn "$draw" "$build_dir/lin64/gcc/bin/DRAWEXE"
 while IFS= read -r -d '' lib; do
- ln -sfn "$lib" "$build_dir/lin64/gcc/lib/$(basename "$lib")"
+ ln -srfn "$lib" "$build_dir/lin64/gcc/lib/$(basename "$lib")"
 done < <(find "$work/build" -name '*.so*' -print0)

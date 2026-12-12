@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "id": "occt-single20-24097-checks",
+  "version": "1",
+  "title": "短截交曲线被截断 · 几何检查",
+  "source_ids": [
+    "occt-single20-5163f4671951"
+  ],
+  "group_ids": [
+    "occt-single20-24097"
+  ],
+  "checkpoints": [
+    {
+      "id": "24097-original",
+      "issue_id": "occt-24097",
+      "category": "original",
+      "visibility": "public",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/single20/occt-24097/1/original.tcl",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 90,
+        "expected_assertion_ids": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "component_count",
+          "measure",
+          "centroid_domain",
+          "endpoints",
+          "independent_curve_coverage"
+        ]
+      }
+    },
+    {
+      "id": "24097-neighborhood_rigid",
+      "issue_id": "occt-24097",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/single20/occt-24097/1/neighborhood_rigid.tcl",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 90,
+        "expected_assertion_ids": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "component_count",
+          "measure",
+          "centroid_domain",
+          "endpoints",
+          "independent_curve_coverage"
+        ]
+      }
+    },
+    {
+      "id": "24097-neighborhood_swap",
+      "issue_id": "occt-24097",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/single20/occt-24097/1/neighborhood_swap.tcl",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 90,
+        "expected_assertion_ids": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "component_count",
+          "measure",
+          "centroid_domain",
+          "endpoints",
+          "independent_curve_coverage"
+        ]
+      }
+    },
+    {
+      "id": "24097-regression_healthy",
+      "issue_id": "occt-24097",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/single20/occt-24097/1/regression_healthy.tcl",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 90,
+        "expected_assertion_ids": [
+          "input_validity",
+          "operation_completed",
+          "validity",
+          "component_count",
+          "measure",
+          "centroid_domain",
+          "endpoints",
+          "independent_curve_coverage"
+        ]
+      }
+    },
+    {
+      "id": "augment-24fa8460adebe5641347dd24a3a3a2028c81f6d133d6abaaef1505e420396943",
+      "issue_id": "occt-24097",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-24097/cb6f79de194c0046c4a21db4.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "length",
+          "vertices",
+          "edges",
+          "valid"
+        ]
+      }
+    },
+    {
+      "id": "augment-29c92db552d95bc4c36cb8093488ee7180e3fa5ed2144eaba1a21486f85887db",
+      "issue_id": "occt-24097",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-24097/8e9cd008f477460c488947d8.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "length",
+          "vertices",
+          "edges",
+          "valid"
+        ]
+      }
+    },
+    {
+      "id": "augment-2ca706e5ddbc3ea1d3edca72c98aa85809482b2465427898de266fb135525b95",
+      "issue_id": "occt-24097",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-24097/03f6a93dcdccedf8c7f52d0f.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "length",
+          "vertices",
+          "edges",
+          "valid"
+        ]
+      }
+    },
+    {
+      "id": "augment-449ada376295ee4783fdc16d52e858e5049b117e8dd84cdaa3335448e57d803b",
+      "issue_id": "occt-24097",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-24097/da295f644f72e123bfe896b1.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "length",
+          "vertices",
+          "edges",
+          "valid"
+        ]
+      }
+    },
+    {
+      "id": "augment-4c975fee9702568715d5563fd234724fbf1df780530daa408be519d7de048ba1",
+      "issue_id": "occt-24097",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-24097/2fb6e4e46d30367dccb1d383.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "length",
+          "vertices",
+          "edges",
+          "valid"
+        ]
+      }
+    },
+    {
+      "id": "augment-5c85c1d0f789396b6ffae9742503d3d0b0048803ad473024241159287ac4e509",
+      "issue_id": "occt-24097",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-24097/73d41c9796d1c5c4656598e1.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "length",
+          "vertices",
+          "edges",
+          "valid"
+        ]
+      }
+    },
+    {
+      "id": "augment-91e1444a41f243d622a8da4c0cb6733620dcdc8152adf9598f4dea0b4400fa68",
+      "issue_id": "occt-24097",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-24097/8501986df393c0dab052a148.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "length",
+          "vertices",
+          "edges",
+          "valid"
+        ]
+      }
+    },
+    {
+      "id": "augment-a55e56b2be332c730879350cef2b51a432eac0cb24253f92c7a2377c9689cd53",
+      "issue_id": "occt-24097",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-24097/ac43637d97b4fbd6a59a3685.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "length",
+          "vertices",
+          "edges",
+          "valid"
+        ]
+      }
+    },
+    {
+      "id": "augment-aec718e66b16f01861fefb93c0658f15fdc67c4b519b665a39cc69a0d9446974",
+      "issue_id": "occt-24097",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-24097/18f9c949aa404aba4f0cf786.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "length",
+          "vertices",
+          "edges",
+          "valid"
+        ]
+      }
+    },
+    {
+      "id": "augment-f73b7c45a729085c6363bde23d2d01bf5628f68ef96a9ae619c2499d59ebf975",
+      "issue_id": "occt-24097",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-24097/5a3c1a4bbd2185f04163bf26.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "length",
+          "vertices",
+          "edges",
+          "valid"
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/single20/assertions.tcl",
+    "evaluation/cases/single20/solid_checks.tcl",
+    "evaluation/cases/single20/occt-24097/1/independent_geometry.tcl",
+    "evaluation/cases/single20/occt-24097/1/bug24097_face1.brep",
+    "evaluation/cases/single20/occt-24097/1/bug24097_face2.brep",
+    "evaluation/cases/augmented/occt-24097/runner.tcl",
+    "evaluation/cases/augmented/occt-24097/draw-checks.tcl",
+    "issues/occt-24097/1/public/bug24097_face1.brep",
+    "issues/occt-24097/1/public/bug24097_face2.brep"
+  ]
+}

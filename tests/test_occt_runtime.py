@@ -46,8 +46,8 @@ class UnifiedOcctRuntimeTests(unittest.TestCase):
             group=json.loads((ROOT/'benchmarks/occt'/ref['path']).read_text())
             key=group['evaluation_suite']['id']+'@'+group['evaluation_suite']['version']
             if key in value['suites']: active.append(value['suites'][key])
-        self.assertEqual(len(active),27)
-        self.assertEqual(sum(len(c['checkpoints']) for c in active),172)
+        self.assertEqual(len(active),22)
+        self.assertEqual(sum(len(c['checkpoints']) for c in active),99)
         for c in value['suites'].values():
             for key,r in c['checkpoints'].items():
                 self.assertEqual(key,r['checkpoint_id'])
@@ -133,7 +133,7 @@ class DataOnlyAuthoringTests(unittest.TestCase):
     def test_oce_keeps_supervisor_builder_when_installing_named_checks(self):
         import shutil
         root = ROOT / "benchmarks/occt"
-        suite = json.loads((root / "evaluation/suites/single/occt-29028/1.json").read_bytes())
+        suite = json.loads((root / "issues/occt-29028/1/suite.json").read_bytes())
         trusted = root / "evaluation/cases/oce013-gcc-local/run_eval.py"
         with tempfile.TemporaryDirectory() as directory:
             supervisor = Path(directory)

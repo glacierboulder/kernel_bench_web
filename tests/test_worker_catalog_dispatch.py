@@ -17,7 +17,7 @@ class CatalogOnlyWorkerDispatchTests(unittest.TestCase):
             (root/"evaluation/provenance/legacy-dispatch.json").unlink()
             catalog_path=root/"catalog.json"
             catalog=json.loads(catalog_path.read_text())
-            original=next(item for item in catalog["groups"] if item["id"]=="occt_boolean_group_visible_544_506_847")
+            original=next(item for item in catalog["groups"] if item["id"]=="occt_boolean_single_544")
             group=json.loads((root/original["path"]).read_text())
             group["id"]="fixture_group_without_dispatch"
             group_path=Path("groups/fixture_group_without_dispatch/1.json")

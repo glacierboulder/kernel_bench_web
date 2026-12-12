@@ -16,7 +16,14 @@ def configuration(root: Path, suite: dict, *, case_root: Path | None = None) -> 
         value=json.loads(path.read_text())
         if value.get('schema_version')!=1: raise ValueError('unsupported OCCT runtime manifest')
         key=f"{suite['id']}@{suite['version']}"
-        if key in value['suites']: return value['suites'][key]
+        if key in value['suites']:
+            config = value['suites'][key]
+            # Preserve the pinned historical routes. New verified cases use
+            # the same named-assertion engine as data-only suites.
+            for cp in suite['checkpoints']:
+                if cp['id'].startswith('augment-') and cp['id'] not in config['checkpoints']:
+                    config['checkpoints'][cp['id']] = standard_route(case_root or root, cp)
+            return config
     cps=suite.get('checkpoints',[])
     if not cps or not all(cp['runner']=='cpp_case_v1' or
                           (cp['runner']=='draw_case_v1' and (cp.get('runner_options',{}).get('expected_assertion_ids')
@@ -45,15 +52,19 @@ def configuration(root: Path, suite: dict, *, case_root: Path | None = None) -> 
             public_build_profile={'compiler_output_directory':tc['compiler_output_directory'],'optimization_flags':flags},
             build_helper={'path':'unified_runtime/public_build.py','sha256':hashlib.sha256((RUNTIME/'public_build.py').read_bytes()).hexdigest()})
     for cp in cps:
-        options=cp['runner_options']
-        # During a frozen install paths are already normalized by the framework.
-        material=resolve_relative(case_root or root,cp['case'])
-        config['checkpoints'][cp['id']]={'checkpoint_id':cp['id'],'case':cp['case'],'category':cp['category'],
-            'case_sha256':hashlib.sha256(material.read_bytes()).hexdigest(),
-            'expected_assertion_ids':options.get('expected_assertion_ids',[]),'expected_failure_lines':options.get('expected_failure_lines',[]),'pending_requirements':options.get('pending_requirements',[]),
-            'engine':{'kind':'completion' if cp['runner']=='draw_case_v1' and not options.get('expected_assertion_ids') else 'assertions',
-                      'path':'unified_runtime/draw_base.py','sha256':hashlib.sha256((RUNTIME/'public_draw.py').read_bytes()).hexdigest()}}
+        config['checkpoints'][cp['id']] = standard_route(case_root or root, cp)
     return config
+
+def standard_route(root: Path, cp: dict) -> dict:
+    options=cp.get('runner_options', {})
+    # During a frozen install paths are already normalized by the framework.
+    material=resolve_relative(root,cp['case'])
+    return {'checkpoint_id':cp['id'],'case':cp['case'],'category':cp['category'],
+        'case_sha256':hashlib.sha256(material.read_bytes()).hexdigest(),
+        'expected_assertion_ids':options.get('expected_assertion_ids',[]),'expected_failure_lines':options.get('expected_failure_lines',[]),'pending_requirements':options.get('pending_requirements',[]),
+        'engine':{'kind':'completion' if cp['runner']=='draw_case_v1' and not options.get('expected_assertion_ids') else 'assertions',
+                  'path':'unified_runtime/draw_base.py','sha256':hashlib.sha256((RUNTIME/'public_draw.py').read_bytes()).hexdigest()}}
+
 
 def enabled(root: Path, suite: dict) -> bool:
     return configuration(root,suite) is not None

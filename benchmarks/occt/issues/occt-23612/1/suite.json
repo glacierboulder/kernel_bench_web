@@ -1,0 +1,576 @@
+{
+  "schema_version": 1,
+  "id": "occt-23612-suite",
+  "version": "1",
+  "title": "Build a partial torus with reversed endpoint heights",
+  "source_ids": [
+    "occt23612-derived-e79fa864aeb8-torus"
+  ],
+  "group_ids": [
+    "occt-23612-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "original-0",
+      "issue_id": "occt-23612",
+      "category": "original",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-23612/original-0.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "neighborhood-1",
+      "issue_id": "occt-23612",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-23612/neighborhood-1.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "neighborhood-2",
+      "issue_id": "occt-23612",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-23612/neighborhood-2.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "regression-3",
+      "issue_id": "occt-23612",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-23612/regression-3.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "augment-occt-23612_reversed_heights_neighborhood_1",
+      "issue_id": "occt-23612",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-23612/55e997826d089ae53acf226d.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "orig_valid",
+            "expected": true
+          },
+          {
+            "name": "orig_faces",
+            "expected": 5,
+            "tolerance": 0
+          },
+          {
+            "name": "orig_lateral",
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "name": "orig_u_span",
+            "expected": 0.7853981633974483,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "orig_v_span",
+            "expected": 3.141592653589793,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "full_ring_valid",
+            "expected": true
+          },
+          {
+            "name": "full_ring_faces",
+            "expected": 3,
+            "tolerance": 0
+          },
+          {
+            "name": "full_ring_lateral",
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "name": "full_ring_u_span",
+            "expected": 6.283185307179586,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "full_ring_v_span",
+            "expected": 3.141592653589793,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt-23612_reversed_heights_neighborhood_2",
+      "issue_id": "occt-23612",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-23612/ccfd55fd5c0e0618aa9a2ac0.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "radii_valid",
+            "expected": true
+          },
+          {
+            "name": "radii_faces",
+            "expected": 5,
+            "tolerance": 0
+          },
+          {
+            "name": "radii_lateral",
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "name": "radii_u_span",
+            "expected": 0.7853981633974483,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "radii_v_span",
+            "expected": 3.141592653589793,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "regular_valid",
+            "expected": true
+          },
+          {
+            "name": "regular_faces",
+            "expected": 5,
+            "tolerance": 0
+          },
+          {
+            "name": "regular_lateral",
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "name": "regular_u_span",
+            "expected": 0.7853981633974483,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "regular_v_span",
+            "expected": 1.5707963267948966,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt-23612_reversed_heights_neighborhood_3",
+      "issue_id": "occt-23612",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-23612/570b014a3fdb0e57d1d8bd3b.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "thin_valid",
+            "expected": true
+          },
+          {
+            "name": "thin_faces",
+            "expected": 5,
+            "tolerance": 0
+          },
+          {
+            "name": "thin_lateral",
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "name": "thin_u_span",
+            "expected": 0.7853981633974483,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "thin_v_span",
+            "expected": 3.141592653589793,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "large_valid",
+            "expected": true
+          },
+          {
+            "name": "large_faces",
+            "expected": 5,
+            "tolerance": 0
+          },
+          {
+            "name": "large_lateral",
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "name": "large_u_span",
+            "expected": 0.7853981633974483,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "large_v_span",
+            "expected": 3.141592653589793,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt-23612_reversed_heights_neighborhood_4",
+      "issue_id": "occt-23612",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-23612/c10f40831503c28cce6694e9.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "sweep_n_valid",
+            "expected": true
+          },
+          {
+            "name": "sweep_n_faces",
+            "expected": 5,
+            "tolerance": 0
+          },
+          {
+            "name": "sweep_n_lateral",
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "name": "sweep_n_u_span",
+            "expected": 0.15707963267948966,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "sweep_n_v_span",
+            "expected": 3.141592653589793,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "sweep_w_valid",
+            "expected": true
+          },
+          {
+            "name": "sweep_w_faces",
+            "expected": 5,
+            "tolerance": 0
+          },
+          {
+            "name": "sweep_w_lateral",
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "name": "sweep_w_u_span",
+            "expected": 4.71238898038469,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "sweep_w_v_span",
+            "expected": 3.141592653589793,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt-23612_reversed_heights_neighborhood_5",
+      "issue_id": "occt-23612",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-23612/a1fc08c69aff5f06c7be82a9.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "range_mid_valid",
+            "expected": true
+          },
+          {
+            "name": "range_mid_faces",
+            "expected": 5,
+            "tolerance": 0
+          },
+          {
+            "name": "range_mid_lateral",
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "name": "range_mid_u_span",
+            "expected": 0.7853981633974483,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "range_mid_v_span",
+            "expected": 2.5132741228718345,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "range_narrow_valid",
+            "expected": true
+          },
+          {
+            "name": "range_narrow_faces",
+            "expected": 5,
+            "tolerance": 0
+          },
+          {
+            "name": "range_narrow_lateral",
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "name": "range_narrow_u_span",
+            "expected": 2.356194490192345,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "range_narrow_v_span",
+            "expected": 0.6283185307179591,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt-23612_reversed_heights_neighborhood_6",
+      "issue_id": "occt-23612",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-23612/546884c1a99cf6ea96daa4d6.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "rotated_valid",
+            "expected": true
+          },
+          {
+            "name": "rotated_faces",
+            "expected": 5,
+            "tolerance": 0
+          },
+          {
+            "name": "rotated_lateral",
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "name": "rotated_u_span",
+            "expected": 0.7853981633974483,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "rotated_v_span",
+            "expected": 3.141592653589793,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/occt-23612/original-0.cpp",
+    "evaluation/cases/occt-23612/neighborhood-1.cpp",
+    "evaluation/cases/occt-23612/neighborhood-2.cpp",
+    "evaluation/cases/occt-23612/regression-3.cpp"
+  ]
+}

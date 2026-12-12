@@ -8,6 +8,25 @@ from backend.suite_driver import _execute
 
 
 class SuiteDriverTests(unittest.TestCase):
+    def test_draw_cache_absolute_links_are_mapped_without_mutating_build(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            build = root / "build"
+            entry = build / "lin64/gcc"
+            for kind, name in [("bin", "DRAWEXE"), ("lib", "libTKBO.so")]:
+                (entry / kind).mkdir(parents=True)
+                (build / name).write_text("fixture")
+                (entry / kind / name).symlink_to("/workspace/build/" + name)
+            (root / "case.tcl").write_text("puts TEST_DONE")
+            cp = dict(id="cached", runner="draw_case_v1", case="case.tcl", timeout_seconds=30)
+            with patch("backend.suite_driver._run", return_value={"output_tail": "{}"}) as run:
+                _execute(cp, case_root=root, build=build, source=root, work=root, draw_runner=root / "runner")
+            cmd = run.call_args.args[0]
+            view = Path(cmd[cmd.index("--build-dir") + 1]) / "lin64/gcc"
+            self.assertEqual((view / "bin/DRAWEXE").resolve(), build / "DRAWEXE")
+            self.assertEqual((view / "lib/libTKBO.so").resolve(), build / "libTKBO.so")
+            self.assertEqual(os.readlink(entry / "bin/DRAWEXE"), "/workspace/build/DRAWEXE")
+
     def test_draw_completion_oracle_is_passed_to_runner(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

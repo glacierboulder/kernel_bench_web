@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "id": "occt-28366-suite",
+  "version": "1",
+  "title": "Plane and fuselage Boolean common",
+  "source_ids": [
+    "occt801-b8f597c67781"
+  ],
+  "group_ids": [
+    "occt-28366-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "original",
+      "issue_id": "occt-28366",
+      "category": "original",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/occt-28366/original.cpp",
+      "timeout_seconds": 45,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKGeomBase",
+          "TKBRep",
+          "TKTopAlgo",
+          "TKMath",
+          "TKernel"
+        ],
+        "failure_exit_codes": [
+          1
+        ],
+        "stdout_contains": [
+          "TEST_DONE"
+        ]
+      }
+    },
+    {
+      "id": "rotate37",
+      "issue_id": "occt-28366",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/occt-28366/rotate37.cpp",
+      "timeout_seconds": 45,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKGeomBase",
+          "TKBRep",
+          "TKTopAlgo",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "TEST_DONE"
+        ]
+      }
+    },
+    {
+      "id": "rotate90",
+      "issue_id": "occt-28366",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/occt-28366/rotate90.cpp",
+      "timeout_seconds": 45,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKGeomBase",
+          "TKBRep",
+          "TKTopAlgo",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "TEST_DONE"
+        ]
+      }
+    },
+    {
+      "id": "box",
+      "issue_id": "occt-28366",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/occt-28366/box.cpp",
+      "timeout_seconds": 45,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKGeomBase",
+          "TKBRep",
+          "TKTopAlgo",
+          "TKMath",
+          "TKernel"
+        ],
+        "stdout_contains": [
+          "TEST_DONE"
+        ]
+      }
+    },
+    {
+      "id": "augment-inplane_rotation_cross",
+      "issue_id": "occt-28366",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-28366/17f60e0ee55268cf41deb5f3.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKGeomBase",
+          "TKBRep",
+          "TKTopAlgo",
+          "TKMath",
+          "TKernel"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "a90000_faces",
+            "expected": 1
+          },
+          {
+            "name": "a90000_area",
+            "expected": 332337208.080286,
+            "tolerance": 1000
+          },
+          {
+            "name": "a90000_warn",
+            "expected": false
+          },
+          {
+            "name": "a90000_valid",
+            "expected": true
+          },
+          {
+            "name": "a135000_faces",
+            "expected": 1
+          },
+          {
+            "name": "a135000_area",
+            "expected": 332192522.111348,
+            "tolerance": 1000
+          },
+          {
+            "name": "a135000_warn",
+            "expected": false
+          },
+          {
+            "name": "a135000_valid",
+            "expected": true
+          },
+          {
+            "name": "a180000_faces",
+            "expected": 1
+          },
+          {
+            "name": "a180000_area",
+            "expected": 332220958.355029,
+            "tolerance": 1000
+          },
+          {
+            "name": "a180000_warn",
+            "expected": false
+          },
+          {
+            "name": "a180000_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-inplane_rotation_late",
+      "issue_id": "occt-28366",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-28366/e3c79c32fb3be094a4dedfec.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKGeomBase",
+          "TKBRep",
+          "TKTopAlgo",
+          "TKMath",
+          "TKernel"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "a225000_faces",
+            "expected": 1
+          },
+          {
+            "name": "a225000_area",
+            "expected": 324634087.16163,
+            "tolerance": 1000
+          },
+          {
+            "name": "a225000_warn",
+            "expected": false
+          },
+          {
+            "name": "a225000_valid",
+            "expected": true
+          },
+          {
+            "name": "a270000_faces",
+            "expected": 1
+          },
+          {
+            "name": "a270000_area",
+            "expected": 332337082.568792,
+            "tolerance": 1000
+          },
+          {
+            "name": "a270000_warn",
+            "expected": false
+          },
+          {
+            "name": "a270000_valid",
+            "expected": true
+          },
+          {
+            "name": "a315000_faces",
+            "expected": 1
+          },
+          {
+            "name": "a315000_area",
+            "expected": 337987007.061463,
+            "tolerance": 1000
+          },
+          {
+            "name": "a315000_warn",
+            "expected": false
+          },
+          {
+            "name": "a315000_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-inplane_rotation_mid",
+      "issue_id": "occt-28366",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-28366/c945b22b12939517d7d7edfd.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKGeomBase",
+          "TKBRep",
+          "TKTopAlgo",
+          "TKMath",
+          "TKernel"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "a60000_faces",
+            "expected": 1
+          },
+          {
+            "name": "a60000_area",
+            "expected": 337720794.205311,
+            "tolerance": 1000
+          },
+          {
+            "name": "a60000_warn",
+            "expected": false
+          },
+          {
+            "name": "a60000_valid",
+            "expected": true
+          },
+          {
+            "name": "a75000_faces",
+            "expected": 1
+          },
+          {
+            "name": "a75000_area",
+            "expected": 321031247.190546,
+            "tolerance": 1000
+          },
+          {
+            "name": "a75000_warn",
+            "expected": false
+          },
+          {
+            "name": "a75000_valid",
+            "expected": true
+          },
+          {
+            "name": "a105000_faces",
+            "expected": 1
+          },
+          {
+            "name": "a105000_area",
+            "expected": 302987856.782525,
+            "tolerance": 1000
+          },
+          {
+            "name": "a105000_warn",
+            "expected": false
+          },
+          {
+            "name": "a105000_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-inplane_rotation_small",
+      "issue_id": "occt-28366",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-28366/32698d19fd3c678171a18f53.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO",
+          "TKPrim",
+          "TKGeomBase",
+          "TKBRep",
+          "TKTopAlgo",
+          "TKMath",
+          "TKernel"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "a5000_faces",
+            "expected": 1
+          },
+          {
+            "name": "a5000_area",
+            "expected": 333881657.935064,
+            "tolerance": 1000
+          },
+          {
+            "name": "a5000_warn",
+            "expected": false
+          },
+          {
+            "name": "a5000_valid",
+            "expected": true
+          },
+          {
+            "name": "a15000_faces",
+            "expected": 1
+          },
+          {
+            "name": "a15000_area",
+            "expected": 335593397.475176,
+            "tolerance": 1000
+          },
+          {
+            "name": "a15000_warn",
+            "expected": false
+          },
+          {
+            "name": "a15000_valid",
+            "expected": true
+          },
+          {
+            "name": "a45000_faces",
+            "expected": 1
+          },
+          {
+            "name": "a45000_area",
+            "expected": 329932294.551694,
+            "tolerance": 1000
+          },
+          {
+            "name": "a45000_warn",
+            "expected": false
+          },
+          {
+            "name": "a45000_valid",
+            "expected": true
+          }
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/occt-28366/fuselage-derived.brep"
+  ]
+}

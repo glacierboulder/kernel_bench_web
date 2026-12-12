@@ -68,25 +68,39 @@ class FreezeTests(unittest.TestCase):
             catalog_path=root/"catalog.json"
             catalog=json.loads(catalog_path.read_text(encoding="utf-8"))
             original=next(item for item in catalog["evaluation_suites"]
-                          if item["id"]=="occt-visible3" and item["version"]=="1")
+                          if item["id"]=="occt-single-544" and item["version"]=="1")
             suite=json.loads((root/original["path"]).read_text(encoding="utf-8"))
             version_two={**suite,"version":"2","checkpoints":[
                 *suite["checkpoints"],
                 {**suite["checkpoints"][0],"id":"neighborhood-fixture",
                  "category":"neighborhood","required":False},
             ]}
-            target=Path("evaluation/suites/legacy/occt-group-544-506-847/2.json")
+            target=Path("issues/occt-544/1/suite2.json")
             (root/target).parent.mkdir(parents=True,exist_ok=True)
             (root/target).write_text(json.dumps(version_two,indent=2)+"\n",encoding="utf-8")
-            catalog["evaluation_suites"].append({"id":"occt-visible3","version":"2","path":target.as_posix()})
+            catalog["evaluation_suites"].append({"id":"occt-single-544","version":"2","path":target.as_posix()})
             catalog_path.write_text(json.dumps(catalog,indent=2)+"\n",encoding="utf-8")
 
+            # Suite selection is independent of any installed OCCT cache.
+            from backend.source_cache import tree_sha256
+            source_id = "occt-3e80fad1779e"
+            cache = Path(directory) / "cache"
+            entry = cache / "sources" / source_id
+            (entry / "source").mkdir(parents=True)
+            (entry / "source/fixture").write_text("fixture")
+            lock = json.loads((root / "sources.lock.json").read_text())
+            source = next(s for s in lock["sources"] if s["source_id"] == source_id)
+            source["materialized_tree_sha256"] = tree_sha256(entry / "source")
+            (root / "sources.lock.json").write_text(json.dumps(lock))
+            (entry / "source.json").write_text(json.dumps({
+                "commit": source["commit"], "tree_sha256": source["materialized_tree_sha256"],
+                "verification_status": "verified_git"}))
             bundle=validate_bundle(root)
-            group=bundle["groups"][("occt_boolean_group_visible_544_506_847","1")]
+            group=bundle["groups"][("occt_boolean_single_544","1")]
             task=public_task(bundle,group)
-            with patch("backend.freeze.SETTINGS",replace(SETTINGS,benchmark_root=root)):
+            with patch("backend.freeze.SETTINGS",replace(SETTINGS,benchmark_root=root,cache_dir=cache)):
                 result=freeze_catalog_task(task,Path(directory)/"run",
-                    suite_override={"id":"occt-visible3","version":"2"})
+                    suite_override={"id":"occt-single-544","version":"2"})
             snapshot=Path(directory)/"run/benchmark-snapshot"
             frozen=json.loads((snapshot/"suite.json").read_text(encoding="utf-8"))
             self.assertEqual(result["suite_version"],"2")

@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "id": "occt-single-github-1177-checks",
+  "version": "1",
+  "title": "相对边的两个圆角恰好相接",
+  "source_ids": [
+    "occt-1177-b-cbca11e97518"
+  ],
+  "group_ids": [
+    "occt-single-github-1177"
+  ],
+  "support_files": [
+    "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/check.cpp"
+  ],
+  "checkpoints": [
+    {
+      "id": "1177-original",
+      "issue_id": "occt-github-1177",
+      "category": "original",
+      "visibility": "public",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/check.cxx",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 45,
+        "inputs": [
+          "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/original.txt"
+        ],
+        "libraries": [
+          "TKFillet",
+          "TKPrim",
+          "TKBO",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKMath",
+          "TKernel",
+          "TKG3d",
+          "TKGeomBase",
+          "TKGeomAlgo"
+        ],
+        "stdout_contains": [
+          "TEST_DONE"
+        ]
+      }
+    },
+    {
+      "id": "1177-asymmetric",
+      "issue_id": "occt-github-1177",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/private.cxx",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 45,
+        "inputs": [
+          "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/asymmetric.txt"
+        ],
+        "libraries": [
+          "TKFillet",
+          "TKPrim",
+          "TKBO",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKMath",
+          "TKernel",
+          "TKG3d",
+          "TKGeomBase",
+          "TKGeomAlgo"
+        ],
+        "stdout_contains": [
+          "TEST_DONE"
+        ]
+      }
+    },
+    {
+      "id": "1177-reversed-radii",
+      "issue_id": "occt-github-1177",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/private.cxx",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 45,
+        "inputs": [
+          "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/reversed-radii.txt"
+        ],
+        "libraries": [
+          "TKFillet",
+          "TKPrim",
+          "TKBO",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKMath",
+          "TKernel",
+          "TKG3d",
+          "TKGeomBase",
+          "TKGeomAlgo"
+        ],
+        "stdout_contains": [
+          "TEST_DONE"
+        ]
+      }
+    },
+    {
+      "id": "1177-gap",
+      "issue_id": "occt-github-1177",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/private.cxx",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 45,
+        "inputs": [
+          "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/gap.txt"
+        ],
+        "libraries": [
+          "TKFillet",
+          "TKPrim",
+          "TKBO",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKMath",
+          "TKernel",
+          "TKG3d",
+          "TKGeomBase",
+          "TKGeomAlgo"
+        ],
+        "stdout_contains": [
+          "TEST_DONE"
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_1177_asym_4_6",
+      "issue_id": "occt-github-1177",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1177/cadd9810b5b925c486e46b1c.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKFillet",
+          "TKPrim",
+          "TKBO",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKMath",
+          "TKernel",
+          "TKG3d",
+          "TKGeomBase",
+          "TKGeomAlgo"
+        ],
+        "inputs": [
+          "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/original.txt"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "asym46_done",
+            "expected": true
+          },
+          {
+            "name": "asym46_valid",
+            "expected": true
+          },
+          {
+            "name": "asym46_solids",
+            "expected": 1
+          },
+          {
+            "name": "asym46_cylinders",
+            "expected": 2
+          },
+          {
+            "name": "asym46_y0planes",
+            "expected": 0
+          },
+          {
+            "name": "asym46_faces",
+            "expected": 7
+          },
+          {
+            "name": "asym46_edges",
+            "expected": 30
+          },
+          {
+            "name": "asym46_volume",
+            "expected": 888.4070449666731,
+            "tolerance": 0.0001
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_1177_asym_6_4",
+      "issue_id": "occt-github-1177",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1177/440540627a38e992157d06cc.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKFillet",
+          "TKPrim",
+          "TKBO",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKMath",
+          "TKernel",
+          "TKG3d",
+          "TKGeomBase",
+          "TKGeomAlgo"
+        ],
+        "inputs": [
+          "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/original.txt"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "asym64_done",
+            "expected": true
+          },
+          {
+            "name": "asym64_valid",
+            "expected": true
+          },
+          {
+            "name": "asym64_solids",
+            "expected": 1
+          },
+          {
+            "name": "asym64_cylinders",
+            "expected": 2
+          },
+          {
+            "name": "asym64_y0planes",
+            "expected": 0
+          },
+          {
+            "name": "asym64_faces",
+            "expected": 7
+          },
+          {
+            "name": "asym64_edges",
+            "expected": 30
+          },
+          {
+            "name": "asym64_volume",
+            "expected": 888.4070449666731,
+            "tolerance": 0.0001
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_1177_equal_5_5",
+      "issue_id": "occt-github-1177",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1177/8a392c63a1dd4fc836c917d9.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKFillet",
+          "TKPrim",
+          "TKBO",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKMath",
+          "TKernel",
+          "TKG3d",
+          "TKGeomBase",
+          "TKGeomAlgo"
+        ],
+        "inputs": [
+          "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/original.txt"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "equal_done",
+            "expected": true
+          },
+          {
+            "name": "equal_valid",
+            "expected": true
+          },
+          {
+            "name": "equal_solids",
+            "expected": 1
+          },
+          {
+            "name": "equal_cylinders",
+            "expected": 2
+          },
+          {
+            "name": "equal_y0planes",
+            "expected": 0
+          },
+          {
+            "name": "equal_faces",
+            "expected": 7
+          },
+          {
+            "name": "equal_edges",
+            "expected": 30
+          },
+          {
+            "name": "equal_volume",
+            "expected": 892.6990816987242,
+            "tolerance": 0.0001
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_1177_novel_3_7",
+      "issue_id": "occt-github-1177",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1177/a59c1d340fc0ed256e6cba11.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKFillet",
+          "TKPrim",
+          "TKBO",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKMath",
+          "TKernel",
+          "TKG3d",
+          "TKGeomBase",
+          "TKGeomAlgo"
+        ],
+        "inputs": [
+          "evaluation/cases/authoring-fillet-20261112/occt-github-1177/1/original.txt"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "novel37_done",
+            "expected": true
+          },
+          {
+            "name": "novel37_valid",
+            "expected": true
+          },
+          {
+            "name": "novel37_solids",
+            "expected": 1
+          },
+          {
+            "name": "novel37_cylinders",
+            "expected": 2
+          },
+          {
+            "name": "novel37_y0planes",
+            "expected": 0
+          },
+          {
+            "name": "novel37_faces",
+            "expected": 7
+          },
+          {
+            "name": "novel37_edges",
+            "expected": 30
+          },
+          {
+            "name": "novel37_volume",
+            "expected": 875.53093477052,
+            "tolerance": 0.0001
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "id": "occt-github-1644-offset2d-suite",
+  "version": "1",
+  "title": "Preserve trim parameters of periodic 2D offset curves",
+  "source_ids": [
+    "occt801-b8f597c67781-offset2d"
+  ],
+  "group_ids": [
+    "occt-github-1644-offset2d-single"
+  ],
+  "support_files": [
+    "evaluation/cases/occt-github-1644-offset2d/original-0.cpp",
+    "evaluation/cases/occt-github-1644-offset2d/neighborhood-1.cpp",
+    "evaluation/cases/occt-github-1644-offset2d/neighborhood-2.cpp",
+    "evaluation/cases/occt-github-1644-offset2d/regression-3.cpp"
+  ],
+  "checkpoints": [
+    {
+      "id": "original-0",
+      "issue_id": "occt-github-1644-offset2d",
+      "category": "original",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-github-1644-offset2d/original-0.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "neighborhood-1",
+      "issue_id": "occt-github-1644-offset2d",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-github-1644-offset2d/neighborhood-1.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "neighborhood-2",
+      "issue_id": "occt-github-1644-offset2d",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-github-1644-offset2d/neighborhood-2.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "regression-3",
+      "issue_id": "occt-github-1644-offset2d",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-github-1644-offset2d/regression-3.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "augment-coons-value-translated-rectangle",
+      "issue_id": "occt-github-1644-offset2d",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1644-offset2d/7220dde86861071367e89f2f.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "value_015_085_x",
+            "expected": 1.3,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_015_085_y",
+            "expected": 0.55,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_085_015_x",
+            "expected": 2.7,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_085_015_y",
+            "expected": -1.55,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_04_04_x",
+            "expected": 1.8,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_04_04_y",
+            "expected": -0.8,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_00_05_x",
+            "expected": 1,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_00_05_y",
+            "expected": -0.5,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_10_05_x",
+            "expected": 3,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_10_05_y",
+            "expected": -0.5,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_06_00_x",
+            "expected": 2.2,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_06_00_y",
+            "expected": -2,
+            "tolerance": 1e-12
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-coons-value-unit-square",
+      "issue_id": "occt-github-1644-offset2d",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1644-offset2d/8ffcfb4269d690e1dc994409.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "value_02_08_x",
+            "expected": 0.2,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_02_08_y",
+            "expected": 0.8,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_08_02_x",
+            "expected": 0.8,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_08_02_y",
+            "expected": 0.2,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_03_07_x",
+            "expected": 0.3,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_03_07_y",
+            "expected": 0.7,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_03_03_x",
+            "expected": 0.3,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_03_03_y",
+            "expected": 0.3,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_00_05_x",
+            "expected": 0,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_00_05_y",
+            "expected": 0.5,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_10_05_x",
+            "expected": 1,
+            "tolerance": 1e-12
+          },
+          {
+            "name": "value_10_05_y",
+            "expected": 0.5,
+            "tolerance": 1e-12
+          }
+        ]
+      }
+    }
+  ]
+}

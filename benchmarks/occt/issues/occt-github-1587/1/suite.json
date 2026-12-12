@@ -1,0 +1,612 @@
+{
+  "schema_version": 1,
+  "id": "occt-github-1587-suite",
+  "version": "1",
+  "title": "Centroidal inertia from adaptive plane integration",
+  "source_ids": [
+    "occt801-b8f597c67781-plane-properties"
+  ],
+  "group_ids": [
+    "occt-github-1587-single"
+  ],
+  "support_files": [
+    "evaluation/cases/occt-github-1587/original-0.cpp",
+    "evaluation/cases/occt-github-1587/neighborhood-1.cpp",
+    "evaluation/cases/occt-github-1587/neighborhood-2.cpp",
+    "evaluation/cases/occt-github-1587/regression-3.cpp"
+  ],
+  "checkpoints": [
+    {
+      "id": "original-0",
+      "issue_id": "occt-github-1587",
+      "category": "original",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-github-1587/original-0.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "neighborhood-1",
+      "issue_id": "occt-github-1587",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-github-1587/neighborhood-1.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "neighborhood-2",
+      "issue_id": "occt-github-1587",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-github-1587/neighborhood-2.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "regression-3",
+      "issue_id": "occt-github-1587",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-github-1587/regression-3.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_prism_base",
+      "issue_id": "occt-github-1587",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1587/675062df2e719b7bfe83302c.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "base_mass",
+            "expected": 24,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "base_cx",
+            "expected": 1.5,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "base_cy",
+            "expected": 2,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "base_cz",
+            "expected": 1,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "base_I11",
+            "expected": 40,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "base_I12",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "base_I13",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "base_I22",
+            "expected": 26,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "base_I23",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "base_I33",
+            "expected": 50,
+            "tolerance": 1e-08
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_prism_centered",
+      "issue_id": "occt-github-1587",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1587/041b27dd0d871ba9e5491ea0.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "centered_mass",
+            "expected": 192,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "centered_cx",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "centered_cy",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "centered_cz",
+            "expected": 2,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "centered_I11",
+            "expected": 832,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "centered_I12",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "centered_I13",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "centered_I22",
+            "expected": 1280,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "centered_I23",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "centered_I33",
+            "expected": 1600,
+            "tolerance": 1e-08
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_prism_rotated",
+      "issue_id": "occt-github-1587",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1587/78cba7a6b3e8dd77b35a40a3.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "rotated_mass",
+            "expected": 15.3125,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "rotated_cx",
+            "expected": 0.20753175473054852,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "rotated_cy",
+            "expected": 2.140544456622768,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "rotated_cz",
+            "expected": 0.875,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "rotated_I11",
+            "expected": 17.625325520833336,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "rotated_I12",
+            "expected": 3.315253498862303,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "rotated_I13",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "rotated_I22",
+            "expected": 13.797200520833332,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "rotated_I23",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "rotated_I33",
+            "expected": 23.606770833333332,
+            "tolerance": 1e-08
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_prism_scaled",
+      "issue_id": "occt-github-1587",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1587/411743cd9c829c21a664ae96.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "scaled_mass",
+            "expected": 45,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "scaled_cx",
+            "expected": 1,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "scaled_cy",
+            "expected": 3.75,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "scaled_cz",
+            "expected": 2.5,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "scaled_I11",
+            "expected": 102.1875,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "scaled_I12",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "scaled_I13",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "scaled_I22",
+            "expected": 228.75,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "scaled_I23",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "scaled_I33",
+            "expected": 143.4375,
+            "tolerance": 1e-08
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_prism_tilted",
+      "issue_id": "occt-github-1587",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1587/d06aec060a1d39175c004eae.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "tilted_mass",
+            "expected": 9,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "tilted_cx",
+            "expected": -1.2318341337660748,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "tilted_cy",
+            "expected": -0.22760029003235988,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "tilted_cz",
+            "expected": 1.49775925130375,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "tilted_I11",
+            "expected": 8.049107142857144,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "tilted_I12",
+            "expected": -0.7767857142857146,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "tilted_I13",
+            "expected": 1.0848214285714284,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "tilted_I22",
+            "expected": 6.883928571428573,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "tilted_I23",
+            "expected": 2.1696428571428568,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "tilted_I33",
+            "expected": 7.9419642857142865,
+            "tolerance": 1e-08
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_prism_translated",
+      "issue_id": "occt-github-1587",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1587/d9d0d4f26f55d55d6f303341.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "translated_mass",
+            "expected": 10.9375,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "translated_cx",
+            "expected": 11.25,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "translated_cy",
+            "expected": -5.25,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "translated_cz",
+            "expected": 0.625,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "translated_I11",
+            "expected": 12.589518229166666,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "translated_I12",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "translated_I13",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "translated_I22",
+            "expected": 7.120768229166667,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "translated_I23",
+            "expected": 0,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "translated_I33",
+            "expected": 16.861979166666668,
+            "tolerance": 1e-08
+          }
+        ]
+      }
+    }
+  ]
+}

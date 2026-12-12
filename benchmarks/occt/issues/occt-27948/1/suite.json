@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "id": "occt-27948-suite",
+  "version": "1",
+  "title": "布尔差集在共端点边段处留下多余的壳",
+  "source_ids": [
+    "occt72-27948-b-4563472c1eb4"
+  ],
+  "group_ids": [
+    "occt-27948-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "27948-original",
+      "issue_id": "occt-27948",
+      "category": "original",
+      "visibility": "public",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/occt27948/original.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": [
+          "boolean_geometry"
+        ],
+        "case_timeout_seconds": 60
+      }
+    },
+    {
+      "id": "27948-translated",
+      "issue_id": "occt-27948",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/occt27948/translated.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": [
+          "boolean_geometry"
+        ],
+        "case_timeout_seconds": 60
+      }
+    },
+    {
+      "id": "27948-rotated",
+      "issue_id": "occt-27948",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/occt27948/rotated.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": [
+          "boolean_geometry"
+        ],
+        "case_timeout_seconds": 60
+      }
+    },
+    {
+      "id": "27948-control",
+      "issue_id": "occt-27948",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/occt27948/control.tcl",
+      "timeout_seconds": 60,
+      "required": true,
+      "runner_options": {
+        "expected_assertion_ids": [
+          "boolean_geometry"
+        ],
+        "case_timeout_seconds": 60
+      }
+    },
+    {
+      "id": "augment-3f8b283b810cdd68e64ecce673720ea2d78db6866dd690a3921888bf9914fc97",
+      "issue_id": "occt-27948",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-27948/8eb8c3fed4f01b16334ef29f.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "vertices",
+          "edges",
+          "wires",
+          "faces",
+          "shells",
+          "solids",
+          "area",
+          "volume"
+        ]
+      }
+    },
+    {
+      "id": "augment-7bb81deca955db46fd4ad6c947f118c9ecb17e546d737d7f3a4a4f7240a574ed",
+      "issue_id": "occt-27948",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-27948/7dbb804d0db66de698d13f1e.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "vertices",
+          "edges",
+          "wires",
+          "faces",
+          "shells",
+          "solids",
+          "area",
+          "volume"
+        ]
+      }
+    },
+    {
+      "id": "augment-04f7da146175806f861d06fdaa65b5084039846d77f23ff8cd99d3f41a765a54",
+      "issue_id": "occt-27948",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-27948/3c7a31e1824caa54626793d1.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "vertices",
+          "edges",
+          "wires",
+          "faces",
+          "shells",
+          "solids",
+          "area",
+          "volume"
+        ]
+      }
+    },
+    {
+      "id": "augment-9e83b72d9a682b4be879518c3b43ed9fd5a2c12e68938aea9e3657224eb3bec9",
+      "issue_id": "occt-27948",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-27948/00a4702336a6b0fe5a529878.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "vertices",
+          "edges",
+          "wires",
+          "faces",
+          "shells",
+          "solids",
+          "area",
+          "volume"
+        ]
+      }
+    },
+    {
+      "id": "augment-2c84aed9b1d2ad1a91bb6b03be1f26b6ed59ce507721eedad068aab34430f414",
+      "issue_id": "occt-27948",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-27948/8b127b7c8ae4b4e627bc0b5a.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "vertices",
+          "edges",
+          "wires",
+          "faces",
+          "shells",
+          "solids",
+          "area",
+          "volume"
+        ]
+      }
+    },
+    {
+      "id": "augment-1dfe6b42f6e64a291a6820df1e2e3f7a1c90a08af542408c3b797e7268c612fc",
+      "issue_id": "occt-27948",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-27948/0287f6d142e6a640818b0e53.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "vertices",
+          "edges",
+          "wires",
+          "faces",
+          "shells",
+          "solids",
+          "area",
+          "volume"
+        ]
+      }
+    },
+    {
+      "id": "augment-a2cb7924a244a21c49e8a7eeba8628ce3be14f10edf5421e3737597466f0a08d",
+      "issue_id": "occt-27948",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-27948/a6e20504332323b1ed46b736.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "vertices",
+          "edges",
+          "wires",
+          "faces",
+          "shells",
+          "solids",
+          "area",
+          "volume"
+        ]
+      }
+    },
+    {
+      "id": "augment-01f8e59c24a36a453892a6ff9f45dacc8dabbe91f1017485f57cb09db975ed97",
+      "issue_id": "occt-27948",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-27948/42e583da687ad7030b895a0a.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "vertices",
+          "edges",
+          "wires",
+          "faces",
+          "shells",
+          "solids",
+          "area",
+          "volume"
+        ]
+      }
+    },
+    {
+      "id": "augment-a0e528c30c69009df1fc554c736ed4049300ad60b2d27ee5f7f9dc57216ca026",
+      "issue_id": "occt-27948",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-27948/295faed114a73a426e099daf.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "vertices",
+          "edges",
+          "wires",
+          "faces",
+          "shells",
+          "solids",
+          "area",
+          "volume"
+        ]
+      }
+    },
+    {
+      "id": "augment-2f9412b20be72fda8561a57d6e067afe14b940e9ee03ca92d092e3f86dea4e1a",
+      "issue_id": "occt-27948",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-27948/272639b4de6b4a077bf52dd0.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "valid",
+          "vertices",
+          "edges",
+          "wires",
+          "faces",
+          "shells",
+          "solids",
+          "area",
+          "volume"
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/single20/assertions.tcl",
+    "evaluation/cases/occt27948/geometry.tcl",
+    "evaluation/cases/occt27948/assets/bug27948_a.brep",
+    "evaluation/cases/occt27948/assets/bug27948_b.brep",
+    "evaluation/cases/augmented/occt-27948/runner.tcl",
+    "evaluation/cases/augmented/occt-27948/draw-checks.tcl",
+    "issues/occt-27948/1/public/bug27948_a.brep",
+    "issues/occt-27948/1/public/bug27948_b.brep"
+  ]
+}

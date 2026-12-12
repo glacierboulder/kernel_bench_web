@@ -124,6 +124,11 @@ def _git_top_level(source: Path) -> str | None:
     if not git:
         return None
     try:
+        if (source / "HEAD").is_file() and (source / "objects").is_dir():
+            bare = subprocess.run([git, "-C", str(source), "rev-parse", "--is-bare-repository"],
+                                  capture_output=True, text=True, check=False, timeout=20)
+            if bare.returncode == 0 and bare.stdout.strip() == "true":
+                return str(source)
         result = subprocess.run([git, "-C", str(source), "rev-parse", "--show-toplevel"],
                                 capture_output=True, text=True, check=False, timeout=20)
     except (OSError, subprocess.TimeoutExpired):

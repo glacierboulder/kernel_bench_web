@@ -16,7 +16,7 @@ def integrate(root, number):
     selected = [row for row in audit['records'] if row['status'] == 'different_input']
     if not selected:
         raise ValueError('no distinct candidates')
-    suite_path = BENCH / (f'evaluation/suites/new/{issue}/1.json' if number == '25111' else f'evaluation/suites/{issue}-suite/1.json')
+    suite_path = BENCH / json.loads((BENCH / "singles.lock.json").read_text())["singles"][issue]["suite"]
     suite = json.loads(suite_path.read_text())
     ids = {row['id'] for row in suite['checkpoints']}
     selected = [row for row in selected if number + '-aug-' + row['sample_id'][:16] not in ids]

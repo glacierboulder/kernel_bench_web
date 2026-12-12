@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "id": "occt-25820-suite",
+  "version": "1",
+  "title": "旋转面与平面的布尔截交只留下两个孤立顶点",
+  "source_ids": [
+    "occt70-25820-b-b028f13535bf"
+  ],
+  "group_ids": [
+    "occt-25820-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "25820-original",
+      "issue_id": "occt-25820",
+      "category": "original",
+      "required": true,
+      "visibility": "public",
+      "timeout_seconds": 90,
+      "case": "issues/occt-25820/1/public/reproduce.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+          "issues/occt-25820/1/public/OCC25820-Translation_1.brep"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "25820-plane2",
+      "issue_id": "occt-25820",
+      "category": "neighborhood",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt25820/plane2.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+          "evaluation/cases/occt25820/assets/OCC25820-Translation_2.brep"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "25820-plane3",
+      "issue_id": "occt-25820",
+      "category": "neighborhood",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt25820/plane3.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+          "evaluation/cases/occt25820/assets/OCC25820-Translation_3.brep"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "25820-normal",
+      "issue_id": "occt-25820",
+      "category": "regression",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt25820/normal.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp-25820-face4-vs-face2",
+      "issue_id": "occt-25820",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25820/3476298f077690eaa52faccd.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+          "issues/occt-25820/1/public/OCC25820-Translation_1.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "done",
+            "expected": true
+          },
+          {
+            "name": "edges",
+            "expected": 1
+          },
+          {
+            "name": "vertices",
+            "expected": 2
+          },
+          {
+            "name": "length",
+            "expected": 2.5e-05,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "valid",
+            "expected": true
+          },
+          {
+            "name": "edge_nonzero",
+            "expected": true
+          },
+          {
+            "name": "edge_length",
+            "expected": 2.5e-05,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "vertex_distance",
+            "expected": 2.4999999961846e-05,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp-25820-face2-vs-face4-swapped",
+      "issue_id": "occt-25820",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25820/10fa768687343b62290f74c1.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+          "issues/occt-25820/1/public/OCC25820-Translation_1.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "done",
+            "expected": true
+          },
+          {
+            "name": "edges",
+            "expected": 1
+          },
+          {
+            "name": "vertices",
+            "expected": 2
+          },
+          {
+            "name": "length",
+            "expected": 2.5e-05,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "valid",
+            "expected": true
+          },
+          {
+            "name": "edge_nonzero",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp-25820-whole-models",
+      "issue_id": "occt-25820",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25820/e12dd13affa9ed95a2c4a10b.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+          "issues/occt-25820/1/public/OCC25820-Translation_1.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "done",
+            "expected": true
+          },
+          {
+            "name": "edges",
+            "expected": 12
+          },
+          {
+            "name": "vertices",
+            "expected": 12
+          },
+          {
+            "name": "length",
+            "expected": 3.9670913448733,
+            "tolerance": 1e-08
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp-25820-face4-vs-whole-translation",
+      "issue_id": "occt-25820",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25820/4e776e18732f0193f6d51e3e.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+          "issues/occt-25820/1/public/OCC25820-Translation_1.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "done",
+            "expected": true
+          },
+          {
+            "name": "edges",
+            "expected": 2
+          },
+          {
+            "name": "vertices",
+            "expected": 4
+          },
+          {
+            "name": "length",
+            "expected": 0.00021988914160132,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp-25820-whole-revolution-vs-face2",
+      "issue_id": "occt-25820",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25820/f72d143ffbd9c6af90739724.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25820/1/public/OCC25820-Revolution_5.brep",
+          "issues/occt-25820/1/public/OCC25820-Translation_1.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "done",
+            "expected": true
+          },
+          {
+            "name": "edges",
+            "expected": 5
+          },
+          {
+            "name": "vertices",
+            "expected": 6
+          },
+          {
+            "name": "length",
+            "expected": 1.0215132983381,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "issues/occt-25820/1/public/cdl-toolchain.tar.xz"
+  ]
+}

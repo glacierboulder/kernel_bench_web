@@ -9,14 +9,16 @@ from backend.runtime.assertion_oracle import completed_failure_status, validate_
 
 
 ROOT = Path(__file__).resolve().parents[1] / "benchmarks" / "occt"
-SUITES = ROOT / "evaluation" / "suites"
+ISSUE_ROOT = ROOT / "issues"
 ISSUES = ("31850-default", "24161", "24811", "25242", "25385", "25781",
           "25890-section", "25952-bopcurves", "29028")
 
 
 def suite(issue):
-    directory = SUITES if issue == "31850-default" else SUITES / "single"
-    return json.loads((directory / f"occt-{issue}" / "1.json").read_text(encoding="utf-8"))
+    spec = json.loads((ISSUE_ROOT / f"occt-{issue}" / "1/suite.json").read_text(encoding="utf-8"))
+    # These fixtures exercise the original handoff scripts with stub DRAW commands.
+    spec["checkpoints"] = [c for c in spec["checkpoints"] if not c["id"].startswith("augment-")]
+    return spec
 
 
 def run_fixture(route, setup):

@@ -16,13 +16,15 @@ BUNDLE=ROOT/"benchmarks"/"occt"
 
 
 class CatalogContractTests(unittest.TestCase):
-    def test_current_catalog_maps_legacy_tasks_and_only_public_issue_material(self):
+    def test_archive_is_separate_and_only_public_issue_material_is_exposed(self):
         bundle=validate_bundle(BUNDLE)
-        self.assertEqual(bundle["counts"],{"issues":121,"groups":121,"evaluation_suites":183})
-        self.assertEqual(len(bundle["groups"]),121)
-        self.assertIn(("NG-04R-v2","1"),bundle["groups"])
-        task=public_task(bundle,bundle["groups"][("occt_boolean_group_visible_544","1")])
-        self.assertEqual(task["evaluation_suite"],{"id":"occt-group-544","version":"1"})
+        self.assertEqual(bundle["counts"],{"issues":110,"groups":110,"evaluation_suites":170})
+        self.assertTrue(all(g["kind"] == "single" for g in bundle["groups"].values()))
+        archive = validate_bundle(BUNDLE, archive=True)
+        self.assertEqual(len(archive["groups"]), 11)
+        self.assertIn(("NG-04R-v2","1"),archive["groups"])
+        task=public_task(bundle,bundle["groups"][("occt_boolean_single_544","1")])
+        self.assertEqual(task["evaluation_suite"],{"id":"occt-single-544","version":"1"})
         serialized=json.dumps(task,ensure_ascii=False).lower()
         self.assertNotIn("hidden_issue_506",serialized)
         self.assertNotIn("evaluator_path",serialized)
@@ -33,9 +35,7 @@ class CatalogContractTests(unittest.TestCase):
         suites=bundle["suites"]
         referenced={(group["evaluation_suite"]["id"],group["evaluation_suite"]["version"])
                     for group in bundle["groups"].values()}
-        # Historical B55 and the opt-in extensions are selectable by version.
         self.assertEqual(set(suites)-referenced,{
-            ("occt-bf-suite-b55-27310-27773-27252-oracle-v2","1"),
             ("occt-boolean-regression-1511c7e9","1"),
             ("occt-544-samedomain-regression","1"),
             ("occt-26243-version-regression","1"),
@@ -63,7 +63,6 @@ class CatalogContractTests(unittest.TestCase):
             ("occt-25237-valid-disjoint-arcs-version-regression","1"),
             ("occt-github-1163-copy-box-version-regression","1"),
             ("occt-30082-version-regression","1"),
-            ("occt-30082-ng05t-version-regression","1"),
             ("occt-github-1702-version-regression","1"),
             ("occt-github-1701-version-regression","1"),
             ("occt-32929-version-regression","1"),
@@ -94,14 +93,13 @@ class CatalogContractTests(unittest.TestCase):
             ("occt-25237-suite","2"), ("occt-28366-suite","2"),
             ("occt-25237-suite","3"), ("occt-28366-suite","3"),
             ("occt-25237-suite","4"), ("occt-28366-suite","4")})
-        self.assertIn(("occt-bf-suite-b55-27310-27773-27252-geometry-v2","1"),referenced)
         checkpoints=[checkpoint for suite in suites.values() for checkpoint in suite["checkpoints"]]
-        self.assertEqual(len(checkpoints),709)
+        self.assertEqual(len(checkpoints),1001)
         self.assertTrue(all(checkpoint["required"] for checkpoint in checkpoints))
         self.assertEqual({category:sum(cp["category"]==category for cp in checkpoints)
                           for category in ("original","neighborhood","regression")},
-                         {"original":166,"neighborhood":342,"regression":201})
-        self.assertEqual(sum(len(suites[key]["checkpoints"]) for key in referenced),595)
+                         {"original":122,"neighborhood":697,"regression":182})
+        self.assertEqual(sum(len(suites[key]["checkpoints"]) for key in referenced),904)
 
     def test_extended_common_suites_are_opt_in_and_preserve_v1(self):
         bundle = validate_bundle(BUNDLE)
@@ -119,8 +117,15 @@ class CatalogContractTests(unittest.TestCase):
                 self.assertEqual(group["evaluation_suite"], {"id": suite_id, "version": "1"})
                 old = bundle["suites"][(suite_id, "1")]
                 new = bundle["suites"][(suite_id, "2")]
-                self.assertEqual(new["checkpoints"][:4], old["checkpoints"])
-                self.assertTrue(set(old["support_files"]).issubset(new["support_files"]))
+                # 25237 v1 later gained explicit BREP inputs and a registered
+                # augmentation. The opt-in v2 retains the original four routes.
+                base = [json.loads(json.dumps(c)) for c in old["checkpoints"] if not c["id"].startswith("augment-")]
+                if issue == "25237":
+                    self.assertEqual(base.pop()["id"], "scaled-arcs")
+                    self.assertEqual(base[0]["runner_options"].pop("inputs"),
+                                     [p for p in old["support_files"] if p.endswith(".brep")])
+                self.assertEqual(new["checkpoints"][:4], base)
+                self.assertTrue({x for x in old["support_files"] if "/augmented/" not in x}.issubset(new["support_files"]))
                 self.assertEqual([(c["id"], c["category"], c["visibility"], c["required"])
                                   for c in new["checkpoints"][4:]], [
                     (neighborhood, "neighborhood", "public", True),
@@ -146,8 +151,8 @@ class CatalogContractTests(unittest.TestCase):
         return target
 
     def test_duplicate_group_member_is_rejected(self):
-        root=self._copy_bundle();path=root/"groups/legacy/occt-group-544/1.json"
-        value=json.loads(path.read_text());value["members"].append(dict(value["members"][0]))
+        root=self._copy_bundle();path=root/"issues/occt-544/1/group.json"
+        value=json.loads(path.read_text());value["kind"]="group";value["members"].append(dict(value["members"][0]))
         path.write_text(json.dumps(value))
         with self.assertRaisesRegex(CatalogError,"duplicate"):
             validate_bundle(root)
@@ -158,10 +163,10 @@ class CatalogContractTests(unittest.TestCase):
         catalog=json.loads(catalog_path.read_text())
         catalog["groups"].append({
             "id":"occt_boolean_single_544","version":"2",
-            "path":"groups/legacy/occt-single-544/2.json"
+            "path":"issues/occt-544/1/group2.json"
         })
-        second=root/"groups/legacy/occt-single-544/2.json"
-        value=json.loads((root/"groups/legacy/occt-single-544/1.json").read_text())
+        second=root/"issues/occt-544/1/group2.json"
+        value=json.loads((root/"issues/occt-544/1/group.json").read_text())
         value["version"]="2"
         second.write_text(json.dumps(value))
         catalog_path.write_text(json.dumps(catalog))
@@ -170,7 +175,7 @@ class CatalogContractTests(unittest.TestCase):
 
     def test_draw_case_is_the_only_script_setting(self):
         root=self._copy_bundle()
-        suite_path=root/"evaluation/suites/legacy/occt-single-544/1.json"
+        suite_path=root/"issues/occt-544/1/suite.json"
         suite=json.loads(suite_path.read_text())
         suite["checkpoints"][0].setdefault("runner_options",{})["script"]="other.tcl"
         suite_path.write_text(json.dumps(suite))
@@ -179,7 +184,7 @@ class CatalogContractTests(unittest.TestCase):
 
     def test_expected_baseline_signal_is_limited_to_draw_completion_oracles(self):
         root=self._copy_bundle()
-        suite_path=root/"evaluation/suites/legacy/occt-single-544/1.json"
+        suite_path=root/"issues/occt-544/1/suite.json"
         suite=json.loads(suite_path.read_text())
         suite["checkpoints"][0].setdefault("runner_options",{})["expected_baseline_signals"]=[24]
         suite_path.write_text(json.dumps(suite))
@@ -197,12 +202,12 @@ class CatalogContractTests(unittest.TestCase):
             validate_bundle(root)
 
     def test_bad_budget_and_untrusted_runner_are_rejected(self):
-        root=self._copy_bundle();path=root/"groups/legacy/occt-group-544/1.json"
+        root=self._copy_bundle();path=root/"issues/occt-544/1/group.json"
         value=json.loads(path.read_text());value["budget"]["wall_seconds"]=0
         path.write_text(json.dumps(value))
         with self.assertRaisesRegex(CatalogError,"budget"):
             validate_bundle(root)
-        root=self._copy_bundle();path=root/"evaluation/suites/legacy/occt-single-544/1.json"
+        root=self._copy_bundle();path=root/"issues/occt-544/1/suite.json"
         value=json.loads(path.read_text());value["checkpoints"][0]["runner"]="arbitrary-shell"
         path.write_text(json.dumps(value))
         with self.assertRaisesRegex(CatalogError,"runner/oracle"):
@@ -224,7 +229,7 @@ class CatalogContractTests(unittest.TestCase):
             finally:
                 connection.close()
 
-            group_path=root/"groups/legacy/occt-single-544/1.json"
+            group_path=root/"issues/occt-544/1/group.json"
             value=json.loads(group_path.read_text(encoding="utf-8"))
             value["title"] += " changed"
             group_path.write_text(json.dumps(value),encoding="utf-8")

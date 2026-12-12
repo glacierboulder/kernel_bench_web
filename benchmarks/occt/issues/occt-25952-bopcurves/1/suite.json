@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "id": "occt-single-25952-bopcurves-checks",
+  "version": "1",
+  "title": "OCCT 25952 曲面求交返回多余交线",
+  "group_ids": [
+    "occt-single-25952-bopcurves"
+  ],
+  "source_ids": [
+    "oce013-authoring-b-5434272be3ee"
+  ],
+  "checkpoints": [
+    {
+      "id": "original",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "original",
+      "visibility": "hidden",
+      "case": "evaluation/cases/authoring-20261114/occt-25952-bopcurves/original.tcl",
+      "oracle": "draw_test_done_v1",
+      "runner": "draw_case_v1",
+      "required": true,
+      "timeout_seconds": 70,
+      "runner_options": {
+        "case_timeout_seconds": 55,
+        "expected_assertion_ids": [
+          "curve_count",
+          "curve_length",
+          "support_b1",
+          "support_b2"
+        ]
+      }
+    },
+    {
+      "id": "regression",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "regression",
+      "visibility": "hidden",
+      "case": "evaluation/cases/authoring-20261114/occt-25952-bopcurves/regression.tcl",
+      "oracle": "draw_test_done_v1",
+      "runner": "draw_case_v1",
+      "required": true,
+      "timeout_seconds": 70,
+      "runner_options": {
+        "case_timeout_seconds": 55,
+        "expected_assertion_ids": [
+          "count_a_2_b_3",
+          "length_a_2_b_3",
+          "count_a_2_b_5",
+          "length_a_2_b_5",
+          "count_a_4_b_1",
+          "length_a_4_b_1",
+          "count_a_4_b_5",
+          "length_a_4_b_5",
+          "count_a_6_b_1",
+          "length_a_6_b_1",
+          "count_a_6_b_3",
+          "length_a_6_b_3"
+        ]
+      }
+    },
+    {
+      "id": "rotate",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "case": "evaluation/cases/authoring-20261114/occt-25952-bopcurves/rotate.tcl",
+      "oracle": "draw_test_done_v1",
+      "runner": "draw_case_v1",
+      "required": true,
+      "timeout_seconds": 70,
+      "runner_options": {
+        "case_timeout_seconds": 55,
+        "expected_assertion_ids": [
+          "curve_count",
+          "curve_length",
+          "support_b1",
+          "support_b2"
+        ]
+      }
+    },
+    {
+      "id": "shift",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "case": "evaluation/cases/authoring-20261114/occt-25952-bopcurves/shift.tcl",
+      "oracle": "draw_test_done_v1",
+      "runner": "draw_case_v1",
+      "required": true,
+      "timeout_seconds": 70,
+      "runner_options": {
+        "case_timeout_seconds": 55,
+        "expected_assertion_ids": [
+          "curve_count",
+          "curve_length",
+          "support_b1",
+          "support_b2"
+        ]
+      }
+    },
+    {
+      "id": "augment-1840a5526513a3d42f5552bbe8bbc226ab9f0929782bf4dc117d8a68e7e9af23",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-25952-bopcurves/73467a47a3533a008fb8d80a.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "curve_count",
+          "total_length",
+          "support_b1",
+          "support_b2"
+        ]
+      }
+    },
+    {
+      "id": "augment-3612b05855ac8d4ffa7df82046386d590def9619c3e67ed4266718c272ae77c3",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-25952-bopcurves/6fba1f2b7bd503d178cd945f.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "curve_count",
+          "total_length",
+          "support_b1",
+          "support_b2"
+        ]
+      }
+    },
+    {
+      "id": "augment-558e9fbdc4e980273b73841d272a8b06c7f4f3f54efa0b8508ceabc7f43a647e",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-25952-bopcurves/348a301f059e855c979c8274.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "curve_count",
+          "total_length",
+          "support_b1",
+          "support_b2"
+        ]
+      }
+    },
+    {
+      "id": "augment-608c303ce93d508c4478c3702391bc5424eea4c16d8b4c8f07c740a8bf0bc52a",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-25952-bopcurves/4272a6dde97079c539043284.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "curve_count",
+          "total_length",
+          "support_b1",
+          "support_b2"
+        ]
+      }
+    },
+    {
+      "id": "augment-85b0e6310689f18debd81a4713314aa6863b37e10fc6acc8764ca90646506e63",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-25952-bopcurves/329bc46a0ce834a7f17573d6.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "curve_count",
+          "total_length",
+          "support_b1",
+          "support_b2"
+        ]
+      }
+    },
+    {
+      "id": "augment-8924188c6d0d030d8ace453666fc31d9172530cdccdb36702cd0a7835862d176",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-25952-bopcurves/48adc5ac741b149dcd774b73.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "curve_count",
+          "total_length",
+          "support_b1",
+          "support_b2"
+        ]
+      }
+    },
+    {
+      "id": "augment-9b6fdfa4f5eb06bff7269651220a1be3a30c7671c9f682e796d00f3da7c79228",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-25952-bopcurves/e5facaa56d2996cc242253e5.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "curve_count",
+          "total_length",
+          "support_b1",
+          "support_b2"
+        ]
+      }
+    },
+    {
+      "id": "augment-ab71b63d9146fd76e9df3b44c6e9abb1130a36cd1aeb264499d0e44a9e4f257d",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-25952-bopcurves/7122ed5195ddf78bc429f191.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "curve_count",
+          "total_length",
+          "support_b1",
+          "support_b2"
+        ]
+      }
+    },
+    {
+      "id": "augment-ddbc3f7d48456bfc4c440422e82113ed8e45d91ee78ff070b94c0ad46d274a6d",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-25952-bopcurves/9fe95613af5d9c72ae86e7d3.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "curve_count",
+          "total_length",
+          "support_b1",
+          "support_b2"
+        ]
+      }
+    },
+    {
+      "id": "augment-f2bfffd769444ab0e809935018b2839783e944d666be84c8eb61fc8d34aef22b",
+      "issue_id": "occt-25952-bopcurves",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-25952-bopcurves/6f2d634a6aa3b88af8c8ab42.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "curve_count",
+          "total_length",
+          "support_b1",
+          "support_b2"
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/authoring-20261114/occt-25952-bopcurves/bug25952_shape.brep",
+    "evaluation/cases/single20/assertions.tcl",
+    "evaluation/cases/augmented/occt-25952-bopcurves/runner.tcl",
+    "evaluation/cases/augmented/occt-25952-bopcurves/draw-checks.tcl",
+    "issues/occt-25952-bopcurves/1/public/bug25952_shape.brep"
+  ]
+}

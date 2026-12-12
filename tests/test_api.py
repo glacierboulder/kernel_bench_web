@@ -60,20 +60,14 @@ class ApiTests(unittest.TestCase):
         state = self.request('/api/state')
         catalog=json.loads((ROOT/'benchmarks/occt/catalog.json').read_text())
         self.assertEqual(sum(t['version']=='1' for t in state['tasks']), len(catalog['groups']))
-        visible3 = next(t for t in state['tasks'] if t['id'] == 'occt_boolean_group_visible_544_506_847' and t['version']=='1')
-        self.assertEqual([i['id'] for i in visible3['issues']], ['occt-544', 'occt-506', 'occt-847'])
-        self.assertFalse(visible3['has_hidden_checks'])
-        for task_id, issue_ids in {
-            'occt_boolean_group_visible_690_693_172': ['occt-690', 'occt-693', 'occt-172'],
-            'occt_boolean_group_visible_370_872_1452': ['occt-370', 'occt-872', 'occt-1452'],
-            'occt_boolean_group_visible_690_693_172_370_1452': ['occt-690', 'occt-693', 'occt-172', 'occt-370', 'occt-1452'],
-        }.items():
-            task = next(t for t in state['tasks'] if t['id'] == task_id and t['version']=='1')
-            self.assertEqual([i['id'] for i in task['issues']], issue_ids)
-            self.assertFalse(task['has_hidden_checks'])
-        five = next(t for t in state['tasks'] if t['id'] == 'occt_boolean_group_visible_690_693_172_370_1452' and t['version']=='1')
-        self.assertIn('Crash when applying', five['issues'][-1]['body'])
-        self.assertNotIn('readme',five)
+        current = [t for t in state['tasks'] if t['version'] == '1']
+        self.assertEqual({t['id'] for t in current}, {g['id'] for g in catalog['groups']})
+        for task in current:
+            self.assertEqual(len(task['issues']), 1)
+            self.assertNotIn('readme', task)
+        single = next(t for t in current if t['id'] == 'occt_boolean_single_544')
+        self.assertEqual(single['issues'][0]['id'], 'occt-544')
+        self.assertTrue(single['has_hidden_checks'])
         a = self.request('/api/agents', {'name':'测试 DSH', 'adapter':'dsh', 'model':'test', 'timeout_minutes':30})
         task = state['tasks'][0]
         payload = dict(task_id=task['id'], task_version=task['version'], agent_id=a['id'], mode='demo')
@@ -108,17 +102,7 @@ class ApiTests(unittest.TestCase):
             with self.assertRaises(HTTPError) as error:
                 self.request('/api/runs/'+run['id']+'/artifacts/report.md')
             self.assertEqual(error.exception.code,404)
-            group = next(t for t in self.request('/api/state')['tasks'] if t['id']=='occt_boolean_group_visible_544_506_847')
-            group_run = self.request('/api/runs', dict(task_id=group['id'],task_version=group['version'],agent_id='dsh-default',mode='live'))
-            self.assertEqual(group_run['status'],'queued')
-            self.assertEqual(group_run['task']['has_hidden_checks'],False)
-            self.assertEqual(self.request('/api/runs/'+group_run['id']+'/cancel', {})['status'],'cancelled')
-            for task_id in ('occt_boolean_group_visible_690_693_172', 'occt_boolean_group_visible_370_872_1452', 'occt_boolean_group_visible_690_693_172_370_1452'):
-                task = next(t for t in self.request('/api/state')['tasks'] if t['id'] == task_id)
-                task_run = self.request('/api/runs', dict(task_id=task_id, task_version=task['version'],
-                                                          agent_id='dsh-default', mode='live'))
-                self.assertEqual(task_run['status'], 'queued')
-                self.assertEqual(self.request('/api/runs/'+task_run['id']+'/cancel', {})['status'], 'cancelled')
+            self.assertFalse(any(t['id'] == 'occt_boolean_group_visible_544_506_847' for t in state['tasks']))
         finally:
             marker.unlink()
             heartbeat.unlink()

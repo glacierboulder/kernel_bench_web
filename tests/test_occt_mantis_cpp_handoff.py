@@ -33,7 +33,7 @@ class MantisCppHandoffTests(unittest.TestCase):
                     self.assertEqual(cp["oracle"], "stdout_contains_v1")
                     entry = root / cp["case"]
                     self.assertTrue(entry.is_file())
-                    self.assertEqual(entry.suffix, ".cxx")
+                    self.assertIn(entry.suffix, {".cxx", ".cpp"})
                     options = cp["runner_options"]
                     self.assertTrue(options["libraries"])
                     self.assertTrue(options["stdout_contains"])
@@ -51,6 +51,12 @@ class MantisCppHandoffTests(unittest.TestCase):
             with self.subTest(issue=issue, version=handoff):
                 expected = deepcopy(old)
                 expected["version"] = handoff
+                expected["checkpoints"] = [cp for cp in expected["checkpoints"]
+                                           if not cp["id"].startswith("augment-") and cp["id"] != "scaled-arcs"]
+                # The opt-in wrappers predate the explicit failure-code annotation.
+                self.assertEqual(expected["checkpoints"][0]["runner_options"].pop("failure_exit_codes"), [1])
+                if issue == 25237 and original == "1":
+                    expected["support_files"].remove("evaluation/cases/occt-25237/arc_v2.hxx")
                 for cp in expected["checkpoints"]:
                     source = Path(cp["case"])
                     expected["support_files"].append(cp["case"])

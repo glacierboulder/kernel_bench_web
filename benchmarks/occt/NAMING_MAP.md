@@ -1,16 +1,16 @@
-# OCCT catalog naming and migration map
+# Historical OCCT migration map
 
-The catalog keeps stable issue, group, suite, source, and version identities for compatibility with existing results. Existing identities remain stable; the 2026-11-05 split adds twelve independent task/suite identities. New issue directories use `issues/occt-<number>/<version>/`; groups now use `single`, `multiple`, or `legacy`. Existing suites retain `new`/`legacy`; newly split suites use `single`.
+See [the current single-issue index](singles.lock.json) for all tasks and [the dataset guide](README.md) for the active directory layout.
 
 ## Preserved multiple groups
 
 | Group directory | Stable group ID | Issue IDs and versions, in member order | Suite directory (stable suite ID) |
 |---|---|---|---|
-| `groups/multiple/occt-30082-30202-33541/1.json` | `NG-04R-v2` | `mantis-30082@2`, `mantis-30202@2`, `mantis-33541@2` | `evaluation/suites/new/occt-30082-30202-33541/1.json` (`NG-04R-checks-v2`) |
-| `groups/multiple/occt-30082-31602-32850/1.json` | `NG-05T-v1` | `mantis-30082@4`, `mantis-31602@2`, `mantis-32850@1` | `evaluation/suites/new/occt-30082-31602-32850/1.json` (`NG-05T-v1-checks`) |
-| `groups/multiple/occt-21494-29807-31835/1.json` | `occt-bf-group-d9d310-21494-29807-31835` | `occt-21494@1`, `occt-29807@1`, `occt-31835@1` | `evaluation/suites/new/occt-21494-29807-31835/1.json` (`occt-bf-suite-d9d310-21494-29807-31835`) |
-| `groups/multiple/occt-27310-27773-27252/1.json` | `occt-bf-group-b55-27310-27773-27252-oracle-v2` | `occt-27310@1`, `occt-27773@1`, `occt-27252@1` | `evaluation/suites/new/occt-27310-27773-27252/2.json` (`occt-bf-suite-b55-27310-27773-27252-geometry-v2`) |
-| `groups/multiple/occt-21494-27252-27780/1.json` | `occt-bf-group-b2613378-27780-27252-21494-v1` | `occt-21494@2`, `occt-27252@2`, `occt-27780@1` | `evaluation/suites/new/occt-21494-27252-27780/1.json` (`occt-bf-suite-b2613378-27780-27252-21494-v1`) |
+| `archive/groups/multiple/occt-30082-30202-33541/1.json` | `NG-04R-v2` | `mantis-30082@2`, `mantis-30202@2`, `mantis-33541@2` | `archive/evaluation/suites/new/occt-30082-30202-33541/1.json` (`NG-04R-checks-v2`) |
+| `archive/groups/multiple/occt-30082-31602-32850/1.json` | `NG-05T-v1` | `mantis-30082@4`, `mantis-31602@2`, `mantis-32850@1` | `archive/evaluation/suites/new/occt-30082-31602-32850/1.json` (`NG-05T-v1-checks`) |
+| `archive/groups/multiple/occt-21494-29807-31835/1.json` | `occt-bf-group-d9d310-21494-29807-31835` | `occt-21494@1`, `occt-29807@1`, `occt-31835@1` | `archive/evaluation/suites/new/occt-21494-29807-31835/1.json` (`occt-bf-suite-d9d310-21494-29807-31835`) |
+| `archive/groups/multiple/occt-27310-27773-27252/1.json` | `occt-bf-group-b55-27310-27773-27252-oracle-v2` | `occt-27310@1`, `occt-27773@1`, `occt-27252@1` | `archive/evaluation/suites/new/occt-27310-27773-27252/2.json` (`occt-bf-suite-b55-27310-27773-27252-geometry-v2`) |
+| `archive/groups/multiple/occt-21494-27252-27780/1.json` | `occt-bf-group-b2613378-27780-27252-21494-v1` | `occt-21494@2`, `occt-27252@2`, `occt-27780@1` | `archive/evaluation/suites/new/occt-21494-27252-27780/1.json` (`occt-bf-suite-b2613378-27780-27252-21494-v1`) |
 
 The public titles follow `OCCT · <ordered numbers>`. Issue identity IDs and source locks retain their original IDs and versions.
 
@@ -18,28 +18,28 @@ The public titles follow `OCCT · <ordered numbers>`. Issue identity IDs and sou
 
 | Group directory | Stable identity | Suite directory |
 |---|---|---|
-| `groups/single/occt-32721/1.json` | `occt-boolean-intersection-v4-mantis-32721` | `evaluation/suites/new/occt-32721/1.json` |
-| `groups/single/occt-32942/1.json` | `occt-boolean-intersection-v4-mantis-32942` | `evaluation/suites/new/occt-32942/1.json` |
-| `groups/single/occt-31404/1.json` | `occt-boolean-intersection-v4-mantis-31404` | `evaluation/suites/new/occt-31404/1.json` |
-| `groups/single/occt-31470/1.json` | `occt-boolean-intersection-v4-mantis-31470` | `evaluation/suites/new/occt-31470/1.json` |
-| `groups/single/occt-32470/1.json` | `occt-boolean-intersection-v4-mantis-32470` | `evaluation/suites/new/occt-32470/1.json` |
-| `groups/single/occt-32502/1.json` | `occt-boolean-intersection-v4-mantis-32502` | `evaluation/suites/new/occt-32502/1.json` |
-| `groups/single/occt-33244/1.json` | `occt-boolean-intersection-v4-mantis-33244` | `evaluation/suites/new/occt-33244/1.json` |
-| `groups/single/occt-30703/1.json` | `occt-boolean-intersection-v4-mantis-30703` | `evaluation/suites/new/occt-30703/1.json` |
-| `groups/single/occt-29972/1.json` | `occt-boolean-intersection-v4-mantis-29972` | `evaluation/suites/new/occt-29972/1.json` |
-| `groups/single/occt-33615/1.json` | `occt-boolean-intersection-v4-mantis-33615` | `evaluation/suites/new/occt-33615/1.json` |
+| `issues/occt-32721/1/group.json` | `occt-boolean-intersection-v4-mantis-32721` | `issues/occt-32721/1/suite.json` |
+| `issues/occt-32942/1/group.json` | `occt-boolean-intersection-v4-mantis-32942` | `issues/occt-32942/1/suite.json` |
+| `issues/occt-31404/1/group.json` | `occt-boolean-intersection-v4-mantis-31404` | `issues/occt-31404/1/suite.json` |
+| `issues/occt-31470/1/group.json` | `occt-boolean-intersection-v4-mantis-31470` | `issues/occt-31470/1/suite.json` |
+| `issues/occt-32470/1/group.json` | `occt-boolean-intersection-v4-mantis-32470` | `issues/occt-32470/1/suite.json` |
+| `issues/occt-32502/1/group.json` | `occt-boolean-intersection-v4-mantis-32502` | `issues/occt-32502/1/suite.json` |
+| `issues/occt-33244/1/group.json` | `occt-boolean-intersection-v4-mantis-33244` | `issues/occt-33244/1/suite.json` |
+| `issues/occt-30703/1/group.json` | `occt-boolean-intersection-v4-mantis-30703` | `issues/occt-30703/1/suite.json` |
+| `issues/occt-29972/1/group.json` | `occt-boolean-intersection-v4-mantis-29972` | `issues/occt-29972/1/suite.json` |
+| `issues/occt-33615/1/group.json` | `occt-boolean-intersection-v4-mantis-33615` | `issues/occt-33615/1/suite.json` |
 
 ## Legacy groups
 
 | Group directory | Stable group ID | Mode and members | Suite directory (stable suite ID) |
 |---|---|---|---|
-| `groups/legacy/occt-single-544/1.json` | `occt_boolean_single_544` | single: `occt-544@1` | `evaluation/suites/legacy/occt-single-544/1.json` (`occt-single-544`) |
-| `groups/legacy/occt-group-544/1.json` | `occt_boolean_group_visible_544` | group: `occt-544@1` | `evaluation/suites/legacy/occt-group-544/1.json` (`occt-group-544`) |
-| `groups/legacy/occt-active-544/1.json` | `occt_boolean_active_visible_544` | active: `occt-544@1` | `evaluation/suites/legacy/occt-active-544/1.json` (`occt-active-544`) |
-| `groups/legacy/occt-group-544-506-847/1.json` | `occt_boolean_group_visible_544_506_847` | group: `occt-544@1`, `occt-506@1`, `occt-847@1` | `evaluation/suites/legacy/occt-group-544-506-847/1.json` (`occt-visible3`) |
-| `groups/legacy/occt-group-690-693-172/1.json` | `occt_boolean_group_visible_690_693_172` | group: `occt-690@1`, `occt-693@1`, `occt-172@1` | `evaluation/suites/legacy/occt-group-690-693-172/1.json` (`occt-visible4`) |
-| `groups/legacy/occt-group-370-872-1452/1.json` | `occt_boolean_group_visible_370_872_1452` | group: `occt-370@1`, `occt-872@1`, `occt-1452@1` | `evaluation/suites/legacy/occt-group-370-872-1452/1.json` (`occt-visible5`) |
-| `groups/legacy/occt-group-690-693-172-370-1452/1.json` | `occt_boolean_group_visible_690_693_172_370_1452` | group: `occt-690@1`, `occt-693@1`, `occt-172@1`, `occt-370@1`, `occt-1452@1` | `evaluation/suites/legacy/occt-group-690-693-172-370-1452/1.json` (`occt-visible5all`) |
+| `issues/occt-544/1/group.json` | `occt_boolean_single_544` | single: `occt-544@1` | `issues/occt-544/1/suite.json` (`occt-single-544`) |
+| `archive/groups/legacy/occt-group-544/1.json` | `occt_boolean_group_visible_544` | group: `occt-544@1` | `archive/evaluation/suites/legacy/occt-group-544/1.json` (`occt-group-544`) |
+| `archive/groups/legacy/occt-active-544/1.json` | `occt_boolean_active_visible_544` | active: `occt-544@1` | `archive/evaluation/suites/legacy/occt-active-544/1.json` (`occt-active-544`) |
+| `archive/groups/legacy/occt-group-544-506-847/1.json` | `occt_boolean_group_visible_544_506_847` | group: `occt-544@1`, `occt-506@1`, `occt-847@1` | `archive/evaluation/suites/legacy/occt-group-544-506-847/1.json` (`occt-visible3`) |
+| `archive/groups/legacy/occt-group-690-693-172/1.json` | `occt_boolean_group_visible_690_693_172` | group: `occt-690@1`, `occt-693@1`, `occt-172@1` | `archive/evaluation/suites/legacy/occt-group-690-693-172/1.json` (`occt-visible4`) |
+| `archive/groups/legacy/occt-group-370-872-1452/1.json` | `occt_boolean_group_visible_370_872_1452` | group: `occt-370@1`, `occt-872@1`, `occt-1452@1` | `archive/evaluation/suites/legacy/occt-group-370-872-1452/1.json` (`occt-visible5`) |
+| `archive/groups/legacy/occt-group-690-693-172-370-1452/1.json` | `occt_boolean_group_visible_690_693_172_370_1452` | group: `occt-690@1`, `occt-693@1`, `occt-172@1`, `occt-370@1`, `occt-1452@1` | `archive/evaluation/suites/legacy/occt-group-690-693-172-370-1452/1.json` (`occt-visible5all`) |
 
 Legacy titles use `旧题 · OCCT <ordered numbers> · <单题|组合题|主动题>`. Group and suite IDs remain unchanged for historical run compatibility.
 

@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "id": "occt-github-1644-offset-plane-suite",
+  "version": "1",
+  "title": "Offset plane along its directed UV normal",
+  "source_ids": [
+    "occt801-b8f597c67781-offset-plane"
+  ],
+  "group_ids": [
+    "occt-github-1644-offset-plane-single"
+  ],
+  "support_files": [
+    "evaluation/cases/occt-github-1644-offset-plane/original-0.cpp",
+    "evaluation/cases/occt-github-1644-offset-plane/neighborhood-1.cpp",
+    "evaluation/cases/occt-github-1644-offset-plane/neighborhood-2.cpp",
+    "evaluation/cases/occt-github-1644-offset-plane/regression-3.cpp"
+  ],
+  "checkpoints": [
+    {
+      "id": "original-0",
+      "issue_id": "occt-github-1644-offset-plane",
+      "category": "original",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-github-1644-offset-plane/original-0.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG3d"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "neighborhood-1",
+      "issue_id": "occt-github-1644-offset-plane",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-github-1644-offset-plane/neighborhood-1.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG3d"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "neighborhood-2",
+      "issue_id": "occt-github-1644-offset-plane",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-github-1644-offset-plane/neighborhood-2.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG3d"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "regression-3",
+      "issue_id": "occt-github-1644-offset-plane",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-github-1644-offset-plane/regression-3.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG3d"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "augment-coons_bilinear_negative_u",
+      "issue_id": "occt-github-1644-offset-plane",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1644-offset-plane/4f0c8cbfa27dba498cc31f3b.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG3d"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "interior_0_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "interior_1_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "interior_2_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "interior_3_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-coons_bilinear_oblique_shifted",
+      "issue_id": "occt-github-1644-offset-plane",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1644-offset-plane/1e0ecfc189640e23d6f03c99.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG3d"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "interior_0_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "interior_1_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "interior_2_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "interior_3_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-coons_bilinear_rotated_rectangle",
+      "issue_id": "occt-github-1644-offset-plane",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1644-offset-plane/ba76e3406e98b557e7eaf5e4.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG3d"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "interior_0_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "interior_1_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "interior_2_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "interior_3_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-coons_bilinear_unit_square",
+      "issue_id": "occt-github-1644-offset-plane",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1644-offset-plane/34be76f4c40d0155593387aa.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG3d"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "interior_0_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "interior_1_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "interior_2_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "interior_3_error",
+            "expected": 0,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    }
+  ]
+}

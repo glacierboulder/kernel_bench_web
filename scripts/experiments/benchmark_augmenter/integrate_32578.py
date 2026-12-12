@@ -16,7 +16,7 @@ def integrate(root):
     selected = [x for x in audit['records'] if x['status'] == 'different_input']
     if not selected:
         raise ValueError('no proved distinct samples')
-    suite_path = BENCH / 'evaluation/suites/occt-32578-suite/1.json'
+    suite_path = BENCH / 'issues/occt-32578/1/suite.json'
     suite = json.loads(suite_path.read_text())
     directory = BENCH / 'evaluation/cases/occt32578/augmented'
     if directory.exists():

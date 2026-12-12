@@ -57,7 +57,23 @@ def prepare(source_id, upstream, destination):
     with tempfile.TemporaryDirectory(prefix='.source-', dir=destination.parent) as tmp:
         tmp = Path(tmp)
         repo = tmp / 'repo.git'
-        if source_id.startswith(('occt23612-derived-', 'occt33570-derived-')):
+        if source_id.startswith('occt-ng04'):
+            provenance = json.loads((BENCH / entry['provenance']).read_text())
+            bundle = BENCH / provenance['self_contained_git_bundle']
+            if os.environ.get('BENCH_SOURCE_BUNDLES'):
+                bundle = Path(os.environ['BENCH_SOURCE_BUNDLES']).resolve() / bundle.name
+            if not bundle.is_file():
+                raise FileNotFoundError(f'{source_id} requires {bundle.name} in BENCH_SOURCE_BUNDLES')
+            with bundle.open('rb') as stream:
+                digest = hashlib.sha256()
+                for block in iter(lambda: stream.read(1024 * 1024), b''):
+                    digest.update(block)
+            if digest.hexdigest() != provenance['self_contained_git_bundle_sha256']:
+                raise ValueError(f'{source_id} source bundle hash mismatch')
+            command('git', 'init', '--quiet', '--bare', str(repo))
+            command('git', '-C', str(repo), 'bundle', 'unbundle', str(bundle))
+            command('git', '-C', str(repo), 'update-ref', 'refs/heads/locked', commit)
+        elif source_id.startswith(('occt23612-derived-', 'occt33570-derived-')):
             command('git', 'clone', '--quiet', '--bare', '--shared', str(upstream), str(repo))
             env = {**os.environ, 'GIT_INDEX_FILE': str(tmp / 'index')}
             base = 'b8f597c677811d1f9f4d8a97f5ae2825c0353a42'

@@ -121,6 +121,20 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
         # defaults under the shared CPU limit. Apply one runner-wide floor.
         timeout=max(timeout,360)
         resources = source / "src" if (source / "src" / "DrawResources").is_dir() else source / "resources"
+        # A WOK/OCE build exported from /workspace may contain absolute
+        # links. Relocate the view in scratch space, never mutate the cache.
+        for flavor in (build / "lin64").glob("*"):
+            executable = flavor / "bin/DRAWEXE"
+            if (executable.is_symlink() and not executable.exists()
+                    and os.readlink(executable).startswith("/workspace/build/")):
+                mapped = Path(tempfile.mkdtemp(prefix="draw-", dir=work))
+                view = mapped / "lin64" / flavor.name
+                (view / "bin").mkdir(parents=True)
+                (view / "bin/DRAWEXE").symlink_to(_resolve_build_path(executable, build, source))
+                libs = _host_build_directory(flavor / "lib", build, source, work, headers=False)
+                (view / "lib").symlink_to(libs)
+                build = mapped
+                break
         command=[sys.executable,str(draw_runner),"--build-dir",str(build),
                  "--resource-dir",str(resources),"--case-dir",str(case.parent),
                  "--script",case.name,

@@ -15,7 +15,7 @@ class NeighborhoodInventoryTests(unittest.TestCase):
         self.assertEqual(len(ledger['groups']), 5)
         self.assertEqual(sum(row['old_checkpoint_count'] for row in ledger['groups']), 49)
         for row in ledger['groups']:
-            path = ROOT / row['suite_path']
+            path = ROOT / 'archive' / row['suite_path']
             suite = json.loads(path.read_text())
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), row['suite_sha256_after'])
             old = suite['checkpoints'][:row['old_checkpoint_count']]

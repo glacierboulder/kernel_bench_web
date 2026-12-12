@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "id": "occt-33570-suite",
+  "version": "1",
+  "title": "Subtract partially overlapping spheres",
+  "source_ids": [
+    "occt33570-derived-381c5ec350fd-sphere-cut"
+  ],
+  "group_ids": [
+    "occt-33570-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "original-0",
+      "issue_id": "occt-33570",
+      "category": "original",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-33570/original-0.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "neighborhood-1",
+      "issue_id": "occt-33570",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-33570/neighborhood-1.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "neighborhood-2",
+      "issue_id": "occt-33570",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-33570/neighborhood-2.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "regression-3",
+      "issue_id": "occt-33570",
+      "category": "regression",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "case": "evaluation/cases/occt-33570/regression-3.cxx",
+      "oracle": "stdout_contains_v1",
+      "timeout_seconds": 90,
+      "required": true,
+      "runner_options": {
+        "inputs": [],
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing"
+        ],
+        "stdout_contains": [
+          "verdict=pass"
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood-translated-pole-cut",
+      "issue_id": "occt-33570",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-33570/73009c99579699dfbd9e41c4.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "translated_volume",
+            "expected": 266.557729137243,
+            "tolerance": 1e-05
+          },
+          {
+            "name": "translated_faces",
+            "expected": 2
+          },
+          {
+            "name": "translated_edges",
+            "expected": 7
+          },
+          {
+            "name": "translated_wires",
+            "expected": 2
+          },
+          {
+            "name": "translated_vertices",
+            "expected": 4
+          },
+          {
+            "name": "translated_sphere_faces",
+            "expected": 2
+          },
+          {
+            "name": "translated_valid",
+            "expected": true
+          },
+          {
+            "name": "control_axial_volume",
+            "expected": 266.184527544785,
+            "tolerance": 1e-05
+          },
+          {
+            "name": "control_axial_faces",
+            "expected": 2
+          },
+          {
+            "name": "control_axial_edges",
+            "expected": 5
+          },
+          {
+            "name": "control_axial_vertices",
+            "expected": 3
+          },
+          {
+            "name": "control_axial_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood-scaled-pole-cut",
+      "issue_id": "occt-33570",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-33570/a442ce3c36d6dcded8b4380d.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "scaled_volume",
+            "expected": 899.632335838195,
+            "tolerance": 1e-05
+          },
+          {
+            "name": "scaled_faces",
+            "expected": 2
+          },
+          {
+            "name": "scaled_edges",
+            "expected": 7
+          },
+          {
+            "name": "scaled_wires",
+            "expected": 2
+          },
+          {
+            "name": "scaled_vertices",
+            "expected": 4
+          },
+          {
+            "name": "scaled_sphere_faces",
+            "expected": 2
+          },
+          {
+            "name": "scaled_valid",
+            "expected": true
+          },
+          {
+            "name": "control_nested_volume",
+            "expected": 263.893782901543,
+            "tolerance": 1e-05
+          },
+          {
+            "name": "control_nested_faces",
+            "expected": 2
+          },
+          {
+            "name": "control_nested_edges",
+            "expected": 6
+          },
+          {
+            "name": "control_nested_vertices",
+            "expected": 4
+          },
+          {
+            "name": "control_nested_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood-radius-ratio-pole-cut",
+      "issue_id": "occt-33570",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-33570/ca903e787e8d4e4ecbb06093.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "ratio_volume",
+            "expected": 247.879679958883,
+            "tolerance": 1e-05
+          },
+          {
+            "name": "ratio_faces",
+            "expected": 2
+          },
+          {
+            "name": "ratio_edges",
+            "expected": 7
+          },
+          {
+            "name": "ratio_wires",
+            "expected": 2
+          },
+          {
+            "name": "ratio_vertices",
+            "expected": 4
+          },
+          {
+            "name": "ratio_sphere_faces",
+            "expected": 2
+          },
+          {
+            "name": "ratio_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood-larger-cutter-pole-cut",
+      "issue_id": "occt-33570",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-33570/234e4f15af66280eccf0e113.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "larger_volume",
+            "expected": 248.814138164312,
+            "tolerance": 1e-05
+          },
+          {
+            "name": "larger_faces",
+            "expected": 2
+          },
+          {
+            "name": "larger_edges",
+            "expected": 7
+          },
+          {
+            "name": "larger_wires",
+            "expected": 2
+          },
+          {
+            "name": "larger_vertices",
+            "expected": 4
+          },
+          {
+            "name": "larger_sphere_faces",
+            "expected": 2
+          },
+          {
+            "name": "larger_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood-near-inner-pole-cut",
+      "issue_id": "occt-33570",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-33570/0bfccd40898c5da6193aa051.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "near_inner_volume",
+            "expected": 264.968568804762,
+            "tolerance": 1e-05
+          },
+          {
+            "name": "near_inner_faces",
+            "expected": 2
+          },
+          {
+            "name": "near_inner_edges",
+            "expected": 7
+          },
+          {
+            "name": "near_inner_wires",
+            "expected": 2
+          },
+          {
+            "name": "near_inner_vertices",
+            "expected": 4
+          },
+          {
+            "name": "near_inner_sphere_faces",
+            "expected": 2
+          },
+          {
+            "name": "near_inner_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood-near-outer-pole-cut",
+      "issue_id": "occt-33570",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-33570/a810995ee12a1b4ae745df4f.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "near_outer_volume",
+            "expected": 267.686132178528,
+            "tolerance": 1e-05
+          },
+          {
+            "name": "near_outer_faces",
+            "expected": 2
+          },
+          {
+            "name": "near_outer_edges",
+            "expected": 7
+          },
+          {
+            "name": "near_outer_wires",
+            "expected": 2
+          },
+          {
+            "name": "near_outer_vertices",
+            "expected": 4
+          },
+          {
+            "name": "near_outer_sphere_faces",
+            "expected": 2
+          },
+          {
+            "name": "near_outer_valid",
+            "expected": true
+          }
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "evaluation/cases/occt-33570/original-0.cpp",
+    "evaluation/cases/occt-33570/neighborhood-1.cpp",
+    "evaluation/cases/occt-33570/neighborhood-2.cpp",
+    "evaluation/cases/occt-33570/regression-3.cpp"
+  ]
+}

@@ -238,7 +238,9 @@ def download_artifact(run_id: str, name: str):
         raise HTTPException(404, '产物不存在')
     return FileResponse(path, media_type='application/zip' if name.endswith('.zip') else 'text/plain', filename=name)
 
-app.mount('/static', StaticFiles(directory=ROOT / 'frontend'), name='static')
+# Dataset-only deployments can import tasks and use the API without UI assets.
+if (ROOT / 'frontend').is_dir():
+    app.mount('/static', StaticFiles(directory=ROOT / 'frontend'), name='static')
 
 @app.get('/')
 def index():

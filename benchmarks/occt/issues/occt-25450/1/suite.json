@@ -1,0 +1,512 @@
+{
+  "schema_version": 1,
+  "id": "occt-25450-suite",
+  "version": "1",
+  "title": "有效形体作布尔差后丢失边界面积",
+  "source_ids": [
+    "occt68-25450-b-93442c6f24ea"
+  ],
+  "group_ids": [
+    "occt-25450-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "25450-original",
+      "issue_id": "occt-25450",
+      "category": "original",
+      "required": true,
+      "visibility": "public",
+      "timeout_seconds": 90,
+      "case": "issues/occt-25450/1/public/reproduce.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25450/1/public/OCC497e.brep",
+          "issues/occt-25450/1/public/OCC497f.brep"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "25450-tool_box",
+      "issue_id": "occt-25450",
+      "category": "neighborhood",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt25450/tool_box.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25450/1/public/OCC497e.brep",
+          "issues/occt-25450/1/public/OCC497f.brep"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "25450-object_box",
+      "issue_id": "occt-25450",
+      "category": "neighborhood",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt25450/object_box.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25450/1/public/OCC497e.brep",
+          "issues/occt-25450/1/public/OCC497f.brep"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "25450-control",
+      "issue_id": "occt-25450",
+      "category": "regression",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt25450/control.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_original_full_topology",
+      "issue_id": "occt-25450",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25450/bf142dd2173aa68a253cb8cb.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25450/1/public/OCC497e.brep",
+          "issues/occt-25450/1/public/OCC497f.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "result_available",
+            "expected": true
+          },
+          {
+            "name": "result_area",
+            "expected": 2471.482555198812,
+            "tolerance": 0.01
+          },
+          {
+            "name": "result_vertices",
+            "expected": 9
+          },
+          {
+            "name": "result_edges",
+            "expected": 16
+          },
+          {
+            "name": "result_faces",
+            "expected": 8
+          },
+          {
+            "name": "result_shells",
+            "expected": 1
+          },
+          {
+            "name": "result_solids",
+            "expected": 1
+          },
+          {
+            "name": "result_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_object_child_order_extra",
+      "issue_id": "occt-25450",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25450/0f4bedd570f828db0c070461.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25450/1/public/OCC497e.brep",
+          "issues/occt-25450/1/public/OCC497f.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "result_available",
+            "expected": true
+          },
+          {
+            "name": "result_area",
+            "expected": 2523.482555198812,
+            "tolerance": 0.01
+          },
+          {
+            "name": "result_vertices",
+            "expected": 17
+          },
+          {
+            "name": "result_edges",
+            "expected": 28
+          },
+          {
+            "name": "result_faces",
+            "expected": 14
+          },
+          {
+            "name": "result_shells",
+            "expected": 2
+          },
+          {
+            "name": "result_solids",
+            "expected": 2
+          },
+          {
+            "name": "result_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_tool_disjoint_extra",
+      "issue_id": "occt-25450",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25450/1f7a1848e32f99819f420fa8.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25450/1/public/OCC497e.brep",
+          "issues/occt-25450/1/public/OCC497f.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "result_available",
+            "expected": true
+          },
+          {
+            "name": "result_area",
+            "expected": 2471.4825551988115,
+            "tolerance": 0.01
+          },
+          {
+            "name": "result_vertices",
+            "expected": 9
+          },
+          {
+            "name": "result_edges",
+            "expected": 16
+          },
+          {
+            "name": "result_faces",
+            "expected": 8
+          },
+          {
+            "name": "result_shells",
+            "expected": 1
+          },
+          {
+            "name": "result_solids",
+            "expected": 1
+          },
+          {
+            "name": "result_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_both_operands_extra",
+      "issue_id": "occt-25450",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25450/3ec55037cd83d1f1e81781bb.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25450/1/public/OCC497e.brep",
+          "issues/occt-25450/1/public/OCC497f.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "result_available",
+            "expected": true
+          },
+          {
+            "name": "result_area",
+            "expected": 2529.482555198812,
+            "tolerance": 0.01
+          },
+          {
+            "name": "result_vertices",
+            "expected": 25
+          },
+          {
+            "name": "result_edges",
+            "expected": 40
+          },
+          {
+            "name": "result_faces",
+            "expected": 20
+          },
+          {
+            "name": "result_shells",
+            "expected": 3
+          },
+          {
+            "name": "result_solids",
+            "expected": 3
+          },
+          {
+            "name": "result_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_object_disjoint_copy",
+      "issue_id": "occt-25450",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25450/02ddce2102032789b590a739.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25450/1/public/OCC497e.brep",
+          "issues/occt-25450/1/public/OCC497f.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "result_available",
+            "expected": true
+          },
+          {
+            "name": "result_area",
+            "expected": 4881.148992989369,
+            "tolerance": 0.01
+          },
+          {
+            "name": "result_vertices",
+            "expected": 14
+          },
+          {
+            "name": "result_edges",
+            "expected": 25
+          },
+          {
+            "name": "result_faces",
+            "expected": 13
+          },
+          {
+            "name": "result_shells",
+            "expected": 2
+          },
+          {
+            "name": "result_solids",
+            "expected": 2
+          },
+          {
+            "name": "result_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_nested_single_child_compounds",
+      "issue_id": "occt-25450",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25450/114420f19cb754af60342da5.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25450/1/public/OCC497e.brep",
+          "issues/occt-25450/1/public/OCC497f.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "result_available",
+            "expected": true
+          },
+          {
+            "name": "result_area",
+            "expected": 2471.482555198812,
+            "tolerance": 0.01
+          },
+          {
+            "name": "result_vertices",
+            "expected": 9
+          },
+          {
+            "name": "result_edges",
+            "expected": 16
+          },
+          {
+            "name": "result_faces",
+            "expected": 8
+          },
+          {
+            "name": "result_shells",
+            "expected": 1
+          },
+          {
+            "name": "result_solids",
+            "expected": 1
+          },
+          {
+            "name": "result_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-cpp_uniform_scale_two",
+      "issue_id": "occt-25450",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25450/0988d382ddb09876b45342d8.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25450/1/public/OCC497e.brep",
+          "issues/occt-25450/1/public/OCC497f.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "result_available",
+            "expected": true
+          },
+          {
+            "name": "result_area",
+            "expected": 9885.930220795246,
+            "tolerance": 0.04
+          },
+          {
+            "name": "result_vertices",
+            "expected": 9
+          },
+          {
+            "name": "result_edges",
+            "expected": 16
+          },
+          {
+            "name": "result_faces",
+            "expected": 8
+          },
+          {
+            "name": "result_shells",
+            "expected": 1
+          },
+          {
+            "name": "result_solids",
+            "expected": 1
+          },
+          {
+            "name": "result_valid",
+            "expected": true
+          }
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "issues/occt-25450/1/public/cdl-toolchain.tar.xz"
+  ]
+}

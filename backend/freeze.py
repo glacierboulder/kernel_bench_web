@@ -73,18 +73,22 @@ def normalize_suite_case_material(bundle: dict, catalog: dict, suite: dict,
         PurePosixPath(item["path"]).parent.as_posix(): item for item in catalog["issues"]
     }
     aliases = []
+    normalized_support = []
     for value in suite.get("support_files", []):
         source_path = resolve_relative(bundle["root"], value)
         evaluator_value = value
         if value.startswith("issues/"):
             issue_ref, _, remainder = _issue_case_reference(value, issue_refs_by_directory, bundle)
             evaluator_value = _evaluator_issue_case(value, issue_ref, remainder)
+        normalized_support.append(evaluator_value)
         target = case_root / PurePosixPath(evaluator_value)
         target.parent.mkdir(parents=True, exist_ok=True)
         if target.is_symlink():
             raise ValueError(f"frozen support material is a symlink: {target.name}")
         if not target.exists():
             shutil.copy2(source_path, target)
+    if normalized_support:
+        frozen_suite["support_files"] = normalized_support
     for checkpoint in frozen_suite["checkpoints"]:
         values = [("case", checkpoint["case"])]
         values.extend(("input", value) for value in checkpoint.get("runner_options", {}).get("inputs", []))
@@ -128,79 +132,8 @@ def normalize_suite_case_material(bundle: dict, catalog: dict, suite: dict,
     return frozen_suite, aliases
 
 
-def freeze_catalog_task(task: dict, run_root: Path | str, *, suite_override: dict | None = None) -> dict:
-    """Snapshot public task inputs and trusted evaluation materials.
-
-    Source code itself stays in the immutable per-user cache until the worker
-    materializes a private writable copy. No network access or model call occurs.
-    """
-    if task.get("version") == "proto-1" or not task.get("source_id"):
-        return {"kind": "legacy", "frozen": False}
-    bundle = validate_bundle(SETTINGS.benchmark_root)
-    key = (task.get("id"), task.get("version"))
-    group = bundle["groups"].get(key)
-    if group is None:
-        raise ValueError("queued catalog task does not match a validated group/version")
-    expected_task=public_task(bundle,group)
-    frozen_fields=("id","version","title","kind","source_id","base_commit","issues","budget",
-                   "has_hidden_checks","execution_mode","required_output","evaluation_suite","source_hash")
-    if any(task.get(field)!=expected_task.get(field) for field in frozen_fields):
-        raise ValueError("queued task public material or catalog version differs from the frozen catalog")
-    source = bundle["sources"][group["source_id"]]
-    cache = SETTINGS.cache_dir / "sources" / group["source_id"]
-    metadata_path, source_path = cache / "source.json", cache / "source"
-    if metadata_path.is_symlink() or not metadata_path.is_file() or source_path.is_symlink() or not source_path.is_dir():
-        raise ValueError(f"verified source cache is not prepared for {group['source_id']}")
-    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-    from .source_cache import tree_sha256
-    source_hash = tree_sha256(source_path)
-    if (metadata.get("verification_status") != "verified_git" or
-            metadata.get("commit") != source["commit"] or
-            metadata.get("tree_sha256") != source_hash or
-            source_hash != source["materialized_tree_sha256"]):
-        raise ValueError("source cache failed its locked Git commit/tree verification")
-
-    catalog_path = bundle["root"] / "catalog.json"
-    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
-    group_ref = next(item for item in catalog["groups"] if (item["id"], item["version"]) == key)
-    suite_ref = suite_override or group["evaluation_suite"]
-    suite_value=bundle["suites"].get((suite_ref.get("id"),suite_ref.get("version")))
-    if (suite_value is None or group["source_id"] not in suite_value.get("source_ids",[]) or
-            group["id"] not in suite_value.get("group_ids",[])):
-        raise ValueError("selected evaluation suite is incompatible with the frozen task group")
-    suite_entry = next(item for item in catalog["evaluation_suites"]
-                       if (item["id"], item["version"]) == (suite_ref["id"], suite_ref["version"]))
-    root = Path(run_root)
-    snapshot = root / "benchmark-snapshot"
-    if snapshot.exists():
-        raise FileExistsError("benchmark snapshot already exists")
-    snapshot.mkdir(parents=True, mode=0o700)
-    _write_json(snapshot / "catalog.json", catalog)
-    _write_json(snapshot / "group.json", group)
-    frozen_suite = deepcopy(suite_value)
-    _write_json(snapshot / "source-lock.json", source)
-    toolchain_value=json.loads(resolve_relative(bundle["root"], f"toolchains/{source['toolchain']}.json").read_text(encoding="utf-8"))
-    _write_json(snapshot / "toolchain.json", toolchain_value)
-    dispatch=bundle["root"]/"evaluation"/"provenance"/"legacy-dispatch.json"
-    if dispatch.is_file() and not dispatch.is_symlink():
-        shutil.copy2(dispatch,snapshot/"legacy-dispatch.json")
-
-    visible = snapshot / "visible"
-    for member in group["members"]:
-        issue_key = (member["issue_id"], member["issue_version"])
-        issue = bundle["issues"][issue_key]
-        issue_ref = next(item for item in catalog["issues"]
-                         if (item["id"], item["version"]) == issue_key)
-        issue_root = resolve_relative(bundle["root"], issue_ref["path"]).parent
-        issue_dir = visible / f"issue_{member['issue_id'].removeprefix('occt-')}"
-        issue_dir.mkdir(parents=True)
-        statement = resolve_relative(issue_root, issue["statement"])
-        shutil.copy2(statement, issue_dir / "statement.md")
-        _write_json(issue_dir / "issue.json", issue)
-        for material in issue["public_materials"]:
-            source_file = resolve_relative(issue_root, material)
-            shutil.copy2(source_file, issue_dir / source_file.name)
-
+def freeze_evaluation(bundle, catalog, suite_value, source, toolchain_value, snapshot):
+    """Install identical tools, cases and oracles for queueing and offline checks."""
     from .occt_runtime import configuration, RUNTIME
     runtime_config = configuration(bundle["root"], suite_value)
     common_build = (runtime_config is not None and "toolchain_build_sha256" not in runtime_config
@@ -254,9 +187,86 @@ def freeze_catalog_task(task: dict, run_root: Path | str, *, suite_override: dic
     frozen_suite, case_path_aliases = normalize_suite_case_material(bundle, catalog, suite_value, case_root)
 
     from .occt_runtime import install as install_occt_runtime
-    install_occt_runtime(bundle["root"], frozen_suite, supervisor)
+    contract = install_occt_runtime(bundle["root"], frozen_suite, supervisor)
 
     _write_json(snapshot / "suite.json", frozen_suite)
+
+    return case_path_aliases, contract
+
+
+def freeze_catalog_task(task: dict, run_root: Path | str, *, suite_override: dict | None = None) -> dict:
+    """Snapshot public task inputs and trusted evaluation materials.
+
+    Source code itself stays in the immutable per-user cache until the worker
+    materializes a private writable copy. No network access or model call occurs.
+    """
+    if task.get("version") == "proto-1" or not task.get("source_id"):
+        return {"kind": "legacy", "frozen": False}
+    bundle = validate_bundle(SETTINGS.benchmark_root)
+    key = (task.get("id"), task.get("version"))
+    group = bundle["groups"].get(key)
+    if group is None:
+        raise ValueError("queued catalog task does not match a validated group/version")
+    expected_task=public_task(bundle,group)
+    frozen_fields=("id","version","title","kind","source_id","base_commit","issues","budget",
+                   "has_hidden_checks","execution_mode","required_output","evaluation_suite","source_hash")
+    if any(task.get(field)!=expected_task.get(field) for field in frozen_fields):
+        raise ValueError("queued task public material or catalog version differs from the frozen catalog")
+    source = bundle["sources"][group["source_id"]]
+    cache = SETTINGS.cache_dir / "sources" / group["source_id"]
+    metadata_path, source_path = cache / "source.json", cache / "source"
+    if metadata_path.is_symlink() or not metadata_path.is_file() or source_path.is_symlink() or not source_path.is_dir():
+        raise ValueError(f"verified source cache is not prepared for {group['source_id']}")
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    from .source_cache import tree_sha256
+    source_hash = tree_sha256(source_path)
+    if (metadata.get("verification_status") != "verified_git" or
+            metadata.get("commit") != source["commit"] or
+            metadata.get("tree_sha256") != source_hash or
+            source_hash != source["materialized_tree_sha256"]):
+        raise ValueError("source cache failed its locked Git commit/tree verification")
+
+    catalog_path = bundle["root"] / "catalog.json"
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    group_ref = next(item for item in catalog["groups"] if (item["id"], item["version"]) == key)
+    suite_ref = suite_override or group["evaluation_suite"]
+    suite_value=bundle["suites"].get((suite_ref.get("id"),suite_ref.get("version")))
+    if (suite_value is None or group["source_id"] not in suite_value.get("source_ids",[]) or
+            group["id"] not in suite_value.get("group_ids",[])):
+        raise ValueError("selected evaluation suite is incompatible with the frozen task group")
+    suite_entry = next(item for item in catalog["evaluation_suites"]
+                       if (item["id"], item["version"]) == (suite_ref["id"], suite_ref["version"]))
+    root = Path(run_root)
+    snapshot = root / "benchmark-snapshot"
+    if snapshot.exists():
+        raise FileExistsError("benchmark snapshot already exists")
+    snapshot.mkdir(parents=True, mode=0o700)
+    _write_json(snapshot / "catalog.json", catalog)
+    _write_json(snapshot / "group.json", group)
+    _write_json(snapshot / "source-lock.json", source)
+    toolchain_value=json.loads(resolve_relative(bundle["root"], f"toolchains/{source['toolchain']}.json").read_text(encoding="utf-8"))
+    _write_json(snapshot / "toolchain.json", toolchain_value)
+    dispatch=bundle["root"]/"evaluation"/"provenance"/"legacy-dispatch.json"
+    if dispatch.is_file() and not dispatch.is_symlink():
+        shutil.copy2(dispatch,snapshot/"legacy-dispatch.json")
+
+    visible = snapshot / "visible"
+    for member in group["members"]:
+        issue_key = (member["issue_id"], member["issue_version"])
+        issue = bundle["issues"][issue_key]
+        issue_ref = next(item for item in catalog["issues"]
+                         if (item["id"], item["version"]) == issue_key)
+        issue_root = resolve_relative(bundle["root"], issue_ref["path"]).parent
+        issue_dir = visible / f"issue_{member['issue_id'].removeprefix('occt-')}"
+        issue_dir.mkdir(parents=True)
+        statement = resolve_relative(issue_root, issue["statement"])
+        shutil.copy2(statement, issue_dir / "statement.md")
+        _write_json(issue_dir / "issue.json", issue)
+        for material in issue["public_materials"]:
+            source_file = resolve_relative(issue_root, material)
+            shutil.copy2(source_file, issue_dir / source_file.name)
+
+    case_path_aliases, _ = freeze_evaluation(bundle, catalog, suite_value, source, toolchain_value, snapshot)
 
     content_hash = hashlib.sha256()
     for path in sorted(snapshot.rglob("*"), key=lambda item: item.relative_to(snapshot).as_posix()):

@@ -51,7 +51,7 @@ class GithubCppHandoffTests(unittest.TestCase):
                         self.assertTrue(options["stdout_contains"])
                         self.assertIsInstance(options.get("inputs"), list)
                         entry = Path(tmp) / dest["case"]
-                        self.assertEqual(entry.suffix, ".cxx")
+                        self.assertIn(entry.suffix, {".cxx", ".cpp"})
                         for line in entry.read_text(encoding="utf-8").splitlines():
                             if line.startswith('#include "'):
                                 sibling = entry.parent / line.split('"')[1]

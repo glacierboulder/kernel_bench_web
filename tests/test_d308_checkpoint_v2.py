@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class D308CheckpointV2Tests(unittest.TestCase):
     def test_old_suite_is_retained_and_only_d308_changes(self):
-        path=ROOT/'benchmarks/occt/evaluation/suites/new/occt-27310-27773-27252'
+        path=ROOT/'benchmarks/occt/archive/evaluation/suites/new/occt-27310-27773-27252'
         old=json.loads((path/'1.json').read_text());new=json.loads((path/'2.json').read_text())
         a={cp['id']:cp for cp in old['checkpoints']};b={cp['id']:cp for cp in new['checkpoints']}
         self.assertEqual(set(a),set(b));self.assertEqual([k for k in a if a[k]!=b[k]],['M27310_2_d308'])

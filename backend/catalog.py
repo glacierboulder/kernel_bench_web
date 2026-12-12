@@ -111,7 +111,7 @@ def _read_index(root: Path, name: str, label: str) -> tuple[list[dict[str, Any]]
     return values, indexed
 
 
-def validate_bundle(bundle_root: Path | str) -> dict[str, Any]:
+def validate_bundle(bundle_root: Path | str, *, archive: bool = False) -> dict[str, Any]:
     root = Path(bundle_root).expanduser().resolve(strict=True)
     if root.is_symlink() or not root.is_dir():
         raise CatalogError("benchmark root must be a regular directory")
@@ -187,9 +187,10 @@ def validate_bundle(bundle_root: Path | str) -> dict[str, Any]:
                     raise CatalogError(f"source {identity} evaluator runner is missing: {relative}")
         sources[identity] = source
 
-    issue_entries, issue_index = _read_index(root, "catalog.json", "issues")
-    group_entries, group_index = _read_index(root, "catalog.json", "groups")
-    suite_entries, suite_index = _read_index(root, "catalog.json", "evaluation_suites")
+    index = "archive/catalog.json" if archive else "catalog.json"
+    issue_entries, issue_index = _read_index(root, index, "issues")
+    group_entries, group_index = _read_index(root, index, "groups")
+    suite_entries, suite_index = _read_index(root, index, "evaluation_suites")
     group_versions: dict[str, str] = {}
     for item in group_entries:
         identity, version = _key_ref(item, "group")
@@ -514,6 +515,7 @@ def main() -> None:
     import argparse
     parser=argparse.ArgumentParser(description="Read-only benchmark catalog validation")
     parser.add_argument("--root",type=Path,help="bundle root; defaults to configured BENCHMARK_ROOT")
+    parser.add_argument("--archive", action="store_true", help="validate the archived groups separately")
     parser.add_argument("--json",action="store_true",help="print a JSON summary")
     args=parser.parse_args()
     if args.root is None:
@@ -521,7 +523,7 @@ def main() -> None:
         root=SETTINGS.benchmark_root
     else:
         root=args.root
-    bundle=validate_bundle(root)
+    bundle=validate_bundle(root, archive=args.archive)
     result={"ok":True,"root":str(bundle["root"]),**bundle["counts"],
             "sources":{key:{"commit":value["commit"],"verification_status":value["verification_status"]}
                        for key,value in bundle["sources"].items()}}

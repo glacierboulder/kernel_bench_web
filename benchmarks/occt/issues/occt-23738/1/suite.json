@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "id": "occt-23738-suite",
+  "version": "1",
+  "title": "近轴二次曲面的布尔融合没有连接相交部分",
+  "source_ids": [
+    "occt65-23738-b-ab4a555430d4"
+  ],
+  "group_ids": [
+    "occt-23738-single"
+  ],
+  "checkpoints": [
+    {
+      "id": "23738-original",
+      "issue_id": "occt-23738",
+      "category": "original",
+      "required": true,
+      "visibility": "public",
+      "timeout_seconds": 90,
+      "case": "issues/occt-23738/1/public/reproduce.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-23738/1/public/bug23738_b1.brep",
+          "issues/occt-23738/1/public/bug23738_b2.brep"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "23738-swapped",
+      "issue_id": "occt-23738",
+      "category": "neighborhood",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt23738/swapped.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-23738/1/public/bug23738_b1.brep",
+          "issues/occt-23738/1/public/bug23738_b2.brep"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "23738-translated",
+      "issue_id": "occt-23738",
+      "category": "neighborhood",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt23738/translated.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-23738/1/public/bug23738_b1.brep",
+          "issues/occt-23738/1/public/bug23738_b2.brep"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "23738-normal",
+      "issue_id": "occt-23738",
+      "category": "regression",
+      "required": true,
+      "visibility": "hidden",
+      "timeout_seconds": 90,
+      "case": "evaluation/cases/occt23738/normal.cxx",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-23738/1/public/bug23738_b1.brep",
+          "issues/occt-23738/1/public/bug23738_b2.brep"
+        ],
+        "stdout_contains": [
+          "verdict=PASS"
+        ]
+      }
+    },
+    {
+      "id": "augment-occt23738_swap_operands",
+      "issue_id": "occt-23738",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-23738/a36a1e666481cb8809e0851c.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-23738/1/public/bug23738_b1.brep",
+          "issues/occt-23738/1/public/bug23738_b2.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 8
+          },
+          {
+            "name": "edges",
+            "expected": 12
+          },
+          {
+            "name": "wires",
+            "expected": 8
+          },
+          {
+            "name": "faces",
+            "expected": 6
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "area",
+            "expected": 225008.59751156,
+            "tolerance": 0.05
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt23738_axial_shift_10",
+      "issue_id": "occt-23738",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-23738/0cb0f79a3320dca3abfb55f2.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-23738/1/public/bug23738_b1.brep",
+          "issues/occt-23738/1/public/bug23738_b2.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 8
+          },
+          {
+            "name": "edges",
+            "expected": 12
+          },
+          {
+            "name": "wires",
+            "expected": 8
+          },
+          {
+            "name": "faces",
+            "expected": 6
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "area",
+            "expected": 225008.597793858,
+            "tolerance": 0.05
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt23738_axial_shift_50",
+      "issue_id": "occt-23738",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-23738/93bae79b401d26b5dab9b31e.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-23738/1/public/bug23738_b1.brep",
+          "issues/occt-23738/1/public/bug23738_b2.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 8
+          },
+          {
+            "name": "edges",
+            "expected": 12
+          },
+          {
+            "name": "wires",
+            "expected": 8
+          },
+          {
+            "name": "faces",
+            "expected": 6
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "area",
+            "expected": 225008.597181305,
+            "tolerance": 0.05
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt23738_axial_shift_75",
+      "issue_id": "occt-23738",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-23738/b5acddcd7572b4ded9491ed5.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-23738/1/public/bug23738_b1.brep",
+          "issues/occt-23738/1/public/bug23738_b2.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 8
+          },
+          {
+            "name": "edges",
+            "expected": 12
+          },
+          {
+            "name": "wires",
+            "expected": 8
+          },
+          {
+            "name": "faces",
+            "expected": 6
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "area",
+            "expected": 225008.596505988,
+            "tolerance": 0.05
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt23738_rigid_world_translation",
+      "issue_id": "occt-23738",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-23738/f4b8b7324fe5c326eac0eaa4.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-23738/1/public/bug23738_b1.brep",
+          "issues/occt-23738/1/public/bug23738_b2.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 8
+          },
+          {
+            "name": "edges",
+            "expected": 12
+          },
+          {
+            "name": "wires",
+            "expected": 8
+          },
+          {
+            "name": "faces",
+            "expected": 6
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "area",
+            "expected": 225008.597511559,
+            "tolerance": 0.05
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt23738_uniform_scale_half",
+      "issue_id": "occt-23738",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-23738/99b16badf1735cc8557ed437.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-23738/1/public/bug23738_b1.brep",
+          "issues/occt-23738/1/public/bug23738_b2.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 8
+          },
+          {
+            "name": "edges",
+            "expected": 12
+          },
+          {
+            "name": "wires",
+            "expected": 8
+          },
+          {
+            "name": "faces",
+            "expected": 6
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "area",
+            "expected": 56252.14937789,
+            "tolerance": 0.05
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt23738_uniform_scale_two",
+      "issue_id": "occt-23738",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-23738/6483636e8b1be8a22fa5d9c2.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-23738/1/public/bug23738_b1.brep",
+          "issues/occt-23738/1/public/bug23738_b2.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "vertices",
+            "expected": 8
+          },
+          {
+            "name": "edges",
+            "expected": 12
+          },
+          {
+            "name": "wires",
+            "expected": 8
+          },
+          {
+            "name": "faces",
+            "expected": 6
+          },
+          {
+            "name": "shells",
+            "expected": 1
+          },
+          {
+            "name": "solids",
+            "expected": 0
+          },
+          {
+            "name": "compounds",
+            "expected": 1
+          },
+          {
+            "name": "area",
+            "expected": 900034.390046241,
+            "tolerance": 0.05
+          },
+          {
+            "name": "valid",
+            "expected": true
+          }
+        ]
+      }
+    }
+  ],
+  "support_files": [
+    "issues/occt-23738/1/public/cdl-toolchain.tar.xz"
+  ]
+}
