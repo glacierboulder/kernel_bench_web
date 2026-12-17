@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {applyReference} from '../scripts/experiments/benchmark_augmenter/apply_reference.mjs';
+import {applyReference} from '../augmenter/runtime/apply_reference.mjs';
 
 test('reference patch changes a source nested in an unrelated Git worktree', async()=>{
   const root=await fs.mkdtemp(path.join(os.tmpdir(),'augment-patch-'));

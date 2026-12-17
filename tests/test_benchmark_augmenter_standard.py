@@ -9,7 +9,7 @@ from backend.suite_driver import _execute, checkpoint_status
 
 class StandardCandidateTest(unittest.TestCase):
     def test_missing_candidate_material_is_runner_error(self):
-        engine = Path(__file__).resolve().parents[1] / 'scripts/experiments/benchmark_augmenter/standard_engine.py'
+        engine = Path(__file__).resolve().parents[1] / 'augmenter/standard_engine.py'
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             (root / 'case.tcl').write_text('# candidate fixture\n')
@@ -20,7 +20,7 @@ class StandardCandidateTest(unittest.TestCase):
             self.assertFalse(result['result']['oracle_ran'])
 
     def test_completed_geometry_failure_reaches_standard_result(self):
-        engine = Path(__file__).resolve().parents[1] / 'scripts/experiments/benchmark_augmenter/standard_engine.py'
+        engine = Path(__file__).resolve().parents[1] / 'augmenter/standard_engine.py'
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             for folder in ('candidate', 'public', 'tools'):
@@ -47,7 +47,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 
-file = Path(__file__).resolve().parents[1] / 'scripts/experiments/benchmark_augmenter/verify_standard.py'
+file = Path(__file__).resolve().parents[1] / 'augmenter/verify_standard.py'
 spec = importlib.util.spec_from_file_location('verify_augmentation_standard', file)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)

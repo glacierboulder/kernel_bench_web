@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {qualificationPairHasFailure,qualificationPairMatches,qualificationAttemptLogs,archiveQualificationResult} from '../scripts/experiments/benchmark_augmenter/qualification.mjs';
+import {qualificationPairHasFailure,qualificationPairMatches,qualificationAttemptLogs,archiveQualificationResult} from '../augmenter/runtime/qualification.mjs';
 
 test('completion-only DRAW qualifies only with its explicitly recorded B-side CPU signal',()=>{
   const contract={expected_baseline_signals:[24]};

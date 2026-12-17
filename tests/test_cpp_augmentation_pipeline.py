@@ -9,11 +9,12 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / 'scripts/experiments/benchmark_augmenter'
+SCRIPTS = ROOT / 'augmenter'
 
 
 def load(name):
-    spec = importlib.util.spec_from_file_location(name, SCRIPTS / (name + '.py'))
+    folder = ROOT / 'scripts/experiments/legacy_augmentation' if name == 'integrate_cpp' else SCRIPTS
+    spec = importlib.util.spec_from_file_location(name, folder / (name + '.py'))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -49,10 +50,10 @@ class CppAugmentationPipelineTest(unittest.TestCase):
                 'prepared': {'baseline': str(case / 'source-job/control/baseline')}}))
             (case / 'candidate-assets/tools').mkdir()
             for rel in export.HELPERS:
-                path = export.KF / 'src' / rel
+                path = export.HERE / 'runtime' / rel
                 assert path.is_file()
             (root / 'dependencies.json').write_text(json.dumps({
-                str(export.KF / 'src' / rel): hashlib.sha256((export.KF / 'src' / rel).read_bytes()).hexdigest()
+                str(export.HERE / 'runtime' / rel): hashlib.sha256((export.HERE / 'runtime' / rel).read_bytes()).hexdigest()
                 for rel in export.HELPERS}))
             for side, count in [('baseline', 2), ('patched', 1)]:
                 build = case / ('build-' + side)

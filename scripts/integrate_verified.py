@@ -1,15 +1,23 @@
 """Promote audited direct-script replays into hidden, required single-issue cases."""
 import argparse
+from collections import Counter
 import hashlib
 import json
 import math
 from pathlib import Path
 import re
+import shutil
+import sys
 import tarfile
+import tempfile
 
-from experiments.benchmark_augmenter.integrate_draw import BENCH, RUNNER
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from backend.catalog import resolve_relative
-from backend.dataset import read, unique
+from backend.dataset import build, read, unique
+
+PROJECT = Path(__file__).resolve().parents[1]
+BENCH = PROJECT / "benchmarks/occt"
+RUNNER = (PROJECT / "augmenter/runner.tcl").read_text()
 
 
 def sha(data):
@@ -63,15 +71,43 @@ def evidence(item, candidate, files, cp):
     return test
 
 
-def promote(item, row, outputs):
+def bind_draw_files(body, files, sample, directory, filename, add):
+    """Carry frozen generator inputs into the native suite under this sample's directory."""
+    if "/workspace/" not in body:
+        return body, []
+    base = f"cases/{sample}/"
+    bundle = json.loads(files[base + "test-bundle.json"])
+    declared = unique(bundle["files"], "path")
+    settings = []
+    for mount, source, variable, folder in (
+            ("/workspace/tests/", base + "tests/", "aug_tests", "tests"),
+            ("/workspace/input/assets/", "shared/public/assets/", "aug_public", "public")):
+        names = set(re.findall(re.escape(mount) + r"([A-Za-z0-9_./-]+)", body))
+        if not names:
+            continue
+        settings.append(f"set ::{variable} [file join [file dirname [info script]] {filename} {folder}]")
+        for name in sorted(names, key=lambda text: (-len(text), text)):
+            require(all(part not in ("", ".", "..") for part in name.split("/")), sample)
+            data = files[source + name]
+            if folder == "tests":
+                require(sha(data) == declared[name]["asset"]["sha256"], sample)
+            add(f"{directory}/{filename}/{folder}/{name}", data)
+            # A braced filename suppresses Tcl variable substitution.
+            body = body.replace("{" + mount + name + "}", f"[file join $::{variable} {name}]")
+            body = body.replace(mount + name, f"$::{variable}/{name}")
+    require("/workspace/" not in body, "unsupported dynamic workspace path: " + sample)
+    return body, settings
+
+
+def promote(item, row, outputs, bench=BENCH):
     issue = item["issue_id"]
-    suite_path = BENCH / row["suite"]
+    suite_path = bench / row["suite"]
     suite = read(suite_path)
-    group = read(BENCH / row["group"])
+    group = read(bench / row["group"])
     require(group["source_id"] == item["source_id"] and row["commit"] == item["baseline_commit"], issue)
     prefix = f"cases/{issue}/standard-suite/"
-    archive = (BENCH / "evaluation" / item["archive"]).resolve()
-    require(archive.is_relative_to(BENCH) and sha(archive.read_bytes()) == item["archive_sha256"], issue)
+    archive = (bench / "evaluation" / item["archive"]).resolve()
+    require(archive.is_relative_to(bench) and sha(archive.read_bytes()) == item["archive_sha256"], issue)
     with tarfile.open(archive) as tar:
         files = {m.name[len(prefix):]: tar.extractfile(m).read() for m in tar
                  if m.isfile() and m.name.startswith(prefix)}
@@ -100,7 +136,7 @@ def promote(item, row, outputs):
             inputs = []
             for path in options["inputs"]:
                 name = path.removeprefix("shared/public/assets/public-original/cases/")
-                require(resolve_relative(BENCH, name).read_bytes() == files[path], key)
+                require(resolve_relative(bench, name).read_bytes() == files[path], key)
                 inputs.append(name)
             options["inputs"] = inputs
             cp["case"] = f"{directory}/{filename}.cpp"
@@ -114,19 +150,25 @@ def promote(item, row, outputs):
             public = f"/workspace/input/assets/members/{issue}/"
             if public in body:
                 issue_root = Path(row["issue"]).parent
-                for asset in read(BENCH / row["issue"])["public_materials"]:
+                for asset in read(bench / row["issue"])["public_materials"]:
                     path = f"shared/public/assets/members/{issue}/{asset}"
-                    if path not in files or not asset.lower().endswith(".brep"):
+                    if path not in files or (not asset.lower().endswith(".brep") and
+                                             (item["phase"] != "standalone" or public + asset not in body)):
                         continue
                     material = (issue_root / asset).as_posix()
-                    require(resolve_relative(BENCH, material).read_bytes() == files[path], key)
+                    require(resolve_relative(bench, material).read_bytes() == files[path], key)
                     if material not in support:
                         support.append(material)
                 body = body.replace(public, "$::aug_inputs/")
-            require("/workspace/" not in body, key)
-            member = group["members"][0]
-            lines = [f'set ::aug_inputs [file join $::env(BENCH_FROZEN_CASE_ROOT) issues {issue} {member["issue_version"]}]',
+            body, bindings = bind_draw_files(body, files, key, directory, filename, add)
+            # Preserve the exact historical wrapper in already frozen cases.
+            parts = (Path(row["issue"]).parent.parts if item["phase"] == "standalone" else
+                     ("issues", issue, group["members"][0]["issue_version"]))
+            require(all(re.fullmatch(r"[A-Za-z0-9_.-]+", part) for part in parts), key)
+            inputs_dir = " ".join(parts)
+            lines = [f'set ::aug_inputs [file join $::env(BENCH_FROZEN_CASE_ROOT) {inputs_dir}]',
                      'source [file join [file dirname [info script]] runner.tcl]']
+            lines.extend(bindings)
             for check in test["observations"]:
                 value = check["expected"]
                 kind = "bool" if type(value) is bool else "number"
@@ -152,22 +194,97 @@ def encode(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="publish new verified cases")
-    args = parser.parse_args()
-    rows = read(BENCH / "singles.lock.json")["singles"]
-    index = read(BENCH / "evaluation/augmentations.json")
+def update_counts(index):
+    rows = index["issues"]
+    candidates = [c for row in rows for c in row.get("candidates", [])]
+    index["issue_count"] = len(rows)
+    index["candidate_count"] = len(candidates)
+    index["newly_validated_issues_by_phase"] = dict(Counter(row["phase"] for row in rows))
+    for field, key in (("runner_counts", "runner"), ("baseline_outcomes", "baseline"),
+                       ("duplicate_review_counts", "duplicate_review")):
+        index[field] = dict(Counter(c[key] for c in candidates))
+    index["recorded_workload_counts"] = dict(Counter(c["recorded_workload"]["status"] for c in candidates))
+
+
+def review_changes(bench, review):
+    """Prepare an isolated dataset and return only the files of the reviewed addition."""
+    from augmenter.archives import inspect_review
+
+    item = read(resolve_relative(review, "entry.json"))
+    issue = item["issue_id"]
+    lock = read(bench / "singles.lock.json")
+    row = lock["singles"][issue]
+    index = read(bench / "evaluation/augmentations.json")
+    if issue in unique(index["issues"], "issue_id"):
+        raise ValueError(f"{issue} already has an augmentation record, review revisions separately")
+    archive = resolve_relative(review, "verified.tar.xz")
+    name = (Path(row["issue"]).parent / "augmented/verified.tar.xz").as_posix()
+    require(item["archive"] == "../" + name and item["phase"] == "standalone", issue)
+    require(sha(archive.read_bytes()) == item["archive_sha256"], issue)
+    require(all(re.fullmatch("[a-f0-9]{64}", item[key]) for key in
+                ("reference_sha256", "implementation_identity")), issue)
+    require(not resolve_relative(bench, name, must_exist=False).exists(), "existing archive")
     outputs = {}
-    for item in index["issues"]:
-        if "archive" in item:
-            promote(item, rows[item["issue_id"]], outputs)
-    outputs["evaluation/augmentations.json"] = encode(index)
+    with tempfile.TemporaryDirectory(prefix="occt-admission-") as tmp:
+        stage = Path(tmp) / "occt"
+        shutil.copytree(bench, stage)
+        destination = stage / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(archive, destination)
+        inspect_review(destination, item)
+        promote(item, row, outputs, stage)
+        index["issues"].append(item)
+        update_counts(index)
+        outputs["evaluation/augmentations.json"] = encode(index)
+        for path, data in outputs.items():
+            target = resolve_relative(stage, path, must_exist=False)
+            if target.exists() and path not in (row["group"], row["suite"], "evaluation/augmentations.json"):
+                require(target.read_bytes() == data, "existing case " + path)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        # Check the exact post-import dataset before exposing any generated files.
+        new_lock = build(stage)
+        for key in lock["singles"].keys() | new_lock["singles"].keys():
+            if key != issue:
+                require(lock["singles"].get(key) == new_lock["singles"].get(key), "unrelated lock drift " + key)
+        outputs[name] = destination.read_bytes()
+        outputs["singles.lock.json"] = encode(new_lock)
+    return item, outputs
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="publish verified material")
+    parser.add_argument("--review", type=Path, help="preview one new review/<issue> package before publishing")
+    args = parser.parse_args(argv)
+    if args.review:
+        item, outputs = review_changes(BENCH, args.review.resolve(strict=True))
+        print(json.dumps({"issue": item["issue_id"], "write": args.write,
+                          "admission": dict(Counter(c["admission"] for c in item["candidates"])),
+                          "files": sorted(outputs)}, indent=2))
+        if not args.write:
+            return
+    else:
+        rows = read(BENCH / "singles.lock.json")["singles"]
+        index = read(BENCH / "evaluation/augmentations.json")
+        outputs = {}
+        for item in index["issues"]:
+            if "archive" in item:
+                promote(item, rows[item["issue_id"]], outputs)
+        outputs["evaluation/augmentations.json"] = encode(index)
     for name, contents in outputs.items():
-        path = BENCH / name
+        path = resolve_relative(BENCH, name, must_exist=False)
         if path.is_file() and path.read_bytes() == contents:
             continue
         if not args.write:
             raise SystemExit(f"archive-derived material differs: {name}")
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(contents)
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as output:
+            output.write(contents)
+        staged = Path(output.name)
+        staged.chmod(0o644)
+        staged.replace(path)
+
+
+if __name__ == "__main__":
+    main()

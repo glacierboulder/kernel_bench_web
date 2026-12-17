@@ -6,10 +6,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts/experiments/benchmark_augmenter'
+SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts/experiments/legacy_augmentation'
 sys.path.insert(0, str(SCRIPTS))
 from cleanup_case import cleanup
-import verify_integrated
+from augmenter import verify_integrated
 
 
 class CleanupCaseTest(unittest.TestCase):
@@ -106,17 +106,8 @@ class CleanupCaseTest(unittest.TestCase):
 
 
 class CleanupHookTest(unittest.TestCase):
-    @patch('verify_integrated.cleanup')
-    @patch('verify_integrated._execute')
-    @patch('verify_integrated.install')
-    @patch('verify_integrated.normalize_suite_case_material')
-    @patch('verify_integrated.validate_bundle')
-    def test_cleanup_runs_only_after_sample_and_control_pass(self, bundle, normalize, install, execute, clean):
-        bundle.return_value = {'groups': {'single': {
-            'kind': 'single', 'members': [{'issue_id': 'occt-32578'}],
-            'evaluation_suite': {'id': 'occt-32578-suite', 'version': '1'}}}}
-        normalize.side_effect = lambda _bundle, _catalog, suite, _frozen: (suite, [])
-        clean.return_value = {'status': 'completed'}
+    @patch('augmenter.verify_integrated.execute')
+    def test_native_replay_preserves_both_builds(self, execute):
         def verdict(checkpoint, **kwargs):
             baseline = kwargs['build'].name == 'baseline'
             passed = not baseline or checkpoint['category'] == 'regression'
@@ -128,9 +119,12 @@ class CleanupHookTest(unittest.TestCase):
             case = root / 'cases/occt-32578'
             case.mkdir(parents=True)
             for side in ('baseline', 'patched'):
+                (root / side).mkdir()
+                (root / side / 'binary').write_bytes(b'build')
                 (case / f'build-{side}.json').write_text(json.dumps({'directory': str(root / side)}))
             verify_integrated.verify(root, 'occt-32578', ['32578-aug-8e85bb8cff36adbf'])
-            clean.assert_called_once_with(root, 'occt-32578')
+            for side in ('baseline', 'patched'):
+                self.assertEqual((root / side / 'binary').read_bytes(), b'build')
             result = json.loads((case / 'integrated-validation.json').read_text())
             self.assertEqual(result['control_checkpoint_ids'], ['32578-control'])
             self.assertTrue(result['controls'][0]['matches'])

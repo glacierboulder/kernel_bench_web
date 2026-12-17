@@ -2,7 +2,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 
-FILE = Path(__file__).resolve().parents[1] / 'scripts/experiments/benchmark_augmenter/duplicate_check.py'
+FILE = Path(__file__).resolve().parents[1] / 'augmenter/duplicate_check.py'
 spec = importlib.util.spec_from_file_location('duplicate_check', FILE)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
@@ -26,7 +26,7 @@ class DuplicateCheckTest(unittest.TestCase):
         records = [{'sample_id': name, 'status': 'needs_comparison'} for name in replays]
         module.compare_workloads(records, replays)
         self.assertEqual([row['status'] for row in records], [
-            'needs_comparison', 'same_candidate_input_review_assertions', 'needs_comparison', 'needs_comparison'])
+            'candidate_retained', 'candidate_retained', 'candidate_retained', 'candidate_retained'])
         self.assertEqual(records[1]['recorded_workload']['representative'], 'first')
         self.assertEqual(records[1]['recorded_workload']['group_size'], 2)
         self.assertEqual(records[2]['recorded_workload']['status'], 'no_candidate_match')
@@ -51,25 +51,24 @@ class DuplicateCheckTest(unittest.TestCase):
         self.assertEqual([r['recorded_workload']['status'] for r in records],
                          ['unavailable', 'no_candidate_match', 'unavailable'])
 
-    def test_known_translation_requires_script_and_existing_evidence(self):
-        params = {'mode': 'translated'}
-        script = 'restore a350.brep a\nrestore b350.brep b\nttranslate a b 1 -2 3\nbsection sec a b'
-        old = 'ttranslate f1 f2 1 -2 3'
-        self.assertEqual(module.match_existing('occt-28492', params, script, old)[0], '28492-translated')
-        self.assertIsNone(module.match_existing('occt-28492', params, script.replace('1 -2 3', '2 -2 3'), old))
-        self.assertIsNone(module.match_existing('occt-28492', params, script, old.replace('1 -2 3', '2 -2 3')))
+    def test_only_equivalent_assertions_on_same_workload_are_similar(self):
+        receipt = {'input_status': 'pass', 'execution_status': 'exited', 'input_sha256': 'b' * 64,
+                   'script_sha256': 'c' * 64, 'validator_sha256': 'a' * 64}
+        pair = {'baseline': receipt, 'patched': receipt}
+        records = [{'sample_id': name, 'status': 'candidate_retained',
+                    'assertions': [{'name': 'length', 'expected': 1, 'tolerance': tolerance, 'observed': observed}]}
+                   for name, tolerance, observed in [('original', 0.02, 1), ('same', 0.02, 0.99),
+                                                      ('stricter', 0.01, 1)]]
+        module.compare_workloads(records, {row['sample_id']: pair for row in records})
+        self.assertEqual([r['status'] for r in records], ['candidate_retained', 'similar_candidate', 'candidate_retained'])
+        self.assertEqual(records[1]['duplicate_of'], 'original')
+        self.assertNotIn('duplicate_of', records[2])
 
-    def test_stricter_assertions_are_merged_only_when_installed(self):
-        assertions = [{'name': 'vertices', 'expected': 5}, {'name': 'edges', 'expected': 4},
-                      {'name': 'valid', 'expected': True},
-                      {'name': 'length', 'expected': 1250.46, 'tolerance': 0.02}]
-        old = 'set lengthTolerance 0.02; {5 4 1250.46} : {5 4 1250.44}'
-        self.assertTrue(module.assertions_merged('occt-30092', assertions, {'case': 'alternate_half_0p21'}, old))
-        self.assertFalse(module.assertions_merged('occt-30092', assertions, {'case': 'alternate_half_0p21'}, old.replace('0.02', '0.1')))
-
-    def test_unrecognized_generated_parameters_do_not_become_distinct(self):
-        self.assertIsNone(module.distinct_input('occt-31655', {}, '', 'set depth 0.005'))
-        self.assertIsNone(module.distinct_input('occt-30092', {}, '', ''))
+    def test_unknown_and_mismatched_inputs_never_imply_equivalence(self):
+        receipt = {'input_status': 'pass', 'execution_status': 'exited', 'input_sha256': 'b' * 64,
+                   'script_sha256': 'c' * 64, 'validator_sha256': 'a' * 64}
+        for changed in [{'input_status': 'unknown'}, {'input_sha256': 'd' * 64}]:
+            self.assertIsNone(module.recorded_workload({'baseline': receipt, 'patched': {**receipt, **changed}}))
 
 
 if __name__ == '__main__':

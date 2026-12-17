@@ -1,6 +1,50 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {eligible} from '../scripts/experiments/benchmark_augmenter/admission.mjs';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {eligible} from '../augmenter/runtime/admission.mjs';
+import {inventory} from '../augmenter/runtime/io.mjs';
+import {checkPublicInput,openBuildLayout} from '../augmenter/runtime/readiness.mjs';
+
+test('resume reuses only complete build inputs and preserves previous attempts', async t => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'augmenter-resume-'));
+  t.after(() => fs.rm(root, {recursive:true, force:true}));
+  const dir = path.join(root, 'build-baseline');
+  const publicDir = path.join(root, 'public');
+  await fs.mkdir(publicDir);
+  await fs.writeFile(path.join(publicDir, 'input'), 'original');
+  await fs.mkdir(path.join(dir, 'input'), {recursive:true});
+  const layout = await openBuildLayout(dir, 'source', publicDir);
+  await fs.writeFile(path.join(layout.logs, 'build-build.json'), 'timeout');
+  await fs.writeFile(path.join(layout.build, 'work.o'), 'built');
+  await openBuildLayout(dir, 'source', publicDir);
+  assert.equal(await fs.readFile(path.join(layout.build, 'work.o'), 'utf8'), 'built');
+  assert.match((await fs.readdir(layout.logs))[0], /^build-build\.json\.attempt-/);
+  await fs.writeFile(path.join(layout.input, 'input'), 'partial');
+  await openBuildLayout(dir, 'source', publicDir);
+  assert.equal(await fs.readFile(path.join(layout.input, 'input'), 'utf8'), 'original');
+  assert.deepEqual(await fs.readdir(layout.build), []);
+  assert.equal((await fs.readdir(root)).filter(x => x.startsWith('build-baseline.incomplete-')).length, 2);
+});
+
+test('public files must match the preflight even if the prepared receipt was refreshed', async t => {
+  const publicDir = await fs.mkdtemp(path.join(os.tmpdir(), 'augmenter-public-'));
+  t.after(() => fs.rm(publicDir, {recursive:true, force:true}));
+  const root = path.join(publicDir, 'assets');
+  const name = 'public-original/cases/start.tcl';
+  await fs.mkdir(path.dirname(path.join(root, name)), {recursive:true});
+  await fs.writeFile(path.join(root, name), 'puts OK');
+  const prepared = {publicDir, public_assets:await inventory(root)};
+  const expected = {[name]:prepared.public_assets[0].sha256};
+  const original = {checkpoints:[{script:'start.tcl'}], case_files:{'cases/start.tcl':expected[name]}};
+  await checkPublicInput(prepared, original, expected);
+  await assert.rejects(checkPublicInput(prepared, {...original, checkpoints:[{script:'../other'}]}, expected),
+    /unsafe relative path/);
+  await fs.writeFile(path.join(root, name), 'changed');
+  prepared.public_assets = await inventory(root);
+  await assert.rejects(checkPublicInput(prepared, original, expected), /differ from preflight/);
+});
 
 test('admission needs identical executed assertions and the B-fail/F-pass direction',()=>{
   const identity=Object.fromEntries(['input_sha256','script_sha256','oracle_sha256','validator_sha256','manifest_sha256'].map(k=>[k,'a'.repeat(64)]));

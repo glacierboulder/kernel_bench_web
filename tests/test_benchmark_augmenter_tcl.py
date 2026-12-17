@@ -6,15 +6,15 @@ from pathlib import Path
 
 class MultiStepDrawTest(unittest.TestCase):
     def test_checks_happen_before_operation_setup(self):
-        helper = Path(__file__).resolve().parents[1] / 'scripts/experiments/benchmark_augmenter/extra_draw_checks.tcl'
+        helper = Path(__file__).resolve().parents[1] / 'augmenter/preset/tools/draw-checks.tcl'
         with tempfile.TemporaryDirectory() as directory:
             script = f'''
 set ::env(KERNFORGE_DRAW_OUTPUT) {{{directory}}}
+source {{{helper}}}
 proc kf_record {{kind value}} {{lappend ::trace $kind}}
 proc isdraw {{name}} {{return 1}}
 proc bsave {{name target}} {{set f [open $target w]; puts $f $name; close $f}}
 proc checkshape {{name}} {{lappend ::trace check; return "This shape seems to be valid"}}
-source {{{helper}}}
 set ::trace {{}}
 kf_run_script result {{input}} {{lappend ::trace setup; lappend ::trace execute}}
 if {{$::trace ne "operand check brep_valid operation started setup execute completed"}} {{error $::trace}}

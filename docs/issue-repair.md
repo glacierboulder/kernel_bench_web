@@ -1,0 +1,50 @@
+# 修正已有题目
+
+把复现记录和修题改动分开保存。先定位出了问题的那一层，再决定改哪些文件。版本、来源与判据要求见[作者指南](benchmark-authoring.md)。
+
+## 从一条异常记录开始
+
+下面以 `occt-24429` 为例。原归档将一条 B 侧运行记为 `geometry_fail`，原生执行时记录了 `OSD_SIGSEGV` 并判为 `runtime_error`。两者对实验结论的含义不同，不能据此直接删除题目或修改预期。
+
+```bash
+ISSUE=occt-24429
+mkdir -p data/tasks
+python3 -m augmenter backlog --clue native_replay_discrepancy --format json
+python3 -m backend.dataset --issue "$ISSUE" > "data/tasks/$ISSUE.json"
+```
+
+读单题的 `issue`、`group`、`suite`、`source_id` 和 `resolved`。从上游报告确认几何操作、输入、错误现象和最早有证据支持的执行阶段。机制不清时保留未知状态。核对 B 的 commit、物化树哈希、工具链、F 的来源及参考补丁摘要。F 只用于校准，解题者的 patch 仍针对 B。
+
+按[增强教程](augmentation.md)准备环境并定义 `OCCT_REPO`。以下只做离线构建和复核。
+
+```bash
+printf '%s\n' "$ISSUE" > data/tasks/repair.txt
+RUN="$PWD/data/review-24429"
+python -m augmenter prepare --root "$RUN" --repository "$OCCT_REPO" \
+  --issues-file data/tasks/repair.txt --include-registered
+python -m augmenter build "$RUN" --jobs 1
+python -m augmenter replay "$RUN" "$ISSUE"
+python -m augmenter check-suite "$RUN" "$ISSUE" \
+  augment-64a91228cb0eaf1763ab0e9022b7bcca56768589debd53bab756dd2b77f4537e
+```
+
+分别检查 `cases/<题号>/archive-replay.json` 和 `integrated-validation.json`。若一条命令因结果不符返回非零，保留回执，并在构建可用时独立执行另一条。对比原归档、标准检查器、登记后的原生检查器使用的脚本、输入、判据和错误分类。检查原始断言是否完成、哪个操作先抛异常、退出信号以及 F 和 regression 对照。不要把段错误、缺库或墙钟超时归为几何失败。
+
+## 常见原因与修改边界
+
+| 现象 | 先核实 | 修正与复验 |
+| --- | --- | --- |
+| 取不到基线 | 锁定 commit、完整 Git 对象、派生包及 SHA-256 | 补齐源码后重做预检。外部包位置见[任务说明](augmentation-tasks.md)。 |
+| 没有可靠 F | 原报告、上游修复内容、适用父提交、已有 provenance 中的 B/F 对应关系 | 核实自然后续 commit 或可追溯的派生补丁。先确认原题能区分 B/F，保留参考选择的证据。 |
+| 输入校验不通过 | 公开材料白名单、文件哈希、路径、几何有效性、操作数顺序 | 修正缺失材料或构造方法。需要同一输入时冻结一次再复用，两侧核对实际操作数。 |
+| 判据不可信 | 缺陷对应的观察量、预期值与容差、单位、返回状态、负对照 | 用能区分缺陷的性质重新校准。确保错误实现确实被拒绝，正确实现和回归对照通过。 |
+| 标准重放通过，原生重放失败 | 同一 B/F 上的断言名、脚本转换、加载的库、执行完成标记和异常 | 定位适配器或样例差异。修改共享代码时列出所有受影响的题并复验。 |
+
+未登记的上游候选可用 `python -m augmenter.discover_upstream --repository "$OCCT_REPO" --output data/tasks/upstream.json` 在本地 Git 历史中搜索。查阅候选提交和实际差异后，再用 `prepare --upstream-candidates data/tasks/upstream.json` 试验。自动搜索依赖题号与提交信息，不保证找到正确修复。不能仅凭补丁可应用或 F 可编译确认修复成立。
+
+## 保存证据与提交
+
+1. 题面、原始公开输入或 B 改变时按版本规则新建题目版本，更新 catalog 引用。已有来源文件和历史归档应可追溯。公开材料不得包含参考补丁、隐藏判据和私有执行路径。
+2. 记录 original 的缺陷、neighborhood 的变化维度与适用的 regression 对照。按[统一运行时](unified-occt-runtime.md)核对 DRAW 或 C++ 路由。对候选检查点复核输入合法性、独立 B/F 结果、标准重放和原生重放。
+3. 先用 `python3 -m backend.catalog` 验证清单。更新题库后用 `python3 -m backend.dataset --write` 重建逐题摘要并审阅差异。若修改了已登记归档推导的材料，同步审查导入逻辑和原始证据。仅改自动生成的 Tcl 会在下次核对时产生偏差。
+4. 按[协作与验收](contributing.md)复查并交接。说明仍未复现的结果、共享改动影响的题和实际验证的环境。仅修文档或增强控制器时无需重写数据集锁。

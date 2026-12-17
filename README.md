@@ -1,96 +1,43 @@
-# Agent Bench Web
+# OCCT 几何内核修复题库
 
-一个按用户账号独立部署的实验框架。程序、公开题库、数据、源码缓存和运行工作区分开管理；题目与评测套件通过版本化 JSON 清单接入。框架当前提供离线演示、只读题库检查、DSH worker 兼容路径和旧补丁独立复评。
+本仓库维护单题数据集、测试样例增强流程和评测工具。**扩充或修正题目只需要本仓库**，另备 OCCT 上游源码与编译环境。kf 从正式题库导入题目。Web 服务是可选组件。
 
-Codex CLI 的子进程协议、JSONL 解析和有限的同 session 恢复已有离线假 CLI 覆盖。Codex live 暂时关闭，因为 worker 尚未接入 supervisor-only 推理代理，无法把认证与不可信构建子进程隔离。真实 DSH 任务会调用外部模型并产生费用，执行前需由操作者确认具体模型与预算。演示和 fixture 不代表模型修复能力或 OCCT 正式正确性。
+| 要做的事 | 从哪里开始 |
+| --- | --- |
+| 领取待扩充的题，查找需复核的题 | [协作任务与问题线索](docs/augmentation-tasks.md) |
+| 在新机器编译、写测试、恢复中断、提交结果 | [样例增强教程](docs/augmentation.md) |
+| 定位错误、核实修复参考和几何判据 | [题目修正指南](docs/issue-repair.md) |
+| 交付给课题组、审核、合并 | [协作与验收](docs/contributing.md) |
+| 读取题面、检查点和源码，供 kf 消费 | [单题数据集](benchmarks/occt/README.md) · [kf 接口约定](docs/kf-interface.md) |
+| 构造新题、维护判定逻辑 | [作者指南](docs/benchmark-authoring.md) · [运行时](docs/unified-occt-runtime.md) · [增强协议](augmenter/PROTOCOL.md) |
+| 部署和调试已有 Web 框架 | [Agent Bench Web](docs/web.md) · [部署](docs/deployment.md) |
 
-## 快速开始
+## 先看题目与进度
 
-需要 Python 3.11 和 `requirements.txt` 中的框架依赖。已有 conda 环境可直接激活；创建新环境会安装依赖，应按部署环境的依赖审批流程操作。
-
-```bash
-conda activate <your-environment>
-python -m backend.catalog
-python -m backend.import_proto
-python -m backend.doctor
-./run.sh
-```
-
-服务默认仅绑定回环地址。浏览器访问地址和服务端口由 `BENCH_HOST`、`BENCH_PORT` 或配置文件控制。远程使用时保留回环绑定，通过 SSH 隧道转发；示例见 [部署说明](docs/deployment.md)。
-
-当前 OCCT 数据集包含 110 道独立单题、75 条源码锁和 904 个默认检查点。每题的题面、任务配置和默认套件放在同一个版本目录。11 个历史任务独立归档。查阅[按题索引](benchmarks/occt/singles.lock.json)和[数据集使用、依赖准备与 kf 导入](benchmarks/occt/README.md)。运行 `python3 -m backend.dataset` 可在本地核验清单、增强归档和冻结材料。
-
-试跑检查点和后续已验证样例统一登记在 [题目增强清单](benchmarks/occt/evaluation/augmentations.json)。
-
-## 配置与数据
-
-配置优先级为 CLI 参数 > 环境变量 > JSON 配置 > 默认值。配置文件默认位于 `~/.config/agent-bench-web/config.json`，参考 [config.example.json](config.example.json)。路径按配置文件目录解析。敏感认证只通过受控环境注入，不写入题库、运行快照或日志。
-
-默认目录位于仓库外的用户目录：
-
-- data：SQLite、运行记录和资产。
-- cache：每账号去重的只读源码基线。
-- work：临时任务与部署工作区。
-
-已有仓库内 `data/bench.sqlite3` 的部署会继续使用原目录，直到操作者显式迁移。迁移先 dry run；执行时要求应用和 worker 已停止，使用 SQLite backup API，保留原目录，回退时将配置指回原位置。完整步骤见 [数据迁移](docs/data-migration.md)。本次没有迁移、删除或回滚数据库记录；一次目录导入误用了默认数据库，影响范围无法从缺少的操作前快照中确定，细节见 [验收报告](docs/acceptance-report.md)。
-
-## 题库和源码
-
-题库由 `catalog.json` 引用 issue、题组和评测套件的版本。issue 固定一个 `source_id`；joint 题组要求所有成员使用同一基线。检查点由可信 runner/oracle 注册表执行，支持 original、neighborhood、regression 分类及 public/hidden 可见性。公开 API 只返回公开题面和安全汇总。
-
-源码准备不会自动联网。操作者需提供含锁定 commit 的本地 Git checkout：
+以下命令在仓库根目录执行，使用 Linux 上的 Python 3.10+，无需模型密钥、OCCT 编译环境或 Web 服务。
 
 ```bash
-python -m backend.source_cache <source-id> --from-dir <local-git-checkout>
+python3 -m backend.dataset
+python3 -m augmenter backlog --status augmentation
+python3 -m augmenter backlog --status validation
+python3 -m augmenter backlog --clue any
+python3 -m backend.dataset --issue occt-26796
 ```
 
-工具从本地 Git 对象导出锁定 commit，验证清单中的物化树哈希，再原子发布到用户缓存。没有 Git 元数据的导出只有在明确传入 `--allow-unverified` 且哈希匹配时才会导入，并保持未验证状态。树哈希定义、材料格式和扩展示例见 [题目构造与格式指南](docs/benchmark-authoring.md#清单格式与目录结构)。
+2026-12-17 整理时，[单题索引](benchmarks/occt/singles.lock.json)包含 110 题、75 条源码锁和 904 个默认检查点。[增强记录](benchmarks/occt/evaluation/augmentations.json)覆盖 67 题，其中 60 题至少有一个增强检查点获准入，7 题还要复核。余下 43 题尚无增强记录。后续以命令输出为准。
 
-## Agent 与评测
+## 仓库分工
 
-DSH 和评测在 Linux bubblewrap 沙箱中分开运行。Agent 只获得锁定源码的独立可写副本、公开题面、复现输入和允许的工具；隐藏评测、宿主 home、凭据、缓存历史和其他运行目录不挂载到 agent。缺少 bubblewrap 或源码验证时不降级为裸执行。
+- `benchmarks/occt/` 存放正式题库、清单、来源证据和评测材料，含隐藏判据。
+- `augmenter/` 是数据集专用的 Test Augmenter。统一入口为 `python3 -m augmenter`，源码来源与目录说明见[开发说明](augmenter/README.md)。
+- `backend/` 提供题库解析、冻结和执行代码，`scripts/` 提供源码准备及审核入库工具。`runtime/dsh/` 锁定模型客户端依赖。
+- `research/` 保存研究材料。部分源码重建依赖 `research/occt-authoring-20261114/`。旧的试跑方案在 [docs/archive/augmentation](docs/archive/augmentation/)。
+- `tests/` 是离线测试。`data/` 存放本机实验、缓存和未审核交付，不随 Git 分发。
 
-DSH 运行还要求本地锁定 runtime、Node、已验证的隔离条件和受控密钥。数据只记录可观测的 session、使用量和执行结果。代理从标准环境变量读取；模型网关可从环境或配置读取 `http` / `https` 代理，沙箱不继承代理设置。不会用代理扩大 agent 的公网权限。
-
-旧 `proto-1` 记录保持可读。新 catalog 任务在入队时冻结题面、材料、评测套件、工具链和 provenance；源码在运行开始时从锁定缓存复核并复制。Codex 与有限恢复的当前边界列于 [部署说明](docs/deployment.md)。
-
-复评必须显式选择 suite ID 和版本，不调用模型、不改原运行：
+普通完整克隆已包含所需文件。沿用旧的稀疏检出时，补齐增强实验相关目录。
 
 ```bash
-python -m backend.reevaluate --run-id <run-id> \
-  --suite-id <suite-id> --suite-version <suite-version>
-
-python -m backend.reevaluate --patch <patch.diff> --source-id <source-id> \
-  --suite-id <suite-id> --suite-version <suite-version>
+git sparse-checkout add augmenter backend benchmarks/occt docs research/occt-authoring-20261114 runtime/dsh scripts tests
 ```
 
-补丁复评仅在指定基线检查并应用原补丁，不自动 rebase。无旧报告时仍可执行新版检查，并单独记录报告缺失。
-
-## 开发与验收
-
-所有 Python 测试应在 conda 环境运行；本仓库不声明需要额外测试框架。
-
-```bash
-conda activate <your-environment>
-python -m unittest discover -s tests -v
-node --check frontend/app.js
-node --check frontend/studies.js
-```
-
-测试不会调用远程模型。`docs/acceptance-report.md` 逐项说明已实现、已验证和仍需真实环境验证的内容；不以离线 fixture 代替付费模型 smoke、跨账号部署或 macOS 实测。
-
-## 主要目录
-
-- `backend/`：配置、catalog、冻结、worker、评测、API 和迁移工具。
-- `benchmarks/occt/`：版本化公开题库和 supervisor 评测材料；不含展开的 OCCT checkout 或原始 Git bundle。bundle 与历史运行记录保存在外部归档，项目内清单保留其 SHA256；运行源码仍从本地 Git 对象库准备。
-- `schemas/`、`benchmarks/occt/schemas/`：数据契约 JSON Schema。
-- `docs/`：部署、题库、迁移和验收说明。
-- `runtime/dsh/`：固定 DSH npm 依赖声明和锁文件；不提交 node_modules。
-- `tests/`：Python 标准库单元和集成测试。
-
-
-## 2026-11-10 作者候选材料全面复核
-
-八道作者候选已集中到 `benchmarks/occt/candidates/<issue-id>/1/`，使用独立的任务与源码配置，**未加入默认 catalog**，不自动上架、不默认排队。候选引用集中在 `benchmarks/occt/candidates/candidate-registration.json`（相对项目根目录）。默认题库身份和计数保持不变。候选仍需构建适配、Linux 冻结重放、几何覆盖和资源标定。详见项目根目录下 `research/occt-authoring-20261110/audit-v2/全面核查报告.md`。
-
-离线生成和核对题目增强样例的操作流程见 [Benchmark Augmenter 使用指南](scripts/experiments/benchmark_augmenter/README.md)。
+题库包含研究者使用的修复参考与隐藏检查。向解题模型提供材料时只使用审核过的公开导出。

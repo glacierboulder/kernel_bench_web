@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / 'scripts/experiments/benchmark_augmenter/freeze_selection.py'
+SCRIPT = Path(__file__).resolve().parents[1] / 'augmenter/freeze_selection.py'
 spec = importlib.util.spec_from_file_location('augmenter_selection', SCRIPT)
 selection = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(selection)

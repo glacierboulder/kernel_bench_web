@@ -1,97 +1,142 @@
 import asyncio
-import importlib.util
 import json
-import sys
-import tempfile
-import types
-import unittest
+import os
 from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import AsyncMock, patch
 
-SCRIPT = Path(__file__).resolve().parents[1] / 'scripts/experiments/benchmark_augmenter/batch.py'
-sys.path.insert(0, str(SCRIPT.parent))
-spec = importlib.util.spec_from_file_location('augmenter_batch', SCRIPT)
-batch = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(batch)
+from augmenter import batch, prebuild, progress
+from augmenter.freeze_implementation import bundle_digest, freeze
 
 
 class BatchTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.rows = [{'issue': i} for i in ('first', 'second', 'reserve')]
+        self.plan = {'target': 2, 'selected': self.rows[:2], 'reserves': self.rows[2:], 'decisions': []}
+        progress.write(self.root / 'preflight.json', self.plan)
+        tools = self.root / 'augmenter-bundle'
+        tools.mkdir()
+        (tools / 'tool').write_text('initial')
+        progress.write(self.root / 'bundle-sha256.json', {'sha256': bundle_digest(tools)})
+        freeze(self.root)
+        for row in self.rows:
+            (self.root / 'cases' / row['issue']).mkdir(parents=True)
+        for mocked in [patch.dict(os.environ, DEEPSEEK_API_KEY='test'), patch.object(batch, 'check_space')]:
+            mocked.start()
+            self.addCleanup(mocked.stop)
+
     def test_build_failure_uses_reserve_but_agent_failure_does_not(self):
-        with tempfile.TemporaryDirectory() as name:
-            root = Path(name)
-            (root / 'cases/pilot').mkdir(parents=True)
-            (root / 'cases/pilot/summary.json').write_text(json.dumps({'paired_replay_count': 1, 'candidate_count': 1}))
-            (root / 'cases/pilot/standard-validation.json').write_text(json.dumps({'all_match': True, 'results': []}))
-            row = lambda issue: {'issue': issue}
-            (root / 'preflight.json').write_text(json.dumps({'selected': list(map(row, ['pilot', 'bad-build', 'bad-agent'])),
-                                                             'reserves': list(map(row, ['reserve-1', 'reserve-2']))}))
-            calls = []
+        calls = []
 
-            async def fake_run(_root, issue, mode):
-                calls.append((issue, mode))
-                return 1 if (issue, mode) in [('bad-build', 'build'), ('bad-agent', 'run')] else 0
+        async def run(root, issue, stage):
+            calls.append((issue, stage))
+            if (issue, stage) in [('first', 'build'), ('second', 'run')]:
+                return 1
+            if stage == 'run':
+                progress.write(root / 'cases' / issue / 'summary.json', {'candidate_count': 0})
+            return 0
 
-            old = batch.run_case
-            old_statvfs = batch.os.statvfs
-            batch.run_case = fake_run
-            batch.os.statvfs = lambda _: types.SimpleNamespace(f_bavail=100 * 1024**3, f_frsize=1)
-            try:
-                asyncio.run(asyncio.wait_for(batch.main(root), 5))
-            finally:
-                batch.run_case = old
-                batch.os.statvfs = old_statvfs
-            self.assertIn(('reserve-1', 'run'), calls)
-            self.assertNotIn(('reserve-2', 'build'), calls)
-            started = json.loads((root / 'effective-selection.json').read_text())['started']
-            self.assertEqual(set(started), {'pilot', 'bad-agent', 'reserve-1'})
+        with patch.object(batch, 'run_case', run):
+            rows = asyncio.run(prebuild.build(self.root, 1))
+            self.assertEqual(rows, self.rows[1:])
+            with self.assertRaisesRegex(RuntimeError, 'second'):
+                asyncio.run(batch.generate(self.root, rows, 1))
+        self.assertEqual(calls[-2:], [('second', 'run'), ('reserve', 'run')])
+        self.assertEqual(progress.read(self.root / 'effective-selection.json')['started'], ['second', 'reserve'])
+        self.assertEqual(progress.read(self.root / 'batch-summary.json')['results'][0]['exit_code'], 1)
 
-    def test_pilot_without_candidates_does_not_start_batch(self):
-        with tempfile.TemporaryDirectory() as name:
-            root = Path(name)
-            (root / 'cases/pilot').mkdir(parents=True)
-            (root / 'preflight.json').write_text(json.dumps({'selected': [{'issue': 'pilot'}]}))
-            (root / 'cases/pilot/summary.json').write_text(json.dumps({'paired_replay_count': 1, 'candidate_count': 0}))
-            with self.assertRaisesRegex(RuntimeError, 'no independently replayed candidate'):
-                asyncio.run(batch.main(root))
+    def test_tool_drift_stops_entire_wave(self):
+        (self.root / 'augmenter-bundle/tool').chmod(0o755)
+        with patch.object(batch, 'run_case', AsyncMock()) as run:
+            with self.assertRaisesRegex(ValueError, 'tool bundle changed'):
+                asyncio.run(prebuild.build(self.root, 2))
+            run.assert_not_awaited()
 
-    def test_batch_without_pilot_starts_first_selected_issue(self):
-        with tempfile.TemporaryDirectory() as name:
-            root = Path(name)
-            (root / 'preflight.json').write_text(json.dumps({'selected': [{'issue': 'first'}, {'issue': 'second'}]}))
-            calls = []
-            async def fake_run(_root, issue, mode):
-                calls.append((issue, mode))
-                return 0
-            old_run, old_statvfs = batch.run_case, batch.os.statvfs
-            batch.run_case = fake_run
-            batch.os.statvfs = lambda _: types.SimpleNamespace(f_bavail=100 * 1024**3, f_frsize=1)
-            try:
-                asyncio.run(asyncio.wait_for(batch.main(root, require_pilot=False), 5))
-            finally:
-                batch.run_case, batch.os.statvfs = old_run, old_statvfs
-            self.assertEqual(set(calls), {('first', 'build'), ('first', 'run'), ('second', 'build'), ('second', 'run')})
+    def test_wrong_build_environment_stops_before_using_any_reserves(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            progress.write(root / 'preflight.json', {**self.plan, 'conda_prefix': str(root / 'tools')})
+            (root / 'augmenter-bundle').mkdir()
+            progress.write(root / 'bundle-sha256.json', {'sha256': bundle_digest(root / 'augmenter-bundle')})
+            freeze(root)
+            with patch.dict(os.environ, CONDA_PREFIX=str(self.root)), patch.object(batch, 'run_case', AsyncMock()) as run:
+                with self.assertRaisesRegex(ValueError, 'build environment changed'):
+                    asyncio.run(prebuild.build(root, 2))
+                run.assert_not_awaited()
 
-    def test_required_qualification_runs_before_agent_and_failure_blocks_it(self):
-        with tempfile.TemporaryDirectory() as name:
-            root = Path(name)
-            (root / 'preflight.json').write_text(json.dumps({'selected': [
-                {'issue': 'good', 'qualification_required': True},
-                {'issue': 'bad', 'qualification_required': True}]}))
-            calls = []
-            async def fake_run(_root, issue, mode):
-                calls.append((issue, mode))
-                return int((issue, mode) == ('bad', 'qualify'))
-            old_run, old_statvfs = batch.run_case, batch.os.statvfs
-            batch.run_case = fake_run
-            batch.os.statvfs = lambda _: types.SimpleNamespace(f_bavail=100 * 1024**3, f_frsize=1)
-            try:
-                asyncio.run(asyncio.wait_for(batch.main(root, require_pilot=False), 5))
-            finally:
-                batch.run_case, batch.os.statvfs = old_run, old_statvfs
-            self.assertLess(calls.index(('good', 'qualify')), calls.index(('good', 'run')))
-            self.assertIn(('bad', 'qualify'), calls)
-            self.assertNotIn(('bad', 'run'), calls)
-            results = json.loads((root / 'batch-summary.json').read_text())['results']
-            self.assertTrue(any(r['issue'] == 'bad' and r['stage'] == 'qualify' for r in results))
+    def test_completed_issues_are_not_billed_on_resume(self):
+        for row in self.rows[:2]:
+            progress.write(self.root / 'cases' / row['issue'] / 'summary.json', {'candidate_count': 0})
+        with patch.object(batch, 'run_case', AsyncMock()) as run:
+            asyncio.run(batch.generate(self.root, self.rows[:2], 1))
+            run.assert_not_awaited()
+
+    def test_resume_without_intact_cohort_does_not_activate_agents(self):
+        with patch.object(batch, 'run_case', AsyncMock(return_value=0)) as run:
+            with self.assertRaisesRegex(ValueError, 'no complete'):
+                asyncio.run(prebuild.resume(self.root, 2))
+            run.assert_not_awaited()
+            asyncio.run(prebuild.build(self.root, 2))
+            run.reset_mock()
+            rows = asyncio.run(prebuild.resume(self.root, 2))
+            self.assertEqual(rows, self.rows[:2])
+            self.assertEqual([c.args[2] for c in run.await_args_list], ['ready', 'ready'])
+            (self.root / 'preflight.json').write_text(json.dumps(self.plan) + ' ')
+            with self.assertRaisesRegex(ValueError, 'frozen preflight changed'):
+                asyncio.run(prebuild.resume(self.root, 1))
+
+    def test_status_identifies_failure_interruption_and_concurrent_writers(self):
+        with self.assertRaisesRegex(ValueError, 'artifact changed'):
+            with progress.controller(self.root, 'build'):
+                current = progress.status(self.root)
+                self.assertEqual(current['status'], 'running')
+                self.assertEqual([case['preflight'] for case in current['cases']], ['selected', 'selected', 'reserve'])
+                with self.assertRaisesRegex(RuntimeError, 'another controller'):
+                    with progress.controller(self.root, 'generate'):
+                        self.fail()
+                raise ValueError('artifact changed')
+        self.assertEqual(progress.status(self.root)['status'], 'failed')
+        self.assertIn('artifact changed', progress.status(self.root)['error'])
+        progress.write(self.root / 'status.json', {'status': 'running'})
+        self.assertEqual(progress.status(self.root)['status'], 'interrupted')
+
+    def test_sample_verification_is_independent_of_agent_counterexample_classification(self):
+        case = self.root / 'cases/first'
+        agent = 'inconclusive_replay_or_oracle'
+        progress.write(case / 'summary.json', {'status': agent, 'candidate_count': 1})
+        self.assertEqual(progress.status(self.root)['cases'][0]['sample_status'], 'needs_verification')
+        for matches, expected in [(False, 'verification_failed'), (True, 'verified')]:
+            progress.write(case / 'standard-validation.json', {'all_match': matches})
+            current = progress.status(self.root)['cases'][0]
+            self.assertEqual(current['sample_status'], expected)
+            self.assertEqual(current['agent_status'], agent)
+
+    def test_status_reports_compile_activity_without_counting_objects_as_receipts(self):
+        case = self.root / 'cases/first'
+        with progress.controller(self.root, 'build'):
+            progress.event(self.root, issue='first', stage='build', status='running')
+            for side in ['baseline', 'patched']:
+                obj = case / f'build-{side}/build/lib/module.o'
+                obj.parent.mkdir(parents=True)
+                obj.touch()
+                os.utime(obj, (1609459200, 1609459200))
+                (obj.parent / 'module.o.d').touch()
+                info = progress.status(self.root)
+                row = info['cases'][0]
+                self.assertEqual(row['builds'], 0 if side == 'baseline' else 1)
+                self.assertEqual(row['build_activity']['side'], side)
+                self.assertEqual(row['build_activity']['object_files'], 1)
+                self.assertEqual(row['build_activity']['last_object_at'], '2021-01-01T00:00:00+00:00')
+                self.assertIn(f'{side} objects=1', progress.brief(info))
+                self.assertFalse(info['last_verified_cohort'])
+                progress.write(case / f'build-{side}.json', {})
+            self.assertIn('(B=1)', progress.brief(info))
+            self.assertNotIn('build_activity', progress.status(self.root)['cases'][0])
+            self.assertNotIn('build_activity', progress.status(self.root)['cases'][2])
 
 
 if __name__ == '__main__':

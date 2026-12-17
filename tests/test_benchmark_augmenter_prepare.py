@@ -1,11 +1,12 @@
 import json
 import sys
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts/experiments/benchmark_augmenter'
+SCRIPTS = Path(__file__).resolve().parents[1] / 'augmenter'
 sys.path.insert(0, str(SCRIPTS))
 import prepare
 from prepare import filter_issue_order, stage_existing
@@ -34,6 +35,28 @@ class PrepareAssetsTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'conflicting'):
                 stage_existing(task, second, dest, 'existing-neighborhood/input')
             self.assertEqual(dest.read_text(), 'same')
+
+    def test_missing_git_blob_uses_complete_alternative(self):
+        with tempfile.TemporaryDirectory() as name:
+            partial = Path(name) / 'partial'
+            complete = Path(name) / 'complete'
+
+            def git(*args):
+                return subprocess.check_output(['git', *args], text=True).strip()
+
+            git('init', '-q', str(partial))
+            (partial / 'source.cpp').write_text('locked')
+            git('-C', str(partial), 'add', '.')
+            git('-C', str(partial), '-c', 'user.email=test@example.invalid', '-c', 'user.name=test',
+                'commit', '-qm', 'fixture')
+            commit = git('-C', str(partial), 'rev-parse', 'HEAD')
+            blob = git('-C', str(partial), 'rev-parse', 'HEAD:source.cpp')
+            git('clone', '--bare', '-q', str(partial), str(complete))
+            (partial / '.git/objects' / blob[:2] / blob[2:]).unlink()
+            chosen, incomplete = prepare.source_repository([partial, complete], commit)
+            self.assertEqual(chosen, complete)
+            self.assertIn('missing 1 Git objects', incomplete[str(partial)])
+            self.assertIsNone(prepare.source_repository([partial], commit)[0])
 
     def test_recorded_matrix_uses_issue_specific_reference_and_checks_baseline(self):
         with tempfile.TemporaryDirectory() as folder:

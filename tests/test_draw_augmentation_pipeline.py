@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location('integrate_draw', ROOT / 'scripts/experiments/benchmark_augmenter/integrate_draw.py')
+SPEC = importlib.util.spec_from_file_location('integrate_draw', ROOT / 'scripts/experiments/legacy_augmentation/integrate_draw.py')
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
