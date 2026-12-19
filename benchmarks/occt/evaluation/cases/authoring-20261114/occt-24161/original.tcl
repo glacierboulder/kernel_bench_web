@@ -1,8 +1,17 @@
 pload MODELING
 restore [file join [file dirname [info script]] bug24161_MirrorSolids.brep] m
 explode m
+foreach operand {m_1 m_2} {
+    if {![isdraw $operand] || ![string match {*This shape seems to be valid*} [checkshape $operand]]} {
+        error "invalid performance input"
+    }
+}
+puts BENCH_VALIDATED_INPUTS_START_OPERATION
+flush stdout
 bop m_1 m_2
 bopfuse result
+puts BENCH_OPERATION_DONE
+flush stdout
 
 set validity [checkshape result]
 set topology [nbshapes result]

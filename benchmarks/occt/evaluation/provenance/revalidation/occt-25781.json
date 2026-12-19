@@ -1,0 +1,51 @@
+{
+  "archive_sha256": "aca4df66a1d64e936f1d4ba7a07a8f5d3df0aa6b9bcc9d750e6695ac874c14f7",
+  "archive_replay_sha256": "acbdc22445db4d53c291232860c48ef8ae928d5e99f08b48d6c19972a2ff7a0a",
+  "native_replay_sha256": "e21413c0c6a947eb41b471e67ed313cb2f84cbf4d34cf0bc41057b53a557160a",
+  "reference_sha256": "6da6fcdf1d95b2c18e5c0d5eaff78b4bddc1675c54622eb8fdd8d0f787cbe343",
+  "builds": {
+    "baseline": {
+      "identity": "502ca3cd7ea2555efd05cb609e14ca12ba6fdb7402c543375dcc0e53f766c827",
+      "libraries_sha256": "3e750cd145aeb0f3c3c89f7709f4267e7eb2b2940f36b1eb199e8bc5f1395be7",
+      "draw_sha256": "6387429ee246e8e7649710b01223d602082af7e499607153b1bd2e28ef1d0015"
+    },
+    "patched": {
+      "identity": "bc8649c72e5191198ff4b595eec626820335bffae3317813aa70bb8bf1fc2296",
+      "libraries_sha256": "0a33b3f36cc947c9ccf1669aef5b9305d933517c386b41d23fb6f8803b2e1c20",
+      "draw_sha256": "19633ab055ee1f9d4005a41a689997db32db4fd8c7a1c5e8359a10aa961e0d18"
+    }
+  },
+  "controls": [
+    "regression"
+  ],
+  "samples": {
+    "augment-c6ec57a33f7a9ec5e1d512d4ab0d0fc3162ec54a4088ac8b6c6dcee5a26b8e63": {
+      "input_sha256": "602108eb30988413a2894ef9d1962e94dea606ce3183262b7e535c29f8a30686",
+      "script_sha256": "3e84bd64406d8630263756c0027c16897a2e0bb8eb4174024ec0e8945e39fe4e",
+      "oracle_sha256": "43c7bc3f0e4e7fef69d294c1a6e62b0651aa688350bdb8cbe405d785a9333efb",
+      "manifest_sha256": "685e74934786213e2b0108f35ebfbba428c26d3c7cfc04c12eb877375795fb5c",
+      "validator_sha256": "4ea3601ffaabdf16fa2b86f3b1f43aa8d76049576471cad774270146ed8578b0",
+      "bundle_sha256": "687981421c4739cf9b0eeae0ef0e1412f93cae37509b5337f9be9319f852e0bb",
+      "native_sha256": "d0e6853fafa751c2cace487ea4ba480861e7612bebda78b7a4d79251178d2e82",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "script_observation",
+          "expected": true,
+          "tolerance": 0
+        },
+        {
+          "kind": "script_observation",
+          "expected": 2,
+          "tolerance": 0
+        },
+        {
+          "kind": "script_observation",
+          "expected": 9848.753457640856,
+          "tolerance": 0.2
+        }
+      ]
+    }
+  }
+}

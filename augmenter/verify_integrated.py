@@ -5,7 +5,7 @@ import tempfile
 
 from backend.catalog import validate_bundle
 from backend.freeze import freeze_evaluation
-from backend.suite_driver import checkpoint_status
+from backend.suite_driver import checkpoint_status, cpu_regression
 from augmenter.progress import read, write
 from augmenter.sandbox_replay import execute
 
@@ -24,12 +24,16 @@ def comparison(checkpoint, case, supervisor):
                     ('failed_assertions', 'assertions', 'timed_out', 'infrastructure_tcl_error', 'occt_error_detected')}
         if checkpoint['runner'] == 'cpp_case_v1' and base.get('protocol') == 'occt-checkpoint-v1':
             evidence['failed_assertions'] = sum(a.get('status') == 'fail' for a in base.get('assertions', []))
+        if side == 'baseline' and row[side] == 'timeout':
+            evidence['cpu_regression'] = cpu_regression(checkpoint, detail)
         if row[side] in ('error', 'timeout', 'inconclusive', 'not_run'):
             evidence['diagnostic'] = detail
         row[side + '_evidence'] = evidence
     failure = row['baseline_evidence']
     if checkpoint['category'] == 'regression':
         row['matches'] = (row['baseline'], row['patched']) == ('passed', 'passed')
+    elif row['baseline'] == 'timeout':
+        row['matches'] = failure['cpu_regression'] and row['patched'] == 'passed'
     else:
         row['matches'] = ((row['baseline'], row['patched']) == ('failed', 'passed')
                           and (failure['failed_assertions'] or 0) > 0 and not failure['timed_out']

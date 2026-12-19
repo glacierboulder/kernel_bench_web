@@ -90,7 +90,7 @@ def _normalize(raw,process_code,route):
         raise ValueError('invalid staged DRAW record')
     oracle_status = oracle.get('status')
     code = raw.get('process_return_code') if staged else raw.get('return_code')
-    timeout = (bool(raw.get('timed_out') or execution.get('timed_out'))
+    timeout = (bool(raw.get('timed_out') or execution.get('timed_out') or raw.get('base_runner', {}).get('timed_out'))
                or oracle_status in ('timeout', 'timeout_unmeasured') or (staged and code == 3))
     measured = oracle_status in ('geometry_pass', 'geometry_fail')
     conflict = (raw.get('checkpoint_id', route['checkpoint_id']) != route['checkpoint_id']

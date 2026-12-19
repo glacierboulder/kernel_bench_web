@@ -90,11 +90,37 @@
           "support_f2"
         ]
       }
+    },
+    {
+      "id": "augment-416ac0757199f2ad6a6639fca8540e2d815c0f55cd494c9030fd6430a3002530",
+      "issue_id": "occt-29028",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "draw_case_v1",
+      "oracle": "draw_test_done_v1",
+      "case": "evaluation/cases/augmented/occt-29028/bee142cc40c7605f92f61a36.tcl",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "case_timeout_seconds": 150,
+        "expected_assertion_ids": [
+          "nbedges",
+          "nvertices",
+          "length",
+          "valid",
+          "support_f1",
+          "support_f2"
+        ]
+      }
     }
   ],
   "support_files": [
     "evaluation/cases/authoring-20261114/occt-29028/bug27079_s3.draw",
     "evaluation/cases/authoring-20261114/occt-29028/bug27079_s4.draw",
-    "evaluation/cases/single20/assertions.tcl"
+    "evaluation/cases/single20/assertions.tcl",
+    "evaluation/cases/augmented/occt-29028/runner.tcl",
+    "evaluation/cases/augmented/occt-29028/draw-checks.tcl",
+    "evaluation/cases/augmented/occt-29028/bee142cc40c7605f92f61a36/tests/shared-1.draw",
+    "evaluation/cases/augmented/occt-29028/bee142cc40c7605f92f61a36/tests/shared-2.draw"
   ]
 }

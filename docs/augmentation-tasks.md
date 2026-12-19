@@ -32,7 +32,17 @@ python3 -m augmenter backlog --clue any --format json
 - `mantis-30082`、`mantis-30202`、`mantis-33541`、`mantis-31602`、`mantis-32850` 涉及两份外部源码包。用 `python3 -m augmenter backlog --clue external_baseline` 查看题号与文件名的对应关系。核对[外部证据清单](../benchmarks/occt/evaluation/provenance/external-evidence-archive.json)，把 `BENCH_SOURCE_BUNDLES` 指向文件所在目录后重做预检。已有可用的完整 B/F 对象时也可通过 `--repository` 提供。
 - `occt-github-1738` 尚缺可核验的 F。先查上游修复范围，按[修题指南](issue-repair.md)确认独立的修复版本和原题判据。历史预检结论会随材料补齐而变化。
 
-## 已归档待复核的 7 题
+## 原生复验
+
+2026-12-19 已复验下面七题。当前 110 题中，67 题有正式增强检查点，43 题待增强。全库共 941 个检查点，其中 491 个是已登记的增测。执行页首命令获取最新数量。
+
+七题的 37 个增测各做两种检验。先用同源故障版和参考版重放归档，再以正式冻结评测器跑隐藏检查点和每题回归对照。23 个几何用例均为故障版断言失败、参考版通过。另 14 个性能用例验证操作开始后故障版收到 SIGXCPU，参考版在时限内通过几何断言。7 个回归对照在两侧均通过。
+
+- 保留原归档。增强索引中的 `revalidation` 指向[补验记录](../benchmarks/occt/evaluation/provenance/revalidation/)，逐题绑定两次重放摘要、双侧构建、脚本、输入、判据及正式脚本。运行 `python scripts/integrate_verified.py` 检查归档和正式题库能否一致再现。
+- 旧计划保留构造和类型检查，核对两个操作数、布尔前置条件、操作及测量指令。按命名断言检查数量、体积、长度和有效性。
+- 性能题 24161、25890-section 使用 52 秒 CPU 和 55 秒墙钟。输入核验后，原题写入 `BENCH_VALIDATED_INPUTS_START_OPERATION`，操作结束写入 `BENCH_OPERATION_DONE`。增测使用两次 B-Rep 验证和 DRAW 操作事件。缺少操作开始证据、操作已完成、启动错误或墙钟超时均不能确认性能回归。正式评测保留原始超时记录。
+
+### 复验前的归档状态
 
 | 题目 | 未准入原因 | 候选数 | 复核重点 |
 | --- | --- | ---: | --- |

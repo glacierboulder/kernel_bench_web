@@ -29,5 +29,5 @@ python /workspace/agent-tools/preview-draw-strategy.py --submit TRIAL_ID SAMPLE_
 
 1. **先补题库数据。** 在现有 catalog、group、suite 和源码锁中登记单题、B 源码和可验证的 F 参考。沿用 `draw_case_v1`、`cpp_case_v1` 或已有历史路由。登记原题脚本、公开输入及依赖。DRAW 按原合同声明 `expected_assertion_ids` 或 `expected_failure_lines`。C++ 登记 `inputs`、`libraries` 和 `stdout_contains`。保留原判据、容差和超时。材料布局见 [共用运行时说明](../docs/unified-occt-runtime.md)。
 2. **检查导出的合同。** 单题跑预检，查冻结任务和 `public-original/manifest.json`。确认测试 ID 可路由、依赖齐全，agent 只看到允许公开的材料和日志。已有适配器能表达的题只需补数据。遇到新 runner 或新执行表现，再扩展现有适配器，复用通用状态并保留原因码和原始值。无法识别的状态返回「无法核对」。
-3. **性能题显式绑定合同。** 现有 CPU 回归规则读取公开记录里的 `qualification_policy: cpu_limit_regression_v1`、`expected_baseline_signals: [24]` 和 `timeout_seconds`。B 达到合同认可的 CPU 上限且 F 通过几何断言才成立。生成的 Tcl 样例须在样例行设置 `performance_checkpoint_id`。当前导出器已传递信号和预算。新性能题还需在本仓库的 `public/public_original.py` 补齐 `qualification_policy` 的导出，再冻结该题。缺依赖和墙钟超时沿用各自状态。
+3. **性能题显式绑定合同。** 现有 CPU 回归规则读取公开记录里的 `qualification_policy: cpu_limit_regression_v1`、`expected_baseline_signals: [24]` 和 `timeout_seconds`。B 达到合同认可的 CPU 上限且 F 通过几何断言才成立。生成的 Tcl 样例须在样例行设置 `performance_checkpoint_id`。在套件的 `runner_options` 中声明策略、信号和时限，导出器自动传给原题。CPU 时限为墙钟时限减三秒。原生评测还要验证输入和操作阶段，详见[复验记录](../docs/augmentation-tasks.md#原生复验)。缺依赖和墙钟超时沿用各自状态。
 4. **用最小回放验收。** 核对新题 B/F 回执，通过公开入口实跑一次双侧。新增状态或判定规则时，用一条固定样例核对预览、候选准入、独立重放和标准套件。工具包或实现变化时冻结新身份，保留旧记录及仍有效的构建。

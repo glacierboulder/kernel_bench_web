@@ -258,6 +258,7 @@ def export_public_original(*, bundle_root: Path, framework_root: Path, issue: di
         case_records.append({"checkpoint_id": checkpoint["id"], "category": "original",
             "script": case_rel, "native_kind": native_kind, "native_id": case_id_match.group(1) if case_id_match else None, "expected_assertion_ids": expected or [],
             "expected_failure_lines": expected_failures, "result_level": result_level,
+            **({"qualification_policy": options["qualification_policy"]} if "qualification_policy" in options else {}),
             "expected_baseline_signals": options.get("expected_baseline_signals", []),
             "timeout_seconds": min(int(options.get("case_timeout_seconds", checkpoint.get("timeout_seconds", 180))), 3600),
             "assertion_ids_authorized": sorted(expected or [])})

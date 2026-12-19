@@ -288,7 +288,7 @@ def validate_bundle(bundle_root: Path | str, *, archive: bool = False) -> dict[s
                         f"checkpoint {identity} cannot set runner_options.script; "
                         "case is the only DRAW script path"
                     )
-                _fields(options,set(),{"case_timeout_seconds","expected_assertion_ids","expected_failure_lines","expected_baseline_signals","pending_requirements"},"DRAW runner options")
+                _fields(options,set(),{"case_timeout_seconds","expected_assertion_ids","expected_failure_lines","expected_baseline_signals","pending_requirements","qualification_policy"},"DRAW runner options")
                 assertion_ids=options.get('expected_assertion_ids')
                 if assertion_ids is not None and (not isinstance(assertion_ids,list) or not assertion_ids or
                         any(not isinstance(x,str) or not re.fullmatch(r'[A-Za-z0-9_.:-]+',x) for x in assertion_ids) or
@@ -309,6 +309,10 @@ def validate_bundle(bundle_root: Path | str, *, archive: bool = False) -> dict[s
                         any(type(signal) is not int or not 1 <= signal <= 64 for signal in expected_signals) or
                         len(set(expected_signals)) != len(expected_signals)):
                     raise CatalogError('expected_baseline_signals must be unique POSIX signal numbers')
+                if "qualification_policy" in options and (
+                        options["qualification_policy"] != "cpu_limit_regression_v1"
+                        or expected_signals != [24] or case_timeout < 4 or not assertion_ids):
+                    raise CatalogError("CPU regression requires SIGXCPU, a budget and geometry assertions")
                 if expected_signals and checkpoint.get('oracle') != 'draw_test_done_v1':
                     raise CatalogError('expected baseline signals require a DRAW completion oracle')
                 if case_path.suffix.lower() not in {".tcl"}:

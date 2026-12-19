@@ -14,6 +14,7 @@ import tempfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from backend.catalog import resolve_relative
 from backend.dataset import build, read, unique
+from scripts.recover_draw import reviewed_case
 
 PROJECT = Path(__file__).resolve().parents[1]
 BENCH = PROJECT / "benchmarks/occt"
@@ -138,16 +139,25 @@ def promote(item, row, outputs, bench=BENCH):
             raise ValueError(f"conflicting generated asset {path}")
         if path not in support:
             support.append(path)
+    review = None
+    if "revalidation" in item:
+        receipt = resolve_relative(bench, item["revalidation"]["file"])
+        require(sha(receipt.read_bytes()) == item["revalidation"]["sha256"], issue)
+        review = read(receipt)
+        require(review["samples"].keys() == standard.keys(), issue)
     for candidate in item["candidates"]:
         key = candidate["id"]
         cp = standard["augment-" + key]
-        test = evidence(item, candidate, files, cp)
+        if review:
+            test, source = reviewed_case(item, candidate, files, cp, review)
+        else:
+            test = evidence(item, candidate, files, cp)
+            source = files[cp["case"]]
         if isinstance(test, str):
             require(cp["id"] not in existing, key)
             candidate["admission"] = test
             continue
         filename = sha(key.encode())[:24]
-        source = files[cp["case"]]
         if "cpp" in test:
             options = cp["runner_options"]
             require(test["observations"] == options["observations"], key)
@@ -163,6 +173,9 @@ def promote(item, row, outputs, bench=BENCH):
             if assertions not in support:
                 support.append(assertions)
             runner = RUNNER
+            if 'plan' in test:
+                runner = runner.replace('    kf_record_original $event $value',
+                    '    if {$event eq "boolean_arguments" && ![string match {*seem(s) to be valid for BOP*} $value]} {error "invalid BOP arguments"}\n    kf_record_original $event $value')
             if issue == "occt-544":
                 runner += (PROJECT / "augmenter/occt-544-child.tcl").read_text()
             add(directory + "/runner.tcl", runner.encode())
@@ -180,6 +193,7 @@ def promote(item, row, outputs, bench=BENCH):
                     require(resolve_relative(bench, material).read_bytes() == files[path], key)
                     if material not in support:
                         support.append(material)
+                body = re.sub(r"\{" + re.escape(public) + r"([A-Za-z0-9_.\-/]+)\}", r"[file join $::aug_inputs \1]", body)
                 body = body.replace(public, "$::aug_inputs/")
             if issue == "occt-544":
                 body = bind_544_child(body, key)
@@ -200,6 +214,12 @@ def promote(item, row, outputs, bench=BENCH):
             cp["case"] = f"{directory}/{filename}.tcl"
             cp["runner_options"] = {"case_timeout_seconds": 150,
                                     "expected_assertion_ids": [i["name"] for i in test["observations"]]}
+            if test.get("performance_checkpoint_id"):
+                original = existing[test["performance_checkpoint_id"]]
+                cp["runner_options"].update({k: original["runner_options"][k] for k in
+                    ("case_timeout_seconds", "qualification_policy", "expected_baseline_signals")})
+        if review:
+            require(sha(source) == review["samples"][cp["id"]]["native_sha256"], key)
         outputs[cp["case"]] = source
         if cp["id"] in existing:
             require(existing[cp["id"]] == cp, key)

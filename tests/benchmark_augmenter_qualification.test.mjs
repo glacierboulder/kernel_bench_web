@@ -58,3 +58,16 @@ test('explicit performance case with clean CPU limit and passing F',()=>{assert.
 test('never accept undeclared performance cases or other signals',()=>{assert.equal(qualificationPairMatches(b,f,{}),false);assert.equal(qualificationPairMatches(b,f,{expected_baseline_signals:[24]}),false);assert.equal(qualificationPairMatches(b,f,{...c,expected_baseline_signals:[]}),false);assert.equal(qualificationPairMatches({...b,execution:{...b.execution,return_code:-9}},f,c),false)});
 test('reject timeout misclassification and infrastructure errors',()=>{for(const [k,v] of Object.entries({timed_out:true,test_done_marker:true,tcl_error_detected:true,infrastructure_tcl_error:true,occt_error_detected:true}))assert.equal(qualificationPairMatches({...b,execution:{...b.execution,[k]:v}},f,c),false)});
 test('reject F incomplete, failing, or unclean',()=>{assert.equal(qualificationPairMatches(b,{...f,status:'oracle_incomplete'},c),false);assert.equal(qualificationPairMatches(b,{...f,passed:false},c),false);assert.equal(qualificationPairMatches(b,{...f,exit_code:1},c),false);for(const [k,v] of Object.entries({return_code:1,timed_out:true,test_done_marker:false,tcl_error_detected:true,infrastructure_tcl_error:true,occt_error_detected:true}))assert.equal(qualificationPairMatches(b,{...f,execution:{...f.execution,[k]:v}},c),false)});
+
+test('only a declared inner SIGXCPU qualifies a public timeout',()=>{
+  const timeout={...b,status:'timeout',execution:{...b.execution,timed_out:true,reason:'cpu_limit'}};
+  assert.equal(qualificationPairMatches(timeout,f,c),true);
+  assert.equal(qualificationPairHasFailure(timeout,c),true);
+  assert.equal(qualificationPairMatches(timeout,f,{}),false);
+  assert.equal(qualificationPairMatches(timeout,{...f,passed:false},c),false);
+  for(const patch of [{reason:'wall_timeout'},{return_code:-9},{reason:null},{infrastructure_tcl_error:true}]){
+    const bad={...timeout,execution:{...timeout.execution,...patch}};
+    assert.equal(qualificationPairMatches(bad,f,c),false);
+    assert.equal(qualificationPairHasFailure(bad,c),false);
+  }
+});

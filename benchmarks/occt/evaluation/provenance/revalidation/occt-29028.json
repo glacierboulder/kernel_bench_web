@@ -1,0 +1,66 @@
+{
+  "archive_sha256": "e41b88ef031608d2bf831b5f8bdae3f69cd3a042e05a792a0e6f9eadb9292597",
+  "archive_replay_sha256": "6a5752826f08a54dc782608bf1e7dd1fe4158ea3e01b383befebfd27d35afa75",
+  "native_replay_sha256": "6920f50afd13274964394d7b2789225f67eb6f8b89ee2e95f44cd4b93fe35451",
+  "reference_sha256": "6da6fcdf1d95b2c18e5c0d5eaff78b4bddc1675c54622eb8fdd8d0f787cbe343",
+  "builds": {
+    "baseline": {
+      "identity": "bef836ba211a0641f0c325e79568fc401b20418e9c166890bdfaecfde38a9517",
+      "libraries_sha256": "3e750cd145aeb0f3c3c89f7709f4267e7eb2b2940f36b1eb199e8bc5f1395be7",
+      "draw_sha256": "6387429ee246e8e7649710b01223d602082af7e499607153b1bd2e28ef1d0015"
+    },
+    "patched": {
+      "identity": "24bfd2c69bd2d4387baff383ef1b6b9ed9873dcc0a35f7e54caa3362679c3b18",
+      "libraries_sha256": "0a33b3f36cc947c9ccf1669aef5b9305d933517c386b41d23fb6f8803b2e1c20",
+      "draw_sha256": "19633ab055ee1f9d4005a41a689997db32db4fd8c7a1c5e8359a10aa961e0d18"
+    }
+  },
+  "controls": [
+    "regression"
+  ],
+  "samples": {
+    "augment-416ac0757199f2ad6a6639fca8540e2d815c0f55cd494c9030fd6430a3002530": {
+      "input_sha256": "0e5bec0311e121999b05493f1ef6b34448ed69e6bdfe90a69874276bd9569c52",
+      "script_sha256": "14f921f20d715cb96c4f22753865bd3d4d4599dc5426f5a72d94712d90ca18da",
+      "oracle_sha256": "5fb05abb0a39f04fdf33c7ef9fb2ffa73954f89b4bf2cb63dcb11b6f5881cfdd",
+      "manifest_sha256": "0eb494d1cf4b3903feb4e11a11b3bd5ff8a986399600c1334dab0f20e90a1211",
+      "validator_sha256": "4ea3601ffaabdf16fa2b86f3b1f43aa8d76049576471cad774270146ed8578b0",
+      "bundle_sha256": "81d69edeb709cc46e6a757ccfd540627298007c2b68269e9322d8d078cc91efc",
+      "native_sha256": "f14e6b5dfd4772db93d9ba92fa9317c86ec543ea7dc874fc69151d627dd92c3a",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "script_observation",
+          "expected": 2,
+          "tolerance": 0
+        },
+        {
+          "kind": "script_observation",
+          "expected": 2,
+          "tolerance": 0
+        },
+        {
+          "kind": "script_observation",
+          "expected": 8.5688,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "script_observation",
+          "expected": true,
+          "tolerance": 0
+        },
+        {
+          "kind": "script_observation",
+          "expected": true,
+          "tolerance": 0
+        },
+        {
+          "kind": "script_observation",
+          "expected": true,
+          "tolerance": 0
+        }
+      ]
+    }
+  }
+}

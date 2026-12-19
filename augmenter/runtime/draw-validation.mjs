@@ -21,7 +21,8 @@ export function originalResultLevel(record) {
 
 export function publicOriginalStatus(execution, raw, record, side) {
   const detail=raw?.execution??raw?.verdict??{};
-  const cpu=detail.return_code===-24&&!detail.timed_out;
+  const cpu=detail.return_code===-24&&(!detail.timed_out||
+    (raw?.status==='timeout'&&detail.reason==='cpu_limit'&&detail.timed_out===true));
   const known=['geometry_pass','geometry_fail','execution_completed_unadjudicated','runner_error','oracle_incomplete','not_run','timeout','resource_limit'];
   const wall=execution.status==='timeout'||raw?.status==='timeout'||detail.timed_out===true;
   const limited=cpu||wall||raw?.status==='resource_limit';
@@ -35,7 +36,7 @@ export function publicOriginalStatus(execution, raw, record, side) {
     ['completion_only','expected_failure_only'].includes(level)?'execution_completed_unadjudicated':
     ['assertions','native_original'].includes(level)?'geometry_pass':null;
   const actual=cpu?'cpu_limit':wall?'wall_timeout':raw?.status;
-  const invalidCpu=cpu&&(!['oracle_incomplete','resource_limit'].includes(raw?.status)||detail.tcl_error_detected!==false||detail.infrastructure_tcl_error!==false||detail.occt_error_detected!==false);
+  const invalidCpu=cpu&&(!['oracle_incomplete','resource_limit','timeout'].includes(raw?.status)||detail.tcl_error_detected!==false||detail.infrastructure_tcl_error!==false||detail.occt_error_detected!==false);
   const comparable=limited?(cpu||wall&&detail.phase!=='compile'&&(record.runner!=='cpp_case_v1'||!!raw)):raw&&known.includes(raw.status)&&
     ['geometry_pass','geometry_fail','execution_completed_unadjudicated'].includes(raw.status);
   const signatureMatches=side!=='baseline'||expected!=='geometry_fail'||

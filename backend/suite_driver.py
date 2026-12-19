@@ -173,6 +173,12 @@ def _draw_result(process, checkpoint_id):
     if not isinstance(payload.get("test_done_marker"), bool):
         return _execution_error(process, "DRAW verdict missing completion flag")
     if payload.get("timed_out"):
+        # Keep inner CPU and input evidence for paired replay. Never let an
+        # inner record turn a timeout into a completed geometric result.
+        if (payload.get("protocol") == "occt-checkpoint-v1" and payload.get("status") == "timeout"
+                and payload.get("passed") is False and payload.get("test_done_marker") is False
+                and payload.get("oracle_ran") is False and code in (0, 1)):
+            return dict(payload, driver_process_return_code=code)
         return _execution_error(dict(process, timed_out=True), "DRAW timeout")
     if not isinstance(payload.get("return_code"), int) or payload["return_code"] < 0:
         return _execution_error(process, "invalid DRAW exit state")
@@ -198,7 +204,8 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
     if runner=="draw_case_v1":
         # DRAW startup and OCCT operations can exceed short legacy per-case
         # defaults under the shared CPU limit. Apply one runner-wide floor.
-        timeout=max(timeout,360)
+        if options.get("qualification_policy") != "cpu_limit_regression_v1":
+            timeout=max(timeout,360)
         resources = source / "src" if (source / "src" / "DrawResources").is_dir() else source / "resources"
         # A WOK/OCE build exported from /workspace may contain absolute
         # links. Relocate the view in scratch space, never mutate the cache.
@@ -306,6 +313,33 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
     tested.update(protocol="occt-checkpoint-v1", status=status, passed=passed,
                   oracle_ran=status in {"geometry_pass", "geometry_fail"})
     return {"passed":passed,"compile":compiled,"result":tested}
+
+
+def cpu_regression(checkpoint, detail):
+    """Only accept declared B CPU exhaustion after the checked DRAW operands."""
+    opts = checkpoint.get('runner_options', {})
+    base = detail.get('raw_result', {}).get('base_runner', {})
+    lines = base.get('stdout_tail', '').splitlines()
+    category = checkpoint['category']
+    if category == 'original':
+        started = lines.count('BENCH_VALIDATED_INPUTS_START_OPERATION') == 1 and 'BENCH_OPERATION_DONE' not in lines
+    elif category == 'neighborhood':
+        started = (sum(line.startswith('KF_CHECK brep_valid ') for line in lines) >= 2
+                   and sum(line.startswith('KF_CHECK started ') for line in lines) == 1
+                   and not any(line.startswith('KF_CHECK completed ') for line in lines))
+    else:
+        return False
+    return (started and detail.get('protocol') == 'occt-checkpoint-v1'
+            and detail.get('status') == 'timeout' and detail.get('timed_out') is True
+            and detail.get('passed') is False and detail.get('oracle_ran') is False
+            and checkpoint['runner'] == 'draw_case_v1'
+            and opts.get('qualification_policy') == 'cpu_limit_regression_v1'
+            and opts.get('expected_baseline_signals') == [24]
+            and detail.get('driver_process_return_code') == 1 and detail.get('runner_process_return_code') == 0
+            and base.get('reason') == 'cpu_limit' and base.get('return_code') == -24
+            and base.get('timed_out') is True and base.get('test_done_marker') is False
+            and all(base.get(k) is False for k in ('infrastructure_tcl_error','occt_error_detected','tcl_error_detected'))
+            and not base.get('full_log_failure_detected'))
 
 
 def checkpoint_status(result: dict) -> str:

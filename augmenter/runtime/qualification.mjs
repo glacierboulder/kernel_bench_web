@@ -7,8 +7,10 @@ function performanceCpuLimit(b,contract) {
   const e=b.execution;
   return contract.qualification_policy==='cpu_limit_regression_v1' &&
     Array.isArray(contract.expected_baseline_signals) && contract.expected_baseline_signals.includes(24) &&
-    b.exit_code===2 && b.status==='oracle_incomplete' && e?.return_code===-24 &&
-    e.timed_out===false && e.test_done_marker===false && e.tcl_error_detected===false &&
+    b.exit_code===2 && e?.return_code===-24 &&
+    ((b.status==='oracle_incomplete' && e.timed_out===false && !e.reason) ||
+     (b.status==='timeout' && e.timed_out===true && e.reason==='cpu_limit')) &&
+    e.test_done_marker===false && e.tcl_error_detected===false &&
     e.infrastructure_tcl_error===false && e.occt_error_detected===false;
 }
 
@@ -35,7 +37,7 @@ export function qualificationPairMatches(b,f,contract) {
 }
 
 export function qualificationPairHasFailure(b,contract) {
-  return b.status==='geometry_fail'||
+  return b.status==='geometry_fail'||performanceCpuLimit(b,contract)||
     (b.status==='oracle_incomplete'&&b.execution?.return_code<0&&
      contract.expected_baseline_signals?.includes(-b.execution.return_code)===true);
 }
