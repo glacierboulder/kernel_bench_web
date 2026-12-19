@@ -295,8 +295,18 @@ def main() -> int:
                     return_code = proc.wait(timeout=args.timeout_seconds)
                 except subprocess.TimeoutExpired:
                     timed_out = True
-                    os.killpg(proc.pid, signal.SIGKILL)
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
                     return_code = proc.wait()
+                if timed_out:
+                    result["reason"] = "wall_timeout"
+                elif return_code == -signal.SIGXCPU:
+                    timed_out = True
+                    result["reason"] = "cpu_limit"
+                elif return_code < 0:
+                    result["reason"] = "signal"
                 elapsed = round(time.monotonic() - started, 3)
                 full_log_failed = scan_failures(stdout_file) or scan_failures(stderr_file)
                 errors = diagnostic_lines(stdout_file, stderr_file)

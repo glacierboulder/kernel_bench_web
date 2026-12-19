@@ -9,6 +9,7 @@ from pathlib import Path, PurePosixPath
 import resource
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -88,26 +89,104 @@ def _host_build_directory(directory: Path, build: Path, source: Path, work: Path
 
 def _limits(cpu: int, memory_gib: int):
     def apply():
-        resource.setrlimit(resource.RLIMIT_CORE,(0,0))
-        resource.setrlimit(resource.RLIMIT_CPU,(cpu,cpu+2))
-        resource.setrlimit(resource.RLIMIT_AS,(memory_gib*1024**3,memory_gib*1024**3))
+        for key, soft, hard in (
+            (resource.RLIMIT_CORE, 0, 0),
+            (resource.RLIMIT_CPU, cpu, cpu + 2),
+            (resource.RLIMIT_AS, memory_gib * 1024**3, memory_gib * 1024**3),
+        ):
+            inherited_soft, inherited_hard = resource.getrlimit(key)
+            if inherited_hard != resource.RLIM_INFINITY:
+                hard = min(hard, inherited_hard)
+            if inherited_soft != resource.RLIM_INFINITY:
+                soft = min(soft, inherited_soft)
+            resource.setrlimit(key, (min(soft, hard), hard))
     return apply
 
 
 def _run(argv: list[str], *, cwd: Path, timeout: int, cpu: int, memory_gib: int, env=None, output_limit=12000) -> dict:
-    started=time.monotonic()
+    started = time.monotonic()
+    # Compiler drivers spawn subprocesses. Bound the whole group on timeout
+    # and read only the requested tail, including partial binary diagnostics.
     try:
-        proc=subprocess.run(argv,cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
-                            text=True,timeout=timeout,check=False,env=env,
-                            preexec_fn=_limits(cpu,memory_gib))
-        output=proc.stdout[-output_limit:]
-        return {"return_code":proc.returncode,"elapsed_seconds":round(time.monotonic()-started,3),
-                "output_tail":output,"timed_out":False}
-    except subprocess.TimeoutExpired as exc:
-        value=exc.stdout or ""
-        if isinstance(value,bytes): value=value.decode("utf-8",errors="replace")
-        return {"return_code":None,"elapsed_seconds":round(time.monotonic()-started,3),
-                "output_tail":str(value)[-12000:],"timed_out":True}
+        with tempfile.TemporaryFile() as stream:
+            proc = subprocess.Popen(argv, cwd=cwd, stdout=stream, stderr=subprocess.STDOUT,
+                                    env=env, start_new_session=True, preexec_fn=_limits(cpu, memory_gib))
+            try:
+                code = proc.wait(timeout=timeout)
+                reason = "cpu_limit" if code == -signal.SIGXCPU else "signal" if code < 0 else None
+            except subprocess.TimeoutExpired:
+                reason = "wall_timeout"
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                code = proc.wait()
+            stream.seek(max(0, stream.seek(0, os.SEEK_END) - output_limit))
+            output = stream.read(output_limit).decode("utf-8", errors="replace")
+    except (OSError, subprocess.SubprocessError) as exc:
+        code, reason, output = None, "launch_error", str(exc)
+    result = {"return_code": None if reason == "wall_timeout" else code,
+              "elapsed_seconds": round(time.monotonic() - started, 3), "output_tail": output,
+              "timed_out": reason in {"wall_timeout", "cpu_limit"}}
+    if reason:
+        result.update(reason=reason, process_return_code=code)
+    return result
+
+
+def _execution_error(detail, message):
+    return dict(detail, protocol="occt-checkpoint-v1", passed=False, oracle_ran=False,
+                status="timeout" if detail.get("timed_out") else "runner_error", error=message)
+
+
+def _draw_result(process, checkpoint_id):
+    # Read the runner's verdict only after checking its own exit.
+    code = process["return_code"]
+    if process["timed_out"] or code not in (0, 1, 2, 3):
+        return _execution_error(process, "DRAW runner did not exit normally")
+    try:
+        payload = json.loads(process["output_tail"])
+    except json.JSONDecodeError:
+        payload = None
+    if not isinstance(payload, dict):
+        return _execution_error(process, "invalid DRAW runner JSON")
+    if payload.get("checkpoint_id", checkpoint_id) != checkpoint_id:
+        return _execution_error(process, "DRAW checkpoint identity mismatch")
+    if payload.get("schema_version") in {"bf-group2-staged-run-v1", "bf-group3-staged-run-v1"}:
+        inner = payload.get("process_return_code")
+        oracle, execution = payload.get("oracle"), payload.get("execution", {})
+        if not isinstance(oracle, dict) or not isinstance(execution, dict):
+            return _execution_error(process, "invalid staged DRAW record")
+        status = oracle.get("status")
+        if inner == 3 or payload.get("timed_out") or execution.get("timed_out"):
+            return _execution_error(dict(process, timed_out=True), "staged DRAW timeout")
+        measured = status in ("geometry_pass", "geometry_fail")
+        if (inner != code or not isinstance(status, str)
+                or measured and (code != int(status == "geometry_fail")
+                    or execution.get("oracle_ran", True) is not True
+                    or payload.get("draw_process_return_code", 0) != 0)):
+            return _execution_error(process, "staged DRAW verdict conflicts with execution")
+        passed = status == "geometry_pass"
+        return dict(protocol="occt-checkpoint-v1", checkpoint_id=checkpoint_id, status=status,
+                    return_code=inner, driver_process_return_code=code, passed=passed,
+                    oracle_ran=measured, test_done_marker=passed, timed_out=False,
+                    elapsed_seconds=payload.get("duration_seconds"), runner_record=payload)
+    if not isinstance(payload.get("test_done_marker"), bool):
+        return _execution_error(process, "DRAW verdict missing completion flag")
+    if payload.get("timed_out"):
+        return _execution_error(dict(process, timed_out=True), "DRAW timeout")
+    if not isinstance(payload.get("return_code"), int) or payload["return_code"] < 0:
+        return _execution_error(process, "invalid DRAW exit state")
+    if payload.get("test_done_marker") is True:
+        if code != 0 or payload["return_code"] != 0:
+            return _execution_error(process, "DRAW completion conflicts with exit state")
+        if payload.get("protocol") == "occt-checkpoint-v1" and not (
+                payload.get("status") == "geometry_pass" and payload.get("passed") is True
+                and payload.get("oracle_ran") is True):
+            return _execution_error(process, "DRAW completion conflicts with oracle")
+    elif payload.get("status") == "geometry_pass" or payload.get("passed") is True:
+        return _execution_error(process, "DRAW verdict missing completion")
+    payload["driver_process_return_code"] = code
+    return payload
 
 
 def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
@@ -146,24 +225,8 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
         # Trusted writable copy of the frozen suite; never supplied by the agent.
         env["BENCH_FROZEN_CASE_ROOT"] = str(case_root.resolve())
         detail=_run(command,cwd=case.parent,timeout=timeout+12,cpu=timeout+5,memory_gib=4,env=env,output_limit=2*1024*1024)
-        output=detail["output_tail"]
-        try:
-            payload=json.loads(output)
-        except json.JSONDecodeError:
-            payload=None
-        if payload is not None:
-            if payload.get("schema_version") in {"bf-group2-staged-run-v1", "bf-group3-staged-run-v1"}:
-                # These locked runners report the geometry oracle verdict in
-                # a staged record, rather than the legacy TEST_DONE envelope.
-                payload = {"return_code": payload.get("process_return_code"),
-                           "test_done_marker": payload.get("oracle", {}).get("status") == "geometry_pass",
-                           "timed_out": payload.get("process_return_code") == 3,
-                           "elapsed_seconds": payload.get("duration_seconds"),
-                           "runner_record": payload}
-            detail=payload
-        passed=(detail.get("return_code")==0 and bool(detail.get("test_done_marker"))
-                and not detail.get("timed_out"))
-        return {"passed":passed,"result":detail}
+        detail = _draw_result(detail, checkpoint["id"])
+        return {"passed": detail.get("test_done_marker") is True, "result": detail}
 
     if runner!="cpp_case_v1":
         raise ValueError("runner is not registered")
@@ -187,8 +250,8 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
                   f"-Wl,-rpath,{library_dir}",f"-Wl,-rpath-link,{library_dir}",str(case),*("-l"+name for name in libraries),
                   "-pthread","-o",str(executable)]
     compiled=_run(compile_argv,cwd=work,timeout=120,cpu=110,memory_gib=4)
-    if compiled["return_code"]!=0:
-        return {"passed":False,"phase":"compile","result":compiled}
+    if compiled["return_code"] != 0 or compiled.get("timed_out"):
+        return {"passed": False, "phase": "compile", "result": _execution_error(compiled, "C++ compilation failed")}
     runtime_env=None
     if legacy_layout or library_dir.is_dir():
         runtime_env=os.environ.copy()
@@ -197,6 +260,9 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
         ) if part)
     tested=_run([str(executable),*(str(item) for item in inputs)],cwd=case.parent,
                 timeout=timeout,cpu=max(2,timeout-3),memory_gib=2,env=runtime_env)
+    if tested["timed_out"] or tested["return_code"] is None or tested["return_code"] < 0:
+        return {"passed": False, "phase": "run", "compile": compiled,
+                "result": _execution_error(tested, "C++ test did not exit normally")}
     markers=options.get("stdout_contains",["TEST_DONE"])
     passed=(tested["return_code"]==0 and not tested["timed_out"]
             and all(marker in tested["output_tail"] for marker in markers))
@@ -236,8 +302,7 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
             and tested["return_code"] == 1
             and re.search(r"(?:^|\s)verdict=(?:geometry_)?fail(?:\s|$)", tested["output_tail"], re.I))
     )
-    status = ("timeout" if tested["timed_out"] else "geometry_pass" if passed
-              else "geometry_fail" if explicit_failure else "oracle_incomplete")
+    status = "geometry_pass" if passed else "geometry_fail" if explicit_failure else "oracle_incomplete"
     tested.update(protocol="occt-checkpoint-v1", status=status, passed=passed,
                   oracle_ran=status in {"geometry_pass", "geometry_fail"})
     return {"passed":passed,"compile":compiled,"result":tested}
@@ -247,9 +312,10 @@ def checkpoint_status(result: dict) -> str:
     """Keep completed geometric rejection separate from execution failures."""
     detail=result.get('result',{})
     if detail.get('protocol')=='occt-checkpoint-v1':
-        if result.get('passed') is True and detail.get('oracle_ran') is True: return 'passed'
         status=detail.get('status')
         if detail.get('timed_out') or status=='timeout': return 'timeout'
+        if status == 'geometry_pass' and detail.get('oracle_ran') is True and detail.get('passed') is True and result.get('passed') is True:
+            return 'passed'
         if status=='geometry_fail' and detail.get('oracle_ran') is True: return 'failed'
         if status=='inconclusive': return 'inconclusive'
         if status=='not_run': return 'not_run'

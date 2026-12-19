@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from backend.suite_driver import _execute
+from backend.suite_driver import _execute, checkpoint_status
 
 
 class SuiteDriverTests(unittest.TestCase):
@@ -19,7 +19,7 @@ class SuiteDriverTests(unittest.TestCase):
                 (entry / kind / name).symlink_to("/workspace/build/" + name)
             (root / "case.tcl").write_text("puts TEST_DONE")
             cp = dict(id="cached", runner="draw_case_v1", case="case.tcl", timeout_seconds=30)
-            with patch("backend.suite_driver._run", return_value={"output_tail": "{}"}) as run:
+            with patch("backend.suite_driver._run", return_value={"output_tail": "{}", "return_code": 0, "timed_out": False}) as run:
                 _execute(cp, case_root=root, build=build, source=root, work=root, draw_runner=root / "runner")
             cmd = run.call_args.args[0]
             view = Path(cmd[cmd.index("--build-dir") + 1]) / "lin64/gcc"
@@ -35,14 +35,14 @@ class SuiteDriverTests(unittest.TestCase):
                     'timeout_seconds': 20, 'oracle': 'draw_test_done_v1'}
             record = {'return_code': 0, 'timed_out': False, 'test_done_marker': True}
             import json
-            with patch('backend.suite_driver._run', return_value={'output_tail': json.dumps(record)}) as runner:
+            with patch('backend.suite_driver._run', return_value={'output_tail': json.dumps(record), 'return_code': 0, 'timed_out': False}) as runner:
                 result = _execute(spec, case_root=root, build=root, source=root,
                                   work=root, draw_runner=root / 'runner.py')
             self.assertTrue(result['passed'])
             self.assertIn('--completion-only', runner.call_args.args[0])
 
             spec['runner_options'] = {'expected_assertion_ids': ['geometry']}
-            with patch('backend.suite_driver._run', return_value={'output_tail': json.dumps(record)}) as runner:
+            with patch('backend.suite_driver._run', return_value={'output_tail': json.dumps(record), 'return_code': 0, 'timed_out': False}) as runner:
                 _execute(spec, case_root=root, build=root, source=root,
                          work=root, draw_runner=root / 'runner.py')
             self.assertNotIn('--completion-only', runner.call_args.args[0])
@@ -164,6 +164,7 @@ class SuiteDriverTests(unittest.TestCase):
                                               work=root, draw_runner=root / "runner.py")
                         self.assertEqual(result["passed"], status == "geometry_pass")
                         self.assertEqual(result["result"]["runner_record"], record)
+                        self.assertEqual(checkpoint_status(result), ("passed", "failed", "not_run")[code])
 
     def test_writable_bundle_preserves_frozen_files_and_hidden_helpers(self):
         from backend.suite_driver import _writable_case_root

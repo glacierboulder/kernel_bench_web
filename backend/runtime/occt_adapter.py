@@ -11,6 +11,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
+import signal
 import subprocess
 import sys
 
@@ -83,19 +84,33 @@ def _normalize(raw,process_code,route):
     # Preserve raw evidence and the original verdict. Never treat return code 0
     # or mere process completion as a successful geometric oracle.
     staged=raw.get('schema_version') in {'bf-group2-staged-run-v1','bf-group3-staged-run-v1'}
-    oracle_status=raw.get('oracle',{}).get('status') if staged else raw.get('status')
-    code=raw.get('process_return_code') if staged else raw.get('return_code')
-    timeout=bool(raw.get('timed_out')) or oracle_status in {'timeout','timeout_unmeasured'} or (staged and code==3)
-    passed=(process_code==0 and not timeout and
-            (oracle_status=='geometry_pass' if staged else raw.get('passed',raw.get('test_done_marker',False)) is True and code==0))
-    if oracle_status=='inconclusive':
+    oracle = raw.get('oracle') if staged else raw
+    execution = raw.get('execution', {}) if staged else raw
+    if not isinstance(oracle, dict) or not isinstance(execution, dict):
+        raise ValueError('invalid staged DRAW record')
+    oracle_status = oracle.get('status')
+    code = raw.get('process_return_code') if staged else raw.get('return_code')
+    timeout = (bool(raw.get('timed_out') or execution.get('timed_out'))
+               or oracle_status in ('timeout', 'timeout_unmeasured') or (staged and code == 3))
+    measured = oracle_status in ('geometry_pass', 'geometry_fail')
+    conflict = (raw.get('checkpoint_id', route['checkpoint_id']) != route['checkpoint_id']
+                or isinstance(code, int) and code < 0
+                or measured and execution.get('oracle_ran', True) is not True
+                or staged and (process_code != code or measured and (
+                    code != int(oracle_status == 'geometry_fail') or raw.get('draw_process_return_code', 0) != 0)))
+    marker = oracle_status == 'geometry_pass' if staged else raw.get('passed', raw.get('test_done_marker'))
+    passed = process_code == 0 and code == 0 and not timeout and marker is True
+    if timeout:
+        ran=False;status='timeout'
+    elif conflict or process_code < 0 or raw.get('error'):
+        ran=False;status='runner_error';passed=False
+    elif oracle_status=='inconclusive':
         ran=False;status='inconclusive'
-    elif oracle_status in {'geometry_pass','geometry_fail'}:
-        ran=True;status=oracle_status if not passed else 'geometry_pass'
-        if status=='geometry_pass' and not passed:status='runner_error';ran=False
-    elif timeout:ran=False;status='timeout'
-    elif raw.get('error') or oracle_status in {'runner_error','oracle_incomplete','runtime_error','not_run'}:
-        ran=False;status=oracle_status or 'runner_error'
+    elif measured:
+        ran = passed if oracle_status == 'geometry_pass' else marker is not True
+        status = oracle_status if ran else 'runner_error'
+    elif oracle_status in {'runner_error','oracle_incomplete','runtime_error','not_run'}:
+        ran=False;status=oracle_status
     elif staged:
         ran=False;status='not_run'
     else:
@@ -103,6 +118,7 @@ def _normalize(raw,process_code,route):
         # after validating their oracle. Their failure diagnostics remain raw.
         ran=passed or (raw.get('oracle_summary_found') is True and not raw.get('tcl_error_detected'))
         status='geometry_pass' if passed else 'geometry_fail' if ran else 'oracle_incomplete'
+    passed = passed and status == 'geometry_pass'
     return {'protocol':PROTOCOL,'checkpoint_id':route['checkpoint_id'],'category':route['category'],
             'passed':passed,'status':status,'oracle_ran':ran,'return_code':0 if passed else 1,
             'oracle_scope':raw.get('oracle_scope'),
@@ -118,6 +134,7 @@ def main():
     p.add_argument('--address-space-gib',type=int,default=4)
     p.add_argument('--completion-only', action='store_true')
     a=p.parse_args()
+    r=None
     try:
         if not 1<=a.timeout_seconds<=3600 or not 1<=a.cpu_limit_seconds<=3600 or not 1<=a.address_space_gib<=32:
             raise ValueError('runtime limits out of range')
@@ -140,9 +157,21 @@ def main():
         env['DRAWHOME']=str(resources/'DrawResources')
         env['CSF_DrawPluginDefaults']=str(resources/'DrawResources')
         env['CSF_OCCTResourcePath']=str(resources)
-        proc=subprocess.run(argv,cwd=a.case_dir,env=env,text=True,capture_output=True,timeout=a.timeout_seconds+8)
-        raw=json.loads(proc.stdout)
-        if engine['kind']=='assertions':
+        proc=subprocess.run(argv,cwd=a.case_dir,env=env,text=True,errors='replace',capture_output=True,timeout=a.timeout_seconds+8)
+        if proc.returncode < 0:
+            raw={'passed':False,'error':'engine terminated by signal',
+                 'timed_out':proc.returncode == -signal.SIGXCPU,'stdout_tail':proc.stdout[-12000:],
+                 'stderr_tail':proc.stderr[-12000:]}
+        else:
+            try:
+                raw=json.loads(proc.stdout)
+                if not isinstance(raw,dict):
+                    raise ValueError('runner did not return an object')
+            except ValueError as error:
+                raw={'passed':False,'error':str(error),'stdout_tail':proc.stdout[-12000:],
+                     'stderr_tail':proc.stderr[-12000:]}
+
+        if engine['kind']=='assertions' and not raw.get('error'):
             path=_assets()/'unified_runtime/assertion_oracle.py'
             spec=importlib.util.spec_from_file_location('occt_assertion_oracle',path)
             module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
@@ -151,11 +180,18 @@ def main():
             raw=module.apply_pending_requirements(raw,r)
             raw['return_code']=0 if raw['passed'] else 1
         out=_normalize(raw,proc.returncode,r)
-        out.update(case_sha256=r['case_sha256'],adapter_sha256=_sha(Path(__file__)))
-    except subprocess.TimeoutExpired:
+        if proc.stderr:
+            out['runner_stderr_tail']=proc.stderr[-12000:]
+    except subprocess.TimeoutExpired as error:
         out={'protocol':PROTOCOL,'passed':False,'status':'timeout','oracle_ran':False,'return_code':1,'test_done_marker':False,'timed_out':True}
+        for name, data in (('stdout',error.stdout),('stderr',error.stderr)):
+            if data:
+                out['runner_'+name+'_tail']=data[-12000:].decode(errors='replace')
     except (OSError,ValueError,KeyError,ImportError) as exc:
         out={'protocol':PROTOCOL,'passed':False,'status':'runner_error','oracle_ran':False,'return_code':1,'test_done_marker':False,'timed_out':False,'error':str(exc)}
+    if r is not None:
+        out.update(checkpoint_id=r['checkpoint_id'],category=r['category'],case_sha256=r['case_sha256'],
+                   adapter_sha256=_sha(Path(__file__)))
     print(json.dumps(out,ensure_ascii=False))
     return 0 if out['passed'] else 1
 
