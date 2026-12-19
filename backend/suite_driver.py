@@ -224,8 +224,9 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
                    output.splitlines().count("KF_CPP_COMPLETE")==1 and
                    all(item["status"]!="unknown" for item in assertions))
         status=("geometry_pass" if all(item["status"]=="pass" for item in assertions) else "geometry_fail") if completed else "oracle_incomplete"
-        tested.update(protocol="occt-checkpoint-v1",status=status,oracle_ran=completed,assertions=assertions)
-        return {"passed":status=="geometry_pass","compile":compiled,"result":tested}
+        passed=status=="geometry_pass"
+        tested.update(protocol="occt-checkpoint-v1",status=status,passed=passed,oracle_ran=completed,assertions=assertions)
+        return {"passed":passed,"compile":compiled,"result":tested}
     explicit_failure = (
         tested["return_code"] in options.get("failure_exit_codes", [])
         or (tested["return_code"] == 1 and "pass=1" in markers

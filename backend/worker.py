@@ -498,7 +498,7 @@ def main():
                 event(item['id'],'interrupted','Worker 重启；保留会话，不自动重新调用模型')
         request_limit = cumulative_request_limit(options.request_limit)
         if options.first:
-            task_id = options.task_id or 'occt_boolean_single_544'
+            task_id = options.task_id or 'occt_boolean_single_544_v2'
             task=next(t for t in rows('tasks') if t['id']==task_id)
             agent=dict(id='dsh-flash-v1',name='DSH · DeepSeek V4.1 Flash',adapter='dsh',model=MODEL,timeout_minutes=30)
             with db() as conn:

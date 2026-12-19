@@ -47,6 +47,25 @@ class SuiteDriverTests(unittest.TestCase):
                          work=root, draw_runner=root / 'runner.py')
             self.assertNotIn('--completion-only', runner.call_args.args[0])
 
+    def test_cpp_observation_verdict_is_consistent_at_both_levels(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "case.cxx").touch()
+            spec = dict(id="cpp", runner="cpp_case_v1", case="case.cxx", timeout_seconds=20,
+                        runner_options={"observations": [{"name": "valid", "expected": True}]})
+            for value, status in (("true", "geometry_pass"), ("false", "geometry_fail"),
+                                  ("missing", "oracle_incomplete")):
+                output = ("KF_CPP_INPUT_VALID true\nKF_CPP_OBSERVATION valid " + value +
+                          "\nKF_CPP_COMPLETE\nTEST_DONE")
+                with self.subTest(value=value), patch("backend.suite_driver._run", side_effect=[
+                    {"return_code": 0}, {"return_code": 0, "output_tail": output, "timed_out": False}
+                ]):
+                    detail = _execute(spec, case_root=root, build=root, source=root, work=root, draw_runner=None)
+                    self.assertEqual(detail["result"]["status"], status)
+                    self.assertIs(detail["result"]["oracle_ran"], status != "oracle_incomplete")
+                    self.assertIs(detail["passed"], status == "geometry_pass")
+                    self.assertIs(detail["result"]["passed"], detail["passed"])
+
     def test_native_cpp_oracle_requires_a_recognizable_result(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -23,8 +23,8 @@ class CatalogContractTests(unittest.TestCase):
         archive = validate_bundle(BUNDLE, archive=True)
         self.assertEqual(len(archive["groups"]), 11)
         self.assertIn(("NG-04R-v2","1"),archive["groups"])
-        task=public_task(bundle,bundle["groups"][("occt_boolean_single_544","1")])
-        self.assertEqual(task["evaluation_suite"],{"id":"occt-single-544","version":"1"})
+        task=public_task(bundle,bundle["groups"][("occt_boolean_single_544_v2","1")])
+        self.assertEqual(task["evaluation_suite"],{"id":"occt-single-544","version":"2"})
         serialized=json.dumps(task,ensure_ascii=False).lower()
         self.assertNotIn("hidden_issue_506",serialized)
         self.assertNotIn("evaluator_path",serialized)
@@ -162,7 +162,7 @@ class CatalogContractTests(unittest.TestCase):
         catalog_path=root/"catalog.json"
         catalog=json.loads(catalog_path.read_text())
         catalog["groups"].append({
-            "id":"occt_boolean_single_544","version":"2",
+            "id":"occt_boolean_single_544_v2","version":"2",
             "path":"issues/occt-544/1/group2.json"
         })
         second=root/"issues/occt-544/1/group2.json"
@@ -188,7 +188,7 @@ class CatalogContractTests(unittest.TestCase):
         suite=json.loads(suite_path.read_text())
         suite["checkpoints"][0].setdefault("runner_options",{})["expected_baseline_signals"]=[24]
         suite_path.write_text(json.dumps(suite))
-        self.assertIn(("occt-single-544","1"),validate_bundle(root)["suites"])
+        self.assertIn(("occt-single-544","2"),validate_bundle(root)["suites"])
         suite["checkpoints"][0]["runner_options"]["expected_baseline_signals"]=[0]
         suite_path.write_text(json.dumps(suite))
         with self.assertRaisesRegex(CatalogError,"expected_baseline_signals"):
@@ -225,7 +225,7 @@ class CatalogContractTests(unittest.TestCase):
             connection=sqlite3.connect(Path(data_dir)/"bench.sqlite3")
             try:
                 original_payload=connection.execute("select payload from tasks where id=? and version=?",
-                    ("occt_boolean_single_544","1")).fetchone()[0]
+                    ("occt_boolean_single_544_v2","1")).fetchone()[0]
             finally:
                 connection.close()
 
@@ -240,7 +240,7 @@ class CatalogContractTests(unittest.TestCase):
             connection=sqlite3.connect(Path(data_dir)/"bench.sqlite3")
             try:
                 row=connection.execute("select payload from tasks where id=? and version=?",
-                                       ("occt_boolean_single_544","1")).fetchone()
+                                       ("occt_boolean_single_544_v2","1")).fetchone()
             finally:
                 connection.close()
             self.assertIsNotNone(row)

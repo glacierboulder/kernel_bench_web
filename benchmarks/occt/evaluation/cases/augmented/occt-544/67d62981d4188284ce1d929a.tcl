@@ -15,10 +15,13 @@ set err [file join $dir child_h0p5_wbody_18_dz0p5_p(0,_0,_0)_btNone_brNone_sw0.s
 file delete -force $out $valid $log $err $child
 set fh [open $child w]
 puts $fh {pload TOPTEST}
+aug_child_start $fh
 puts $fh {restore $::aug_inputs/public/solid.brep body}
 puts $fh {explode body W}
 puts $fh {mkplane f body_18}
 puts $fh {prism p f 0 0 0.5}
+puts $fh {if {![isdraw body] || ![isdraw p]} {error CHILD_INPUT_MISSING}}
+puts $fh {puts CHILD_INPUT_READY}
 puts $fh {bclearobjects}
 puts $fh {bcleartools}
 puts $fh {baddobjects p}
@@ -28,12 +31,10 @@ puts $fh {bsimplify -f 1}
 puts $fh {bapibop res 1}
 puts $fh {set out [file join $::env(KERNFORGE_DRAW_OUTPUT) child_h0p5_wbody_18_dz0p5_p(0,_0,_0)_btNone_brNone_sw0.brep]}
 puts $fh {set valid [file join $::env(KERNFORGE_DRAW_OUTPUT) child_h0p5_wbody_18_dz0p5_p(0,_0,_0)_btNone_brNone_sw0.valid]}
-puts $fh {bsave res $out}
-puts $fh {if {[string match {*This shape seems to be valid*} [checkshape res]]} {set vf [open $valid w]; puts $vf 1; close $vf}}
-puts $fh {puts CHILD_DONE}
+aug_child_finish $fh res
 close $fh
 kf_run_script res {p body} {
-  set rc [catch {exec timeout 4 [info nameofexecutable] -b -f $child > $log 2> $err} msg]
+  aug_run_child $child $log $err
   if {[file isfile $out] && [file size $out] > 0} {set exists true} else {set exists false}
   if {[file isfile $valid] && [file size $valid] > 0} {set good true} else {set good false}
 }

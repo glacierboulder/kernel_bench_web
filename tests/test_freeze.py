@@ -46,7 +46,7 @@ class FreezeTests(unittest.TestCase):
 
     def test_catalog_task_freezes_public_and_supervisor_materials(self):
         bundle=validate_bundle(SETTINGS.benchmark_root)
-        group=bundle["groups"][("occt_boolean_single_544","1")]
+        group=bundle["groups"][("occt_boolean_single_544_v2","1")]
         task=public_task(bundle,group)
         cached=SETTINGS.cache_dir/"sources"/group["source_id"]
         if not (cached/"source.json").is_file():
@@ -68,17 +68,17 @@ class FreezeTests(unittest.TestCase):
             catalog_path=root/"catalog.json"
             catalog=json.loads(catalog_path.read_text(encoding="utf-8"))
             original=next(item for item in catalog["evaluation_suites"]
-                          if item["id"]=="occt-single-544" and item["version"]=="1")
+                          if item["id"]=="occt-single-544" and item["version"]=="2")
             suite=json.loads((root/original["path"]).read_text(encoding="utf-8"))
-            version_two={**suite,"version":"2","checkpoints":[
+            version_three={**suite,"version":"3","checkpoints":[
                 *suite["checkpoints"],
                 {**suite["checkpoints"][0],"id":"neighborhood-fixture",
                  "category":"neighborhood","required":False},
             ]}
-            target=Path("issues/occt-544/1/suite2.json")
+            target=Path("issues/occt-544/1/suite3.json")
             (root/target).parent.mkdir(parents=True,exist_ok=True)
-            (root/target).write_text(json.dumps(version_two,indent=2)+"\n",encoding="utf-8")
-            catalog["evaluation_suites"].append({"id":"occt-single-544","version":"2","path":target.as_posix()})
+            (root/target).write_text(json.dumps(version_three,indent=2)+"\n",encoding="utf-8")
+            catalog["evaluation_suites"].append({"id":"occt-single-544","version":"3","path":target.as_posix()})
             catalog_path.write_text(json.dumps(catalog,indent=2)+"\n",encoding="utf-8")
 
             # Suite selection is independent of any installed OCCT cache.
@@ -96,18 +96,18 @@ class FreezeTests(unittest.TestCase):
                 "commit": source["commit"], "tree_sha256": source["materialized_tree_sha256"],
                 "verification_status": "verified_git"}))
             bundle=validate_bundle(root)
-            group=bundle["groups"][("occt_boolean_single_544","1")]
+            group=bundle["groups"][("occt_boolean_single_544_v2","1")]
             task=public_task(bundle,group)
             with patch("backend.freeze.SETTINGS",replace(SETTINGS,benchmark_root=root,cache_dir=cache)):
                 result=freeze_catalog_task(task,Path(directory)/"run",
-                    suite_override={"id":"occt-single-544","version":"2"})
+                    suite_override={"id":"occt-single-544","version":"3"})
             snapshot=Path(directory)/"run/benchmark-snapshot"
             frozen=json.loads((snapshot/"suite.json").read_text(encoding="utf-8"))
-            self.assertEqual(result["suite_version"],"2")
-            self.assertEqual(frozen["version"],"2")
+            self.assertEqual(result["suite_version"],"3")
+            self.assertEqual(frozen["version"],"3")
             self.assertEqual(frozen["checkpoints"][-1]["category"],"neighborhood")
-            self.assertEqual(bundle["groups"][(group["id"],group["version"])]["evaluation_suite"]["version"],"1")
-            self.assertEqual(json.loads((root/original["path"]).read_text())["version"],"1")
+            self.assertEqual(bundle["groups"][(group["id"],group["version"])]["evaluation_suite"]["version"],"2")
+            self.assertEqual(json.loads((root/original["path"]).read_text())["version"],"2")
 
     def test_mantis_catalog_paths_alias_to_locked_dispatch_routes(self):
         bundle=validate_bundle(SETTINGS.benchmark_root)

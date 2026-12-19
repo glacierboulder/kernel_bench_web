@@ -48,3 +48,11 @@ python -m augmenter check-suite "$RUN" "$ISSUE" \
 2. 记录 original 的缺陷、neighborhood 的变化维度与适用的 regression 对照。按[统一运行时](unified-occt-runtime.md)核对 DRAW 或 C++ 路由。对候选检查点复核输入合法性、独立 B/F 结果、标准重放和原生重放。
 3. 先用 `python3 -m backend.catalog` 验证清单。更新题库后用 `python3 -m backend.dataset --write` 重建逐题摘要并审阅差异。若修改了已登记归档推导的材料，同步审查导入逻辑和原始证据。仅改自动生成的 Tcl 会在下次核对时产生偏差。
 4. 按[协作与验收](contributing.md)复查并交接。说明仍未复现的结果、共享改动影响的题和实际验证的环境。仅修文档或增强控制器时无需重写数据集锁。
+
+### occt-544 子进程修订
+
+题目和公开材料保持 `occt-544@1`。旧默认任务 `occt_boolean_single_544@1` 和套件 `occt-single-544@1` 可在提交 `1d1c5615` 查阅。新版默认任务 `occt_boolean_single_544_v2@1` 选择 `occt-single-544@2`。按 issue ID 重新导出新评测，旧运行继续使用原快照，勿把旧任务 ID 重定向到新判据。
+
+八例子 DRAW 由导入器传入 Tcl 路径，保留原 4 秒限额。日志记录退出原因、用时和两条输出流的尾部。只有子进程正常退出且依次确认输入、求解和检查完成后，才允许判定结果有效性。超时、缺输入、无结果、落盘或检查异常都不能证明几何失败。用 `python3 scripts/integrate_verified.py` 核对原归档到脚本的转换，用 `python3 -m backend.dataset` 复核冻结摘要。共享驱动也参与每题摘要，更新驱动后须重新导出题池。
+
+本地诊断使用锁定基线 3e80fad1779e 的已有 DRAW 构建，八例均加载输入后触发 4 秒超时。将题库参考补丁涉及的 ShapeUpgrade_UnifySameDomain.cxx 单独编译成动态库，预加载到同一构建后，八例均完成、16 条断言通过。该对照仅验证执行路径，未重建完整参考版本，不据此改写历史归档或评分。

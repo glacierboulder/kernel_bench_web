@@ -31,7 +31,7 @@ def validate_base_result(base:dict, route:dict)->dict:
     elif (contract_valid and base.get('return_code')==0 and not base.get('timed_out')
           and not base.get('tcl_error_detected') and base.get('occt_error_detected') and expected_error_seen):
         status='geometry_fail'
-    elif base.get('timed_out'): status='timeout_unmeasured'
+    elif base.get('timed_out') or 'AUG_CHILD_TIMEOUT' in stdout.splitlines(): status='timeout_unmeasured'
     elif base.get('tcl_error_detected'): status='runner_error'
     elif base.get('occt_error_detected'): status='runtime_error'
     elif not structural: status='oracle_incomplete'

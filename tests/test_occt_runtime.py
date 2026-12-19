@@ -120,7 +120,7 @@ class DataOnlyAuthoringTests(unittest.TestCase):
         from backend.runtime.public_draw import evaluate_output
         root = ROOT / 'benchmarks/occt'
         bundle = validate_bundle(root)
-        group = next(g for g in bundle['groups'].values() if g['id'] == 'occt_boolean_single_544')
+        group = next(g for g in bundle['groups'].values() if g['id'] == 'occt_boolean_single_544_v2')
         suite = bundle['suites'][(group['evaluation_suite']['id'], group['evaluation_suite']['version'])]
         self.assertEqual(configuration(root, suite)['checkpoints']['visible_issue_544']['engine']['kind'], 'completion')
         complete = evaluate_output(0, False, 'TEST_DONE issue=544\n', '', completion_only=True)

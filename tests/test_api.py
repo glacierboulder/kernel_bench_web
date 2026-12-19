@@ -65,7 +65,7 @@ class ApiTests(unittest.TestCase):
         for task in current:
             self.assertEqual(len(task['issues']), 1)
             self.assertNotIn('readme', task)
-        single = next(t for t in current if t['id'] == 'occt_boolean_single_544')
+        single = next(t for t in current if t['id'] == 'occt_boolean_single_544_v2')
         self.assertEqual(single['issues'][0]['id'], 'occt-544')
         self.assertTrue(single['has_hidden_checks'])
         a = self.request('/api/agents', {'name':'测试 DSH', 'adapter':'dsh', 'model':'test', 'timeout_minutes':30})
@@ -91,7 +91,7 @@ class ApiTests(unittest.TestCase):
         try:
             state = self.request('/api/state')
             self.assertTrue(state['execution_enabled'])
-            task = next(t for t in state['tasks'] if t['id']=='occt_boolean_single_544')
+            task = next(t for t in state['tasks'] if t['id']=='occt_boolean_single_544_v2')
             run = self.request('/api/runs', dict(task_id=task['id'],task_version=task['version'],agent_id='dsh-default',mode='live'))
             self.assertEqual(run['status'],'queued')
             self.assertEqual(run['mode'],'live')

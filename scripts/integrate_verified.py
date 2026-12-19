@@ -99,6 +99,24 @@ def bind_draw_files(body, files, sample, directory, filename, add):
     return body, settings
 
 
+def bind_544_child(body, key):
+    """Adapt the archived child script while keeping its geometry commands intact."""
+    result = "u" if "puts $fh {bsave u $out}" in body else "res"
+    solver = "bfuse r p body" if result == "u" else "bclearobjects"
+    start = "puts $fh {pload TOPTEST}"
+    ready = "puts $fh {" + solver + "}"
+    save = "puts $fh {bsave " + result + " $out}"
+    done = "puts $fh {puts CHILD_DONE}"
+    run = "  set rc [catch {exec timeout 4 [info nameofexecutable] -b -f $child > $log 2> $err} msg]"
+    require(all(body.count(line) == 1 for line in (start, ready, save, done, run)), key)
+    body = body.replace(start, start + "\naug_child_start $fh")
+    body = body.replace(ready, """puts $fh {if {![isdraw body] || ![isdraw p]} {error CHILD_INPUT_MISSING}}
+puts $fh {puts CHILD_INPUT_READY}
+""" + ready)
+    body = body[:body.index(save)] + "aug_child_finish $fh " + result + body[body.index(done) + len(done):]
+    return body.replace(run, "  aug_run_child $child $log $err")
+
+
 def promote(item, row, outputs, bench=BENCH):
     issue = item["issue_id"]
     suite_path = bench / row["suite"]
@@ -144,7 +162,10 @@ def promote(item, row, outputs, bench=BENCH):
             assertions = "evaluation/cases/single20/assertions.tcl"
             if assertions not in support:
                 support.append(assertions)
-            add(directory + "/runner.tcl", RUNNER.encode())
+            runner = RUNNER
+            if issue == "occt-544":
+                runner += (PROJECT / "augmenter/occt-544-child.tcl").read_text()
+            add(directory + "/runner.tcl", runner.encode())
             add(directory + "/draw-checks.tcl", files["shared/tools/draw-checks.tcl"])
             body = source.decode()
             public = f"/workspace/input/assets/members/{issue}/"
@@ -160,6 +181,8 @@ def promote(item, row, outputs, bench=BENCH):
                     if material not in support:
                         support.append(material)
                 body = body.replace(public, "$::aug_inputs/")
+            if issue == "occt-544":
+                body = bind_544_child(body, key)
             body, bindings = bind_draw_files(body, files, key, directory, filename, add)
             # Preserve the exact historical wrapper in already frozen cases.
             parts = (Path(row["issue"]).parent.parts if item["phase"] == "standalone" else
