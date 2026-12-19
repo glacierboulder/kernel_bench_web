@@ -166,6 +166,13 @@ def promote(item, row, outputs, bench=BENCH):
                 name = path.removeprefix("shared/public/assets/public-original/cases/")
                 require(resolve_relative(bench, name).read_bytes() == files[path], key)
                 inputs.append(name)
+            # These archived programs also searched the generator workspace.
+            # The native evaluator supplies the same solid explicitly via argv.
+            if issue == "occt-28366" and not inputs:
+                material = "evaluation/cases/occt-28366/fuselage-derived.brep"
+                require(resolve_relative(bench, material).read_bytes() ==
+                        files["shared/public/assets/public-original/cases/" + material], key)
+                inputs.append(material)
             options["inputs"] = inputs
             cp["case"] = f"{directory}/{filename}.cpp"
         else:
@@ -214,6 +221,9 @@ def promote(item, row, outputs, bench=BENCH):
             cp["case"] = f"{directory}/{filename}.tcl"
             cp["runner_options"] = {"case_timeout_seconds": 150,
                                     "expected_assertion_ids": [i["name"] for i in test["observations"]]}
+            if issue == "occt-544":
+                cp["runner_options"].update(qualification_policy="cpu_limit_regression_v1",
+                                            expected_baseline_signals=[24])
             if test.get("performance_checkpoint_id"):
                 original = existing[test["performance_checkpoint_id"]]
                 cp["runner_options"].update({k: original["runner_options"][k] for k in

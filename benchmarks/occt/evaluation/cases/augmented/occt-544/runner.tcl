@@ -44,7 +44,7 @@ proc aug_child_finish {fh result} {
 }
 proc aug_run_child {child log err} {
     set start [clock milliseconds]
-    set rc [catch {exec timeout 4 [info nameofexecutable] -b -f $child > $log 2> $err} msg opts]
+    set rc [catch {exec timeout 7 prlimit --cpu=4:5 -- [info nameofexecutable] -b -f $child > $log 2> $err} msg opts]
     set code [expr {$rc ? [dict get $opts -errorcode] : "OK"}]
     puts "AUG_CHILD exit=$code elapsed_ms=[expr {[clock milliseconds] - $start}]"
     foreach stream {stdout stderr} path [list $log $err] {
@@ -60,6 +60,13 @@ proc aug_run_child {child log err} {
         if {$stream eq "stdout"} {set lines [split $data \n]}
     }
     if {$rc} {
+        if {[lindex $code 0] eq "CHILDKILLED" && [lindex $code 2] eq "SIGXCPU"
+                && [lsearch -exact $lines CHILD_INPUT_READY] >= 0
+                && [lsearch -exact $lines CHILD_SOLVED] < 0} {
+            puts AUG_CHILD_CPU_LIMIT
+            flush stdout
+            exit 0
+        }
         if {[lindex $code 0] eq "CHILDSTATUS" && [lindex $code 2] == 124} {
             puts AUG_CHILD_TIMEOUT
         }

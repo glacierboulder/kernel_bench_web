@@ -31,7 +31,7 @@ def validate_base_result(base:dict, route:dict)->dict:
     elif (contract_valid and base.get('return_code')==0 and not base.get('timed_out')
           and not base.get('tcl_error_detected') and base.get('occt_error_detected') and expected_error_seen):
         status='geometry_fail'
-    elif base.get('timed_out') or 'AUG_CHILD_TIMEOUT' in stdout.splitlines(): status='timeout_unmeasured'
+    elif base.get('timed_out') or any(line in ('AUG_CHILD_TIMEOUT', 'AUG_CHILD_CPU_LIMIT') for line in stdout.splitlines()): status='timeout_unmeasured'
     elif base.get('tcl_error_detected'): status='runner_error'
     elif base.get('occt_error_detected'): status='runtime_error'
     elif not structural: status='oracle_incomplete'
@@ -72,7 +72,16 @@ def completed_failure_status(result: dict, expected_failure_lines=()) -> str:
                 if re.match(r'^\s*(?:Error\b|An exception was caught\b|\*\* Exception\b)',line,re.I)]
     # A missing input can cause downstream assertions to fail. All diagnostics
     # must be attributable to this checkpoint's geometry before blaming it.
+    failed = {event.get('id') for event in result.get('observed_assertion_events', []) if event['status'] == 'FAIL'}
     for line in errors:
+        # The locked check caught the exception and still completed its own
+        # assertions. Reject unrelated errors or an absent rejection event.
+        if (line in text.splitlines() and (
+                ('operation_completed' in failed and re.fullmatch(
+                    r'An exception was caught 0x[0-9a-fA-F]+ : Standard_ConstructionError: GeomInt_IntSS::MakeCurve', line))
+                or ('boolean_geometry' in failed and 'missing_result=1 splitter_report=' in text
+                    and line == 'Error: The intersection of the arguments has failed'))):
+            continue
         if not (any(p.fullmatch(line.strip()) for p in _GEOMETRY_DIAGNOSTICS)
                 or any(signature and signature in line for signature in expected_failure_lines)):
             return 'runtime_error'

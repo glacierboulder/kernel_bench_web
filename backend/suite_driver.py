@@ -318,10 +318,12 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
 def cpu_regression(checkpoint, detail):
     """Only accept declared B CPU exhaustion after the checked DRAW operands."""
     opts = checkpoint.get('runner_options', {})
-    base = detail.get('raw_result', {}).get('base_runner', {})
+    raw = detail.get('raw_result', {})
+    base = raw.get('base_runner', raw)
     lines = base.get('stdout_tail', '').splitlines()
     category = checkpoint['category']
-    if category == 'original':
+    if category == 'original' or (category == 'neighborhood' and checkpoint.get('issue_id') == 'occt-24161'
+                                  and checkpoint['id'] in ('rotate', 'shift')):
         started = lines.count('BENCH_VALIDATED_INPUTS_START_OPERATION') == 1 and 'BENCH_OPERATION_DONE' not in lines
     elif category == 'neighborhood':
         started = (sum(line.startswith('KF_CHECK brep_valid ') for line in lines) >= 2
@@ -329,15 +331,28 @@ def cpu_regression(checkpoint, detail):
                    and not any(line.startswith('KF_CHECK completed ') for line in lines))
     else:
         return False
-    return (started and detail.get('protocol') == 'occt-checkpoint-v1'
+    cpu_limit = (base.get('reason') == 'cpu_limit' and base.get('return_code') == -24
+              and base.get('timed_out') is True)
+    # GNU timeout may report the child's terminating signal on stderr. No
+    # solver error, wall timeout or unrelated child output qualifies.
+    child_exits = [line for line in lines if line.startswith('AUG_CHILD exit=')]
+    child_output = [line for line in lines if line.startswith('AUG_CHILD stdout=')]
+    child_errors = [line for line in lines if line.startswith('AUG_CHILD stderr=')]
+    if checkpoint.get('issue_id') == 'occt-544' and category == 'neighborhood':
+        cpu_limit = (base.get('return_code') == 0 and base.get('timed_out') is False
+             and lines.count('AUG_CHILD_CPU_LIMIT') == 1 and 'AUG_CHILD_TIMEOUT' not in lines
+             and len(child_exits) == 1 and bool(re.match(r'^AUG_CHILD exit=CHILDKILLED [0-9]+ SIGXCPU ', child_exits[0]))
+             and child_output == [r'AUG_CHILD stdout=DRAW is running in batch mode\nCHILD_INPUT_READY\n']
+             and child_errors in (['AUG_CHILD stderr='],
+                                  [r'AUG_CHILD stderr=timeout: the monitored command dumped core\n']))
+    return (started and cpu_limit and detail.get('protocol') == 'occt-checkpoint-v1'
             and detail.get('status') == 'timeout' and detail.get('timed_out') is True
             and detail.get('passed') is False and detail.get('oracle_ran') is False
             and checkpoint['runner'] == 'draw_case_v1'
             and opts.get('qualification_policy') == 'cpu_limit_regression_v1'
             and opts.get('expected_baseline_signals') == [24]
             and detail.get('driver_process_return_code') == 1 and detail.get('runner_process_return_code') == 0
-            and base.get('reason') == 'cpu_limit' and base.get('return_code') == -24
-            and base.get('timed_out') is True and base.get('test_done_marker') is False
+            and base.get('test_done_marker') is False
             and all(base.get(k) is False for k in ('infrastructure_tcl_error','occt_error_detected','tcl_error_detected'))
             and not base.get('full_log_failure_detected'))
 

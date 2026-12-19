@@ -311,7 +311,8 @@ def validate_bundle(bundle_root: Path | str, *, archive: bool = False) -> dict[s
                     raise CatalogError('expected_baseline_signals must be unique POSIX signal numbers')
                 if "qualification_policy" in options and (
                         options["qualification_policy"] != "cpu_limit_regression_v1"
-                        or expected_signals != [24] or case_timeout < 4 or not assertion_ids):
+                        or expected_signals != [24] or case_timeout < 4
+                        or (not assertion_ids and checkpoint['category'] != 'original')):
                     raise CatalogError("CPU regression requires SIGXCPU, a budget and geometry assertions")
                 if expected_signals and checkpoint.get('oracle') != 'draw_test_done_v1':
                     raise CatalogError('expected baseline signals require a DRAW completion oracle')

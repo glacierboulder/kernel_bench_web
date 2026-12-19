@@ -35,8 +35,8 @@ puts $fh {
 puts $fh [lindex $argv 1]
 close $fh
 rename exec run
-proc exec {timeout seconds exe batch file child args} {
-    run $timeout $seconds $exe $child {*}$args
+proc exec {timeout seconds limit budget sep exe batch file child args} {
+    run $timeout $seconds $limit $budget $sep $exe $child {*}$args
 }
 aug_run_child child.tcl out err
 """
