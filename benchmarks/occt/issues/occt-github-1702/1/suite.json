@@ -41,7 +41,9 @@
           "TKGeomBase",
           "TKGeomAlgo"
         ],
-        "failure_exit_codes": [1],
+        "failure_exit_codes": [
+          1
+        ],
         "stdout_contains": [
           "TEST_DONE"
         ]
@@ -143,6 +145,52 @@
         ],
         "stdout_contains": [
           "TEST_DONE"
+        ]
+      }
+    },
+    {
+      "id": "augment-fillet_dual_bug_r16_rejected",
+      "issue_id": "occt-github-1702",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1702/9d9033d916effb388b265e6d.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKFillet",
+          "TKPrim",
+          "TKBO",
+          "TKTopAlgo",
+          "TKBRep",
+          "TKMath",
+          "TKernel",
+          "TKG3d",
+          "TKGeomBase",
+          "TKGeomAlgo"
+        ],
+        "inputs": [
+          "issues/occt-github-1702/1/public/inputs/bar_plate_r1.6.brep",
+          "evaluation/cases/authoring-fillet-20261112/occt-github-1702/1/original.txt"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "bug_done",
+            "expected": false
+          },
+          {
+            "name": "bug_acceptable",
+            "expected": true
+          },
+          {
+            "name": "bug_publishes_invalid",
+            "expected": false
+          }
         ]
       }
     }

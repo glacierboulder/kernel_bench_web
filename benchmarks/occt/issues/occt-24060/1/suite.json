@@ -89,6 +89,363 @@
           "verdict=PASS"
         ]
       }
+    },
+    {
+      "id": "augment-neighborhood_all_corners_vertex_first",
+      "issue_id": "occt-24060",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-24060/3fa01beefa796a03be4fae6c.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "allcorners_ok",
+            "expected": true
+          },
+          {
+            "name": "allcorners_valid",
+            "expected": true
+          },
+          {
+            "name": "allcorners_vertices",
+            "expected": 4
+          },
+          {
+            "name": "allcorners_edges",
+            "expected": 4
+          },
+          {
+            "name": "allcorners_faces",
+            "expected": 1
+          },
+          {
+            "name": "allcorners_coincident",
+            "expected": 4
+          },
+          {
+            "name": "allcorners_area",
+            "expected": 1,
+            "tolerance": 1e-07
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood_corner_other",
+      "issue_id": "occt-24060",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-24060/018b6286bd1a23b0f96f3357.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "corner_ok",
+            "expected": true
+          },
+          {
+            "name": "corner_valid",
+            "expected": true
+          },
+          {
+            "name": "corner_vertices",
+            "expected": 4
+          },
+          {
+            "name": "corner_edges",
+            "expected": 4
+          },
+          {
+            "name": "corner_faces",
+            "expected": 1
+          },
+          {
+            "name": "corner_coincident",
+            "expected": 1
+          },
+          {
+            "name": "corner_area",
+            "expected": 1,
+            "tolerance": 1e-07
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood_edge_and_corner",
+      "issue_id": "occt-24060",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-24060/e7a2d4e8e4d83930e85672a3.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "edgecorner_ok",
+            "expected": true
+          },
+          {
+            "name": "edgecorner_valid",
+            "expected": true
+          },
+          {
+            "name": "edgecorner_vertices",
+            "expected": 5
+          },
+          {
+            "name": "edgecorner_edges",
+            "expected": 5
+          },
+          {
+            "name": "edgecorner_faces",
+            "expected": 1
+          },
+          {
+            "name": "edgecorner_coincident",
+            "expected": 2
+          },
+          {
+            "name": "edgecorner_area",
+            "expected": 1,
+            "tolerance": 1e-07
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood_edge_midpoint",
+      "issue_id": "occt-24060",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-24060/3b21ac3d71c71ca42cf6ae9d.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "edgemid_ok",
+            "expected": true
+          },
+          {
+            "name": "edgemid_valid",
+            "expected": true
+          },
+          {
+            "name": "edgemid_vertices",
+            "expected": 5
+          },
+          {
+            "name": "edgemid_edges",
+            "expected": 5
+          },
+          {
+            "name": "edgemid_faces",
+            "expected": 1
+          },
+          {
+            "name": "edgemid_coincident",
+            "expected": 1
+          },
+          {
+            "name": "edgemid_area",
+            "expected": 1,
+            "tolerance": 1e-07
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood_rect_edge_midpoint",
+      "issue_id": "occt-24060",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-24060/97277c8ebf2b102f9eb960fb.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "rectmid_ok",
+            "expected": true
+          },
+          {
+            "name": "rectmid_valid",
+            "expected": true
+          },
+          {
+            "name": "rectmid_vertices",
+            "expected": 5
+          },
+          {
+            "name": "rectmid_edges",
+            "expected": 5
+          },
+          {
+            "name": "rectmid_faces",
+            "expected": 1
+          },
+          {
+            "name": "rectmid_coincident",
+            "expected": 1
+          },
+          {
+            "name": "rectmid_area",
+            "expected": 2,
+            "tolerance": 1e-07
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood_triangle_corner",
+      "issue_id": "occt-24060",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-24060/827116e536447e35e4a14041.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "triangle_ok",
+            "expected": true
+          },
+          {
+            "name": "triangle_valid",
+            "expected": true
+          },
+          {
+            "name": "triangle_vertices",
+            "expected": 3
+          },
+          {
+            "name": "triangle_edges",
+            "expected": 3
+          },
+          {
+            "name": "triangle_faces",
+            "expected": 1
+          },
+          {
+            "name": "triangle_coincident",
+            "expected": 1
+          },
+          {
+            "name": "triangle_area",
+            "expected": 0.5,
+            "tolerance": 1e-07
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood_xy_corner",
+      "issue_id": "occt-24060",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-24060/ff9cb66db6d35ac6d42dac8d.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "xycorner_ok",
+            "expected": true
+          },
+          {
+            "name": "xycorner_valid",
+            "expected": true
+          },
+          {
+            "name": "xycorner_vertices",
+            "expected": 4
+          },
+          {
+            "name": "xycorner_edges",
+            "expected": 4
+          },
+          {
+            "name": "xycorner_faces",
+            "expected": 1
+          },
+          {
+            "name": "xycorner_coincident",
+            "expected": 1
+          },
+          {
+            "name": "xycorner_area",
+            "expected": 1,
+            "tolerance": 1e-07
+          }
+        ]
+      }
     }
   ],
   "support_files": [

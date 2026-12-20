@@ -127,6 +127,456 @@
           "verdict=pass"
         ]
       }
+    },
+    {
+      "id": "augment-neighborhood_axis_x_plane_gk",
+      "issue_id": "occt-github-1601",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1601/e32d21972c6e21a9aa5a1182.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "mass",
+            "expected": 2.4640000000000004,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "cmx",
+            "expected": 2.15,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "cmy",
+            "expected": 1.1,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "cmz",
+            "expected": 0.7,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Ixx",
+            "expected": 1.3962666666666672,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Iyy",
+            "expected": 0.5338666666666667,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Izz",
+            "expected": 1.125226666666667,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Ixy",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Ixz",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Iyz",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "natural_mass",
+            "expected": 2.4640000000000004,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "natural_Izz",
+            "expected": 1.125226666666667,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood_negative_offset_gk",
+      "issue_id": "occt-github-1601",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1601/a507d3ab936d1d529b8d1284.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "mass",
+            "expected": 7.5,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "cmx",
+            "expected": 1,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "cmy",
+            "expected": 1.5,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "cmz",
+            "expected": -1.375,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Ixx",
+            "expected": 6.6015625,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Iyy",
+            "expected": 3.4765625,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Izz",
+            "expected": 8.125,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Ixy",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Ixz",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Iyz",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "natural_mass",
+            "expected": 7.5,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "natural_Iyy",
+            "expected": 3.4765625,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood_positive_offset_gk",
+      "issue_id": "occt-github-1601",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1601/0940524ea463a49f4415b6cc.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "mass",
+            "expected": 2.53125,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "cmx",
+            "expected": 0.75,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "cmy",
+            "expected": 1.125,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "cmz",
+            "expected": 2.875,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Ixx",
+            "expected": 1.1865234375,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Iyy",
+            "expected": 0.59326171875,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Izz",
+            "expected": 1.54248046875,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Ixy",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Ixz",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Iyz",
+            "expected": 0,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "natural_mass",
+            "expected": 2.53125,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "natural_Ixx",
+            "expected": 1.1865234375,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood_tilted_offset_gk",
+      "issue_id": "occt-github-1601",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1601/601cb2ccb423a1d2d52bbfb0.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "mass",
+            "expected": 7.5,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "cmx",
+            "expected": 2.3481165168331795,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "cmy",
+            "expected": -0.9078689325833266,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "cmz",
+            "expected": 1.6713106741667367,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Ixx",
+            "expected": 4.270833333333333,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Iyy",
+            "expected": 6.653645833333333,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Izz",
+            "expected": 7.278645833333333,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Ixy",
+            "expected": 1.5885416666666667,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Ixz",
+            "expected": 0.3385416666666663,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "Iyz",
+            "expected": 0.6770833333333326,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "natural_mass",
+            "expected": 7.5,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "natural_Ixx",
+            "expected": 4.270833333333333,
+            "tolerance": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-neighborhood_vinert_tilted_plane_overloads",
+      "issue_id": "occt-github-1601",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1601/3f28974d0e6849cb1bd095a5.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "domain_Ixx",
+            "expected": 1.5153600000000003,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "domain_Iyy",
+            "expected": 1.5153600000000003,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "domain_Izz",
+            "expected": 2.228160000000001,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "domain_Ixy",
+            "expected": 0.5448000000000003,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "domain_Ixz",
+            "expected": 0.16800000000000004,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "domain_Iyz",
+            "expected": 0.16800000000000004,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "natural_Ixx",
+            "expected": 1.5153600000000003,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "natural_Iyy",
+            "expected": 1.5153600000000003,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "natural_Izz",
+            "expected": 2.228160000000001,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "adaptive_Ixx",
+            "expected": 1.5153600000000003,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "adaptive_Iyy",
+            "expected": 1.5153600000000003,
+            "tolerance": 1e-09
+          },
+          {
+            "name": "adaptive_Izz",
+            "expected": 2.228160000000001,
+            "tolerance": 1e-09
+          }
+        ]
+      }
     }
   ]
 }
