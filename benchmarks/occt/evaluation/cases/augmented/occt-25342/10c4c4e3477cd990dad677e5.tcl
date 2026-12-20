@@ -1,0 +1,20 @@
+set ::aug_inputs [file join $::env(BENCH_FROZEN_CASE_ROOT) issues occt-25342 1]
+source [file join [file dirname [info script]] runner.tcl]
+set ::expected(exists) {true 0 bool}
+set ::expected(edges) {4 0 number}
+set ::expected(length) {401.118 0.01 number}
+
+restore $::aug_inputs/public/bug25342_pump2.brep input
+explode input
+copy input_1 first
+copy input_2 second
+ttranslate first second 1000 -2000 500
+kf_run_script result {first second} {
+  bop first second
+  bopsection result
+}
+kf_observe exists result [expr {[isdraw result] ? "true" : "false"}]
+kf_measure edges count result edge
+kf_measure length length result
+
+::single20::finish

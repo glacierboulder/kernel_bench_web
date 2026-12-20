@@ -215,6 +215,318 @@
           "verdict=pass"
         ]
       }
+    },
+    {
+      "id": "augment-loft_neighborhood_variants_continuity",
+      "issue_id": "occt-github-1501",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1501/16a9a296c05782ad26f08ba1.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing",
+          "TKOffset",
+          "TKFillet",
+          "TKBool"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "variant_aspect_60_40_c0",
+            "expected": 0
+          },
+          {
+            "name": "variant_aspect_60_40_faces",
+            "expected": 18
+          },
+          {
+            "name": "variant_aspect_60_40_valid",
+            "expected": true
+          },
+          {
+            "name": "variant_aspect_80_30_c0",
+            "expected": 0
+          },
+          {
+            "name": "variant_aspect_80_30_faces",
+            "expected": 18
+          },
+          {
+            "name": "variant_rect_120_50_c0",
+            "expected": 0
+          },
+          {
+            "name": "variant_rect_120_50_faces",
+            "expected": 18
+          },
+          {
+            "name": "variant_small_c0",
+            "expected": 0
+          },
+          {
+            "name": "variant_small_faces",
+            "expected": 18
+          },
+          {
+            "name": "variant_large_c0",
+            "expected": 0
+          },
+          {
+            "name": "variant_large_faces",
+            "expected": 18
+          },
+          {
+            "name": "variant_large_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-loft_public_bottom_fillet_continuity",
+      "issue_id": "occt-github-1501",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1501/e1362c5dfd31b08125e1abb6.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing",
+          "TKOffset",
+          "TKFillet",
+          "TKBool"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "public_bottom_edges",
+            "expected": 8
+          },
+          {
+            "name": "public_seed_0_c0",
+            "expected": 0
+          },
+          {
+            "name": "public_seed_1_c0",
+            "expected": 0
+          },
+          {
+            "name": "public_seed_2_c0",
+            "expected": 0
+          },
+          {
+            "name": "public_seed_3_c0",
+            "expected": 0
+          },
+          {
+            "name": "public_seed_4_c0",
+            "expected": 0
+          },
+          {
+            "name": "public_seed_5_c0",
+            "expected": 0
+          },
+          {
+            "name": "public_seed_6_c0",
+            "expected": 0
+          },
+          {
+            "name": "public_seed_7_c0",
+            "expected": 0
+          },
+          {
+            "name": "public_seed_0_faces",
+            "expected": 18
+          },
+          {
+            "name": "public_seed_0_edges",
+            "expected": 40
+          },
+          {
+            "name": "public_seed_0_valid",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-rounded_rect_tangent_jump_guides",
+      "issue_id": "occt-github-1501",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1501/4791e875f9d181defb882f9c.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing",
+          "TKOffset",
+          "TKFillet",
+          "TKBool"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "roundrect_60_40_8_mult1",
+            "expected": 4
+          },
+          {
+            "name": "roundrect_60_40_8_degree",
+            "expected": 6
+          },
+          {
+            "name": "roundrect_60_40_8_periodic",
+            "expected": true
+          },
+          {
+            "name": "roundrect_100_20_5_mult1",
+            "expected": 4
+          },
+          {
+            "name": "roundrect_100_20_5_degree",
+            "expected": 6
+          },
+          {
+            "name": "roundrect_100_20_5_periodic",
+            "expected": true
+          },
+          {
+            "name": "roundrect_40_40_15_mult1",
+            "expected": 4
+          },
+          {
+            "name": "roundrect_40_40_15_degree",
+            "expected": 6
+          },
+          {
+            "name": "roundrect_40_40_15_periodic",
+            "expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-stadium_tangent_jump_guides",
+      "issue_id": "occt-github-1501",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-github-1501/cf807c54995048d89c2540ea.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKernel",
+          "TKMath",
+          "TKG2d",
+          "TKG3d",
+          "TKGeomBase",
+          "TKBRep",
+          "TKGeomAlgo",
+          "TKTopAlgo",
+          "TKPrim",
+          "TKBO",
+          "TKShHealing",
+          "TKOffset",
+          "TKFillet",
+          "TKBool"
+        ],
+        "inputs": [],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "stadium_scale_0p01_mult1",
+            "expected": 4
+          },
+          {
+            "name": "stadium_scale_0p1_mult1",
+            "expected": 4
+          },
+          {
+            "name": "stadium_scale_1_mult1",
+            "expected": 4
+          },
+          {
+            "name": "stadium_scale_1e4_mult1",
+            "expected": 4
+          },
+          {
+            "name": "stadium_radius_5_mult1",
+            "expected": 4
+          },
+          {
+            "name": "stadium_radius_20_mult1",
+            "expected": 4
+          },
+          {
+            "name": "stadium_tol_1e_2_mult1",
+            "expected": 4
+          },
+          {
+            "name": "stadium_tol_1e_6_mult1",
+            "expected": 4
+          },
+          {
+            "name": "stadium_scale_1_degree",
+            "expected": 6
+          },
+          {
+            "name": "stadium_scale_1_periodic",
+            "expected": true
+          }
+        ]
+      }
     }
   ]
 }

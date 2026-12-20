@@ -97,6 +97,271 @@
           "verdict=PASS"
         ]
       }
+    },
+    {
+      "id": "augment-occt25982_neighborhood_direct_mirror",
+      "issue_id": "occt-25982",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25982/6243c5b6f70d95e1af5d62a7.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25982/1/public/bug25982_human_head_3.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "direct_v",
+            "expected": 6
+          },
+          {
+            "name": "direct_e",
+            "expected": 11
+          },
+          {
+            "name": "direct_w",
+            "expected": 4
+          },
+          {
+            "name": "direct_f",
+            "expected": 2
+          },
+          {
+            "name": "direct_shells",
+            "expected": 0
+          },
+          {
+            "name": "direct_solids",
+            "expected": 0
+          },
+          {
+            "name": "direct_area",
+            "expected": 306.285342239603,
+            "tolerance": 3.063
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt25982_neighborhood_reversed_orientation",
+      "issue_id": "occt-25982",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25982/ad7a9fae9655b3ef38dd4b8a.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25982/1/public/bug25982_human_head_3.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "rev_v",
+            "expected": 6
+          },
+          {
+            "name": "rev_e",
+            "expected": 11
+          },
+          {
+            "name": "rev_w",
+            "expected": 4
+          },
+          {
+            "name": "rev_f",
+            "expected": 2
+          },
+          {
+            "name": "rev_shells",
+            "expected": 0
+          },
+          {
+            "name": "rev_solids",
+            "expected": 0
+          },
+          {
+            "name": "rev_area",
+            "expected": 306.285342239603,
+            "tolerance": 3.063
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt25982_neighborhood_rotated",
+      "issue_id": "occt-25982",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25982/066c6ffe9f53d14de0a40e57.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25982/1/public/bug25982_human_head_3.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "rot_v",
+            "expected": 6
+          },
+          {
+            "name": "rot_e",
+            "expected": 11
+          },
+          {
+            "name": "rot_w",
+            "expected": 4
+          },
+          {
+            "name": "rot_f",
+            "expected": 2
+          },
+          {
+            "name": "rot_shells",
+            "expected": 0
+          },
+          {
+            "name": "rot_solids",
+            "expected": 0
+          },
+          {
+            "name": "rot_area",
+            "expected": 306.285342239603,
+            "tolerance": 3.063
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt25982_neighborhood_scaled2",
+      "issue_id": "occt-25982",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25982/f037ca552867a727dd44e994.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25982/1/public/bug25982_human_head_3.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "scale2_v",
+            "expected": 6
+          },
+          {
+            "name": "scale2_e",
+            "expected": 11
+          },
+          {
+            "name": "scale2_w",
+            "expected": 4
+          },
+          {
+            "name": "scale2_f",
+            "expected": 2
+          },
+          {
+            "name": "scale2_shells",
+            "expected": 0
+          },
+          {
+            "name": "scale2_solids",
+            "expected": 0
+          },
+          {
+            "name": "scale2_area",
+            "expected": 1225.14136895841,
+            "tolerance": 12.252
+          }
+        ]
+      }
+    },
+    {
+      "id": "augment-occt25982_neighborhood_translated_far",
+      "issue_id": "occt-25982",
+      "category": "neighborhood",
+      "visibility": "hidden",
+      "runner": "cpp_case_v1",
+      "oracle": "stdout_contains_v1",
+      "case": "evaluation/cases/augmented/occt-25982/13985b27b3879c2118c242ec.cpp",
+      "timeout_seconds": 180,
+      "required": true,
+      "runner_options": {
+        "libraries": [
+          "TKBO"
+        ],
+        "inputs": [
+          "issues/occt-25982/1/public/bug25982_human_head_3.brep"
+        ],
+        "stdout_contains": [
+          "KF_CPP_COMPLETE"
+        ],
+        "observations": [
+          {
+            "name": "shift_v",
+            "expected": 6
+          },
+          {
+            "name": "shift_e",
+            "expected": 11
+          },
+          {
+            "name": "shift_w",
+            "expected": 4
+          },
+          {
+            "name": "shift_f",
+            "expected": 2
+          },
+          {
+            "name": "shift_shells",
+            "expected": 0
+          },
+          {
+            "name": "shift_solids",
+            "expected": 0
+          },
+          {
+            "name": "shift_area",
+            "expected": 306.285342239603,
+            "tolerance": 3.063
+          }
+        ]
+      }
     }
   ],
   "support_files": [
