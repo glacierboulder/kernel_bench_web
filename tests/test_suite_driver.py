@@ -8,6 +8,27 @@ from backend.suite_driver import _execute, checkpoint_status
 
 
 class SuiteDriverTests(unittest.TestCase):
+    def test_cpu_policy_keeps_cpu_threshold_separate_from_wall_watchdog(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'case.tcl').write_text('puts TEST_DONE')
+            for case, outer, policy, cpu, wall in (
+                (60, 75, True, 57, 75), (55, 70, True, 52, 70),
+                (55, 180, True, 52, 180), (60, 75, False, 357, 360),
+            ):
+                opts = dict(case_timeout_seconds=case)
+                if policy:
+                    opts['qualification_policy'] = 'cpu_limit_regression_v1'
+                cp = dict(id='clock', runner='draw_case_v1', case='case.tcl',
+                          timeout_seconds=outer, runner_options=opts)
+                result = dict(output_tail='{}', return_code=0, timed_out=False)
+                with self.subTest(cp=cp), patch('backend.suite_driver._run', return_value=result) as run:
+                    _execute(cp, case_root=root, build=root, source=root, work=root, draw_runner=root / 'runner')
+                    cmd = run.call_args.args[0]
+                    self.assertEqual(cmd[cmd.index('--cpu-limit-seconds') + 1], str(cpu))
+                    self.assertEqual(cmd[cmd.index('--timeout-seconds') + 1], str(wall))
+                    self.assertGreater(run.call_args.kwargs['timeout'], wall)
+
     def test_draw_cache_absolute_links_are_mapped_without_mutating_build(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -206,6 +206,11 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
         # defaults under the shared CPU limit. Apply one runner-wide floor.
         if options.get("qualification_policy") != "cpu_limit_regression_v1":
             timeout=max(timeout,360)
+        # Preserve the qualification CPU threshold. Scheduling delays consume
+        # wall time only, so use the enclosing checkpoint watchdog for these cases.
+        cpu_seconds = max(1, timeout - 3)
+        if options.get("qualification_policy") == "cpu_limit_regression_v1":
+            timeout = int(checkpoint["timeout_seconds"])
         resources = source / "src" if (source / "src" / "DrawResources").is_dir() else source / "resources"
         # A WOK/OCE build exported from /workspace may contain absolute
         # links. Relocate the view in scratch space, never mutate the cache.
@@ -224,7 +229,7 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
         command=[sys.executable,str(draw_runner),"--build-dir",str(build),
                  "--resource-dir",str(resources),"--case-dir",str(case.parent),
                  "--script",case.name,
-                 "--timeout-seconds",str(timeout),"--cpu-limit-seconds",str(max(1,timeout-3))]
+                 "--timeout-seconds",str(timeout),"--cpu-limit-seconds",str(cpu_seconds)]
         if checkpoint.get('oracle') == 'draw_test_done_v1' and not options.get('expected_assertion_ids'):
             command.append('--completion-only')
         env = os.environ.copy() if environment is None else environment.copy()
