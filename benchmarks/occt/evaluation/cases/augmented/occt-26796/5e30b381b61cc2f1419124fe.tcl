@@ -63,8 +63,8 @@ foreach solid $solids {
 set volume_ok [expr {$mass_ok && [llength $observed_volumes] == 4}]
 if {$volume_ok} {
     set observed_volumes [lsort -real $observed_volumes]
-    foreach actual $observed_volumes expected $expected_volumes {
-        if {abs($actual-$expected) > 1e-4} {set volume_ok 0}
+    foreach actual $observed_volumes expected_volume $expected_volumes {
+        if {abs($actual-$expected_volume) > 1e-4} {set volume_ok 0}
     }
 }
 set expected_area [expr {1200+20*($first_crossing+10-$second_crossing)/cos($theta)}]
