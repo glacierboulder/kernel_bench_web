@@ -76,6 +76,9 @@ def evaluation_run_status(result: dict, returncode: int | None, submission_passe
         return 'failed'
     if result.get('passed') and returncode==0:
         return 'completed'
+    if any(t.get('status') == 'timeout' and t.get('candidate_timeout') is True
+           for t in result.get('tests', [])):
+        return 'failed'
     statuses=[t.get('status') or ('passed' if t.get('passed') else 'failed') for t in result.get('tests',[])]
     if 'failed' not in statuses and (result.get('failure_stage')=='infrastructure'
             or any(s in {'inconclusive','error','timeout','not_run'} for s in statuses)):

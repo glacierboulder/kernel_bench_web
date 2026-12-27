@@ -91,8 +91,13 @@ if {[llength $edges]>0} {
     foreach witness $witnesses {
         lassign $witness x y z
         vertex point_witness [expr {$x+$ox}] [expr {$y+$oy}] [expr {$z+$oz}]
-        distmini distance point_witness result
+        # Reset every time to reject absent or stale results, even after a successful previous witness.
+        dset distance_val -1
+        set draw_status [catch {distmini distance point_witness result} draw_details]
         set value [dval distance_val]
+        if {$draw_status && ![string match "*StdFail_NotDone: BRep_API: command not done*" $draw_details]} {error $draw_details}
+        if {!($value >= 0 && $value <= 1.7976931348623157e308)} {error "No valid scalar returned by distmini"}
+        puts "DISTANCE_READOUT $draw_status $value"
         if {![::single20::finite $value] || $value>$limit} {set coverage_ok 0}
         set worst [expr {max($worst,$value)}]
     }

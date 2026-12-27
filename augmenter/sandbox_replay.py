@@ -19,6 +19,9 @@ def execute(checkpoint, suite, build, source, *, supervisor=None):
         mounts.append((prefix, str(prefix)))
     mounts += [(suite, '/workspace/cases'), (source, '/workspace/source'), (build, '/workspace/build'),
                (Path(__file__).resolve().parents[1] / 'backend/suite_driver.py', '/driver.py')]
+    if checkpoint.get('id') == 'M27310_2_d308':
+        backend = Path(__file__).resolve().parents[1] / 'backend'
+        mounts.extend((backend / name, '/' + name) for name in ('d308.py', 'd308_probe.cxx'))
     if supervisor is not None:
         mounts.append((supervisor, '/evaluation'))
     for host, guest in mounts:

@@ -1,0 +1,299 @@
+{
+  "archive_sha256": "be91ccd8103740f7dda7350f8cbd1b0a768f80890bb6ae6a3a107b20eef637b5",
+  "archive_replay_sha256": "6478f4844edfc4e76966cca3073ecc9d794ba263b62dfb53fc397a535661f9c4",
+  "native_replay_sha256": "bcac536c7738a534a562beeab07126e5b60e1f49b84dff2703e2f44fe4f6180c",
+  "reference_sha256": "99734b0bd52fcfc01d63da7f5367e971831e6915e1f0a9830754ed69d60fd5ae",
+  "reference_evidence": {
+    "reference_sha256": "99734b0bd52fcfc01d63da7f5367e971831e6915e1f0a9830754ed69d60fd5ae",
+    "build_prepare_reference_sha256": "99734b0bd52fcfc01d63da7f5367e971831e6915e1f0a9830754ed69d60fd5ae",
+    "task_sha256": "525e4d43e9197a4e6848fd36787569ad97f0de44d724c3103f871902a7413d3c",
+    "archive_task_sha256": "12eee9134d2e2b9fa159f73deb59cc00613eaece5a0bd5eca55ce002027079f1",
+    "source_job_sha256": "555803d21f35b3013937b798cb3f5e4a4f59010c4504f276fdd79ee0a1811170",
+    "build_receipts": {
+      "baseline": "b0ec10c70cd3d772cfad25d53fc533e34075a5c5ca7080e38993b798906524d7",
+      "patched": "955d35f91bc6c0ced6cd8576b4e10aab7be48f8388fc1defd667d84be7f669f7"
+    }
+  },
+  "builds": {
+    "baseline": {
+      "identity": "3bf97ca09a651c0f08e5ba7683af814fb2adbeb77c176b6d35726896fc12d067",
+      "libraries_sha256": "33f7634087b46d89ed7782abcb61ca61c835e9470b8a497a8e658044eeef98a2",
+      "draw_sha256": "5df6f03e05d5b40926564121d07039525f0b2e0976bd90a36bd4a5331ff11d44"
+    },
+    "patched": {
+      "identity": "0f9a6d88505086326a4ecf4f75f6e1c969a996efcc6b477159bc8b96e2cc5c4b",
+      "libraries_sha256": "469e7e88b4424145917b792f0fe420f465f08d7ff1109a82805be04202840545",
+      "draw_sha256": "5df6f03e05d5b40926564121d07039525f0b2e0976bd90a36bd4a5331ff11d44"
+    }
+  },
+  "controls": [
+    "27032-control"
+  ],
+  "samples": {
+    "augment-0056526fd8e26cbce0cf65eb7eb5c5686d6e1bcab215442b64c63bf34622a77d": {
+      "input_sha256": "7dd5caa57bc9ff64f3f20bb4ba99fbdfbf694f33338efeade3504c0cba1e9bd2",
+      "script_sha256": "5fdb1d50baabfe615fcef1dc2c993cd6c7776346e223af3eb07759b382c9c70c",
+      "oracle_sha256": "f9683c436747d07b773cc7596f9c1f632c30bc8dbaa7b436ee8fecac1249c569",
+      "manifest_sha256": "7e7e9da35b58fefe0188867efee39ba060a231575523f7e76f353913aaa1c029",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "f1246b2cabeea4fdf1427bfe84609306e7a59ecda2c9c3225f9a1091842e94bf",
+      "native_sha256": "dbbe0970e6cb1584d622f3620a17eb98b01d6f2daf81c0508820ea574e340e00",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "volume",
+          "expected": 11909400,
+          "tolerance": 200
+        },
+        {
+          "kind": "area",
+          "expected": 1040410,
+          "tolerance": 20
+        }
+      ]
+    },
+    "augment-19664fd558b5709acda6b3de736c78e795682bf9719d051b560acf8f79ec3c1d": {
+      "input_sha256": "26eaf079510858349ca3e01ea994f9098f7c683aa03cbe6f3a493f3f408bad05",
+      "script_sha256": "71b5b474cca69b761140dd90a0f49b8a276145cc39fedcee568e31e1616c12b7",
+      "oracle_sha256": "f9683c436747d07b773cc7596f9c1f632c30bc8dbaa7b436ee8fecac1249c569",
+      "manifest_sha256": "e5275d821a865e2c7d3e99bf5026ea1ec5c11622ec9ee7d4c9ca0a03ff90679a",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "adaabb439f24a20274243016eb7a1053cdeac20fef4a940cd0187b8c60925611",
+      "native_sha256": "aded3386cbd58d05c84be71bd15380daeee48d176323b94852a6d017240539ec",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "volume",
+          "expected": 11909400,
+          "tolerance": 200
+        },
+        {
+          "kind": "area",
+          "expected": 1040410,
+          "tolerance": 20
+        }
+      ]
+    },
+    "augment-326e29ea97fd5b885ed8dbfaeb585e564ed2a5d767a03bbd4f4213ab5aec6bdd": {
+      "input_sha256": "556e658a2fc73ba4515a0fd8380d5b9266e1592ad0ef7dbc0fdb9ccf0356c941",
+      "script_sha256": "460bc258444930eeb208b8c514be092758bfd562b56b0cda208a6cc121edeaed",
+      "oracle_sha256": "b061ac7c0b9e255a80babe9d91f5bcb4a6000fac78fe7721c0228d1633169c40",
+      "manifest_sha256": "f04a2068047ef1daf96e2b3eb5274026f96f271edd491030c67204df820e3b1c",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "65d46d76364a082634102e79c8ef92e3a6dd3ccaa0ca45268afcdd4930f46371",
+      "native_sha256": "56c2cc04bcf6fa9cb401e8224ce44c2098d5f55b5163c7965d7d604b9ba4c31f",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "length",
+          "expected": 3606.37,
+          "tolerance": 0.05
+        }
+      ]
+    },
+    "augment-48ea302a54ec84eea9bc9b8808cec63438db910ed511d4144c8b8c4d4971780d": {
+      "input_sha256": "4794142bca9a7626f14f108da4a67f955569b20c66f4eb02cacecbcddd1d46ab",
+      "script_sha256": "c7c088126712ec02726cc89e7c5aac6da786c991795c08d45daa9a3ab97ee6ac",
+      "oracle_sha256": "96fe6ec0f179d2c2a0d316a7e95eadaaf83dda32ef42b035803b873108b44869",
+      "manifest_sha256": "75038fdf53952e2ca8c68b166519c9842670354a4845c7f26bee96a9935ae677",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "66f36f7be43a8fa29892046feba29012b8bfff2a3f4858c73afd9060ddafbb62",
+      "native_sha256": "3f9090890299d9f6074cd23e83b64cd2738be9ee4bedca344cb7df9342636471",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "area",
+          "expected": 1809490,
+          "tolerance": 20
+        }
+      ]
+    },
+    "augment-516baebda99f7dc0039bd6f54e82ca0aa7fe2e730dcef55094d05e345b98f16f": {
+      "input_sha256": "70cf004a32a20b75c50feb0e36e33e3c5f720b783a899a49a1c69b07d18435a2",
+      "script_sha256": "7c0f0dc093c7ad3bb1a7f73d67f729955bed7303c5d24bf9315f0e62448e2122",
+      "oracle_sha256": "60bf113d9d68680f9f8ee22fcf4aae8e87f23031785cc6103ccf6a874eb14cc9",
+      "manifest_sha256": "0c6648ffe03e9c684a0ebf688040e0621573df47c534e7d364473382ba722470",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "df1bebe7d99c37cf2c56299a8ccbb71e44accdbfe25f7f05b07f73598e1ef9a4",
+      "native_sha256": "84ec20391a02f2608cf13392136fcb996772049280b72a19b8b1e1b04afe282d",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "area",
+          "expected": 2562630,
+          "tolerance": 20
+        }
+      ]
+    },
+    "augment-65d72371f2992ed4144d33c175a3e9eedf396816d9a17754e09ffb84515680d5": {
+      "input_sha256": "8219b997244ebbf6170d57f378a8ba3237618c61268de356391a671f9819fb8b",
+      "script_sha256": "edb2f3009fd1d15461eb82a0cac8f01079d3ad48874902137ca939d8bbed8080",
+      "oracle_sha256": "b061ac7c0b9e255a80babe9d91f5bcb4a6000fac78fe7721c0228d1633169c40",
+      "manifest_sha256": "034cc0edb7b651cd53f78cf5d5be4a451e341f80afc7ed8dc2bc15826fa4e3af",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "db625620efd0c13e76001b1528a2228c976624b13caab32a26cb3d05d44cb31e",
+      "native_sha256": "f5fdad5cc029f29170e27c3172c4f685beb5d8a1103b5a6e0f997992f894614b",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "length",
+          "expected": 3606.37,
+          "tolerance": 0.05
+        }
+      ]
+    },
+    "augment-7a9bf534ff444d9367e75efee44ee59812405fa1f45ec233496a132ce94945ab": {
+      "input_sha256": "961300874197ca360b0a2c24dba94243991fe4bae982f1188366702aa76379f7",
+      "script_sha256": "6912d33e1835273e10511e0279a1544d1655edec8e94c5214389b234fa4dce89",
+      "oracle_sha256": "63f768f681f57bf1cefe89be3d989be677a3765b5a1041aba43befa477c2311c",
+      "manifest_sha256": "2c96c423f24af89b9d5ce1b6d468b9014a9be18b0fddef68c76dd482214bda19",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "636578fd39d87dce921330ba2ca200d950291b8d1a9e2e5c240bee1c62e20dc8",
+      "native_sha256": "fb7c6ab0dcf670f2da14d1cc274108f552188d5a68a1d1d49c798a5e827819d4",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "volume",
+          "expected": 298034000,
+          "tolerance": 2000
+        },
+        {
+          "kind": "area",
+          "expected": 3331710,
+          "tolerance": 20
+        }
+      ]
+    },
+    "augment-a80d8e0900cb9209c5207acba50146989f8a0f12c8306b693a9316046b93f163": {
+      "input_sha256": "f242f2e44220801021c5cb64c201c197015e71d9dcee17d2a001d98b969207b2",
+      "script_sha256": "de1826bb02b582940cc5ab20672cda8af99649583129c14e747408941bdb2be8",
+      "oracle_sha256": "37dbbbe8b8c93de5722dc98c548034a0c6a7116025923848eb01833beddb6cc8",
+      "manifest_sha256": "7ad5bc082a0b0d028b44e0038ea75330a66682922fe725c93d18f9a5652ed205",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "262eaec0ff7a5576ea01f55c91feb16b9b000a934d9bf10fd7c64a779e548674",
+      "native_sha256": "a84c8cf0539adc9b146bdd2bf655c1a6019d7de00d90bcc8f4b69d110e3d0da2",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "area",
+          "expected": 1809490,
+          "tolerance": 20
+        }
+      ]
+    },
+    "augment-d3b8cce5880d342db67b719c96836606b1f6bf0cf3bce19033d4f19fdf6f70f5": {
+      "input_sha256": "5b7f0f38af098941ea0c8731be2ae8ff0c4a97605276d6bd7b9b40366cba7b7d",
+      "script_sha256": "d1bc64887fa4a6ef4f5c5c2b22b0f5d8208ca45aaa2c94eaf820fb68761bea17",
+      "oracle_sha256": "b061ac7c0b9e255a80babe9d91f5bcb4a6000fac78fe7721c0228d1633169c40",
+      "manifest_sha256": "451ef4f87cface36feaec8ff1350025a43b9368df9b3ae18509125cd551c36ad",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "3745c3587335492394a09e3bc75d35792476d3a51dd9d062bf379e28750ea59f",
+      "native_sha256": "5b8216425a1a40f39ef0bfdd92a37fa115e7cbc819019413624d777e76604fcf",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "length",
+          "expected": 3606.37,
+          "tolerance": 0.05
+        }
+      ]
+    },
+    "augment-f3794db6fab05270bed59b363d903b9f296e3ecd7f60b29a5eddd55050db6786": {
+      "input_sha256": "f55b25fcec83eceb67fd1758b1422bcefdfe151fa617915005348641d97ce0ac",
+      "script_sha256": "3a9b57cec77dee395adb6e3b058503e19d10928005975f004e8b47880de202cc",
+      "oracle_sha256": "b061ac7c0b9e255a80babe9d91f5bcb4a6000fac78fe7721c0228d1633169c40",
+      "manifest_sha256": "02f33b95fdc443c4fe97c4d66e7647591dd5a318cd30e4004a6c96fc082e78c7",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "c2ad0be68c5cb1fb0f957664805b5ca9cfb60a0100cc7b8280ed991f9f308ba1",
+      "native_sha256": "4484ea9eebf2e3d46fafc96b153197cf68cd29f7abd0bb2ab89c900742a12361",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "length",
+          "expected": 3606.37,
+          "tolerance": 0.05
+        }
+      ]
+    }
+  }
+}

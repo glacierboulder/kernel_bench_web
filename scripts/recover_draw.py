@@ -16,7 +16,7 @@ def plan_case(files, test, body):
         raise ValueError('plan asset differs from manifest')
     plan = json.loads(raw)
     op = plan['operation']
-    flag = {'bcommon': '-O', 'bsection': '-S'}[op['command']]
+    flag = {'bcommon': '-O', 'bsection': '-S', 'bcut': '-C', 'bfuse': '-F'}[op['command']]
     out, (a, b) = op['out'], op['args']
     if not all(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', v) for v in (out, a, b)):
         raise ValueError('invalid operand name')
@@ -36,7 +36,7 @@ def plan_case(files, test, body):
     for i, check in enumerate(plan['assertions']):
         kind = check['kind']
         name = f'{kind}_{i}'
-        command = {'count':f'nbshapes {out}', 'length':f'lprops {out}',
+        command = {'count':f'nbshapes {out}', 'length':f'lprops {out}', 'area':f'sprops {out}',
                    'volume':f'vprops {out} 0.0000001 c', 'valid_shape':f'checkshape {out}'}[kind]
         expected.append(f'kfObserve assertion {i} {{{command}}}')
         if kind == 'volume':

@@ -94,12 +94,12 @@ class CatalogContractTests(unittest.TestCase):
             ("occt-25237-suite","3"), ("occt-28366-suite","3"),
             ("occt-25237-suite","4"), ("occt-28366-suite","4")})
         checkpoints=[checkpoint for suite in suites.values() for checkpoint in suite["checkpoints"]]
-        self.assertEqual(len(checkpoints),1001)
+        self.assertEqual(len(checkpoints),1321)
         self.assertTrue(all(checkpoint["required"] for checkpoint in checkpoints))
         self.assertEqual({category:sum(cp["category"]==category for cp in checkpoints)
                           for category in ("original","neighborhood","regression")},
-                         {"original":122,"neighborhood":697,"regression":182})
-        self.assertEqual(sum(len(suites[key]["checkpoints"]) for key in referenced),904)
+                         {"original":122,"neighborhood":1017,"regression":182})
+        self.assertEqual(sum(len(suites[key]["checkpoints"]) for key in referenced),1224)
 
     def test_extended_common_suites_are_opt_in_and_preserve_v1(self):
         bundle = validate_bundle(BUNDLE)

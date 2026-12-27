@@ -143,6 +143,10 @@ def _prepare_control(root: Path, frozen_task: Path | None, suites: list[dict],
     shutil.copy2(runner,scripts/"run_draw_case.py")
 
     if suites:
+        driver_dir = Path(snapshot_root)/"supervisor" if snapshot_root else Path(__file__).parent
+        for name in ("d308.py", "d308_probe.cxx"):
+            if (driver_dir/name).is_file():
+                shutil.copy2(driver_dir/name, control/name)
         if snapshot_root:
             driver=Path(snapshot_root)/"supervisor"/"suite_driver.py"
             case_source=Path(snapshot_root)/"supervisor"/"cases"/"bundle"

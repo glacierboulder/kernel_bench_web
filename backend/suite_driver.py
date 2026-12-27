@@ -103,7 +103,26 @@ def _limits(cpu: int, memory_gib: int):
     return apply
 
 
-def _run(argv: list[str], *, cwd: Path, timeout: int, cpu: int, memory_gib: int, env=None, output_limit=12000) -> dict:
+def _cpp_protocol(stream):
+    """Collect whole protocol lines even when diagnostic chatter fills the tail."""
+    stream.seek(0)
+    evidence = bytearray()
+    while True:
+        line = stream.readline(8192)
+        if not line:
+            break
+        protocol = line.startswith(b"KF_CPP_")
+        if protocol:
+            if len(line) == 8192 or len(evidence) + len(line) > 65536:
+                return None  # Never score an incomplete or oversized protocol.
+            evidence.extend(line)
+        while line and not line.endswith(b"\n"):
+            line = stream.readline(8192)
+    return evidence.decode("utf-8", errors="replace")
+
+
+def _run(argv: list[str], *, cwd: Path, timeout: int, cpu: int, memory_gib: int, env=None, output_limit=12000, cpp_observations=False) -> dict:
+    protocol = None
     started = time.monotonic()
     # Compiler drivers spawn subprocesses. Bound the whole group on timeout
     # and read only the requested tail, including partial binary diagnostics.
@@ -121,6 +140,8 @@ def _run(argv: list[str], *, cwd: Path, timeout: int, cpu: int, memory_gib: int,
                 except ProcessLookupError:
                     pass
                 code = proc.wait()
+            if cpp_observations and not reason:
+                protocol = _cpp_protocol(stream)
             stream.seek(max(0, stream.seek(0, os.SEEK_END) - output_limit))
             output = stream.read(output_limit).decode("utf-8", errors="replace")
     except (OSError, subprocess.SubprocessError) as exc:
@@ -128,6 +149,8 @@ def _run(argv: list[str], *, cwd: Path, timeout: int, cpu: int, memory_gib: int,
     result = {"return_code": None if reason == "wall_timeout" else code,
               "elapsed_seconds": round(time.monotonic() - started, 3), "output_tail": output,
               "timed_out": reason in {"wall_timeout", "cpu_limit"}}
+    if cpp_observations:
+        result["observation_log"] = protocol
     if reason:
         result.update(reason=reason, process_return_code=code)
     return result
@@ -195,6 +218,76 @@ def _draw_result(process, checkpoint_id):
     return payload
 
 
+def strict_tolerance_rejection(result):
+    """Narrow supplement only for these two locked wrappers and their completed output."""
+    from collections import Counter
+    import math
+    hashes={'original_M31835_1':'c593a09ba82b7762743b7f8039fd41cff15518bcef47dfc92216c5d04bf4377f',
+            'original_M31835_2':'dccb364115a708890f459d349f5840f238a039bb3f34db1d6cfea6fa0702041f'}
+    raw=result.get('raw_result') or {}
+    key=result.get('checkpoint_id')
+    if (key not in hashes or result.get('case_sha256')!=hashes[key] or result.get('protocol')!='occt-checkpoint-v1'
+        or result.get('status')!='oracle_incomplete' or result.get('oracle_ran') is not False
+        or result.get('passed') is not False or result.get('timed_out') is not False
+        or result.get('runner_process_return_code')!=0 or result.get('pending_requirements')
+        or result.get('runner_stderr_tail') or raw.get('return_code')!=0 or raw.get('timed_out') is not False
+        or raw.get('test_done_marker') is not False or raw.get('stderr_tail') or raw.get('error')
+        or not str(raw.get('script','')).endswith('/occt-31835/1/public/harness_bug31835_'+key[-1]+'.tcl')):
+        return None
+    text=raw.get('stdout_tail') or ''
+    lines=text.splitlines()
+    if re.search(r'(?im)^\s*(?:Error\b|BF_SOURCE_ERROR=|An exception|\*\* Exception|TEST_DONE|BF_REQUIRED_HIDDEN_ORACLE_MARKER=0)',text):
+        return None
+    expected={'BF_REQUIRED_COMMANDS_MISSING':'','BF_REQUIRED_HELPERS_MISSING':'','BF_TEST_SOURCE_RETURNED':'1',
+              'BF_SOURCE_RC':'0','BF_WRAPPER_ERROR_COUNT':'0','BF_CASE_ORACLE':'fail'}
+    if any([line for line in lines if line.startswith(k+'=')]!=[k+'='+v] for k,v in expected.items()):
+        return None
+    shapes=Counter(re.findall(r'^OK :  is GOOD because number of ([A-Z]+) entities is equal to number of expected \1 entities$',text,re.M))
+    if shapes!=Counter(VERTEX=1,EDGE=1,WIRE=3,FACE=3,SHELL=3,SOLID=3,COMPSOLID=1,COMPOUND=1,SHAPE=1):
+        return None
+    values=re.findall(r'^Check of Max tolerance OK: value = ([-+.0-9eE]+), expected = 2\.e-7$',text,re.M)
+    if len(values)!=3 or text.count('Check of Max tolerance')!=3:
+        return None
+    try: values=list(map(float,values))
+    except ValueError: return None
+    if all(math.isfinite(v) and v>=0 for v in values) and max(values)>2e-7:
+        return values
+    return None
+
+def candidate_timeout(detail):
+    """Only resource exhaustion during actual case execution is a scored timeout."""
+    raw = detail.get("result", {})
+    if (raw.get("protocol") != "occt-checkpoint-v1" or raw.get("status") != "timeout"
+            or raw.get("timed_out") is not True or raw.get("passed") is not False
+            or detail.get("passed") is not False or raw.get("oracle_ran") is not False):
+        return False
+    if detail.get("phase") == "run":
+        execution = raw
+    elif detail.get("phase") is None:
+        execution = (raw.get("raw_result") or {}).get("base_runner") or {}
+    else:
+        return False
+    return execution.get("timed_out") is True and (
+        (execution.get("reason") == "cpu_limit" and execution.get("return_code") == -signal.SIGXCPU)
+        or execution.get("reason") == "wall_timeout")
+
+
+def _complete_draw(detail, checkpoint, case_root, build, work):
+    if (checkpoint["id"] == "M27310_2_d308" and checkpoint.get("issue_id") == "occt-27310"
+            and detail.get("status") == "inconclusive"):
+        # This module belongs to the sealed supervisor, outside the candidate build.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("coverage_d308", Path(__file__).with_name("d308.py"))
+        coverage = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(coverage)
+        return coverage.resolve(detail, case_root, build, work, _run)
+    if (checkpoint.get("issue_id") == "occt-31835" and detail.get("checkpoint_id") == checkpoint["id"]
+            and strict_tolerance_rejection(detail)):
+        return dict(detail, status="geometry_fail", oracle_ran=True, passed=False,
+                    normalization="completed_tolerance_wrapper_rejection")
+    return detail
+
+
 def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
              work: Path, draw_runner: Path, environment: dict | None = None) -> dict:
     runner=checkpoint["runner"]
@@ -238,6 +331,7 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
         env["BENCH_FROZEN_CASE_ROOT"] = str(case_root.resolve())
         detail=_run(command,cwd=case.parent,timeout=timeout+12,cpu=timeout+5,memory_gib=4,env=env,output_limit=2*1024*1024)
         detail = _draw_result(detail, checkpoint["id"])
+        detail = _complete_draw(detail, checkpoint, case_root, build, work)
         return {"passed": detail.get("test_done_marker") is True, "result": detail}
 
     if runner!="cpp_case_v1":
@@ -271,15 +365,17 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
             str(library_dir), runtime_env.get("BENCH_EXTRA_LIBRARY_PATH"), runtime_env.get("LD_LIBRARY_PATH")
         ) if part)
     tested=_run([str(executable),*(str(item) for item in inputs)],cwd=case.parent,
-                timeout=timeout,cpu=max(2,timeout-3),memory_gib=2,env=runtime_env)
+                timeout=timeout,cpu=max(2,timeout-3),memory_gib=2,env=runtime_env,
+                cpp_observations="observations" in options)
     if tested["timed_out"] or tested["return_code"] is None or tested["return_code"] < 0:
         return {"passed": False, "phase": "run", "compile": compiled,
                 "result": _execution_error(tested, "C++ test did not exit normally")}
     markers=options.get("stdout_contains",["TEST_DONE"])
+    output=tested.get("observation_log", tested["output_tail"]) or ""
     passed=(tested["return_code"]==0 and not tested["timed_out"]
-            and all(marker in tested["output_tail"] for marker in markers))
+            and all(marker in (output if marker.startswith("KF_CPP_") else tested["output_tail"])
+                    for marker in markers))
     if "observations" in options:
-        output=tested["output_tail"]
         matches=re.findall(r'^KF_CPP_OBSERVATION ([A-Za-z][A-Za-z0-9_]{0,63}) (true|false|[-+0-9.eE]+)$',output,re.M)
         values={}
         for name,raw in matches:
@@ -298,7 +394,8 @@ def _execute(checkpoint: dict, *, case_root: Path, build: Path, source: Path,
             valid=(type(value)==bool if type(expected)==bool else type(value)==float)
             matched=(value==expected if type(expected)==bool else abs(value-expected)<=item.get("tolerance",0)) if valid else False
             assertions.append({"name":item["name"],"status":"pass" if matched else "fail" if valid else "unknown","observed":value})
-        completed=(passed and output.splitlines().count("KF_CPP_INPUT_VALID true")==1 and
+        inputs_seen = [line for line in output.splitlines() if line.startswith("KF_CPP_INPUT_VALID ")]
+        completed=(passed and inputs_seen==["KF_CPP_INPUT_VALID true"] and
                    output.splitlines().count("KF_CPP_COMPLETE")==1 and
                    all(item["status"]!="unknown" for item in assertions))
         status=("geometry_pass" if all(item["status"]=="pass" for item in assertions) else "geometry_fail") if completed else "oracle_incomplete"
@@ -434,7 +531,13 @@ def main() -> int:
                         status=checkpoint_status(result)
                     except (OSError,ValueError,KeyError) as exc:
                         result={"passed":False,"reason":str(exc)};status="error"
-                    row={"id":checkpoint["id"],"status":status,"passed":status=="passed",
+                    charged = False
+                    if status == "timeout":
+                        if checkpoint.get("runner_options", {}).get("qualification_policy") == "cpu_limit_regression_v1":
+                            charged = cpu_regression(checkpoint, result["result"])
+                        else:
+                            charged = candidate_timeout(result)
+                    row={"id":checkpoint["id"],"status":status,"candidate_timeout":charged,"passed":status=="passed",
                          "result":result,"category":checkpoint["category"],
                          "visibility":checkpoint["visibility"],"issue_id":checkpoint.get("issue_id"),
                          "elapsed_seconds":result.get("result",{}).get("elapsed_seconds")}

@@ -46,7 +46,8 @@ def freeze(root):
                'duplicate_check.py')]
     dependencies = [*sorted((HERE / 'runtime').glob('*.mjs')), HERE / 'runtime/extension-worker.py',
                     PROJECT / 'runtime/dsh/package-lock.json', PROJECT / 'backend/sandbox_entry.py',
-                    PROJECT / 'backend/suite_driver.py']
+                    PROJECT / 'backend/suite_driver.py', PROJECT / 'backend/d308.py',
+                    PROJECT / 'backend/d308_probe.cxx']
     for name, files in [('implementation', scripts), ('dependencies', dependencies)]:
         store(root / (name + '.json'), {str(f): sha(f) for f in files})
     identity = {'implementation_sha256': sha(root / 'implementation.json'),

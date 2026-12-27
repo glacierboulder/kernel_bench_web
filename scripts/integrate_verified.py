@@ -230,6 +230,24 @@ def promote(item, row, outputs, bench=BENCH):
                     ("case_timeout_seconds", "qualification_policy", "expected_baseline_signals")})
         if review:
             require(sha(source) == review["samples"][cp["id"]]["native_sha256"], key)
+        # Preserve the original replay digest above. Apply only the reviewed
+        # repairs to the native wrapper, never to the archived candidate.
+        if candidate.get("admission") == "excluded":
+            require(cp["id"] == candidate["excluded_checkpoint_id"] and
+                    cp["id"] not in existing and sha(source) == candidate["excluded_case_sha256"], key)
+            continue
+        if issue == "occt-26796":
+            source = source.replace(b"$observed_volumes expected $expected_volumes",
+                                    b"$observed_volumes expected_volume $expected_volumes")
+            source = source.replace(b"abs($actual-$expected) > 1e-4",
+                                    b"abs($actual-$expected_volume) > 1e-4")
+        if issue == "occt-27227":
+            snippet = (PROJECT / "augmenter/occt-27227-distance.tcl").read_text().splitlines()
+            body, count = re.subn(
+                r"(?m)^([ ]*)distmini distance point_witness result\n\1set value \[dval distance_val\]$",
+                lambda m: "\n".join(m[1] + line for line in snippet), source.decode())
+            require(count == 1, key)
+            source = body.encode()
         outputs[cp["case"]] = source
         if cp["id"] in existing:
             require(existing[cp["id"]] == cp, key)

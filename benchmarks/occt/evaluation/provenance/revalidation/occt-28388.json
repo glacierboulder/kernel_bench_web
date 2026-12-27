@@ -1,0 +1,384 @@
+{
+  "archive_sha256": "ace90a9b015d415e4c5c25187ff4b3b1fe9b35fb8d4a5f831c0d40a13dd10941",
+  "archive_replay_sha256": "1143c3f446b1aead04e43123820cd5c748e224dea7b25aa35017b79c589b3f8b",
+  "native_replay_sha256": "3f4030406e40b4b5da3d1159bab3bf415ec93b7fd80511145e1e10fffc0ce62a",
+  "reference_sha256": "65c4534e22c99c0206c5029b0b166dcc6cd11b51dd2b78ed4a4950bb3b2c3a79",
+  "reference_evidence": {
+    "reference_sha256": "65c4534e22c99c0206c5029b0b166dcc6cd11b51dd2b78ed4a4950bb3b2c3a79",
+    "build_prepare_reference_sha256": "9b7f46052aa0b04613e1ad8ab1fba392ffe1fd9e218c2646ec3e1da24dba7f5a",
+    "task_sha256": "7ffe9e5fc06dd7ad4b1252ac8bd461d307d8fc67fb5d3017a17a3a6d81a6ba33",
+    "archive_task_sha256": "80190cf16de99836b13f6743ba9ef73114a6aadf6b7cab5a5b918c664e922d23",
+    "source_job_sha256": "535cdcb0a010f3796945540ff015a1971f4221491018a000a4f7040a5c7a44af",
+    "healthy_commit": "cfde7eebb37b82900f29fd5da99a008bac8d5aa3",
+    "healthy_tree": "b72dfb3316a1f3124107b0901d01cb5d433eacb3",
+    "baseline_commit": "1511c7e90f1ab04e3ee01d94fc146a04c07da160",
+    "baseline_tree": "12c23eb7bbf0b6d6c841cbb1c7aac6e2e7d14e62",
+    "verified_git_abbrev": [
+      9,
+      10
+    ],
+    "build_receipts": {
+      "baseline": "feffe1438d79d6c64e66e6ebbbcd4f76d9fe2f4b43ad82eeed325c7c82409020",
+      "patched": "176a50d885e05ebfc9b1df9e514f5b03d9f1d2dababa5bf5a928f1a6329f33fe"
+    }
+  },
+  "builds": {
+    "baseline": {
+      "identity": "508c7e121cf9bf808513e7a9a590ce362561e24c127357a43f1583f9fa626851",
+      "libraries_sha256": "362af5768951b0a59995bef0a184eb22e3cfacf125f3bfa315b1d69183ce595d",
+      "draw_sha256": "a232734884f46f56ee65ceb2013ca5ce1af4f5d393a7e4d3cb8ac9311bb5f1d9"
+    },
+    "patched": {
+      "identity": "4cf109f679325a242e33aaf51bf6cefe2f39b13369a06cc8d70bceaa3828a719",
+      "libraries_sha256": "b4f83380074fea5f5ed95c2d3fb43c5fb6dfd4cd775d550b4ae20baa55347b16",
+      "draw_sha256": "8824e7d343394c6b1dd2478e805e30270e24a39032f58cfe1ba627049cf8959a"
+    }
+  },
+  "controls": [
+    "28388-regression_healthy"
+  ],
+  "samples": {
+    "augment-0a0d5f4dbfe4ca175c18f3ef36e2045126b8170abd2c6b2c7b01e258fbaec925": {
+      "input_sha256": "7443371fc16aba3881a8ca70c68ec1693fc2ec972c6864b40154afc8209a6fe3",
+      "script_sha256": "49a93fe4f95b5a4e5dfc124d57d88b2f6e7739ab1ec0a232fdb6bd8f80287bbd",
+      "oracle_sha256": "cf97dc508750610c88fbf34ff5c29625a0654dea53ce10496bd4b8e0c47a5bdb",
+      "manifest_sha256": "2b4874db432780f8de2138edff410504a8c2514f9f0db6950d0c121a088425df",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "9a15bfccd298d3f2764b402daefdbe909c9f2aed977868d96eae2b6757a248b5",
+      "native_sha256": "3f4f68066116045baa70d923164d887b138af02dbab4217f7c8aa4b1372225e0",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 1,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "area",
+          "expected": 1.62661,
+          "tolerance": 0.001
+        }
+      ]
+    },
+    "augment-2e6c158f90029e8ab2a1607826dae3314cfeac73b8f9f58992c9a723bb6974f2": {
+      "input_sha256": "13fca617324ea1fef0115cba9df0cd9dcc8e525584a696f111cdd69707c6e001",
+      "script_sha256": "6bc92d942f6077eb272094c80931d26971b88a3e866fc0e197021951a5c90f65",
+      "oracle_sha256": "d32ed59c63a4d765d93fef97adc8c9b72516dc164e19361ae73defc7503f2c23",
+      "manifest_sha256": "bb3fc685983116071957dd0f08ee8b2bfecf6a60fede811f85d78a325c83d4d7",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "3835388418c0cbdc9e3ecb1cbb2f993cb27cc8f07fec10f2038f57ee28e503a5",
+      "native_sha256": "2f2be6fbcfa6e9f7c1a163236435f283330022642e3433174a1f368c5e792119",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 1,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "area",
+          "expected": 1.749933777080454,
+          "tolerance": 0.001
+        }
+      ]
+    },
+    "augment-39f263c7a0923e3e15d67a43c972564b7a784ac521742cfee2cddfd37b47fdba": {
+      "input_sha256": "96ad2d4703e680216ed667cb662bd5d3499f0a38c5f68617e62f2b94371ffb11",
+      "script_sha256": "3f40e9f768c2d43ef0cc44c2345e3be1f730a631cc01cb6885f2344dce30d045",
+      "oracle_sha256": "a408e4a24c25d28bd62f404296966ba641115ac0b2d9cb3f81f05d0e66125728",
+      "manifest_sha256": "10f63c211da3e4b6383a223809cf7fcc2d307877862107032526809db4d3aa4e",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "fce9b6f59f61eb1f1c53c7b6c0dda5b31978259383ad470acb41fde130f2ce66",
+      "native_sha256": "7b705e13bec43286045d9aac4fff828acb619c4ff202cc21f1ff276722ddbbc9",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 1,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "area",
+          "expected": 1.40692,
+          "tolerance": 0.001
+        }
+      ]
+    },
+    "augment-5fb3360bd7508c64f9e999bf89046e797ef2a2abf000c676c21a206212f01807": {
+      "input_sha256": "50cb04262de5d2ee106a4c7f97e93e4ec5800a61ea8bb392ccfdd0b544aaf5a5",
+      "script_sha256": "40e820dc1efd17f8ef7b432bed6bbc630229aa33dad56c894b4ed28dd6db2c04",
+      "oracle_sha256": "723c2585406dfa8d81b08887f60501390b4845fd9b96c0806e566896513fcefe",
+      "manifest_sha256": "6718d10de91c4694aac2578db77ecbe7af11ae7e60b44fe308e3eaa8eb4113fb",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "81994b5aede07c3ba4b4e8ad79ca29583c5887043b5e3282708a7205e69b92be",
+      "native_sha256": "2c3c4bf4aa8abfdfc8d1facc785993eafef02bf094a7a63bc7ad1060bae137fe",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 1,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "area",
+          "expected": 0.954902,
+          "tolerance": 0.001
+        }
+      ]
+    },
+    "augment-73b94472ae6fd46813aed52a39736699cece03852b2e46120a90248ef4a25e9d": {
+      "input_sha256": "259eaa7d9fdf32d7d9b0170818b88a13ee923849aa80d117fdf2b28460a0c13c",
+      "script_sha256": "77a38d1c77c1a0841e01814e3c7744a82bc27a75fd7b36d58d6664cd05eb1dfe",
+      "oracle_sha256": "0dd7e5a94af9803bdfc9f54da409807eb5c291c5f56d8edcc66e3d0d7c988321",
+      "manifest_sha256": "c6896df0b02a3355eaff1d6a38d679e18cdfb36376ee078cb215f3019430ee1f",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "66529b5ebf6d22b45a3cf9d5444b18ea8b4f7a15b4a15cc924ead4a4fb231eee",
+      "native_sha256": "1350c8ac114e881034156b0f08aa522285849a6ab3c4c8512a6fac7e82478c82",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 1,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "area",
+          "expected": 1.72679,
+          "tolerance": 0.001
+        }
+      ]
+    },
+    "augment-aeb82e4011d71c73691919ae13cf5bb3a0e279307e9a430853293b400e5d8398": {
+      "input_sha256": "5545ca7290bf5a2617d9b55d1e68cc575f5af9f9096a68813f47e9dccc098dc8",
+      "script_sha256": "25b3b0f1766c4e394fe6f314b981977e186389a817509f1e37ba37a2e36c286e",
+      "oracle_sha256": "9265a8d8bb9604f4240f677761d22ecf436a9263c0b4513c68ae3e9867fda02a",
+      "manifest_sha256": "323b03bb905dea974cb425fc948438a3f089b230e13ad6e510b74367d2561cb1",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "bc8eca76706be0976777e6a6fe66f3ab4c0bee9e8090e2de0dfc33f857d52379",
+      "native_sha256": "cec2c9b0312d2f6870e19d80a8386f5b1cdc4b89fb862e0233c28bb10f658c4e",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 1,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "area",
+          "expected": 1.62677,
+          "tolerance": 0.001
+        }
+      ]
+    },
+    "augment-d3538794f050029c20bff768021c128dcd867514d43e5f7421265a8df45a387e": {
+      "input_sha256": "f7c7ec657ee7186af7e48bf9a5280a7d6f16877d55bfe41a5e820aaeb745e819",
+      "script_sha256": "7712a6928fc89d35491fd68fa43cd3ee085f96e767eec0d519544e2c713fb004",
+      "oracle_sha256": "d5805fc271b57c957757ef395136ae42e87c48e630d5b38a6da7566c54a5699b",
+      "manifest_sha256": "8946438584c4e15a89a6511801bfaa643aae068a2ca5b1333b831cfad1e436c0",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "d1251f2a5c60acd83c67451dc26bada39cc5e1d24f4b4382ed84d16d9ed6af10",
+      "native_sha256": "e36fde7a23132f78740133f813d674fb1f1c75979fca9e9dc69e0364626280e9",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 1,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "area",
+          "expected": 1.749933777080454,
+          "tolerance": 0.001
+        }
+      ]
+    },
+    "augment-d74ad82563d0175d0c5f4ba9058bbbef7ef0d3410bc69d2038dcc0e45ea0f7ce": {
+      "input_sha256": "d6aea0c4f04a49d10102a57833a7bc6d7bbb24c3684f86b87e67d43c9ba899cb",
+      "script_sha256": "8809cb86f30a6b7ef8fcfd8d220f7790213e580ac05cee2396ae335ad68a0a3e",
+      "oracle_sha256": "55815eebac1dbe19a8963e8673cd302bb01530249f2d91c0915a8122ca077ee2",
+      "manifest_sha256": "8f5fe709eaa6f32f0fee1c7240d35d88c8bdd15631f2646790deb3746852771a",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "275090f66681462b9e3ab9fb2ce394dd1b875bef7c0c4c1b5c7a3dc04efe0338",
+      "native_sha256": "6d9f4ee566568995fc3652fb7f61bef5473d7600eb10bd5c4d0854f4746e9724",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 1,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "area",
+          "expected": 1.08625,
+          "tolerance": 0.001
+        }
+      ]
+    },
+    "augment-eccaf0cc8ce8c7f426273160870264b1fb7eeffb22c659d62b3bf6f2abc26286": {
+      "input_sha256": "1e032bfa9bd115d3b96c0d8b9c9befb79b83cb7a1f74dc484098ecf387a6f4fe",
+      "script_sha256": "ed4877e6ec2de6a3d9c69afbb7587664ebc4dbd35c95744d90a3f9df4dc7233f",
+      "oracle_sha256": "8abf3dc0bd67f4818412a36ed4b64950b32927c04018a2cf94fe05abd311f94a",
+      "manifest_sha256": "1d9dd0d3c22e12659211ab184a92e3978ed2677cf8e8d017512da2ac09e744d2",
+      "validator_sha256": "489c802bdc3dc76879c29912e6f5bcf79808e968828bea0769984b681f4d9080",
+      "bundle_sha256": "74690c15ba22ded957bf93985a53d92955d2f8cace99c842f0c193b9e7dad342",
+      "native_sha256": "09db9d62099836c7c8b579bda744162c891230f1f8519af84436fadb8112019f",
+      "baseline": "geometry_fail",
+      "patched": "geometry_pass",
+      "assertions": [
+        {
+          "kind": "valid_shape",
+          "expected": "valid",
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 1,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "count",
+          "expected": 4,
+          "tolerance": 0
+        },
+        {
+          "kind": "area",
+          "expected": 0.751604,
+          "tolerance": 0.001
+        }
+      ]
+    }
+  }
+}

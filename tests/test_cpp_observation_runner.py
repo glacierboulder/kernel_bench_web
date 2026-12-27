@@ -9,6 +9,35 @@ from backend.suite_driver import _execute, _resolve_build_path, checkpoint_statu
 
 
 class CppObservationRunnerTest(unittest.TestCase):
+    def test_observation_protocol_survives_verbose_kernel(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'include/opencascade').mkdir(parents=True)
+            (root / 'lin64/gcc/lib').mkdir(parents=True)
+            cp = {'id': 'verbose', 'runner': 'cpp_case_v1', 'case': 'case.cpp', 'timeout_seconds': 30,
+                  'runner_options': {'libraries': [], 'inputs': [], 'stdout_contains': ['KF_CPP_COMPLETE'],
+                                     'observations': [{'name': 'edges', 'expected': 1}]}}
+            for before, value, expected in [
+                    ('KF_CPP_INPUT_VALID true', 1, 'geometry_pass'),
+                    ('KF_CPP_INPUT_VALID true', 2, 'geometry_fail'),
+                    ('', 1, 'oracle_incomplete'),
+                    ('KF_CPP_INPUT_VALID false\\nKF_CPP_INPUT_VALID true', 1, 'oracle_incomplete'),
+                    ('KF_CPP_INPUT_VALID true\\nKF_CPP_OBSERVATION edges 2', 1, 'oracle_incomplete'),
+                    ('KF_CPP_INPUT_VALID true\\nKF_CPP_INPUT_VALID true', 1, 'oracle_incomplete')]:
+                with self.subTest(before=before, value=value):
+                    (root / 'case.cpp').write_text(
+                        '#include <cstdio>\nint main(){'
+                        f'puts("{before}");'
+                        'for(int i=0;i<600000;i++) putchar(120);'
+                        'puts("KF_CPP_INPUT_VALID true");'
+                        f'puts("KF_CPP_OBSERVATION edges {value}");puts("KF_CPP_COMPLETE");for(int i=0;i<16000;i++) putchar(120);}}')
+                    with patch.dict(os.environ, {'BENCH_CXX': '/usr/bin/g++', 'BENCH_TOOLCHAIN_NAME': 'gcc'}):
+                        result = _execute(cp, case_root=root, build=root, source=root,
+                                          work=root, draw_runner=root)['result']
+                    self.assertEqual(result['status'], expected)
+                    self.assertLessEqual(len(result['output_tail']), 12000)
+                    self.assertLess(len(result['observation_log']), 512)
+
     def test_generated_header_with_license_resolves_sandbox_include(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

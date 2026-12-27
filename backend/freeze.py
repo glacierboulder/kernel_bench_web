@@ -183,6 +183,9 @@ def freeze_evaluation(bundle, catalog, suite_value, source, toolchain_value, sna
     (supervisor/"suite_driver.py").parent.mkdir(parents=True,exist_ok=True)
     shutil.copy2(Path(__file__).with_name("suite_driver.py"),supervisor/"suite_driver.py")
 
+    if any(cp["id"] == "M27310_2_d308" for cp in suite_value["checkpoints"]):
+        for name in ("d308.py", "d308_probe.cxx"):
+            shutil.copy2(Path(__file__).with_name(name), supervisor / name)
     case_root=supervisor/"cases"/"bundle"
     frozen_suite, case_path_aliases = normalize_suite_case_material(bundle, catalog, suite_value, case_root)
 
